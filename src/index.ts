@@ -27,6 +27,9 @@ export {
   type ThemeMode,
 } from "./themes/index.js";
 
+// Primary entry point — composes ThemeProvider + Toaster (T2.1)
+export { LoopZeroUIProvider, type LoopZeroUIProviderProps } from "./loopzero-ui-provider.js";
+
 // Shared domain types
 export type { Attachment, Message, MessageRole } from "./types/chat.js";
 export type {

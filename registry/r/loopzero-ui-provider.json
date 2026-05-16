@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loopzero-ui-provider",
+  "type": "registry:lib",
+  "title": "LoopZeroUIProvider",
+  "description": "Primary entry-point provider — composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps.",
+  "dependencies": [],
+  "registryDependencies": [
+    "theme-provider",
+    "toast"
+  ],
+  "files": [
+    {
+      "path": "loopzero-ui-provider.tsx",
+      "type": "registry:lib",
+      "target": "loopzero-ui-provider.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, JSX, ReactNode } from \"react\";\nimport { Toaster } from \"@/components/ui/toaster\";\nimport { ThemeProvider } from \"@/themes/theme-provider\";\n\n/**\n * LoopZeroUIProvider — primary entry point composing `<ThemeProvider>` and\n * `<Toaster>` in the correct order with sensible defaults.\n *\n * Recommended for consumer apps to avoid hand-wiring the provider stack.\n * Equivalent to:\n *\n *   <ThemeProvider {...theme}>\n *     <Toaster {...toaster}>{children}</Toaster>\n *   </ThemeProvider>\n *\n * Notes:\n *   - The `\"use client\"` directive is required for Next.js App Router (RSC)\n *     because `<ThemeProvider>` uses React state and effects internally.\n *   - `<Tooltip>` provider stays per-instance (Radix recommendation) — this\n *     wrapper does NOT introduce a global tooltip context.\n *   - `<ThemeProvider>` and `<Toaster>` remain independently exported for\n *     consumers who want bespoke control.\n *\n * SSR:\n *   - Place `<ThemeScript>` in `<head>` to avoid FOUC + hydration mismatch.\n *   - Wrap `<html lang=\"en\" suppressHydrationWarning>`.\n *\n * @example\n *   import { LoopZeroUIProvider } from \"@getloopscale/ui\";\n *\n *   export default function App({ children }) {\n *     return <LoopZeroUIProvider>{children}</LoopZeroUIProvider>;\n *   }\n */\nexport interface LoopZeroUIProviderProps {\n  children: ReactNode;\n  /** Pass-through props for the inner `<ThemeProvider>`. */\n  theme?: Omit<ComponentProps<typeof ThemeProvider>, \"children\">;\n  /** Pass-through props for the inner `<Toaster>`. */\n  toaster?: Omit<ComponentProps<typeof Toaster>, \"children\">;\n}\n\nexport function LoopZeroUIProvider({\n  children,\n  theme,\n  toaster,\n}: LoopZeroUIProviderProps): JSX.Element {\n  return (\n    <ThemeProvider {...theme}>\n      <Toaster {...toaster}>{children}</Toaster>\n    </ThemeProvider>\n  );\n}\n\nLoopZeroUIProvider.displayName = \"LoopZeroUIProvider\";\n"
+    }
+  ]
+}
