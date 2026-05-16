@@ -2,6 +2,15 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "loopzero-ui",
   "homepage": "https://getloopscale.com",
+  "metadata": {
+    "requires": {
+      "tsconfigPathAlias": {
+        "@/*": [
+          "./src/*"
+        ]
+      }
+    }
+  },
   "items": [
     {
       "name": "agent-composer",
