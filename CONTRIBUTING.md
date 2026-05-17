@@ -145,7 +145,7 @@ Every component is shipped two ways:
 
 1. **As part of the package** — `pnpm add @getloopscale/ui`, then
    `import { Button } from "@getloopscale/ui"`. ESM-only, tree-shakable.
-2. **As copy-paste via shadcn CLI** — `npx shadcn add https://ui.getloopscale.com/r/<name>.json`.
+2. **As copy-paste via shadcn CLI** — `npx shadcn add https://getloopscale.github.io/loopzero-ui/r/<name>.json` (branded `ui.getloopscale.com` URL pending DNS CNAME).
    The consumer's project receives the source `.tsx` file under
    `components/ui/<name>.tsx` (primitives) or `components/blocks/<name>.tsx`
    (composites).
