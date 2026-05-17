@@ -99,9 +99,11 @@ export default function App() {
 ### Option B — copy individual components (shadcn-style)
 
 ```bash
-npx shadcn@latest add https://ui.getloopscale.com/r/button.json
-npx shadcn@latest add https://ui.getloopscale.com/r/deployment-row.json
+npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/button.json
+npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/deployment-row.json
 ```
+
+> Branded `https://ui.getloopscale.com/r/*` URL will follow once the DNS CNAME is configured (single record at the registrar). Both URLs serve identical content.
 
 Every item under [`registry/r/`](./registry/r) is a standalone copy-paste unit with its dependencies declared.
 
