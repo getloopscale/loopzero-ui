@@ -6,16 +6,16 @@
   "description": "Form for creating or editing a Skill.",
   "dependencies": [],
   "registryDependencies": [
-    "button",
-    "cn",
-    "form-field",
-    "input",
-    "mode-types",
-    "select",
-    "skill-card",
-    "switch",
-    "tailwind-preset",
-    "textarea"
+    "https://getloopscale.github.io/loopzero-ui/r/button.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/form-field.json",
+    "https://getloopscale.github.io/loopzero-ui/r/input.json",
+    "https://getloopscale.github.io/loopzero-ui/r/mode-types.json",
+    "https://getloopscale.github.io/loopzero-ui/r/select.json",
+    "https://getloopscale.github.io/loopzero-ui/r/skill-card.json",
+    "https://getloopscale.github.io/loopzero-ui/r/switch.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json",
+    "https://getloopscale.github.io/loopzero-ui/r/textarea.json"
   ],
   "files": [
     {
