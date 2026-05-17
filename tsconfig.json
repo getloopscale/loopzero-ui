@@ -21,7 +21,9 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./src/*"]
+      "~/*": ["./src/*"],
+      "@getloopscale/ui": ["./src/index.ts"],
+      "@getloopscale/ui/*": ["./src/*"]
     }
   },
   "include": [
