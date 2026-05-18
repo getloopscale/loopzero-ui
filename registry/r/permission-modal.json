@@ -8,10 +8,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "button",
-    "dialog",
-    "permission-types",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/button.json",
+    "https://getloopscale.github.io/loopzero-ui/r/dialog.json",
+    "https://getloopscale.github.io/loopzero-ui/r/permission-types.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

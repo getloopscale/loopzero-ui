@@ -6,10 +6,10 @@
   "description": "Vertical list of agent events.",
   "dependencies": [],
   "registryDependencies": [
-    "agent-event",
-    "agent-types",
-    "cn",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/agent-event.json",
+    "https://getloopscale.github.io/loopzero-ui/r/agent-types.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

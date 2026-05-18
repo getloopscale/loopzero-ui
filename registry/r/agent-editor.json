@@ -6,15 +6,15 @@
   "description": "Form for creating or editing an Agent persona.",
   "dependencies": [],
   "registryDependencies": [
-    "agent-profile",
-    "button",
-    "cn",
-    "form-field",
-    "input",
-    "mode-types",
-    "select",
-    "tailwind-preset",
-    "textarea"
+    "https://getloopscale.github.io/loopzero-ui/r/agent-profile.json",
+    "https://getloopscale.github.io/loopzero-ui/r/button.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/form-field.json",
+    "https://getloopscale.github.io/loopzero-ui/r/input.json",
+    "https://getloopscale.github.io/loopzero-ui/r/mode-types.json",
+    "https://getloopscale.github.io/loopzero-ui/r/select.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json",
+    "https://getloopscale.github.io/loopzero-ui/r/textarea.json"
   ],
   "files": [
     {

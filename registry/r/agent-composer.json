@@ -6,10 +6,10 @@
   "description": "ChatComposer + slash-command / @file / #memory triggers.",
   "dependencies": [],
   "registryDependencies": [
-    "chat-composer",
-    "cn",
-    "mention-menu",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/chat-composer.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/mention-menu.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

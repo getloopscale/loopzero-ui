@@ -6,15 +6,15 @@
   "description": "The canonical conversation surface for a code agent.",
   "dependencies": [],
   "registryDependencies": [
-    "agent-error-card",
-    "agent-streaming",
-    "approval-card",
-    "chat-message",
-    "chat-types",
-    "cn",
-    "tailwind-preset",
-    "tool-call-card",
-    "types"
+    "https://getloopscale.github.io/loopzero-ui/r/agent-error-card.json",
+    "https://getloopscale.github.io/loopzero-ui/r/agent-streaming.json",
+    "https://getloopscale.github.io/loopzero-ui/r/approval-card.json",
+    "https://getloopscale.github.io/loopzero-ui/r/chat-message.json",
+    "https://getloopscale.github.io/loopzero-ui/r/chat-types.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tool-call-card.json",
+    "https://getloopscale.github.io/loopzero-ui/r/types.json"
   ],
   "files": [
     {

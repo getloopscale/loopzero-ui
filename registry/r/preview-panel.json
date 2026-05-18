@@ -6,9 +6,9 @@
   "description": "Browser preview with controls + integrated logs slot.",
   "dependencies": [],
   "registryDependencies": [
-    "browser-controls",
-    "cn",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/browser-controls.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

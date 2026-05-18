@@ -13,6 +13,6 @@
     }
   ],
   "registryDependencies": [
-    "mode-types"
+    "https://getloopscale.github.io/loopzero-ui/r/mode-types.json"
   ]
 }

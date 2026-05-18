@@ -8,9 +8,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "cn",
-    "rule-types",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/rule-types.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

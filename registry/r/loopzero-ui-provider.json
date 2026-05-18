@@ -6,8 +6,8 @@
   "description": "Primary entry-point provider — composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps.",
   "dependencies": [],
   "registryDependencies": [
-    "theme-provider",
-    "toast"
+    "https://getloopscale.github.io/loopzero-ui/r/theme-provider.json",
+    "https://getloopscale.github.io/loopzero-ui/r/toast.json"
   ],
   "files": [
     {

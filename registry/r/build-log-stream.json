@@ -5,8 +5,8 @@
   "title": "BuildLogStream",
   "description": "Terminal-like log viewer with timestamps + level coloring.",
   "registryDependencies": [
-    "cn",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

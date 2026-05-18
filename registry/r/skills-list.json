@@ -8,9 +8,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "cn",
-    "skill-card",
-    "tailwind-preset"
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/skill-card.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
   ],
   "files": [
     {

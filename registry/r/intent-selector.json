@@ -9,9 +9,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "cn",
-    "tailwind-preset",
-    "types"
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json",
+    "https://getloopscale.github.io/loopzero-ui/r/types.json"
   ],
   "files": [
     {
