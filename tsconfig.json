@@ -23,6 +23,7 @@
     "paths": {
       "~/*": ["./src/*"],
       "@getloopscale/ui": ["./src/index.ts"],
+      "@getloopscale/ui/whiteboard": ["./src/components/primitives/whiteboard/index.ts"],
       "@getloopscale/ui/*": ["./src/*"]
     }
   },

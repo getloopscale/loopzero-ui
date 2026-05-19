@@ -1,0 +1,75 @@
+/*
+ * Slide deck transitions (ADR D8).
+ *
+ * Three presets via the `data-loopzero-slide-deck-transition` attribute on the
+ * deck root: "none" | "fade" | "slide".
+ *
+ * Active transition direction is signaled via `data-loopzero-slide-deck-direction`
+ * ("none" | "next" | "prev"). CSS animations are 250ms, GPU-accelerated.
+ *
+ * Respects `prefers-reduced-motion: reduce` — all durations collapse to 0ms,
+ * effectively becoming "none" regardless of the prop.
+ */
+
+.loopzero-slide-deck-slide-frame {
+  --loopzero-slide-deck-transition-duration: 250ms;
+  position: absolute;
+  inset: 0;
+}
+
+/* fade preset */
+.loopzero-slide-deck-slide-frame[data-loopzero-slide-deck-transition="fade"]
+  > [data-loopzero-slide-deck-slide-state="incoming"] {
+  animation: loopzero-slide-deck-fade-in var(--loopzero-slide-deck-transition-duration) ease-out;
+}
+
+@keyframes loopzero-slide-deck-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* slide preset */
+.loopzero-slide-deck-slide-frame[data-loopzero-slide-deck-transition="slide"][data-loopzero-slide-deck-direction="next"]
+  > [data-loopzero-slide-deck-slide-state="incoming"] {
+  animation: loopzero-slide-deck-slide-in-right var(--loopzero-slide-deck-transition-duration) ease-out;
+}
+
+.loopzero-slide-deck-slide-frame[data-loopzero-slide-deck-transition="slide"][data-loopzero-slide-deck-direction="prev"]
+  > [data-loopzero-slide-deck-slide-state="incoming"] {
+  animation: loopzero-slide-deck-slide-in-left var(--loopzero-slide-deck-transition-duration) ease-out;
+}
+
+@keyframes loopzero-slide-deck-slide-in-right {
+  from {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes loopzero-slide-deck-slide-in-left {
+  from {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loopzero-slide-deck-slide-frame,
+  .loopzero-slide-deck-slide-frame * {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+  }
+}
