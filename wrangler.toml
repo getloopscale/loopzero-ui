@@ -1,0 +1,12 @@
+# Cloudflare Pages deploy config for the Ladle component catalog.
+# Mirrors the loopzero-opendocs pattern (memory: loopzero-ui-0-12-0-published).
+#
+# Deploy commands:
+#   pnpm ladle:build                            # builds ./build/
+#   npx wrangler pages deploy build --project-name=loopzero-ui
+#
+# CI: see .github/workflows/deploy-ladle.yml.
+
+name = "loopzero-ui"
+pages_build_output_dir = "build"
+compatibility_date = "2026-05-29"
