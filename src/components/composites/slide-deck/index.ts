@@ -1,5 +1,5 @@
 /**
- * Public surface of `@getloopscale/ui/slide-deck`. Subpath-isolated composite engine.
+ * Public surface of `@getloopscale/loopzero-ui/slide-deck`. Subpath-isolated composite engine.
  */
 export { SlideDeck } from "./slide-deck.js";
 export type { SlideDeckProps } from "./slide-deck.js";

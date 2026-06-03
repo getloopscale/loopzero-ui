@@ -1,6 +1,6 @@
 /* LoopZero UI — font loading via Google Fonts CDN (opt-in).
  *
- * Use this entrypoint instead of `@getloopscale/ui/fonts.css` if you prefer to
+ * Use this entrypoint instead of `@getloopscale/loopzero-ui/fonts.css` if you prefer to
  * fetch Geist + Geist Mono from `fonts.googleapis.com` rather than ship the
  * 290 KB of woff2 assets that the self-hosted entrypoint includes.
  *
@@ -10,14 +10,14 @@
  *   - CON: third-party network request on every page load; conflicts with
  *     strict CSP and GDPR jurisdictions; render-blocking on cold cache.
  *
- * The default for `@getloopscale/ui/styles.css` (and `@getloopscale/ui/fonts.css`)
+ * The default for `@getloopscale/loopzero-ui/styles.css` (and `@getloopscale/loopzero-ui/fonts.css`)
  * is the self-hosted path (HIGH-002 / D6). Switch to this only if your
  * threat model permits the third-party fetch.
  *
  * Usage:
  *
- *   @import "@getloopscale/ui/tokens.css";
- *   @import "@getloopscale/ui/fonts-cdn.css";  // NOT styles.css (which bundles
+ *   @import "@getloopscale/loopzero-ui/tokens.css";
+ *   @import "@getloopscale/loopzero-ui/fonts-cdn.css";  // NOT styles.css (which bundles
  *                                          // the self-hosted @font-face)
  *
  * The CSS variables (`--font-display`, `--font-body`, `--font-mono`) in

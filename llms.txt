@@ -1,4 +1,4 @@
-# @getloopscale/ui — LoopZero UI (Violet Forge)
+# @getloopscale/loopzero-ui — LoopZero UI (Violet Forge)
 
 > React component library for AI-agent surfaces and cloud (PaaS) dashboards. 121 components (92 primitives + 29 composites), framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn — the wedge is the agent/PaaS-specific components built on top.
 
@@ -6,7 +6,7 @@ This file follows the [llms.txt convention](https://llmstxt.org/) and gives an L
 
 ## Project metadata
 
-- **npm package:** `@getloopscale/ui`
+- **npm package:** `@getloopscale/loopzero-ui`
 - **Current version:** `0.12.0-next.0` (npm dist-tag `next`; latest release line)
 - **License:** Apache-2.0
 - **Repository:** `https://github.com/getloopscale/loopzero-ui`
@@ -21,7 +21,7 @@ This file follows the [llms.txt convention](https://llmstxt.org/) and gives an L
 
 ```bash
 # Full package (recommended for new projects)
-pnpm add @getloopscale/ui@next
+pnpm add @getloopscale/loopzero-ui@next
 
 # Per-component copy (shadcn-style)
 npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/copy-button.json
@@ -31,27 +31,27 @@ npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/copy-button.j
 
 ```ts
 // All components ship via the single barrel.
-import { Button, Table, ConfirmDialog, CopyButton } from "@getloopscale/ui";
+import { Button, Table, ConfirmDialog, CopyButton } from "@getloopscale/loopzero-ui";
 
 // Themes + provider:
-import { ThemeProvider, violetForge, classicPaper, auroraTerminal } from "@getloopscale/ui";
+import { ThemeProvider, violetForge, classicPaper, auroraTerminal } from "@getloopscale/loopzero-ui";
 
 // Pure utility (no React):
-import { cn } from "@getloopscale/ui";
+import { cn } from "@getloopscale/loopzero-ui";
 
 // Engines ship under subpaths (separate bundles, opt-in peer-deps):
-import { Whiteboard } from "@getloopscale/ui/whiteboard";
-import { Slide } from "@getloopscale/ui/slide";
-import { SlideDeck } from "@getloopscale/ui/slide-deck";
-import { Mermaid } from "@getloopscale/ui/slide/plugins/mermaid";
-import { Math } from "@getloopscale/ui/slide/plugins/math";
-import { Shiki } from "@getloopscale/ui/slide/plugins/shiki";
-import { Emoji } from "@getloopscale/ui/slide/plugins/emoji";
-import { loopZeroUIVitePlugin } from "@getloopscale/ui/vite-plugin";
-import "@getloopscale/ui/preset";       // Tailwind v4 preset (zero-config)
+import { Whiteboard } from "@getloopscale/loopzero-ui/whiteboard";
+import { Slide } from "@getloopscale/loopzero-ui/slide";
+import { SlideDeck } from "@getloopscale/loopzero-ui/slide-deck";
+import { Mermaid } from "@getloopscale/loopzero-ui/slide/plugins/mermaid";
+import { Math } from "@getloopscale/loopzero-ui/slide/plugins/math";
+import { Shiki } from "@getloopscale/loopzero-ui/slide/plugins/shiki";
+import { Emoji } from "@getloopscale/loopzero-ui/slide/plugins/emoji";
+import { loopZeroUIVitePlugin } from "@getloopscale/loopzero-ui/vite-plugin";
+import "@getloopscale/loopzero-ui/preset";       // Tailwind v4 preset (zero-config)
 ```
 
-There are **134 subpath exports** in `package.json#exports` — one per component plus engine entry points. **As of 0.10.0-next.0** (Brief #4), per-component subpath imports (`@getloopscale/ui/button`) point at real per-component dist files (`dist/primitives/button/index.js`) instead of the barrel — switching to subpath form measurably shrinks the consumer's `@getloopscale/ui` chunk by dropping unused components. Before 0.10, subpath imports were cosmetic (all aliased the barrel). The barrel form keeps working, additive migration shape (same as `@mui/material`).
+There are **134 subpath exports** in `package.json#exports` — one per component plus engine entry points. **As of 0.10.0-next.0** (Brief #4), per-component subpath imports (`@getloopscale/loopzero-ui/button`) point at real per-component dist files (`dist/primitives/button/index.js`) instead of the barrel — switching to subpath form measurably shrinks the consumer's `@getloopscale/loopzero-ui` chunk by dropping unused components. Before 0.10, subpath imports were cosmetic (all aliased the barrel). The barrel form keeps working, additive migration shape (same as `@mui/material`).
 
 ## Peer dependencies (required vs optional)
 
@@ -61,19 +61,19 @@ There are **134 subpath exports** in `package.json#exports` — one per componen
 - `tailwindcss ^4.0.0`
 
 **Optional (only required if you use the matching engine subpath):**
-- `@tailwindcss/vite ^4.0.0`, `vite ^6 || ^7` — for `@getloopscale/ui/vite-plugin`
-- `roughjs ^4.6`, `perfect-freehand ^1.2` — for `@getloopscale/ui/whiteboard`
-- `mdast-util-from-markdown`, `mdast-util-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime`, `micromark-extension-gfm`, `unist-util-visit`, `unist-util-visit-parents`, `yaml` — for `@getloopscale/ui/slide`
-- `shiki ^1.0` — for `@getloopscale/ui/slide/plugins/shiki`
-- `katex ^0.16`, `mdast-util-math`, `micromark-extension-math` — for `@getloopscale/ui/slide/plugins/math`
-- `mermaid ^11.0` — for `@getloopscale/ui/slide/plugins/mermaid`
-- `hast-util-from-html` — for `@getloopscale/ui/slide/plugins/emoji`
+- `@tailwindcss/vite ^4.0.0`, `vite ^6 || ^7` — for `@getloopscale/loopzero-ui/vite-plugin`
+- `roughjs ^4.6`, `perfect-freehand ^1.2` — for `@getloopscale/loopzero-ui/whiteboard`
+- `mdast-util-from-markdown`, `mdast-util-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime`, `micromark-extension-gfm`, `unist-util-visit`, `unist-util-visit-parents`, `yaml` — for `@getloopscale/loopzero-ui/slide`
+- `shiki ^1.0` — for `@getloopscale/loopzero-ui/slide/plugins/shiki`
+- `katex ^0.16`, `mdast-util-math`, `micromark-extension-math` — for `@getloopscale/loopzero-ui/slide/plugins/math`
+- `mermaid ^11.0` — for `@getloopscale/loopzero-ui/slide/plugins/mermaid`
+- `hast-util-from-html` — for `@getloopscale/loopzero-ui/slide/plugins/emoji`
 
 **Already bundled (do NOT install separately):** `@radix-ui/*`, `class-variance-authority`, `clsx`, `cmdk`, `lucide-react`, `tailwind-merge`. These are `dependencies`, not peer.
 
 ## Taxonomy (mechanical rule, gate-enforced)
 
-- **Primitive** = a component that imports **zero** other `@getloopscale/ui` components. Lives in `src/components/primitives/`.
+- **Primitive** = a component that imports **zero** other `@getloopscale/loopzero-ui` components. Lives in `src/components/primitives/`.
 - **Composite** = a component that imports **one or more** primitives via their barrel `index.js`. Lives in `src/components/composites/`.
 - The gate `scripts/validate-quality-gates.ts` is **hard-fail** if either rule is violated. A primitive that grows to need a sibling primitive must be **promoted to composite** by moving the folder + renaming via PR with rationale.
 - Composites import siblings via barrel: `import { Button } from "../../primitives/button/index.js"` — NOT via the raw `.tsx` file (also gate-enforced).
@@ -87,7 +87,7 @@ There are **134 subpath exports** in `package.json#exports` — one per componen
 - **Color helpers:** `hex("#7c5cff")`, `rgb(124, 92, 255)` — both return CSS-ready strings.
 - **Density:** `useDensity()` hook returns `"compact" | "comfortable" | "cozy"`. Cascading via `<DensityProvider>`.
 - **Fonts (locked):** Geist Sans (display + body) + Geist Mono (mono). Loaded via CDN by default (`dist/fonts-cdn.css`) or locally (`dist/fonts.css`).
-- **Tailwind v4:** CSS-first config via `@getloopscale/ui/preset` (zero JS config). v3 legacy preset available at `@getloopscale/ui/preset-v3-legacy`.
+- **Tailwind v4:** CSS-first config via `@getloopscale/loopzero-ui/preset` (zero JS config). v3 legacy preset available at `@getloopscale/loopzero-ui/preset-v3-legacy`.
 
 ## Component catalog — primitives (89)
 
@@ -137,13 +137,13 @@ Every component file MUST:
 - **Do NOT** ship CJS (`require()`). ESM only. The TypeScript output is `.js` with `.d.ts` siblings.
 - **Do NOT** rename the locked names (see below) without a strategic review.
 - **Do NOT** use emojis in code, README, JSDoc, or CHANGELOG. (User-facing copy in docs is OK if explicitly requested.)
-- **Do NOT** invent integration that doesn't exist. As of 2026-05-23, `@getloopscale/ui` has **no** import from `@getloopscale/sdk`, `loopzero`, or `loopcode`. Verify with `grep` before claiming wiring.
+- **Do NOT** invent integration that doesn't exist. As of 2026-05-23, `@getloopscale/loopzero-ui` has **no** import from `@getloopscale/loopzero-sdk`, `loopzero`, or `loopcode`. Verify with `grep` before claiming wiring.
 
 ## Locked names (immutable without strategic review)
 
 | Item | Value |
 |---|---|
-| npm package | `@getloopscale/ui` |
+| npm package | `@getloopscale/loopzero-ui` |
 | Codename | Violet Forge |
 | Default theme | `violet-forge` |
 | Built-in themes (3 originals) | `violet-forge`, `classic-paper`, `aurora-terminal` |
@@ -163,14 +163,14 @@ These ship under their own subpath because they require heavy peer-deps. **Do NO
 
 | Engine | Subpath | Required peer-deps |
 |---|---|---|
-| Whiteboard (Excalidraw-style view) | `@getloopscale/ui/whiteboard` | `roughjs`, `perfect-freehand` |
-| Slide (Marp-style view) | `@getloopscale/ui/slide` | `mdast-util-*`, `hast-util-*`, `micromark-extension-gfm`, `unist-util-visit*`, `yaml` |
-| SlideDeck | `@getloopscale/ui/slide-deck` | inherits from Slide |
-| Slide plugin — Shiki | `@getloopscale/ui/slide/plugins/shiki` | `shiki` |
-| Slide plugin — Math (KaTeX) | `@getloopscale/ui/slide/plugins/math` | `katex`, `mdast-util-math`, `micromark-extension-math` |
-| Slide plugin — Mermaid | `@getloopscale/ui/slide/plugins/mermaid` | `mermaid` |
-| Slide plugin — Emoji | `@getloopscale/ui/slide/plugins/emoji` | `hast-util-from-html` |
-| Vite plugin | `@getloopscale/ui/vite-plugin` | `vite ^6 || ^7`, `@tailwindcss/vite` |
+| Whiteboard (Excalidraw-style view) | `@getloopscale/loopzero-ui/whiteboard` | `roughjs`, `perfect-freehand` |
+| Slide (Marp-style view) | `@getloopscale/loopzero-ui/slide` | `mdast-util-*`, `hast-util-*`, `micromark-extension-gfm`, `unist-util-visit*`, `yaml` |
+| SlideDeck | `@getloopscale/loopzero-ui/slide-deck` | inherits from Slide |
+| Slide plugin — Shiki | `@getloopscale/loopzero-ui/slide/plugins/shiki` | `shiki` |
+| Slide plugin — Math (KaTeX) | `@getloopscale/loopzero-ui/slide/plugins/math` | `katex`, `mdast-util-math`, `micromark-extension-math` |
+| Slide plugin — Mermaid | `@getloopscale/loopzero-ui/slide/plugins/mermaid` | `mermaid` |
+| Slide plugin — Emoji | `@getloopscale/loopzero-ui/slide/plugins/emoji` | `hast-util-from-html` |
+| Vite plugin | `@getloopscale/loopzero-ui/vite-plugin` | `vite ^6 || ^7`, `@tailwindcss/vite` |
 
 All engines documented under RFC 0001 / 0002 / 0003 / 0004 in `docs/rfcs/`. View-only (no editing) by design.
 
@@ -243,7 +243,7 @@ Run dev server: `pnpm dev` (Ladle on `http://localhost:61000`). Build static: `p
 
 ## How to add a new component (the rote checklist)
 
-1. Decide taxonomy: does it import another `@getloopscale/ui` component? If yes → composite. If no → primitive.
+1. Decide taxonomy: does it import another `@getloopscale/loopzero-ui` component? If yes → composite. If no → primitive.
 2. Create folder: `src/components/{primitives,composites}/{kebab-name}/`
 3. Create 4 files: `{slug}.tsx`, `{slug}.test.tsx`, `{slug}.stories.tsx`, `index.ts`
 4. Implement with `forwardRef` + `displayName` + `cn()` + lucide icons + design tokens + typography scale
@@ -258,13 +258,13 @@ Run dev server: `pnpm dev` (Ladle on `http://localhost:61000`). Build static: `p
 
 ## Cross-project positioning
 
-`@getloopscale/ui` is the **UI pillar** of the `getloopscale` ecosystem. Other pillars:
+`@getloopscale/loopzero-ui` is the **UI pillar** of the `getloopscale` ecosystem. Other pillars:
 
-- **Harness** — `@getloopscale/sdk` (Claude Agent SDK consumer). No current import from `@getloopscale/ui`.
+- **Harness** — `@getloopscale/loopzero-sdk` (Claude Agent SDK consumer). No current import from `@getloopscale/loopzero-ui`.
 - **Skills** — `loopzero` (agent framework). No current import.
 - **Runtime** — LoopScale PaaS (cloud platform, pre-release). No current import; `<DeploymentRow>`, `<BuildLogStream>`, `<RollbackUI>`, `<EnvVarEditor>`, `<DomainConfig>`, `<PreviewEnvCard>`, `<ProjectCard>`, `<MetricsPanel>`, and the new Brief #1 + #2 components are designed for it but currently unused.
 
-`@getloopscale/ui` is **community auxiliary**: Apache-2.0, usable standalone, no commitment to the rest of the stack. The integration story above is aspirational; verify with `grep` before claiming wiring exists in any consumer.
+`@getloopscale/loopzero-ui` is **community auxiliary**: Apache-2.0, usable standalone, no commitment to the rest of the stack. The integration story above is aspirational; verify with `grep` before claiming wiring exists in any consumer.
 
 ## When this file is stale
 

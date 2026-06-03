@@ -73,7 +73,7 @@ export const VioletForgeTheme: Story = () => {
 
 The branded palette running on the slide canvas.
 
-> Tokens live in \`@getloopscale/ui/slide/themes/violet-forge.css\`.
+> Tokens live in \`@getloopscale/loopzero-ui/slide/themes/violet-forge.css\`.
 
 \`\`\`ts
 const slide = <Slide markdown={md} theme="violet-forge" />

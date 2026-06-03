@@ -32,7 +32,7 @@ import { ThemeProvider } from "./themes/theme-provider.js";
  *   - Wrap `<html lang="en" suppressHydrationWarning>`.
  *
  * @example
- *   import { LoopZeroUIProvider } from "@getloopscale/ui";
+ *   import { LoopZeroUIProvider } from "@getloopscale/loopzero-ui";
  *
  *   export default function App({ children }) {
  *     return <LoopZeroUIProvider>{children}</LoopZeroUIProvider>;
