@@ -17,7 +17,7 @@
  * to keep them in sync.
  *
  * @example
- *   import { defineTheme, hex } from "@getloopscale/ui";
+ *   import { defineTheme, hex } from "@getloopscale/loopzero-ui";
  *   export const corp = defineTheme({
  *     name: "corp",
  *     light: { primary: hex("#0EA5E9") },

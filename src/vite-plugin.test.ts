@@ -21,7 +21,7 @@ describe("useLoopZeroUIVite — factory shape (LoopZero contract)", () => {
 
   it("uses the documented name slug", () => {
     const plugin = useLoopZeroUIVite();
-    expect(plugin.name).toBe("@getloopscale/ui/vite-plugin");
+    expect(plugin.name).toBe("@getloopscale/loopzero-ui/vite-plugin");
   });
 
   it("exposes a config() hook", () => {
@@ -42,9 +42,13 @@ describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
   });
 
   it("does NOT throw when @tailwindcss/vite is unresolvable", async () => {
-    // @tailwindcss/vite is intentionally NOT installed in this repo. The
-    // config() hook must degrade gracefully via console.warn instead of
-    // throwing — LoopZero's integrateUseLoopZeroUI() expects this contract.
+    // Mock the dynamic import to simulate a consumer environment where the
+    // optional peer-dep `@tailwindcss/vite` is not installed. The config()
+    // hook must degrade gracefully via console.warn instead of throwing —
+    // LoopZero's integrateUseLoopZeroUI() expects this contract.
+    vi.doMock("@tailwindcss/vite", () => {
+      throw new Error("Cannot find module '@tailwindcss/vite'");
+    });
     const plugin = useLoopZeroUIVite();
     const config = plugin.config as (
       // biome-ignore lint/suspicious/noExplicitAny: vite Plugin config hook
@@ -55,16 +59,23 @@ describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
     await expect(
       Promise.resolve(config({}, { command: "serve", mode: "development" })),
     ).resolves.not.toThrow();
+    vi.doUnmock("@tailwindcss/vite");
   });
 
   it("warns the consumer when @tailwindcss/vite is missing", async () => {
+    // Force the dynamic import to fail so we exercise the graceful-degrade
+    // code path regardless of whether the peer-dep is installed locally.
+    vi.doMock("@tailwindcss/vite", () => {
+      throw new Error("Cannot find module '@tailwindcss/vite'");
+    });
     const plugin = useLoopZeroUIVite();
     // biome-ignore lint/suspicious/noExplicitAny: vite Plugin config hook
     const config = plugin.config as (arg?: any, env?: any) => Promise<unknown>;
     await config({}, { command: "serve", mode: "development" });
     expect(warnSpy).toHaveBeenCalled();
-    const message = warnSpy.mock.calls.map((c) => c.join(" ")).join("\n");
+    const message = warnSpy.mock.calls.map((c: unknown[]) => c.join(" ")).join("\n");
     expect(message).toMatch(/@tailwindcss\/vite/);
+    vi.doUnmock("@tailwindcss/vite");
   });
 
   it("when opts.tailwind === false, does NOT warn and does NOT attempt resolution", async () => {
@@ -77,11 +88,11 @@ describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
 });
 
 describe("useLoopZeroUIVite — virtual library-sources module", () => {
-  it("resolves `virtual:@getloopscale/ui/library-sources.css` via resolveId", () => {
+  it("resolves `virtual:@getloopscale/loopzero-ui/library-sources.css` via resolveId", () => {
     const plugin = useLoopZeroUIVite();
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
     expect(typeof resolveId).toBe("function");
-    const resolved = resolveId("virtual:@getloopscale/ui/library-sources.css");
+    const resolved = resolveId("virtual:@getloopscale/loopzero-ui/library-sources.css");
     expect(resolved).toBeTruthy();
   });
 
@@ -89,11 +100,11 @@ describe("useLoopZeroUIVite — virtual library-sources module", () => {
     const plugin = useLoopZeroUIVite();
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
     const load = plugin.load as (id: string) => string | undefined;
-    const id = resolveId("virtual:@getloopscale/ui/library-sources.css") as string;
+    const id = resolveId("virtual:@getloopscale/loopzero-ui/library-sources.css") as string;
     const css = load(id);
     expect(css).toBeTruthy();
     // Default (no contentExtra) emits an explanatory comment block, NOT
-    // the broken `@source "node_modules/@getloopscale/ui/..."` glob.
+    // the broken `@source "node_modules/@getloopscale/loopzero-ui/..."` glob.
     expect(css).toMatch(/pre-compiled utility CSS/);
     expect(css).toContain("dist/components.css");
   });
@@ -102,7 +113,7 @@ describe("useLoopZeroUIVite — virtual library-sources module", () => {
     const plugin = useLoopZeroUIVite({ contentExtra: ["./my-app/**/*.tsx"] });
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
     const load = plugin.load as (id: string) => string | undefined;
-    const id = resolveId("virtual:@getloopscale/ui/library-sources.css") as string;
+    const id = resolveId("virtual:@getloopscale/loopzero-ui/library-sources.css") as string;
     const css = load(id);
     expect(css).toMatch(/@source "\.\/my-app\/\*\*\/\*\.tsx";/);
   });

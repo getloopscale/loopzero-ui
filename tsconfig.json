@@ -17,14 +17,15 @@
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "skipLibCheck": true,
+    "types": ["@testing-library/jest-dom"],
     "declaration": false,
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
       "~/*": ["./src/*"],
-      "@getloopscale/ui": ["./src/index.ts"],
-      "@getloopscale/ui/whiteboard": ["./src/components/primitives/whiteboard/index.ts"],
-      "@getloopscale/ui/*": ["./src/*"]
+      "@getloopscale/loopzero-ui": ["./src/index.ts"],
+      "@getloopscale/loopzero-ui/whiteboard": ["./src/components/primitives/whiteboard/index.ts"],
+      "@getloopscale/loopzero-ui/*": ["./src/*"]
     }
   },
   "include": [

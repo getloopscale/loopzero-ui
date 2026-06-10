@@ -9,7 +9,7 @@
  *
  * Usage (Anthropic tool use):
  *
- *     import { slideFrontmatterJsonSchema } from "@getloopscale/ui/slide";
+ *     import { slideFrontmatterJsonSchema } from "@getloopscale/loopzero-ui/slide";
  *
  *     const tool = {
  *       name: "render_slide",
