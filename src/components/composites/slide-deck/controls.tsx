@@ -14,6 +14,7 @@ export const Controls: FC<ControlsProps> = ({ className }) => {
   const atEnd = state.currentIndex >= state.totalSlides - 1;
   return (
     <div
+      data-slot="controls"
       className={["loopzero-slide-deck-controls", className].filter(Boolean).join(" ")}
       data-loopzero-slide-deck-controls
       style={{
@@ -21,7 +22,6 @@ export const Controls: FC<ControlsProps> = ({ className }) => {
         alignItems: "center",
         gap: 8,
       }}
-      data-slot="controls"
     >
       <button
         type="button"
