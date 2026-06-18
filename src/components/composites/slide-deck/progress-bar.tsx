@@ -15,6 +15,7 @@ export const ProgressBar: FC<ProgressBarProps> = ({ className }) => {
   const max = Math.max(1, state.totalSlides);
   return (
     <progress
+      data-slot="progress-bar"
       className={["loopzero-slide-deck-progress", className].filter(Boolean).join(" ")}
       data-loopzero-slide-deck-progress
       value={value}
