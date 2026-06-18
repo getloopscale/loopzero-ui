@@ -82,6 +82,7 @@ const UsageMeter = forwardRef<HTMLDivElement, UsageMeterProps>(
         )}
         data-loopzero-usage-meter=""
         {...props}
+        data-slot="usage-meter"
       >
         {hasHeader ? (
           <header className="flex items-baseline justify-between gap-3">
