@@ -5,10 +5,11 @@
   "title": "ChatComposer",
   "description": "Message input area, shared by Chat / Code / Infra modes.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "@getloopscale/ui"
   ],
   "registryDependencies": [
-    "button",
+    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
     "cn",
     "tailwind-preset"
   ],

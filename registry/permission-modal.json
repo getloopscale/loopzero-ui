@@ -5,11 +5,12 @@
   "title": "PermissionModal",
   "description": "Local-files access prompt built on Dialog.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "@getloopscale/ui"
   ],
   "registryDependencies": [
-    "button",
-    "dialog",
+    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
+    "https://getloopscale.github.io/getloopscale-ui/r/dialog.json",
     "permission-types",
     "tailwind-preset"
   ],
