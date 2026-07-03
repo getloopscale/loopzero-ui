@@ -1,0 +1,957 @@
+[
+  {
+    "name": "action-bar",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "agent-error-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-event",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-handoff",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-profile",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-starting-state",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-streaming",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "alert",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "artifact-preview",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "attachment-chip",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "audit-log-entry",
+    "layer": "primitive",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "auto-compact-notice",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "avatar",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "badge",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "branch-indicator",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "browser-controls",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "build-log-stream",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "Coding-agent run output (agent-surface) vs generic PaaS build log — kept ai, revisit at M-C",
+    "disputed": true
+  },
+  {
+    "name": "button",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "capability-indicator",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "card",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "channel-card",
+    "layer": "primitive",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "chat-thread",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "checkbox",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "context-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "context-window-bar",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "copy-button",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "cost-meter",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "created-files-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "cron-job-card",
+    "layer": "primitive",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "danger-zone",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "dialog",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "diff-viewer",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "dropdown-menu",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "empty-state",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "export-chat-dialog",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "folder-context-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "folder-selector",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "form-field",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "gateway-status-indicator",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "hook-config",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "hook-event-log",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "input",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "intent-selector",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "label",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "lane-board",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "login-split",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "mcp-server-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "memory-editor",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "mention-menu",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "metrics-panel",
+    "layer": "primitive",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic recharts dashboard viz; no agent-surface precedent — @getloopscale/ui unless it renders agent-run metrics",
+    "disputed": true
+  },
+  {
+    "name": "model-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "model-selector",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "pagination",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "permission-matrix",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "pin-input",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "plan-badge",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "progress",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "progress-checklist",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "project-switcher",
+    "layer": "primitive",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "quick-action-chips",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "radio-group",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "recent-folders-list",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "rule-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "run-stats",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "run-status-pill",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "running-tasks-panel",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "scroll-area",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "select",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "session-list-item",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "session-timeline",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "sheet",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "sidebar",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "skeleton",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "skill-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "slide",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "social-auth-row",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "stat-tile",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "status-dot",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "steps-rail",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "sub-agent-dispatch",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "switch",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "system-prompt-editor",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "table",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "tabs",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "task-plan",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "terminal-panel",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "textarea",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "thinking-level-selector",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "timestamp",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "toast",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "token-usage-chart",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "tool-call",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "tool-call-card",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "tool-result",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "tools-list",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "tooltip",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "topnav",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "update-banner",
+    "layer": "primitive",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "whiteboard",
+    "layer": "primitive",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "account-menu",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "agent-composer",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-editor",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-stream",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-timeline",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "agent-tool-renderer",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "approval-card",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "chat-composer",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "chat-message",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "choice-prompt",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "code-block",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "command-palette",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "confirm-dialog",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "confirm-prompt",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "cron-jobs-list",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "data-table",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "deployment-row",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "domain-config",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "env-var-editor",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Agent-sandbox env (Vercel keeps env in AI pkg) vs deployment env — defaulted @getloopscale/ui, the one true both-sides case",
+    "disputed": true
+  },
+  {
+    "name": "mcp-server-list",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "metric-card",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "multi-select-prompt",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "page-shell",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "permission-modal",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "preview-env-card",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "preview-panel",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "project-card",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "rollback-ui",
+    "layer": "composite",
+    "tier": "cloud-ops",
+    "target": "@getloopscale/ui",
+    "rationale": "Cloud/PaaS dashboard component — @getloopscale/ui"
+  },
+  {
+    "name": "rule-editor",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "skill-editor",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "skills-list",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "slide-deck",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "stability-bundle-viewer",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "status-indicator",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "task-header",
+    "layer": "composite",
+    "tier": "generic",
+    "target": "@getloopscale/ui",
+    "rationale": "Generic shadcn-like primitive — foundation for @getloopscale/ui"
+  },
+  {
+    "name": "text-prompt",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
+    "name": "usage-meter",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  }
+]
