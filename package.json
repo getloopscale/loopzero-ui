@@ -1,7 +1,7 @@
 {
   "name": "@getloopscale/loopzero-ui",
   "version": "0.19.0",
-  "description": "LoopZero UI \u2014 framework-agnostic React component library with the Violet Forge design system. Focused on AI-agent interfaces, cloud dashboards, and developer-tooling surfaces.",
+  "description": "LoopZero UI \u2014 React component library with the Violet Forge design system, built for AI-agent surfaces (coding agents and chat). Generic, auth, and cloud-ops primitives live in @getloopscale/ui.",
   "license": "Apache-2.0",
   "type": "module",
   "types": "./dist/index.d.ts",
