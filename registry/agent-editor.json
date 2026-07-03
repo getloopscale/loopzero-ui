@@ -4,17 +4,19 @@
   "type": "registry:block",
   "title": "AgentEditor",
   "description": "Form for creating or editing an Agent persona.",
-  "dependencies": [],
+  "dependencies": [
+    "@getloopscale/ui"
+  ],
   "registryDependencies": [
     "agent-profile",
-    "button",
+    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
     "cn",
-    "form-field",
-    "input",
+    "https://getloopscale.github.io/getloopscale-ui/r/form-field.json",
+    "https://getloopscale.github.io/getloopscale-ui/r/input.json",
     "mode-types",
-    "select",
+    "https://getloopscale.github.io/getloopscale-ui/r/select.json",
     "tailwind-preset",
-    "textarea"
+    "https://getloopscale.github.io/getloopscale-ui/r/textarea.json"
   ],
   "files": [
     {

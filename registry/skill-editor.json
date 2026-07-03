@@ -4,18 +4,20 @@
   "type": "registry:block",
   "title": "SkillEditor",
   "description": "Form for creating or editing a Skill.",
-  "dependencies": [],
+  "dependencies": [
+    "@getloopscale/ui"
+  ],
   "registryDependencies": [
-    "button",
+    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
     "cn",
-    "form-field",
-    "input",
+    "https://getloopscale.github.io/getloopscale-ui/r/form-field.json",
+    "https://getloopscale.github.io/getloopscale-ui/r/input.json",
     "mode-types",
-    "select",
+    "https://getloopscale.github.io/getloopscale-ui/r/select.json",
     "skill-card",
-    "switch",
+    "https://getloopscale.github.io/getloopscale-ui/r/switch.json",
     "tailwind-preset",
-    "textarea"
+    "https://getloopscale.github.io/getloopscale-ui/r/textarea.json"
   ],
   "files": [
     {

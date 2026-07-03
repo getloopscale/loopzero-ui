@@ -3,11 +3,13 @@
   "name": "loopzero-ui-provider",
   "type": "registry:lib",
   "title": "LoopZeroUIProvider",
-  "description": "Primary entry-point provider — composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps.",
-  "dependencies": [],
+  "description": "Primary entry-point provider \u2014 composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps.",
+  "dependencies": [
+    "@getloopscale/ui"
+  ],
   "registryDependencies": [
     "theme-provider",
-    "toast"
+    "https://getloopscale.github.io/getloopscale-ui/r/toast.json"
   ],
   "files": [
     {
