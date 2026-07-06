@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_Nothing yet. The next change lands here._
+### Changed
+- Repo renamed `loopzero-ui` → `loopzero-ui` (aligns the repo/folder name with the npm scope
+  `@getloopscale/loopzero-ui`). The shadcn registry now serves at `https://getloopscale.github.io/loopzero-ui/r/*.json`
+  (the old `.../loopzero-ui/r/` URL 404s — GitHub Pages does not redirect on rename). Registry
+  descriptors, README, and CONTRIBUTING updated to the new URL. The **npm package name is
+  unchanged** (`@getloopscale/loopzero-ui`).
+- `@getloopscale/loopzero-sdk` devDependency swapped from the local `file:../loopzero-sdk/packages/sdk` path to the
+  published `^2.18.1` (unblocks the GitHub Pages registry-deploy CI, which checks out a single repo).
+  devDependency only (the real-LLM demo); not in the tarball. typecheck 0.
 
 ## [1.0.0] - 2026-07-03
 
