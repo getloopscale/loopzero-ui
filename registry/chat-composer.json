@@ -11,7 +11,8 @@
   "registryDependencies": [
     "https://getloopscale.github.io/getloopscale-ui/r/button.json",
     "cn",
-    "tailwind-preset"
+    "tailwind-preset",
+    "types"
   ],
   "files": [
     {
