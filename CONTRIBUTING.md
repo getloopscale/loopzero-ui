@@ -1,8 +1,9 @@
 # Contributing to `@getloopscale/loopzero-ui`
 
 Welcome — this document is the operational handbook for the library. The
-strategic context (mission, narrative, four pillars) lives in the root
-`README.md` and `../CLAUDE.md`. This file is about the day-to-day mechanics
+strategic context (mission, narrative, four pillars) lives in this repo's
+`README.md` and `CLAUDE.md` — there is no group-level `../CLAUDE.md` in the
+current layout (verified 2026-08-06). This file is about the day-to-day mechanics
 of shipping code to `@getloopscale/loopzero-ui`.
 
 ---
@@ -281,7 +282,8 @@ After changing loopzero-ui components, re-run both commands.
 
 ### Prerequisites
 
-Both repos must be under the same parent directory (e.g., `loopzero-tools/`).
+Both repos must be under the same parent directory — today that is the
+`loopzero-framework/` repo group (`/home/paulo/Projetos/loopzero/loopzero-framework/`).
 
 ## Security
 
