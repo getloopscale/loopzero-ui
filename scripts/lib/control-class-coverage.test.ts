@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { extractControlClasses, findUncoveredControlClasses } from "./control-class-coverage.js";
+import {
+  buildControlClassFallbackLayer,
+  extractControlClasses,
+  findUncoveredControlClasses,
+} from "./control-class-coverage.js";
 
 // The three classes @getloopscale/ui@0.22.0 actually renders, and the CSS we emit for them.
 const PEER_022 = [
@@ -43,5 +47,54 @@ describe("findUncoveredControlClasses", () => {
     expect(findUncoveredControlClasses(['"w-[var(--loopzero-control-h,2.25rem)]"'], CSS_022)).toEqual(
       [],
     );
+  });
+});
+
+describe("buildControlClassFallbackLayer", () => {
+  it("emits one attribute-substring rule per utility+variable pair", () => {
+    const layer = buildControlClassFallbackLayer([
+      "h-[var(--loopzero-control-h,2.25rem)]",
+      "w-[var(--loopzero-control-h,2.25rem)]",
+      "px-[var(--loopzero-control-px,0.875rem)]",
+    ]);
+
+    expect(layer).toContain(
+      '[class*="h-[var(--loopzero-control-h"] { height: var(--loopzero-control-h, 2.25rem); }',
+    );
+    expect(layer).toContain(
+      '[class*="w-[var(--loopzero-control-h"] { width: var(--loopzero-control-h, 2.25rem); }',
+    );
+    expect(layer).toContain(
+      '[class*="px-[var(--loopzero-control-px"] { padding-inline: var(--loopzero-control-px, 0.875rem); }',
+    );
+  });
+
+  it("declares the canonical layer order first", () => {
+    // Opening `utilities` before Tailwind registers its layers would put preflight above
+    // every utility — the regression from getloopscale/loopzero-ui#20, by a different route.
+    const layer = buildControlClassFallbackLayer(["h-[var(--loopzero-control-h,2rem)]"]);
+    const statement = "@layer theme, base, components, utilities;";
+
+    expect(layer).toContain(statement);
+    expect(layer.indexOf(statement)).toBeLessThan(layer.indexOf("@layer utilities {"));
+  });
+
+  it("collapses variants of the same utility+variable into one rule", () => {
+    // 0.22.0 and 0.35.1 differ only in the fallback; the net keys on what does not vary.
+    const layer = buildControlClassFallbackLayer([
+      "w-[var(--loopzero-control-h,2rem)]",
+      "w-[var(--loopzero-control-h,2.25rem)]",
+    ]);
+
+    expect(layer.match(/\[class\*="w-/g)?.length).toBe(1);
+  });
+
+  it("ignores a utility prefix it has no property mapping for", () => {
+    // Guessing a property from an unknown prefix would emit a rule that means nothing.
+    expect(buildControlClassFallbackLayer(["zz-[var(--loopzero-control-h,2rem)]"])).toBe("");
+  });
+
+  it("returns empty when there is nothing to net", () => {
+    expect(buildControlClassFallbackLayer([])).toBe("");
   });
 });
