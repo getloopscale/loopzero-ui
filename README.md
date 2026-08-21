@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://getloopscale.com/logo-128.webp" alt="LoopZero" width="96" height="96" />
+<!-- Absolute raw.githubusercontent URL on purpose: this README IS the npm package
+     README, and npmjs.com does not resolve repository-relative image paths. -->
+<img src="https://raw.githubusercontent.com/getloopscale/loopzero-ui/main/assets/banner.svg" alt="@getloopscale/loopzero-ui — React components for AI-agent surfaces" width="840" />
 
 **`@getloopscale/loopzero-ui`** · the **Build** (UI) auxiliary of the [LoopScale ecosystem](https://getloopscale.com)
 
