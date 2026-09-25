@@ -1,8 +1,0 @@
-{
-  "mode": "exit",
-  "tag": "next",
-  "initialVersions": {
-    "@getloopscale/loopzero-ui": "1.10.2"
-  },
-  "changesets": []
-}
