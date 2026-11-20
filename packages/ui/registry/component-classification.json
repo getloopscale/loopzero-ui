@@ -219,6 +219,13 @@
     "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
   },
   {
+    "name": "markdown",
+    "layer": "composite",
+    "tier": "ai",
+    "target": "@getloopscale/loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+  },
+  {
     "name": "memory-editor",
     "layer": "primitive",
     "tier": "ai",
