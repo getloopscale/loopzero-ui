@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-ui",
-  "version": "1.14.2",
+  "version": "0.1.0",
   "description": "LoopZero UI — React component library with the Violet Forge design system, built for AI-agent surfaces (coding agents and chat). Generic, auth, and cloud-ops primitives live in @getloopscale/ui.",
   "license": "Apache-2.0",
   "repository": {
@@ -475,7 +475,7 @@
   },
   "peerDependencies": {
     "@tailwindcss/vite": "^4.0.0",
-    "@getloopscale/ui": ">=0.22.0 <1",
+    "@getloopscale/ui": ">=0.37.1 <1",
     "hast-util-from-html": "^2.0.0",
     "hast-util-sanitize": "^5.0.0",
     "hast-util-to-jsx-runtime": "^2.0.0",
@@ -581,7 +581,7 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
-    "@getloopscale/loopzero-plugin-canvas": "0.3.1",
+    "@getloopscale/loopzero-plugin-canvas": "0.1.0",
     "@types/culori": "^4.0.1",
     "@types/hast": "^3.0.4",
     "@types/mdast": "^4.0.4",

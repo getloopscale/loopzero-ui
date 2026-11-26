@@ -14,9 +14,9 @@
  *   - ThemeProvider sets `data-density="{value}"` on `<html>`.
  *   - A `<style id="loopzero-ui-density-vars">` block defines CSS custom
  *     properties under each `[data-density=...]` selector:
- *       --loopzero-control-h, --loopzero-control-px
+ *       --loopscale-control-h, --loopscale-control-px
  *   - Form-control `cva` variants for the `md` tier read from these vars:
- *       `md: "h-[var(--loopzero-control-h,2.25rem)] px-[var(--loopzero-control-px,0.875rem)] text-body-sm"`
+ *       `md: "h-[var(--loopscale-control-h,2.25rem)] px-[var(--loopscale-control-px,0.875rem)] text-body-sm"`
  *   - `sm` and `lg` variants stay hardcoded → explicit `size` prop always
  *     wins over density.
  *
@@ -35,9 +35,9 @@ export const DensityContext = createContext<DensityContextValue | undefined>(und
 
 const STYLE_ELEMENT_ID = "loopzero-ui-density-vars";
 
-const DENSITY_CSS = `[data-density="compact"]     { --loopzero-control-h: 2rem;    --loopzero-control-px: 0.75rem; }
-[data-density="comfortable"] { --loopzero-control-h: 2.25rem; --loopzero-control-px: 0.875rem; }
-[data-density="spacious"]    { --loopzero-control-h: 2.75rem; --loopzero-control-px: 1rem; }
+const DENSITY_CSS = `[data-density="compact"]     { --loopscale-control-h: 2rem;    --loopscale-control-px: 0.75rem; }
+[data-density="comfortable"] { --loopscale-control-h: 2.25rem; --loopscale-control-px: 0.875rem; }
+[data-density="spacious"]    { --loopscale-control-h: 2.75rem; --loopscale-control-px: 1rem; }
 `;
 
 /**

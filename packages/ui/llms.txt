@@ -7,10 +7,10 @@ This file follows the [llms.txt convention](https://llmstxt.org/) and gives an L
 ## Project metadata
 
 - **npm package:** `@getloopscale/loopzero-ui`
-- **Current version:** `1.14.2` (npm dist-tag `latest`)
+- **Current version:** `0.1.0` (npm dist-tag `latest`)
 - **License:** Apache-2.0
 - **Repository:** `https://github.com/getloopscale/loopzero-ui`
-- **Companion package (generic primitives):** `@getloopscale/ui` — `https://github.com/getloopscale/getloopscale-ui`
+- **Companion package (generic primitives):** `@getloopscale/ui` — `https://github.com/getloopscale/ui`
 - **Docs site:** `https://docs.getloopscale.com/loopzeroui`
 - **Registry (shadcn CLI):** `https://getloopscale.github.io/loopzero-ui/r/{slug}.json`
 - **Design-system codename:** Violet Forge

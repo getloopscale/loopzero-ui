@@ -278,8 +278,8 @@ interface ThemeProviderProps {
    */
   storageKey?: string | null;
   /**
-   * Initial density. Drives `data-density` on `<html>` and the `--loopzero-control-h`
-   * / `--loopzero-control-px` CSS vars consumed by form-control `md` variants.
+   * Initial density. Drives `data-density` on `<html>` and the `--loopscale-control-h`
+   * / `--loopscale-control-px` CSS vars consumed by form-control `md` variants.
    * Defaults to `"comfortable"` (36px controls — FAANG-tier modern density).
    * Plan: faang-density-tightening (D3).
    */

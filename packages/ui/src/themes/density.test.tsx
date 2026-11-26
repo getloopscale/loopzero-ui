@@ -121,11 +121,11 @@ describe("useDensity / ThemeProvider density wiring", () => {
     const style = document.getElementById("loopzero-ui-density-vars");
     expect(style).not.toBeNull();
     expect(style?.textContent).toContain('[data-density="compact"]');
-    expect(style?.textContent).toContain("--loopzero-control-h: 2rem");
+    expect(style?.textContent).toContain("--loopscale-control-h: 2rem");
     expect(style?.textContent).toContain('[data-density="comfortable"]');
-    expect(style?.textContent).toContain("--loopzero-control-h: 2.25rem");
+    expect(style?.textContent).toContain("--loopscale-control-h: 2.25rem");
     expect(style?.textContent).toContain('[data-density="spacious"]');
-    expect(style?.textContent).toContain("--loopzero-control-h: 2.75rem");
+    expect(style?.textContent).toContain("--loopscale-control-h: 2.75rem");
     // Second call is no-op (idempotent).
     expect(injectDensityCss()).toBe(false);
   });

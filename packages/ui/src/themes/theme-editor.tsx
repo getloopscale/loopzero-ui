@@ -601,7 +601,7 @@ function ThemeEditor({
    * Density is one decision and two mechanisms, so this control moves both.
    *
    * `--spacing` (a theme token) scales `p-*`, `gap-*` and `m-*`; `data-density` (the provider's own
-   * attribute) drives `--loopzero-control-h` / `--loopzero-control-px`, which is what sets the height of a
+   * attribute) drives `--loopscale-control-h` / `--loopscale-control-px`, which is what sets the height of a
    * control. Leaving them on separate controls meant "compact" tightened the layout and left every
    * input at its comfortable height — half a change, and the half nobody would think to look for.
    *

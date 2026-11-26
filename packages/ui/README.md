@@ -37,7 +37,7 @@ The chat thread, the tool calls, the streaming assistant message, the model sele
 Most component libraries optimize for marketing pages. `@getloopscale/loopzero-ui` is built for the surfaces that AI agents actually need — surfaces where transparency, density of information, and developer trust matter more than hero sections.
 
 - **Built for AI agents.** Primitives for skills, cron jobs, permission matrices, MCP servers, memory editing, hook config, audit logs, model cards, token usage charts, sub-agent dispatch — the components a transparent agent UI actually needs.
-- **Built on `@getloopscale/ui`.** Generic primitives, auth surfaces, and cloud-ops composites (project cards, deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels) live in [`@getloopscale/ui`](https://github.com/getloopscale/getloopscale-ui) — the community-standard layer `@getloopscale/loopzero-ui` builds on. Need those too? Install `@getloopscale/ui` alongside.
+- **Built on `@getloopscale/ui`.** Generic primitives, auth surfaces, and cloud-ops composites (project cards, deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels) live in [`@getloopscale/ui`](https://github.com/getloopscale/ui) — the community-standard layer `@getloopscale/loopzero-ui` builds on. Need those too? Install `@getloopscale/ui` alongside.
 - **Themeable at runtime.** Eleven themes out of the box, swapped live via `<ThemeProvider />` — or define your own with `defineTheme()`.
 - **shadcn-compatible registry.** Copy individual components into your project (`npx shadcn add …`) or install the whole package — your call.
 - **shadcn v4 conventions.** Every component emits `data-slot` (and `data-variant`/`data-size` where it varies) so you target and override styles by attribute, not Tailwind class order. The `"use client"` directive is preserved in the build, so client components are safe to import into a React Server Component tree when installed from npm.
@@ -65,7 +65,7 @@ Same Radix UI underneath as shadcn — no philosophy fight. We just shipped the 
 - **Internal AI tools.** Quick-action chips, intent selector, system-prompt editor, skill manager, rule editor, lane board.
 - **Coding-agent onboarding.** Folder selector, recent folders list, project switcher, build log stream.
 
-> Need generic primitives, auth surfaces, or the full cloud-ops dashboard (deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels)? Those moved to [`@getloopscale/ui`](https://github.com/getloopscale/getloopscale-ui) — `@getloopscale/loopzero-ui` builds on it.
+> Need generic primitives, auth surfaces, or the full cloud-ops dashboard (deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels)? Those moved to [`@getloopscale/ui`](https://github.com/getloopscale/ui) — `@getloopscale/loopzero-ui` builds on it.
 
 ---
 

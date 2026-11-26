@@ -4,7 +4,7 @@
  * Regression: getloopscale/loopzero-ui#50. `@getloopscale/ui` ships no CSS, so this package
  * precompiles its utilities by scanning that package's dist at build time — and the
  * selectors Tailwind emits match one arbitrary value each. When 0.22.0's
- * `w-[var(--loopzero-control-h,2.25rem)]` became `2rem` in 0.35.1, the exact selector stopped
+ * `w-[var(--loopscale-control-h,2.25rem)]` became `2rem` in 0.35.1, the exact selector stopped
  * matching and the icon Button rendered with no width or height at all. Both versions are
  * inside the peer range this package publishes.
  *
@@ -20,9 +20,9 @@ const css = readFileSync("dist/components.css", "utf-8");
 test("controls are sized on scanned, unscanned and future peer versions", async ({ page }) => {
   await page.setContent(
     `<style>${css}</style>
-     <button id="scanned" class="w-[var(--loopzero-control-h,2.25rem)]">0.22.0</button>
-     <button id="unscanned" class="w-[var(--loopzero-control-h,2rem)]">0.35.1</button>
-     <button id="future" class="w-[var(--loopzero-control-h,9rem)]">unreleased</button>
+     <button id="scanned" class="w-[var(--loopscale-control-h,2.25rem)]">0.22.0</button>
+     <button id="unscanned" class="w-[var(--loopscale-control-h,2rem)]">0.35.1</button>
+     <button id="future" class="w-[var(--loopscale-control-h,9rem)]">unreleased</button>
      <button id="unrelated" class="px-2">control</button>`,
   );
 
@@ -46,9 +46,9 @@ test("an exact rule still wins over the net where both apply", async ({ page }) 
   // own — the net would fix one drift by introducing another.
   await page.setContent(
     `<style>${css}
-     @layer utilities { .w-\\[var\\(--loopzero-control-h\\,2rem\\)\\] { width: var(--loopzero-control-h, 2rem); } }
+     @layer utilities { .w-\\[var\\(--loopscale-control-h\\,2rem\\)\\] { width: var(--loopscale-control-h, 2rem); } }
      </style>
-     <button id="exact" class="w-[var(--loopzero-control-h,2rem)]">exact</button>`,
+     <button id="exact" class="w-[var(--loopscale-control-h,2rem)]">exact</button>`,
   );
 
   expect(await page.$eval("#exact", (el) => getComputedStyle(el).width)).toBe("32px");

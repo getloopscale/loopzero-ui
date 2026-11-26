@@ -113,11 +113,11 @@ async function ensureTailwindV4Resolvable(): Promise<void> {
   }
 }
 
-function resolveUseloopZeroUIDist(): string {
+function resolveGetloopscaleUiDist(): string {
   // The precompiled sheet MUST scan @getloopscale/ui's compiled primitives too:
   // @getloopscale/loopzero-ui re-exports them (e.g. ChatComposer renders @getloopscale/ui's icon
   // Button), so a utility used ONLY by a @getloopscale/ui primitive — like the icon
-  // Button's `w-[var(--loopzero-control-h,2.25rem)]` — never materializes if we
+  // Button's `w-[var(--loopscale-control-h,2.25rem)]` — never materializes if we
   // scan only this repo's `src/`, and consumers get a squished (content-width)
   // icon button (the `h-[…]` twin ships because this repo's own inputs use it).
   //
@@ -142,7 +142,7 @@ async function writeGeneratedEntry(): Promise<string> {
   // `@source` globs stay valid because the generated file lives in the SAME
   // `src/styles/` dir) + an ABSOLUTE `@source` for @getloopscale/ui's real dist.
   const base = await readFile(join(ROOT, "src/styles/components-entry.css"), "utf-8");
-  const getloopscaleDist = resolveUseloopZeroUIDist();
+  const getloopscaleDist = resolveGetloopscaleUiDist();
   const extra = [
     "",
     "/* Scan @getloopscale/ui's compiled primitives so utilities used ONLY there",
@@ -241,7 +241,7 @@ async function chainComponentsCssFromStylesCss(): Promise<void> {
  * `@getloopscale/ui` ships no CSS of its own, so the emitted selectors carry the literal class
  * strings of whichever version was resolved at build time — and those strings inline a
  * default value. Between 0.22.0 and 0.35.1 the icon Button went from
- * `w-[var(--loopzero-control-h,2.25rem)]` to `w-[var(--loopzero-control-h,2rem)]`, and an
+ * `w-[var(--loopscale-control-h,2.25rem)]` to `w-[var(--loopscale-control-h,2rem)]`, and an
  * exact-match selector for the first does nothing for the second: the button loses its
  * width and height. Both versions are inside the peer range we publish.
  *
@@ -250,7 +250,7 @@ async function chainComponentsCssFromStylesCss(): Promise<void> {
  * CSS that ships wrong, so it cannot reach a consumer silently.
  */
 async function assertControlClassCoverage(): Promise<void> {
-  const dist = resolveUseloopZeroUIDist();
+  const dist = resolveGetloopscaleUiDist();
   const sources = await Promise.all(
     (await readdir(dist))
       .filter((f) => /\.(js|mjs|cjs)$/.test(f) && !f.includes(".test."))
@@ -306,7 +306,7 @@ async function main(): Promise<void> {
   process.stdout.write("[build-precompiled-css] done\n");
 }
 
-export { resolveTailwindCliBinary, resolveUseloopZeroUIDist };
+export { resolveTailwindCliBinary, resolveGetloopscaleUiDist };
 
 // Only run main when invoked as the entrypoint (CLI). Importers (the regression
 // test) get the pure resolver without side effects.

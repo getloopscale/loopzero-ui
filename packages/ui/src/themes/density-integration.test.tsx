@@ -1,7 +1,7 @@
 /**
  * Density has to reach a control, not only the document.
  *
- * `useDensity` set `data-density` on `<html>` and injected `--loopzero-control-h` / `--loopzero-control-px`
+ * `useDensity` set `data-density` on `<html>` and injected `--loopscale-control-h` / `--loopscale-control-px`
  * under each value, and `density.ts` documented form-control variants reading them. No component
  * did — a grep for those variables across `src/components` returned nothing. The switch worked, the
  * CSS was correct, the tests asserted the injection, and the UI did not move: a control that
@@ -24,7 +24,7 @@ describe("md-tier controls read the density variables", () => {
     // `onAdd` because the add-row fields only render when there is somewhere for a new hook to go —
     // without it the component is a list and has no controls to be dense about.
     const controls = [...container.querySelectorAll("input, select, button")];
-    const aware = controls.filter((el) => el.className.includes("--loopzero-control-h"));
+    const aware = controls.filter((el) => el.className.includes("--loopscale-control-h"));
 
     expect(controls.length, "the component rendered no controls at all").toBeGreaterThan(0);
     expect(aware.length, "no control reads the density variable").toBeGreaterThan(0);
@@ -33,7 +33,7 @@ describe("md-tier controls read the density variables", () => {
   it("QuickActionChips does", () => {
     render(<QuickActionChips actions={[{ id: "a", label: "One" }]} onSelect={() => undefined} />);
 
-    expect(screen.getByRole("button", { name: /One/ }).className).toContain("--loopzero-control-h");
+    expect(screen.getByRole("button", { name: /One/ }).className).toContain("--loopscale-control-h");
   });
 
   it("keeps a fallback, so a control still has a height without the provider", () => {

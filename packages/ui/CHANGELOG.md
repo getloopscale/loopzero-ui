@@ -307,7 +307,7 @@
 - cc6fc50: Density reaches the controls, and the editor moves it with the spacing.
 
   **`useDensity` controlled nothing.** It set `data-density` on `<html>` and injected
-  `--loopzero-control-h` / `--loopzero-control-px` under each value, and `density.ts` documented form-control
+  `--loopscale-control-h` / `--loopscale-control-px` under each value, and `density.ts` documented form-control
   variants reading them. A grep for those variables across `src/components` returned zero matches: the
   switch worked, the CSS was correct, the tests asserted the injection, and no pixel moved. The `md`
   tier of ten controls now reads them, with the current value as the fallback so nothing changes for a
@@ -680,6 +680,7 @@
 
 ### Changed
 
+- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - `ContextWindowBar` default `warnAt` is now 0.75 (was 0.7), matching `contextPressure` in `@getloopscale/loopzero-agents`
 
 ### Added
@@ -734,9 +735,9 @@
 
 ### Added
 
-- **O CSS publicado passou a dimensionar os controles do `@getloopscale/ui` em qualquer versão do peer dentro da faixa declarada.** Os seletores que o Tailwind emite casam um valor arbitrário cada, então quando o default do icon Button mudou de `2.25rem` (0.22.0) para `2rem` (0.35.1) o seletor deixou de casar e o botão renderizava **sem largura nem altura** — as duas versões dentro do `>=0.22.0 <1` que publicamos. O `components.css` agora traz uma rede por seletor de atributo (`[class*="w-[var(--loopzero-control-h"]`) que casa independente do fallback, emitida **antes** da saída do Tailwind e com a mesma especificidade, de modo que a regra exata vence por ordem de origem quando existe. Verificado em navegador contra o CSS real: versão escaneada 36px pela regra exata, 0.35.1 e uma versão futura dimensionadas pela rede em vez de `auto`. O custo, declarado: numa versão que não escaneamos o controle recebe o nosso default, não o dela — ninguém define `--loopzero-control-h`, então o fallback no nome da classe **é** o default e nenhum CSS consegue lê-lo de volta. Aproximadamente certo é melhor que sem estilo, e o gate do build continua falhando alto quando o peer resolvido não está coberto. (getloopscale/loopzero-ui#50)
+- **O CSS publicado passou a dimensionar os controles do `@getloopscale/ui` em qualquer versão do peer dentro da faixa declarada.** Os seletores que o Tailwind emite casam um valor arbitrário cada, então quando o default do icon Button mudou de `2.25rem` (0.22.0) para `2rem` (0.35.1) o seletor deixou de casar e o botão renderizava **sem largura nem altura** — as duas versões dentro do `>=0.22.0 <1` que publicamos. O `components.css` agora traz uma rede por seletor de atributo (`[class*="w-[var(--loopscale-control-h"]`) que casa independente do fallback, emitida **antes** da saída do Tailwind e com a mesma especificidade, de modo que a regra exata vence por ordem de origem quando existe. Verificado em navegador contra o CSS real: versão escaneada 36px pela regra exata, 0.35.1 e uma versão futura dimensionadas pela rede em vez de `auto`. O custo, declarado: numa versão que não escaneamos o controle recebe o nosso default, não o dela — ninguém define `--loopscale-control-h`, então o fallback no nome da classe **é** o default e nenhum CSS consegue lê-lo de volta. Aproximadamente certo é melhor que sem estilo, e o gate do build continua falhando alto quando o peer resolvido não está coberto. (getloopscale/loopzero-ui#50)
 
-- **O build recusa publicar um `components.css` que não cobre o peer contra o qual foi gerado.** O `@getloopscale/ui` não distribui CSS nenhum — nem na 0.22.0 nem na 0.35.1 —, então nós precompilamos as utilities dele varrendo seu dist no NOSSO build, e os seletores emitidos carregam os literais de classe daquela versão. Esses literais embutem um valor default: entre 0.22.0 e 0.35.1 o icon Button passou de `w-[var(--loopzero-control-h,2.25rem)]` para `2rem`, e seletor de valor arbitrário casa exato — o botão perde largura e altura. As duas versões estão dentro da faixa de peer que publicamos. O build agora falha listando as classes descobertas, em vez de emitir CSS que não aplica. Não resolve o acoplamento (getloopscale/loopzero-ui#50 tem as opções); impede que ele chegue silenciosamente ao consumidor.
+- **O build recusa publicar um `components.css` que não cobre o peer contra o qual foi gerado.** O `@getloopscale/ui` não distribui CSS nenhum — nem na 0.22.0 nem na 0.35.1 —, então nós precompilamos as utilities dele varrendo seu dist no NOSSO build, e os seletores emitidos carregam os literais de classe daquela versão. Esses literais embutem um valor default: entre 0.22.0 e 0.35.1 o icon Button passou de `w-[var(--loopscale-control-h,2.25rem)]` para `2rem`, e seletor de valor arbitrário casa exato — o botão perde largura e altura. As duas versões estão dentro da faixa de peer que publicamos. O build agora falha listando as classes descobertas, em vez de emitir CSS que não aplica. Não resolve o acoplamento (getloopscale/loopzero-ui#50 tem as opções); impede que ele chegue silenciosamente ao consumidor.
 
 - **Um gate que recusa publicar uma versão que o registry já serve.** O `cycle-release` deriva a próxima versão de `git describe --tags` e para se a _tag_ já existir — um guard mirado no eixo errado. Medido em 2026-08-21: a tag mais nova do git era `v1.3.2` enquanto o npm já servia 1.4.0 e 1.4.1, publicadas fora da CI e nunca taggeadas; o próximo corte teria computado `v1.4.0`, não encontrado tag alguma para tropeçar, e produzido uma tag e um release descrevendo conteúdo que na verdade é 1.5.0. O `check:release-version` roda no `prepublishOnly`, consulta o registry, recusa a versão candidata se ela já estiver publicada e reporta a defasagem git↔npm. Rodado contra o estado atual ele encontrou **14** versões publicadas sem tag, não duas. Recusa também quando o registry está inacessível: "não deu para conferir" não é "conferido e limpo". (getloopscale/loopzero-ui#46)
 
@@ -955,7 +956,7 @@
 - Icon buttons (`<Button size="icon">`, including the Send button inside `ChatComposer`) rendered
   squished — full height but collapsed to the icon's content width — for any consumer loading the
   precompiled `@getloopscale/loopzero-ui/styles.css`. The precompile only `@source`-scanned this repo's own `src/`,
-  so `w-[var(--loopzero-control-h,2.25rem)]` — which lives ONLY in `@getloopscale/ui`'s icon Button — was never
+  so `w-[var(--loopscale-control-h,2.25rem)]` — which lives ONLY in `@getloopscale/ui`'s icon Button — was never
   materialized (the `h-[…]` twin shipped because this repo's inputs use it). The precompile now also
   scans `@getloopscale/ui`'s real (realpath-resolved) dist, so every utility used by the re-exported
   `@getloopscale/ui` primitives ships in the sheet. Regression test pins the scan target contains the class
@@ -2504,7 +2505,7 @@ exports added: `Density`, `DensityContextValue`.
 
 ### Added
 
-- **`useDensity()` hook + `data-density` attribute (2026-05-22, RFC 0006)** — Global density override without rewriting `size` props per call site. Three tiers: `compact` (32px), `comfortable` (36px, default), `spacious` (44px). `<ThemeProvider defaultDensity="compact">` at the app root flips the entire surface. Persisted to localStorage. **EC-1 fix**: density implemented via CSS variables on `:root` (`--loopzero-control-h`, `--loopzero-control-px`) injected by ThemeProvider, not Tailwind class modifiers. Only the `md` cva variant reads the var; `sm` and `lg` stay hardcoded so explicit `size` prop always overrides density. (#TBD)
+- **`useDensity()` hook + `data-density` attribute (2026-05-22, RFC 0006)** — Global density override without rewriting `size` props per call site. Three tiers: `compact` (32px), `comfortable` (36px, default), `spacious` (44px). `<ThemeProvider defaultDensity="compact">` at the app root flips the entire surface. Persisted to localStorage. **EC-1 fix**: density implemented via CSS variables on `:root` (`--loopscale-control-h`, `--loopscale-control-px`) injected by ThemeProvider, not Tailwind class modifiers. Only the `md` cva variant reads the var; `sm` and `lg` stay hardcoded so explicit `size` prop always overrides density. (#TBD)
 - **`docs/design-system.md > Density policy` section** — declares default heights per component + WCAG 2.5.8 AA tap-target policy + density override patterns. Closes the style-guide gap (previously implicit in source). (#TBD)
 - **`playground/density-demo.tsx`** — live preview with 3-way density toggle. Mount via `?view=density` in the Vite playground. (#TBD)
 
@@ -2600,7 +2601,7 @@ remediation sprint:
 
 ### Documentation (Agent-team audit fixes, 2026-05-16)
 
-- **`PITCH.md`** — removed false claim that `npx create-loopzero my-app` already imports `@getloopscale/loopzero-ui` when picking the dashboard template (verified via `grep -r "@getloopscale/loopzero-ui"` over the `loopzero` checkout, returning zero matches). Replaced with honest "LoopZero integration is on the roadmap." Aligned tertiary CTAs with reality (substituted dead `docs.getloopscale.com/ui` with GitHub anchor).
+- **`PITCH.md`** — removed false claim that `npx @getloopscale/create-loopzero my-app` already imports `@getloopscale/loopzero-ui` when picking the dashboard template (verified via `grep -r "@getloopscale/loopzero-ui"` over the `loopzero` checkout, returning zero matches). Replaced with honest "LoopZero integration is on the roadmap." Aligned tertiary CTAs with reality (substituted dead `docs.getloopscale.com/ui` with GitHub anchor).
 - **`README.md`** — updated `pnpm quality:gates` pipeline listing to match `package.json#scripts['quality:gates']` exactly: now lists 11 gates (`format:check` → `lint:ci` → `typecheck` → `test` → `build` → `registry:build` → `registry:validate` → `quality:structure` → `quality:bundle` → `quality:a11y` → `ladle:build`). Previous text omitted `quality:bundle` and `quality:a11y`.
 - **CHANGELOG correction** — earlier entry under "Phase 3 — Build correctness + exports surface" stated `validateExportsMap` "locks `package.json#exports` to the canonical 5-entry set". Since commit `77b2f7a` (`feat(exports): subpath import for every component`) the strategy expanded to 107+ subpath entries generated by `scripts/sync-exports.ts`. Authoritative source is `package.json` itself. Prior entries in versioned releases stay immutable per Keep a Changelog; this correction lives in `[Unreleased]`.
 

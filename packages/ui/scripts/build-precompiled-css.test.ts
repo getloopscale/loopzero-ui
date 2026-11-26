@@ -12,7 +12,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { resolveTailwindCliBinary, resolveUseloopZeroUIDist } from "./build-precompiled-css.js";
+import { resolveTailwindCliBinary, resolveGetloopscaleUiDist } from "./build-precompiled-css.js";
 
 describe("resolveTailwindCliBinary", () => {
   it("resolves to an existing file (package-manager-agnostic)", () => {
@@ -29,29 +29,29 @@ describe("resolveTailwindCliBinary", () => {
   });
 });
 
-describe("resolveUseloopZeroUIDist (icon Button width regression)", () => {
+describe("resolveGetloopscaleUiDist (icon Button width regression)", () => {
   /**
    * Regression for the squished-icon-Button bug: `@getloopscale/loopzero-ui/styles.css`
-   * shipped `h-[var(--loopzero-control-h,2.25rem)]` (used by this repo's own
+   * shipped `h-[var(--loopscale-control-h,2.25rem)]` (used by this repo's own
    * inputs) but NOT the `w-[…]` twin, which lives ONLY in @getloopscale/ui's icon
    * Button. The precompile now @source-scans @getloopscale/ui's real dist, so the
    * width utility materializes. This test pins that the scan target exists and
    * actually contains the class literal — if it does, Tailwind will emit it.
    */
   it("resolves to an existing @getloopscale/ui dist directory", () => {
-    const dist = resolveUseloopZeroUIDist();
+    const dist = resolveGetloopscaleUiDist();
     expect(existsSync(dist)).toBe(true);
     expect(dist.endsWith("dist")).toBe(true);
   });
 
   it("scan target contains the icon Button width literal Tailwind must emit", () => {
-    const dist = resolveUseloopZeroUIDist();
+    const dist = resolveGetloopscaleUiDist();
     // The compiled dist preserves the CVA class string literal. Scan every
     // compiled JS entry for the icon Button's width class.
     const found = readdirSync(dist)
       .filter((f) => f.endsWith(".js"))
       .some((f) =>
-        readFileSync(join(dist, f), "utf-8").includes("w-[var(--loopzero-control-h,2.25rem)]"),
+        readFileSync(join(dist, f), "utf-8").includes("w-[var(--loopscale-control-h,2rem)]"),
       );
     expect(found).toBe(true);
   });

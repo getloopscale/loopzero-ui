@@ -62,13 +62,13 @@ is `(0,1,0)`. Density would have silently overridden an explicit `<Button size="
 The shipped design instead injects CSS variables and reads them only from `md`:
 
 ```css
-[data-density="compact"]     { --loopzero-control-h: 2rem;    --loopzero-control-px: 0.75rem; }
-[data-density="comfortable"] { --loopzero-control-h: 2.25rem; --loopzero-control-px: 0.875rem; }
-[data-density="spacious"]    { --loopzero-control-h: 2.75rem; --loopzero-control-px: 1rem; }
+[data-density="compact"]     { --loopscale-control-h: 2rem;    --loopscale-control-px: 0.75rem; }
+[data-density="comfortable"] { --loopscale-control-h: 2.25rem; --loopscale-control-px: 0.875rem; }
+[data-density="spacious"]    { --loopscale-control-h: 2.75rem; --loopscale-control-px: 1rem; }
 ```
 
 ```ts
-md: "h-[var(--loopzero-control-h,2.25rem)] px-[var(--loopzero-control-px,0.875rem)] text-body-sm"
+md: "h-[var(--loopscale-control-h,2.25rem)] px-[var(--loopscale-control-px,0.875rem)] text-body-sm"
 ```
 
 Result: `<Button size="sm">` inside `data-density="spacious"` still renders 32px.
