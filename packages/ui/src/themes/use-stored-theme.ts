@@ -40,7 +40,7 @@ function looksLikeTheme(value: unknown): value is Theme {
 function warn(message: string, error: unknown): void {
   if (!isDev()) return;
   // biome-ignore lint/suspicious/noConsole: dev-only diagnostic for storage failures
-  console.warn(`[@getloopscale/loopzero-ui] ${message}`, error);
+  console.warn(`[loopzero-ui] ${message}`, error);
 }
 
 /**

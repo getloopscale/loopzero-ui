@@ -42,7 +42,7 @@ const STATUS_LABEL: Record<SessionRunStatus, string> = {
 const MODE_CLASS: Record<SessionMode, string> = {
   chat: "bg-primary/15 text-primary",
   code: "bg-success/15 text-success",
-  infra: "bg-accent/15 text-accent",
+  infra: "bg-accent text-accent-foreground",
 };
 
 interface SessionListItemProps

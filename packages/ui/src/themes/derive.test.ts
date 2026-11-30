@@ -16,8 +16,8 @@ import type { ThemeMode } from "./types.js";
 /** A spread of hues plus the awkward cases, in the notations a consumer actually pastes. */
 const SEEDS = [
   "#8ab4f8", // the desk's blue
-  "#DE2329", // the LoopZero falcon red
-  "#7C3AED", // violet
+  "#C4E34F", // the LoopScale lime
+  "#8b5cf6", // purple
   "#facc15", // yellow — bright at every useful lightness
   "#10b981", // green
   "#ec4899", // pink
@@ -117,8 +117,8 @@ describe("deriveColorScale moves a colour as little as the constraint allows", (
 
 describe("deriveColorScale keeps the brand recognisable", () => {
   it("holds the seed's hue in primary, rather than snapping to a safe grey", () => {
-    const scale = deriveColorScale({ seed: "#7C3AED", mode: "dark" });
-    const seedHue = toOklch("#7C3AED")?.h ?? 0;
+    const scale = deriveColorScale({ seed: "#8b5cf6", mode: "dark" });
+    const seedHue = toOklch("#8b5cf6")?.h ?? 0;
     const primaryHue = toOklch(scale?.primary ?? "")?.h ?? 0;
 
     // Lightness may move to satisfy contrast; hue must not.
@@ -126,8 +126,8 @@ describe("deriveColorScale keeps the brand recognisable", () => {
   });
 
   it("tints the neutrals toward the brand instead of shipping Bootstrap grey", () => {
-    const tinted = deriveColorScale({ seed: "#7C3AED", mode: "dark" });
-    const flat = deriveColorScale({ seed: "#7C3AED", mode: "dark", neutralChroma: 0 });
+    const tinted = deriveColorScale({ seed: "#8b5cf6", mode: "dark" });
+    const flat = deriveColorScale({ seed: "#8b5cf6", mode: "dark", neutralChroma: 0 });
 
     expect(toOklch(tinted?.background ?? "")?.c ?? 0).toBeGreaterThan(0);
     expect(toOklch(flat?.background ?? "")?.c ?? 1).toBe(0);
@@ -155,7 +155,7 @@ describe("deriveColorScale keeps the brand recognisable", () => {
 
 describe("deriveColorScale input handling", () => {
   it("reads hex, rgb() and oklch() alike", () => {
-    for (const seed of ["#7C3AED", "rgb(124, 58, 237)", "oklch(0.54 0.25 292)"]) {
+    for (const seed of ["#8b5cf6", "rgb(139, 92, 246)", "oklch(0.54 0.25 292)"]) {
       expect(deriveColorScale({ seed, mode: "dark" }), seed).not.toBeNull();
     }
   });

@@ -14,7 +14,7 @@ export const Chain: Story = () => (
     <AgentHandoff
       from={{ name: "coder", tone: "primary", initials: "CD" }}
       to={{ name: "reviewer", tone: "info", initials: "RV" }}
-      reason="3 files edited, typecheck passing. Please review src/lib/cn.ts and src/themes/violet-forge.ts."
+      reason="3 files edited, typecheck passing. Please review src/lib/cn.ts and src/themes/loopscale.ts."
       footer="10:42:15"
     />
     <AgentHandoff

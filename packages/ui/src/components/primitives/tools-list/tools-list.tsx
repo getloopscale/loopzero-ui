@@ -97,7 +97,7 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
                     </span>
                   ) : null}
                   {tool.badge ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 font-mono text-accent text-label uppercase">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label uppercase">
                       {tool.badge}
                     </span>
                   ) : null}

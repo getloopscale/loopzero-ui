@@ -30,9 +30,9 @@ describe("<Slide> accessibility", () => {
     expect(result).toHaveNoViolations();
   });
 
-  it("has zero axe violations on violet-forge theme", async () => {
+  it("has zero axe violations on loopscale theme", async () => {
     const { container } = render(
-      <Slide markdown="# Heading\n\n- item 1\n- item 2" theme="violet-forge" />,
+      <Slide markdown="# Heading\n\n- item 1\n- item 2" theme="loopscale" />,
     );
     await waitFor(
       () => {

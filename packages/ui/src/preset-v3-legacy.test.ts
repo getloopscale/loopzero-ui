@@ -13,7 +13,7 @@ describe("preset-v3-legacy — Tailwind v3 JS preset default-export shape", () =
     const content = preset.content as string[];
     expect(
       content.some(
-        (p) => p.includes("node_modules/@getloopscale/loopzero-ui/dist") && p.match(/\{?(js|mjs|cjs)/),
+        (p) => p.includes("node_modules/loopzero-ui/dist") && p.match(/\{?(js|mjs|cjs)/),
       ),
     ).toBe(true);
   });
@@ -41,7 +41,7 @@ describe("preset-v3-legacy — Tailwind v3 JS preset default-export shape", () =
     expect(fontFamily.mono).toBeDefined();
   });
 
-  it("declares the Violet Forge typescale fontSize tiers", () => {
+  it("declares the typescale fontSize tiers", () => {
     const extend = (preset.theme as { extend?: Record<string, unknown> }).extend;
     const fontSize = extend?.fontSize as Record<string, unknown>;
     expect(fontSize["body-md"]).toBeDefined();

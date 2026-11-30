@@ -3,105 +3,105 @@
     "name": "agent-error-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-event",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-handoff",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-profile",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-starting-state",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-streaming",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "artifact-preview",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "attachment-chip",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "audit-log-entry",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Agent audit log row (docstring \"one row in the agent audit log\"; AuditActorKind includes \"agent\" with a Bot icon) — agent surface"
   },
   {
     "name": "auto-compact-notice",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "branch-indicator",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "browser-controls",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "build-log-stream",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Log-line stream with levels/tail — coding-agent run output; ai per the broad AI scope (coding-agent + chat surfaces)"
   },
   {
     "name": "capability-indicator",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "channel-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Chat-channel connector (Telegram/Discord/Slack/mcp) — chat surface under the coding+chat AI scope; disputed: also readable as a platform-integration card, revisit at M-C",
     "disputed": true
   },
@@ -109,42 +109,42 @@
     "name": "chat-thread",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "context-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "context-window-bar",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "cost-meter",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "created-files-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "cron-job-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Scheduled agent job (docstring \"one scheduled agent job... prompt, status\") — agent surface; disputed: cron scheduling is also an ops concern, revisit at M-C",
     "disputed": true
   },
@@ -152,357 +152,357 @@
     "name": "diff-viewer",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "export-chat-dialog",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "folder-context-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "folder-selector",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "gateway-status-indicator",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "hook-config",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "hook-event-log",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "intent-selector",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "lane-board",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "mcp-server-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "markdown",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "memory-editor",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "mention-menu",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "model-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "model-selector",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "permission-matrix",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "progress-checklist",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "project-switcher",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Sidebar.Header for a code-agent app (docstring \"sidebar header for a code agent app\"); siblings session-list-item/folder-context-card are ai"
   },
   {
     "name": "quick-action-chips",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "recent-folders-list",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "rule-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "run-stats",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "run-status-pill",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "running-tasks-panel",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "session-list-item",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "session-timeline",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "skill-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "slide",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "steps-rail",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "sub-agent-dispatch",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "system-prompt-editor",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "task-plan",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "terminal-panel",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "thinking-level-selector",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "token-usage-chart",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "tool-call",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "tool-call-card",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "tool-result",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "tools-list",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "whiteboard",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-composer",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-editor",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-stream",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-timeline",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "agent-tool-renderer",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "approval-card",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "chat-composer",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "chat-message",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "choice-prompt",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "confirm-prompt",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "cron-jobs-list",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Grid of CronJobCards (composes cron-job-card, which is ai) — must stay ai to keep the split acyclic; disputed follows cron-job-card",
     "disputed": true
   },
@@ -510,105 +510,105 @@
     "name": "mcp-server-list",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "multi-select-prompt",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "permission-modal",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "preview-panel",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
+    "target": "loopzero-ui",
     "rationale": "Coding-agent preview surface — composes browser-controls + build-log-stream (both ai); ai to keep the dependency acyclic"
   },
   {
     "name": "rule-editor",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "skill-editor",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "skills-list",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "slide-deck",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "stability-bundle-viewer",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "text-prompt",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "usage-meter",
     "layer": "composite",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "AI-agent surface vocabulary (Blueprint §Q2) — stays in loopzero-ui"
   },
   {
     "name": "work-log",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "Code-agent work-log surface (M2 Builder-parity gap) — AI-agent vocabulary, stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "Code-agent work-log surface (M2 Builder-parity gap) — AI-agent vocabulary, stays in loopzero-ui"
   },
   {
     "name": "approval-mode-selector",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "Code-agent composer approval-mode control (M2 Builder-parity gap) — AI-agent vocabulary, stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "Code-agent composer approval-mode control (M2 Builder-parity gap) — AI-agent vocabulary, stays in loopzero-ui"
   },
   {
     "name": "model-effort-picker",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "Code-agent composer model+effort picker (M2 Builder-parity gap) — AI-agent vocabulary, stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "Code-agent composer model+effort picker (M2 Builder-parity gap) — AI-agent vocabulary, stays in loopzero-ui"
   },
   {
     "name": "code-review-panel",
     "layer": "primitive",
     "tier": "ai",
-    "target": "@getloopscale/loopzero-ui",
-    "rationale": "Code-agent multi-file review surface with diffs (M2 Builder-parity gap) — AI-agent vocabulary, stays in @getloopscale/loopzero-ui"
+    "target": "loopzero-ui",
+    "rationale": "Code-agent multi-file review surface with diffs (M2 Builder-parity gap) — AI-agent vocabulary, stays in loopzero-ui"
   }
 ]

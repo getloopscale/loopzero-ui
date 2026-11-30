@@ -42,7 +42,13 @@ const lines: LogLine[] = [
     message: "ESM bundle 13.03 KB",
     source: "tsup",
   },
-  { id: "9", timestamp: "10:01:53", level: "info", message: "uploading artifact", source: "loopzero" },
+  {
+    id: "9",
+    timestamp: "10:01:53",
+    level: "info",
+    message: "uploading artifact",
+    source: "loopzero",
+  },
   {
     id: "10",
     timestamp: "10:01:55",

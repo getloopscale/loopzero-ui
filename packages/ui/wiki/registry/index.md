@@ -1,6 +1,6 @@
 # Registry
 
-`@getloopscale/loopzero-ui` distributes two ways: install the whole package, or copy individual
+`loopzero-ui` distributes two ways: install the whole package, or copy individual
 components via the shadcn-compatible registry. **The copy-paste path is first-class, not a
 side feature.**
 

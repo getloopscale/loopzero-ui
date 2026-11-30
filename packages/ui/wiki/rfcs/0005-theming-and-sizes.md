@@ -40,7 +40,7 @@ was a single paragraph. No theme builder.
 | ID | Decision | Why |
 | --- | --- | --- |
 | D1 | `size: 'sm' \| 'md' \| 'lg'` (default `md`) via CVA on nine primitives | Consensus 3-tier scale across shadcn / Mantine / Chakra; default `md` preserves prior behavior |
-| D2 | `defineTheme(partial)` merges with `violetForge`, not the active theme | Pure deterministic function; ignores call-site context |
+| D2 | `defineTheme(partial)` merges with the default theme, not the active theme | Pure deterministic function; ignores call-site context |
 | D3 | `hex()` / `rgb()` return a string compatible with `ColorScale` | Drop-in; matches the shadcn convention |
 | D4 | Live docs preview uses a nested `<ThemeProvider>`, not an iframe | `data-theme` scopes naturally; an iframe complicates communication for zero gain |
 
@@ -72,9 +72,9 @@ longer compiles. Without the Omit, the two meanings silently merge and a consume
 # Documented caveats
 
 - **EC-7.** Overriding only `light.primary` without `dark.primary` leaves the two modes on
-  different colors — your override in light, violet-forge in dark. Intentional; pass both
+  different colors — your override in light, the default theme in dark. Intentional; pass both
   for parity.
-- **EC-3.** `defineTheme({ name: 'violet-forge', … })` overrides the built-in.
+- **EC-3.** `defineTheme({ name: 'loopscale', … })` overrides the built-in.
   `<ThemeProvider>` deduplicates by name and keeps the last writer. This is the documented
   mechanism for monkey-patching a built-in palette in tests or sandboxes.
 - **EC-8.** `Card` and `FormField` subparts inherit size from context only; there is no
@@ -88,7 +88,7 @@ longer compiles. Without the Omit, the two meanings silently merge and a consume
 - The nine primitives now share an implicit invariant that `defaultVariants.size === "md"`.
   Forgetting it on a future primitive would silently regress backwards-compat. Pinning it
   would need a unit-level lint — **explicitly out of scope**, and therefore a live risk.
-- `defineTheme` always merges with `violetForge`. A different base requires manual
+- `defineTheme` always merges with the default theme (`loopscale` today). A different base requires manual
   spreading. A `defineTheme(partial, base)` overload is a 3-line change waiting on a real
   request.
 

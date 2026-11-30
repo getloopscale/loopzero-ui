@@ -1,5 +1,5 @@
 /**
- * Tailwind configuration for the @getloopscale/loopzero-ui repo itself.
+ * Tailwind configuration for the loopzero-ui repo itself.
  *
  * The `theme.extend` block previously lived inline here. It has been
  * extracted to `src/styles/tailwind-preset.ts` (D3) so consumers can
@@ -21,7 +21,7 @@ export default {
   // Dark mode activates exclusively via the `.dark` class on `<html>`. Both
   // `ThemeProvider` and `ThemeScript` set this class. The previous second
   // selector `[data-theme="dark"]` was dead: `ThemeProvider` sets `data-theme`
-  // to the theme NAME (e.g. `"violet-forge"`), never the literal `"dark"`.
+  // to the theme NAME (e.g. `"loopscale"`), never the literal `"dark"`.
   darkMode: "class",
   content: ["./src/**/*.{ts,tsx}", "./.ladle/**/*.{ts,tsx}", "./playground/**/*.{ts,tsx,html}"],
   presets: [loopZeroUIPreset],

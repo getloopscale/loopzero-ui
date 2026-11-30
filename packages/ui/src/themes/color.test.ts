@@ -5,19 +5,19 @@ import { hex, hexToHsl, rgb, rgbToHslLegacy } from "./color.js";
 // preserve the legacy HSL split format for one-minor backward compat.
 
 describe("hex (returns OKLCH)", () => {
-  it("converts the canonical LoopZero violet to oklch tuple", () => {
-    // OKLCH for #7C3AED computed via Oklab matrices; allow ±0.005 jitter
+  it("converts the LoopScale lime to oklch tuple", () => {
+    // OKLCH for #C4E34F computed via Oklab matrices; allow ±0.005 jitter
     // by parsing components.
-    const out = hex("#7C3AED");
+    const out = hex("#C4E34F");
     expect(out).toMatch(/^oklch\(0\.\d+ 0\.\d+ \d+(?:\.\d+)?\)$/);
     const [l, c, h] = out
       .replace(/oklch\(|\)/g, "")
       .split(/\s+/)
       .map(Number);
-    expect(l).toBeCloseTo(0.542, 1);
-    expect(c).toBeGreaterThan(0.2);
-    expect(h).toBeGreaterThan(285);
-    expect(h).toBeLessThan(305);
+    expect(l).toBeCloseTo(0.866, 1);
+    expect(c).toBeGreaterThan(0.15);
+    expect(h).toBeGreaterThan(110);
+    expect(h).toBeLessThan(130);
   });
 
   it("returns pure white as oklch(1 0 0)", () => {
@@ -33,8 +33,8 @@ describe("hex (returns OKLCH)", () => {
   });
 
   it("silently drops the alpha byte from an 8-char hex (EC-5)", () => {
-    expect(hex("#7C3AED80")).toBe(hex("#7C3AED"));
-    expect(hex("#7C3AEDFF")).toBe(hex("#7C3AED"));
+    expect(hex("#C4E34F80")).toBe(hex("#C4E34F"));
+    expect(hex("#C4E34FFF")).toBe(hex("#C4E34F"));
   });
 
   it("silently drops the alpha nibble from 4-char short form (EC-5)", () => {
@@ -42,11 +42,11 @@ describe("hex (returns OKLCH)", () => {
   });
 
   it("is case insensitive (EC-4)", () => {
-    expect(hex("#7c3aed")).toBe(hex("#7C3AED"));
+    expect(hex("#c4e34f")).toBe(hex("#C4E34F"));
   });
 
   it("throws when input is missing the '#' prefix", () => {
-    expect(() => hex("7C3AED")).toThrow(/'#'-prefixed/);
+    expect(() => hex("C4E34F")).toThrow(/'#'-prefixed/);
   });
 
   it("throws on invalid characters in hex body", () => {
@@ -54,16 +54,16 @@ describe("hex (returns OKLCH)", () => {
   });
 
   it("throws on invalid length (e.g. 5 chars)", () => {
-    expect(() => hex("#7C3AE")).toThrow(/invalid length/);
+    expect(() => hex("#C4E34")).toThrow(/invalid length/);
   });
 });
 
 describe("rgb (returns OKLCH)", () => {
   it("converts an RGB triplet to oklch tuple", () => {
-    const out = rgb(124, 58, 237);
+    const out = rgb(196, 227, 79);
     expect(out).toMatch(/^oklch\(/);
-    // matches hex("#7C3AED") result
-    expect(out).toBe(hex("#7C3AED"));
+    // matches hex("#C4E34F") result
+    expect(out).toBe(hex("#C4E34F"));
   });
 
   it("throws when any channel is out of [0, 255]", () => {
@@ -74,7 +74,7 @@ describe("rgb (returns OKLCH)", () => {
 
 describe("hexToHsl (legacy / deprecated)", () => {
   it("preserves the pre-T2.6 HSL split format", () => {
-    expect(hexToHsl("#7C3AED")).toBe("262 83% 58%");
+    expect(hexToHsl("#C4E34F")).toBe("73 73% 60%");
     expect(hexToHsl("#FFFFFF")).toBe("0 0% 100%");
     expect(hexToHsl("#000000")).toBe("0 0% 0%");
   });
@@ -82,6 +82,6 @@ describe("hexToHsl (legacy / deprecated)", () => {
 
 describe("rgbToHslLegacy (deprecated)", () => {
   it("preserves the pre-T2.6 HSL split format", () => {
-    expect(rgbToHslLegacy(124, 58, 237)).toBe("262 83% 58%");
+    expect(rgbToHslLegacy(196, 227, 79)).toBe("73 73% 60%");
   });
 });

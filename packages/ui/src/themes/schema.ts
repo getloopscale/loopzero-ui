@@ -129,7 +129,7 @@ export function validateTheme(theme: unknown): ThemeValidationResult {
 }
 
 export function formatThemeIssues(themeName: string, issues: ThemeIssue[]): string {
-  const lines: string[] = [`[@getloopscale/loopzero-ui] theme '${themeName}' failed validation:`];
+  const lines: string[] = [`[loopzero-ui] theme '${themeName}' failed validation:`];
   for (const issue of issues) {
     const path = (issue.path ?? [])
       .map((segment) => (typeof segment.key === "string" ? segment.key : String(segment.key)))

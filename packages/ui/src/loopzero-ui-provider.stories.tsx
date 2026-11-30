@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
 import { Button } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { LoopZeroUIProvider } from "./loopzero-ui-provider.js";
 
 /**
@@ -18,7 +18,7 @@ export const Default: Story = () => (
       <h2 className="mb-2 font-display text-display-md">Primary entry point</h2>
       <p className="mb-4 text-body-md text-muted-foreground">
         Wrap your app root with the LoopZeroUIProvider component. Theme and toasts are wired with
-        sensible defaults (violet-forge, dark mode, bottom-right toaster).
+        sensible defaults (loopscale, dark mode, bottom-right toaster).
       </p>
       <Button>Provider stack ready</Button>
     </div>

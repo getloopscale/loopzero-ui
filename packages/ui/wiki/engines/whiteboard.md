@@ -26,7 +26,7 @@ for navigation, nothing more. The design rationale is [RFC 0001](/rfcs/0001-whit
 # Install
 
 ```bash
-pnpm add @getloopscale/loopzero-ui roughjs perfect-freehand
+pnpm add loopzero-ui roughjs perfect-freehand
 ```
 
 Both are **optional peer-deps** — barrel consumers pay nothing.
@@ -34,7 +34,7 @@ Both are **optional peer-deps** — barrel consumers pay nothing.
 # API
 
 ```tsx
-import { Whiteboard, type WhiteboardData } from "@getloopscale/loopzero-ui/whiteboard";
+import { Whiteboard, type WhiteboardData } from "loopzero-ui/whiteboard";
 
 const scene: WhiteboardData = { version: 1, width: 800, height: 600, elements: [...] };
 

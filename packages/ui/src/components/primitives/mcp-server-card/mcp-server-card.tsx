@@ -112,7 +112,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
               {server.resources.map((r) => (
                 <span
                   key={r}
-                  className="inline-flex items-center rounded-md bg-accent/10 px-2 py-0.5 font-mono text-accent text-label"
+                  className="inline-flex items-center rounded-md bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label"
                 >
                   {r}
                 </span>

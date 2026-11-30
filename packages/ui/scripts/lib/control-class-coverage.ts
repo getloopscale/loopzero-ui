@@ -2,12 +2,12 @@
  * Does our precompiled stylesheet actually cover the classes the resolved peer renders?
  *
  * `@getloopscale/ui` ships no CSS of its own — neither 0.22.0 nor 0.35.1 has a single `.css`
- * file — so `@getloopscale/loopzero-ui` precompiles its utilities by `@source`-scanning that package's
+ * file — so `loopzero-ui` precompiles its utilities by `@source`-scanning that package's
  * dist at OUR build time. The emitted selectors therefore carry the literal class strings
  * of whichever version we happened to build against.
  *
- * Those strings embed a default value: `w-[var(--loopzero-control-h,2.25rem)]` in 0.22.0 became
- * `w-[var(--loopzero-control-h,2rem)]` in 0.35.1. Selectors are exact-match on the whole
+ * Those strings embed a default value: `w-[var(--loopscale-control-h,2.25rem)]` in 0.22.0 became
+ * `w-[var(--loopscale-control-h,2rem)]` in 0.35.1. Selectors are exact-match on the whole
  * arbitrary value, so a changed fallback is as good as a deleted class — the icon Button
  * loses its width and height entirely, which is the squished-button regression returning.
  * Both versions sit inside the peer range we publish (`>=0.22.0 <1`).
@@ -16,15 +16,15 @@
  * options). It makes the mismatch a loud build failure instead of CSS that ships wrong, so
  * the defect can no longer reach a consumer silently.
  *
- * Scope, stated honestly: only classes of the form `<utility>-[var(--loopzero-…)]` are checked.
+ * Scope, stated honestly: only classes of the form `<utility>-[var(--loopscale-…)]` are checked.
  * They are the drift surface, because they are the ones that inline a design-system default
  * into the class name itself. A general sweep of every arbitrary-value class would flag
  * strings Tailwind never emits — a `cva` key that merely looks like a utility — and a gate
  * that cries wolf is a gate people learn to skip.
  */
 
-/** `w-[var(--loopzero-control-h,2.25rem)]` and friends, as they appear in compiled JS. */
-const CONTROL_CLASS = /[a-z-]+-\[var\(--loopzero-[^\]]*\)\]/g;
+/** `w-[var(--loopscale-control-h,2.25rem)]` and friends, as they appear in compiled JS. */
+const CONTROL_CLASS = /[a-z-]+-\[var\(--loopscale-[^\]]*\)\]/g;
 
 /** Every distinct design-system control class present in the given compiled sources. */
 export function extractControlClasses(sources: readonly string[]): string[] {
@@ -39,7 +39,7 @@ export function extractControlClasses(sources: readonly string[]): string[] {
  * The classes the peer renders that our stylesheet has no rule for.
  *
  * Compares against the CSS with its selector escapes removed, so
- * `.w-\[var\(--loopzero-control-h\,2\.25rem\)\]` matches the class as written in the source.
+ * `.w-\[var\(--loopscale-control-h\,2\.25rem\)\]` matches the class as written in the source.
  */
 export function findUncoveredControlClasses(sources: readonly string[], css: string): string[] {
   const unescaped = css.replace(/\\/g, "");
@@ -65,11 +65,11 @@ const UTILITY_PROPERTY: Record<string, string> = {
  *
  * Emitted BEFORE Tailwind's own output and at equal specificity, so where an exact rule
  * exists it wins on source order and nothing changes for a version we did scan. Verified in
- * a browser: with both present, `w-[var(--loopzero-control-h,2rem)]` computes 32px from the
- * exact rule while an unseen `w-[var(--loopzero-control-h,3rem)]` computes 36px from the net.
+ * a browser: with both present, `w-[var(--loopscale-control-h,2rem)]` computes 32px from the
+ * exact rule while an unseen `w-[var(--loopscale-control-h,3rem)]` computes 36px from the net.
  *
  * The trade-off, stated plainly: for a peer version we have not scanned, the control gets
- * OUR default rather than that version's. Nobody defines `--loopzero-control-h` — not this
+ * OUR default rather than that version's. Nobody defines `--loopscale-control-h` — not this
  * package and not the peer — so the fallback in the class name IS the default, and no CSS
  * can read it back out. Approximately right beats unstyled, and the build gate above still
  * fails loudly whenever the peer we resolved is not covered. See getloopscale/loopzero-ui#50.
@@ -79,7 +79,7 @@ export function buildControlClassFallbackLayer(classes: readonly string[]): stri
   const rules: string[] = [];
 
   for (const cls of [...classes].sort()) {
-    const match = cls.match(/^([a-z-]+)-\[var\((--loopzero-[a-z-]+),\s*([^)]*)\)\]$/);
+    const match = cls.match(/^([a-z-]+)-\[var\((--loopscale-[a-z-]+),\s*([^)]*)\)\]$/);
     if (!match) continue;
     const [, utility, variable, fallback] = match as unknown as [string, string, string, string];
     const property = UTILITY_PROPERTY[utility];

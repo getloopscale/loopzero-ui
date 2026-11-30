@@ -5,7 +5,7 @@
  * Strategy (T3.2 / HIGH-005):
  *
  * The package ships a single ESM barrel (`dist/index.js`). For consumer-
- * friendly subpath imports (`import { Button } from "@getloopscale/loopzero-ui/button"`),
+ * friendly subpath imports (`import { Button } from "loopzero-ui/button"`),
  * we emit one `./<name>` entry per exported component — each pointing at
  * the same barrel + canonical type declarations. Modern bundlers (Vite,
  * esbuild, Rollup, webpack 5, Bun) tree-shake `Button` from the barrel
@@ -59,10 +59,10 @@ const BASE_EXPORTS: Record<string, ExportEntry | string> = {
   // Slide theme stylesheets — shipped alongside the slide engine subpath.
   // See `wiki/rfcs/0002-slide.md` T3.2.
   "./slide/themes/default.css": "./dist/slide/themes/default.css",
-  "./slide/themes/violet-forge.css": "./dist/slide/themes/violet-forge.css",
+  "./slide/themes/loopscale.css": "./dist/slide/themes/loopscale.css",
   // Metadata, not an entry point — a plain string, and the only entry here whose target
   // is not under `dist/`. Without it Node answers ERR_PACKAGE_PATH_NOT_EXPORTED to
-  // `require('@getloopscale/loopzero-ui/package.json')`, which bundlers, test-runner resolvers and
+  // `require('loopzero-ui/package.json')`, which bundlers, test-runner resolvers and
   // version telemetry all read. Reproduced against a packed tarball before it was added.
   "./package.json": "./package.json",
 };
@@ -119,14 +119,14 @@ const ISOLATED_SUBPATHS: Record<string, ExportEntry> = {
   },
   // RFC 0008 follow-up — Tailwind v4 dropped JS presets, so the v3-shaped
   // JS preset stays available under `./preset-v3-legacy`. New v4 consumers
-  // should use `@getloopscale/loopzero-ui/preset.css` declared in BASE_EXPORTS above.
+  // should use `loopzero-ui/preset.css` declared in BASE_EXPORTS above.
   "./preset-v3-legacy": {
     types: "./dist/preset-v3-legacy.d.ts",
     import: "./dist/preset-v3-legacy.js",
   },
   // M5-4 — pure sdk-tools result→props adapters. Lives in src/lib/ (utility,
   // not a component), so it is an isolated subpath, not auto-scanned. Imports
-  // nothing from @getloopscale/loopzero-sdk-tools at runtime.
+  // nothing from loopzero-sdk-tools at runtime.
   "./sdk-tools-adapters": {
     types: "./dist/lib/sdk-tools-adapters/index.d.ts",
     import: "./dist/lib/sdk-tools-adapters/index.js",

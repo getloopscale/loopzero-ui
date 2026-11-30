@@ -7,10 +7,10 @@ that make that work.
 
 | Concept | Subpath | Renders |
 | --- | --- | --- |
-| [Whiteboard](/engines/whiteboard.md) | `@getloopscale/loopzero-ui/whiteboard` | Declarative JSON → hand-drawn SVG diagram |
-| [Slide](/engines/slide.md) | `@getloopscale/loopzero-ui/slide` | Markdown + YAML frontmatter → themed 16:9 surface |
-| [SlideDeck](/engines/slide-deck.md) | `@getloopscale/loopzero-ui/slide-deck` | N slides → navigable, presenter-aware, printable deck |
-| [Slide plugins](/engines/slide-plugins.md) | `@getloopscale/loopzero-ui/slide/plugins/*` | Syntax highlighting, math, mermaid, emoji |
+| [Whiteboard](/engines/whiteboard.md) | `loopzero-ui/whiteboard` | Declarative JSON → hand-drawn SVG diagram |
+| [Slide](/engines/slide.md) | `loopzero-ui/slide` | Markdown + YAML frontmatter → themed 16:9 surface |
+| [SlideDeck](/engines/slide-deck.md) | `loopzero-ui/slide-deck` | N slides → navigable, presenter-aware, printable deck |
+| [Slide plugins](/engines/slide-plugins.md) | `loopzero-ui/slide/plugins/*` | Syntax highlighting, math, mermaid, emoji |
 | [Slide authoring guide](/engines/slide-authoring-guide.md) | — | The grammar an LLM should emit, as a pasteable system prompt |
 
 ## What they have in common

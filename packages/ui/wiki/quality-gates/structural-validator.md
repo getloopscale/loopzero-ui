@@ -49,8 +49,8 @@ command that fixes it. The script exits non-zero on any failure.
 
 | Function | Fails when |
 | --- | --- |
-| `validateDesignSystemFidelity` | Geist fonts or the Vercel type scale drift from the normative spec |
-| `validateDocsTypography` | [`/design-system/typography.md`](/design-system/typography.md) loses its `Geist` reference, or names a superseded font family above `## Histórico` |
+| `validateDesignSystemFidelity` | The brand fonts (Hanken Grotesk, JetBrains Mono) or the type scale drift from the normative spec |
+| `validateDocsTypography` | [`/design-system/typography.md`](/design-system/typography.md) loses its `Hanken Grotesk` or `JetBrains Mono` reference, or names a superseded font family above `## Histórico` |
 | `validateNoLiteralTailwindColors` | A file under `src/components/**` uses a literal Tailwind color class ([ADR-0004](/decisions/adr-0004-no-literal-tailwind-colors.md)) |
 | `validateThemeContrast` | Any theme × mode × critical pair falls below its WCAG AA ratio |
 
@@ -99,8 +99,8 @@ None of these were designed up front. Each closed a defect that had already ship
   `ShellCommandCard`).
 - `validateArchitectureCensus` — badges declared 84 components / 162 tests / 33 registry
   items while the code had 99 / 389 / 109.
-- `validateDocsTypography` — the design-system doc and the `violet-forge.ts` JSDoc both
-  still described the Boska/Switzer direction after the code shipped Geist.
+- `validateDocsTypography` — the design-system doc and the default theme's JSDoc both
+  still described the Boska/Switzer direction after the code had moved to another typeface.
 - `validateGovernanceFiles` — `LICENSE` and `CHANGELOG.md` were absent while
   `package.json` declared Apache-2.0.
 - `validateCompositeBarrel` — composites were reaching past the barrel into raw files.

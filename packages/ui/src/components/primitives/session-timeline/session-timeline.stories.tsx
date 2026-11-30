@@ -17,7 +17,7 @@ const SESSIONS: SessionSummary[] = [
   },
   {
     id: "2",
-    title: "Migrate loopzero-desktop to Geist tokens",
+    title: "Migrate loopzero-desktop to the brand tokens",
     startedAt: "Today 11:02",
     duration: "1h 12m",
     status: "completed",

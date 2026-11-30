@@ -18,7 +18,7 @@ status: stable
 
 # The three tiers
 
-Violet Forge defaults target FAANG-modern dashboards (Vercel · Linear · Stripe-aligned).
+The defaults target FAANG-modern dashboards (Vercel · Linear · Stripe-aligned).
 
 | Density | Button / Input / Select.Trigger | Textarea min-h | Card `md` padding | Body text |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Violet Forge defaults target FAANG-modern dashboards (Vercel · Linear · Stripe
 # API
 
 ```tsx
-import { ThemeProvider, builtinThemes, useDensity } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, builtinThemes, useDensity } from "loopzero-ui";
 
 <ThemeProvider themes={builtinThemes} defaultDensity="compact">
   {children}
@@ -62,13 +62,13 @@ is `(0,1,0)`. Density would have silently overridden an explicit `<Button size="
 The shipped design instead injects CSS variables and reads them only from `md`:
 
 ```css
-[data-density="compact"]     { --loopzero-control-h: 2rem;    --loopzero-control-px: 0.75rem; }
-[data-density="comfortable"] { --loopzero-control-h: 2.25rem; --loopzero-control-px: 0.875rem; }
-[data-density="spacious"]    { --loopzero-control-h: 2.75rem; --loopzero-control-px: 1rem; }
+[data-density="compact"]     { --loopscale-control-h: 2rem;    --loopscale-control-px: 0.75rem; }
+[data-density="comfortable"] { --loopscale-control-h: 2.25rem; --loopscale-control-px: 0.875rem; }
+[data-density="spacious"]    { --loopscale-control-h: 2.75rem; --loopscale-control-px: 1rem; }
 ```
 
 ```ts
-md: "h-[var(--loopzero-control-h,2.25rem)] px-[var(--loopzero-control-px,0.875rem)] text-body-sm"
+md: "h-[var(--loopscale-control-h,2.25rem)] px-[var(--loopscale-control-px,0.875rem)] text-body-sm"
 ```
 
 Result: `<Button size="sm">` inside `data-density="spacious"` still renders 32px.
@@ -81,7 +81,7 @@ recalibration is documented rather than silently applied.
 30px sits below the WCAG 2.5.8 AA comfortable minimum and outside the range of every
 mainstream design system. The measured industry delta is ~10%:
 
-| Control | `@getloopscale/loopzero-ui` before | shadcn | Mantine `md` | Linear | Vercel | Shipped |
+| Control | `loopzero-ui` before | shadcn | Mantine `md` | Linear | Vercel | Shipped |
 | --- | --- | --- | --- | --- | --- | --- |
 | Button `md` | 40px | 36px | 36px | ~36px | ~36px | **36px** |
 | Input `md` | 40px | 36px | 36px | ~36px | ~36px | **36px** |
@@ -94,7 +94,7 @@ track 20×36 (already tighter than shadcn's 24×44), Avatar `md` 36px, Badge `md
 
 # Tap targets
 
-`@getloopscale/loopzero-ui` targets **WCAG 2.5.8 Level AA** — 24×24 CSS pixels of effective tap area.
+`loopzero-ui` targets **WCAG 2.5.8 Level AA** — 24×24 CSS pixels of effective tap area.
 
 | Standard | Requirement | `compact` (32px) | `comfortable` (36px) | `spacious` (44px) |
 | --- | --- | --- | --- | --- |

@@ -10,10 +10,10 @@ import type { JSX } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { defineTheme } from "./define.js";
+import { loopscale } from "./loopscale.js";
 import { ThemeProvider } from "./theme-provider.js";
 import type { Theme } from "./types.js";
 import { readStoredTheme, useStoredTheme } from "./use-stored-theme.js";
-import { violetForge } from "./violet-forge.js";
 
 const KEY = "test:custom-theme";
 
@@ -45,8 +45,8 @@ function Probe({ save }: { save?: Theme } = {}): JSX.Element {
 function mount(props: { save?: Theme } = {}) {
   return render(
     <ThemeProvider
-      themes={[violetForge]}
-      defaultTheme={violetForge.name}
+      themes={[loopscale]}
+      defaultTheme={loopscale.name}
       respectSystemMode={false}
       storageKey={null}
     >
@@ -170,8 +170,8 @@ describe("readStoredTheme", () => {
 
     render(
       <ThemeProvider
-        themes={stored ? [violetForge, stored] : [violetForge]}
-        defaultTheme={stored?.name ?? violetForge.name}
+        themes={stored ? [loopscale, stored] : [loopscale]}
+        defaultTheme={stored?.name ?? loopscale.name}
         respectSystemMode={false}
         storageKey={null}
       >

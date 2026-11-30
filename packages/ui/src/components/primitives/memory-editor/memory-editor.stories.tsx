@@ -15,7 +15,7 @@ const INITIAL: MemoryLayer[] = [
     scope: "project",
     path: "./CLAUDE.md",
     content:
-      "# loopzero-desktop\n\n- shadcn-style component library.\n- Default theme: Violet Forge.\n- Geist Sans + Geist Mono.\n",
+      "# loopzero-desktop\n\n- shadcn-style component library.\n- Default theme: LoopScale.\n- Hanken Grotesk + JetBrains Mono.\n",
     modifiedAt: "12m ago",
   },
   {

@@ -1,6 +1,6 @@
 # RFCs
 
-Architecture decisions for `@getloopscale/loopzero-ui` that span multiple components or change a shared
+Architecture decisions for `loopzero-ui` that span multiple components or change a shared
 invariant. **Engines — heavy primitives shipped under isolated subpaths — must land via an
 RFC.**
 

@@ -8,7 +8,7 @@ import { builtinThemes } from "./index.js";
  *
  * `src/index.ts` lists its theme exports one by one, so adding a theme to `builtinThemes` without
  * touching that list produces a theme that ships, renders through the provider, and cannot be
- * imported: `import { falconRed } from "@getloopscale/loopzero-ui"` is a type error. That shipped in 1.4.0 — the
+ * imported: `import { someTheme } from "loopzero-ui"` is a type error. That shipped in 1.4.0 — the
  * theme was in the bundle and missing from the public surface, and it took a consumer's typecheck
  * to notice.
  *
@@ -16,7 +16,7 @@ import { builtinThemes } from "./index.js";
  * moment it is bundled.
  */
 
-/** `violet-forge` → `violetForge`, matching the export naming convention. */
+/** `classic-paper` → `classicPaper`, matching the export naming convention. */
 function exportNameFor(themeName: string): string {
   return themeName.replace(/-(.)/g, (_match, letter: string) => letter.toUpperCase());
 }

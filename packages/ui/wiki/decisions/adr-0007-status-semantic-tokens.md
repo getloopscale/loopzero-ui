@@ -94,7 +94,7 @@ from action-result colors.
 
 **Negative.** Eight fields added to `ColorScale`. Themes registered before this change and
 missing the keys fail valibot validation — the migration path is `defineTheme(partial)`,
-which auto-fills from violet-forge defaults, but a consumer using the raw `Theme` interface
+which auto-fills from the default theme, but a consumer using the raw `Theme` interface
 must add them. 88 additional values to maintain across the built-ins.
 
 # Known limitation

@@ -1,179 +1,248 @@
-/* LoopZero UI — Design System "Violet Forge" tokens.
+/* Canonical cascade-layer order — MUST stay the first rule. Removing it lets a consumer
+ * who imports this file before Tailwind invert the cascade. Why, and the guard:
+ * src/styles/layer-order.test.ts + getloopscale/loopzero-ui#20. */
+@layer theme, base, components, utilities;
+
+/* LoopZero UI design tokens: the LoopScale brand.
  *
- * Tokens normativos. Não edite valores aqui sem revisão do design system.
- * Referência: wiki/design-system/color-tokens.md
+ * Ink and paper neutrals and one brand color, lime (#C4E34F). Ink is a very dark gray pulled
+ * toward green and the text is a slightly warm bone, so the dark theme sits at 14.8:1 where pure
+ * white on pure black would be 21:1.
  *
- * Estratégia:
- *   - CSS custom properties para todas as cores, scales e durations.
- *   - Default é light. Dark é ativado via [data-theme="dark"] ou .dark.
- *   - HSL split (h s l) em vez de hex permite alpha via color-mix() ou hsl(var(--x) / .5).
+ *   - Every color, scale and duration is a CSS custom property.
+ *   - Light is the default. The `.dark` class on an ancestor switches to dark.
+ *   - `primary` is the brand color where it has to work as text: lime on ink, olive on paper.
+ *     `accent` is lime as a fill, always with ink text on top.
+ *   - Surfaces are flat: depth comes from two background steps and a 1px border, so the shadow
+ *     and glow tokens are `none`.
  *
- * Roxo LoopZero: #7C3AED  →  hsl(262 83% 58%)
- * Burnt sienna:  #C96442  →  hsl(15 54% 53%)
+ * `src/themes/loopscale.ts` carries the same values for `data-theme="loopscale"`, and
+ * `tests/brand-tokens.test.ts` holds both in place, contrast ratios included.
  */
 
-/* `:root` and `[data-theme="dark"]` declarations are intentionally NOT wrapped
- * in `@layer base` so they apply at the document level regardless of whether
- * the consumer's CSS pipeline runs Tailwind's preflight. The texture utilities
- * below remain in `@layer utilities` because that layer affects ordering only,
- * not the cascade root.
+/* The palette lives in `@layer theme` — the first layer of the canonical order above.
+ *
+ * Unlayered CSS outranks every layered rule regardless of specificity, so while these
+ * declarations sat outside a layer no consumer could override a single token from their own
+ * stylesheet, and the failure was silent: `var(--card)` kept resolving, to OUR value.
+ * getloopscale/loopzero-ui#72 has the measurement; src/styles/token-override.test.ts is the guard.
+ *
+ * The `forced-colors` and `prefers-reduced-motion` blocks below stay UNLAYERED on purpose:
+ * WCAG 1.4.1 and 2.3.3 must outrank a consumer palette.
  */
-:root {
-  /* Base palette ------------------------------------------------------- *
-     * Neutrals are 100% desaturated (Vercel-style). Color comes from the
-     * primary (violet) + accent (burnt sienna) tokens below — never from
-     * surface tints.
+@layer theme {
+  :root {
+    /* Neutrals: paper ---------------------------------------------------- */
+    --background: #f4f3ef; /* paper */
+    --foreground: #16191a; /* ink, 15.9:1 */
+
+    --card: #fbfaf7; /* paper-raised */
+    --card-foreground: #16191a;
+
+    --popover: #fbfaf7;
+    --popover-foreground: #16191a;
+
+    /* Primary: the brand color where it has to work as text ------------- *
+     * Lime has no contrast on paper, so the light theme uses its dark olive
+     * for links, focus and filled controls. Post-T3.1 (ADR-0006): -deep and
+     * -glow are derived with OKLCH relative-color syntax; the clamps keep L
+     * inside the gamut (EC-7).
      */
-  --background: 0 0% 100%; /* #FFFFFF */
-  --foreground: 0 0% 4%; /* #0A0A0A */
+    --primary: #556b00; /* lime as text on paper, 5.4:1 */
+    --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.08)) c h);
+    --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.18)) c h);
+    --primary-foreground: #fbfaf7;
 
-  --card: 0 0% 100%; /* #FFFFFF */
-  --card-foreground: 0 0% 4%;
+    /* Secondary: one step below paper ----------------------------------- */
+    --secondary: #eae8e2;
+    --secondary-foreground: #16191a;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 4%;
-
-  /* Primary — LoopZero violet (equity) ------------------------------------- */
-  --primary: 262 83% 58%; /* #7C3AED */
-  --primary-deep: 263 70% 42%; /* #5B21B6 — pressed */
-  --primary-glow: 263 90% 76%; /* #A78BFA — hover halo */
-  --primary-foreground: 0 0% 100%;
-
-  /* Secondary — neutral muted ----------------------------------------- */
-  --secondary: 0 0% 96%; /* #F5F5F5 */
-  --secondary-foreground: 0 0% 4%;
-
-  /* Accent — burnt sienna --------------------------------------------- */
-  --accent: 15 54% 53%; /* #C96442 */
-  --accent-deep: 15 55% 40%; /* #9C4A2E */
-  --accent-foreground: 0 0% 100%;
-
-  /* Muted ------------------------------------------------------------- */
-  --muted: 0 0% 96%;
-  --muted-foreground: 0 0% 45%; /* #737373 */
-
-  /* Surfaces, borders, inputs ----------------------------------------- */
-  --border: 0 0% 91%; /* #E8E8E8 — Vercel-style hairline */
-  --input: 0 0% 91%;
-  --ring: 262 83% 58%; /* matches primary */
-
-  /* Semantics --------------------------------------------------------- */
-  --success: 142 71% 36%; /* #16A34A */
-  --success-foreground: 0 0% 100%;
-  --warning: 33 92% 44%; /* #D97706 */
-  --warning-foreground: 0 0% 100%;
-  --destructive: 0 72% 51%; /* #DC2626 */
-  --destructive-foreground: 0 0% 100%;
-  --info: 217 91% 60%; /* #3B82F6 */
-  --info-foreground: 0 0% 100%;
-
-  /* Radii ------------------------------------------------------------- */
-  --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
-  --radius-2xl: 20px;
-  --radius-full: 9999px;
-  /* shadcn compat */
-  --radius: 14px;
-
-  /* Spacing scale (4px base) ------------------------------------------ */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-32: 128px;
-
-  /* Elevation — theme-aware (uses --foreground for shadow ink,
-     * --primary for the signature glow, so swapping themes recolors them).
+    /* Accent: lime as a fill, always with ink on top -------------------- *
+     * Reserved for the one highlighted action on a screen. Never a text
+     * color: on paper it fails contrast.
      */
-  --shadow-sm: 0 1px 2px 0 hsl(var(--foreground) / 0.06);
-  --shadow-md: 0 2px 8px -2px hsl(var(--foreground) / 0.08), 0 1px 3px hsl(var(--foreground) / 0.06);
-  --shadow-lg: 0 12px 32px -8px hsl(var(--foreground) / 0.12), 0 4px 12px
-    hsl(var(--foreground) / 0.08);
-  --shadow-glow: 0 0 24px hsl(var(--primary) / 0.25);
-  --shadow-glow-strong: 0 0 32px hsl(var(--primary) / 0.4);
+    --accent: #c4e34f; /* lime */
+    --accent-deep: oklch(from var(--accent) max(0.05, calc(l - 0.06)) c h);
+    --accent-foreground: #111415; /* 12.7:1 */
 
-  /* Motion ------------------------------------------------------------ */
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-snap: cubic-bezier(0.85, 0, 0.15, 1);
-  --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 360ms;
-  --stagger: 60ms;
+    /* Muted ------------------------------------------------------------- */
+    --muted: #eae8e2;
+    --muted-foreground: #5a615f; /* 5.7:1 on paper */
 
-  /* Typography (Geist family — Vercel-inspired Violet Forge) ---------- */
-  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Borders, inputs, focus -------------------------------------------- */
+    --border: #dcdad3; /* paper outline */
+    --input: #dcdad3;
+    --ring: #556b00; /* matches primary */
+
+    /* Semantics: state only, never decoration --------------------------- */
+    --success: #1f7a4f;
+    --success-foreground: #fbfaf7;
+    --warning: #7a6200;
+    --warning-foreground: #fbfaf7;
+    --destructive: #b3372a;
+    --destructive-foreground: #fbfaf7;
+    --info: #2c5e99;
+    --info-foreground: #fbfaf7;
+
+    /* Status (D4, operational state group) ------------------------------ *
+     * Separate from the semantic group (success/destructive/warning/info,
+     * which are action-result colors). Status describes component liveness:
+     * online, offline, degraded, info. Lime sits between the warning yellow
+     * and the success green, so a status always carries a text label.
+     */
+    --status-online: #1f7a4f;
+    --status-online-foreground: #fbfaf7;
+    --status-offline: #b3372a;
+    --status-offline-foreground: #fbfaf7;
+    --status-degraded: #7a6200;
+    --status-degraded-foreground: #fbfaf7;
+    --status-info: #2c5e99;
+    --status-info-foreground: #fbfaf7;
+
+    /* Radii ------------------------------------------------------------- */
+    /* The brand has four radii: 4px for chips, 7px for buttons and inputs, 10px for panels, and
+     * full for pills. `xl` and `2xl` stay as names so existing utilities resolve, and land on the
+     * panel radius. */
+    --radius-none: 0px;
+    --radius-sm: 4px;
+    --radius-md: 7px;
+    --radius-lg: 10px;
+    --radius-xl: 10px;
+    --radius-2xl: 10px;
+    --radius-full: 999px;
+    /* shadcn compat */
+    --radius: 10px;
+
+    /* Spacing scale (4px base) ------------------------------------------ */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+    --space-32: 128px;
+
+    /* Elevation: none. The brand is flat, with no shadows, glows or gradients. The tokens
+     * stay so a consumer theme can set them (`Theme.shadows`), and every `shadow-*` utility in
+     * the components resolves to nothing by default.
+     */
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-glow: none;
+    --shadow-glow-strong: none;
+
+    /* Motion ------------------------------------------------------------ */
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-snap: cubic-bezier(0.85, 0, 0.15, 1);
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 360ms;
+    --stagger: 60ms;
+
+    /* Typography: Hanken Grotesk for text, JetBrains Mono for code, labels and numbers. */
+    --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* Dark theme: ink. Activated exclusively via the `.dark` class on `<html>` (set by
+   * `ThemeProvider`, `ThemeScript`, or consumers manually). `data-theme` holds the theme NAME,
+   * never the literal `"dark"`.
+   */
+  .dark {
+    --background: #111415; /* ink */
+    --foreground: #e7e6e0; /* bone, 14.8:1 */
+
+    --card: #181c1d; /* ink-raised */
+    --card-foreground: #e7e6e0;
+
+    --popover: #1d2223;
+    --popover-foreground: #e7e6e0;
+
+    --primary: #c4e34f; /* lime, 12.7:1 */
+    --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.08)) c h);
+    --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.08)) c h);
+    --primary-foreground: #111415;
+
+    --secondary: #202526;
+    --secondary-foreground: #e7e6e0;
+
+    --accent: #c4e34f;
+    --accent-deep: oklch(from var(--accent) max(0.05, calc(l - 0.06)) c h);
+    --accent-foreground: #111415;
+
+    --muted: #202526;
+    --muted-foreground: #9ba29f; /* 7.1:1 on ink */
+
+    --border: #2a3032; /* ink outline */
+    --input: #2a3032;
+    --ring: #c4e34f;
+
+    --success: #5db98a;
+    --success-foreground: #111415;
+    --warning: #e6c84f;
+    --warning-foreground: #111415;
+    --destructive: #e8705f;
+    --destructive-foreground: #111415;
+    --info: #7fa8d9;
+    --info-foreground: #111415;
+
+    --status-online: #5db98a;
+    --status-online-foreground: #111415;
+    --status-offline: #e8705f;
+    --status-offline-foreground: #111415;
+    --status-degraded: #e6c84f;
+    --status-degraded-foreground: #111415;
+    --status-info: #7fa8d9;
+    --status-info-foreground: #111415;
+  }
 }
 
-/* Dark mode — dominante --------------------------------------------- *
-   * Vercel-aligned grayscale: pure neutrals (0% saturation) for every
-   * surface and text layer. Color only in primary (violet), accent (burnt
-   * sienna), and semantic tokens (success/warning/destructive/info).
-   *
-   * Activated exclusively via the `.dark` class on `<html>` (set by
-   * `ThemeProvider`, `ThemeScript`, or consumers manually). The previous
-   * `[data-theme="dark"]` companion selector was dead — `data-theme` holds
-   * the theme NAME, never the literal `"dark"`.
-   */
-.dark {
-  --background: 0 0% 4%; /* #0A0A0A */
-  --foreground: 0 0% 96%; /* #F5F5F5 */
+/* Forced colors (Windows High Contrast Mode) — D7 / ADR-0008 ----------- *
+ * Maps the semantic tokens to system colors so the UI remains usable
+ * (and required by WCAG 1.4.1) when the OS forces a high-contrast palette.
+ * Decorative textures opt out via `forced-color-adjust: none` (the dotted
+ * patterns and hero glow would invert into solid blocks otherwise).
+ *
+ * Reference: MDN forced-colors media query, WCAG 2.2 SC 1.4.1.
+ */
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --card: Canvas;
+    --card-foreground: CanvasText;
+    --popover: Canvas;
+    --popover-foreground: CanvasText;
+    --primary: Highlight;
+    --primary-foreground: HighlightText;
+    --secondary: ButtonFace;
+    --secondary-foreground: ButtonText;
+    --accent: Highlight;
+    --accent-foreground: HighlightText;
+    --muted: ButtonFace;
+    --muted-foreground: GrayText;
+    --border: ButtonBorder;
+    --input: ButtonBorder;
+    --ring: Highlight;
+  }
 
-  --card: 0 0% 7%; /* #121212 */
-  --card-foreground: 0 0% 96%;
-
-  --popover: 0 0% 9%; /* #171717 */
-  --popover-foreground: 0 0% 96%;
-
-  --primary: 262 83% 58%;
-  --primary-deep: 263 70% 42%;
-  --primary-glow: 263 90% 76%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 0 0% 11%; /* #1C1C1C */
-  --secondary-foreground: 0 0% 96%;
-
-  --accent: 15 54% 53%;
-  --accent-deep: 15 55% 40%;
-  --accent-foreground: 0 0% 100%;
-
-  --muted: 0 0% 11%;
-  --muted-foreground: 0 0% 60%; /* #999 — Vercel gray-500 */
-
-  --border: 0 0% 16%; /* #292929 */
-  --input: 0 0% 11%;
-  --ring: 262 83% 58%;
-
-  --success: 152 79% 52%; /* #22E58C */
-  --success-foreground: 0 0% 4%;
-  --warning: 38 92% 50%; /* #F59E0B */
-  --warning-foreground: 0 0% 4%;
-  --destructive: 350 100% 65%; /* #FF4F6D */
-  --destructive-foreground: 0 0% 4%;
-  --info: 213 100% 70%; /* #5FB3FF */
-  --info-foreground: 0 0% 4%;
-
-  /* In dark mode, shadows are heavier ink (against the dark surface) and
-     * the glow brightens. Both still derive from theme tokens.
-     */
-  --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.4);
-  --shadow-md: 0 2px 8px -2px hsl(0 0% 0% / 0.5), 0 1px 3px hsl(0 0% 0% / 0.4);
-  --shadow-lg: 0 12px 32px -8px hsl(0 0% 0% / 0.6), 0 4px 12px hsl(0 0% 0% / 0.4);
-  --shadow-glow: 0 0 24px hsl(var(--primary-glow) / 0.4);
-  --shadow-glow-strong: 0 0 36px hsl(var(--primary-glow) / 0.6);
+  /* Texture utilities are decorative — keep them out of the system-color map. */
+  .bg-dotted-brand,
+  .bg-dotted-brand-strong,
+  .bg-hero-glow,
+  .bg-paper-grain {
+    forced-color-adjust: none;
+  }
 }
 
 /* Reduced motion — neutralizes durations and transitions for users who
@@ -200,22 +269,31 @@
   }
 }
 
-/* Texture utilities (signature) ---------------------------------------- */
+/* Texture utilities, opt-in and decorative. The brand screens do not use them; they stay for
+ * consumers who already do. Alpha goes through color-mix(in oklch, …), which works with any
+ * color-space variable.
+ */
 @layer utilities {
-  .bg-dotted-violet {
-    background-image: radial-gradient(hsl(var(--primary) / 0.08) 1px, transparent 1px);
+  .bg-dotted-brand {
+    background-image: radial-gradient(
+      color-mix(in oklch, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    );
     background-size: 20px 20px;
   }
 
-  .bg-dotted-violet-strong {
-    background-image: radial-gradient(hsl(var(--primary) / 0.16) 1px, transparent 1px);
+  .bg-dotted-brand-strong {
+    background-image: radial-gradient(
+      color-mix(in oklch, var(--primary) 16%, transparent) 1px,
+      transparent 1px
+    );
     background-size: 20px 20px;
   }
 
   .bg-hero-glow {
     background-image: radial-gradient(
       ellipse 60% 50% at 70% 0%,
-      hsl(var(--primary) / 0.18) 0%,
+      color-mix(in oklch, var(--primary) 18%, transparent) 0%,
       transparent 60%
     );
   }

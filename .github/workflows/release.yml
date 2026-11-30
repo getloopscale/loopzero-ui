@@ -1,6 +1,6 @@
 name: Release
 
-# loopzero-ui: `@getloopscale/loopzero-ui`. Changesets-driven release, matching the other publishable
+# loopzero-ui: `loopzero-ui`. Changesets-driven release, matching the other publishable
 # repositories in the framework (loopzero-sdk, -di, -plugins, -studio, -gateways).
 #
 # WHAT THIS REPLACED, and why the replacement is not cosmetic. The previous workflow fired
@@ -16,7 +16,7 @@ name: Release
 # that applies them, and merging that pull request is what publishes and tags. One input,
 # one output, no third place to forget.
 #
-# AUTHENTICATION IS OIDC, NOT A TOKEN. `@getloopscale/loopzero-ui` carries a Trusted Publisher connection
+# AUTHENTICATION IS OIDC, NOT A TOKEN. `loopzero-ui` carries a Trusted Publisher connection
 # on npmjs.com naming this repository and THIS FILE. npm mints a short-lived credential
 # scoped to that package; it cannot be exported or replayed. Renaming this file, or
 # publishing from any other workflow, breaks the trust and the publish is rejected — that

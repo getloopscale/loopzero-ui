@@ -91,7 +91,7 @@ const defaultTextareaLabel: Record<ComposerMode, string> = {
  * ChatComposer — message input area, shared by Chat / Code / Infra modes.
  *
  * Visual:
- *   - chat / infra → soft card with violet ring on focus, generous padding
+ *   - chat / infra → soft card with brand-color ring on focus, generous padding
  *   - code          → compact dense form with mono font, slash prefix hint
  *
  * Stateless: caller controls `value` + handles `onSubmit`. Submit fires on Enter

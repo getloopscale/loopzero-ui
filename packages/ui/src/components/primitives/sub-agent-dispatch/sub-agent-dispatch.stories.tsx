@@ -7,10 +7,10 @@ const RUNS: SubAgentRun[] = [
   {
     id: "1",
     agent: "researcher",
-    task: "Find the latest Geist font version and its OpenType features.",
+    task: "Find the latest Hanken Grotesk version and its OpenType features.",
     state: "running",
     duration: "12s",
-    lastEvent: "fetching https://vercel.com/geist…",
+    lastEvent: "fetching https://fonts.google.com/specimen/Hanken+Grotesk…",
   },
   {
     id: "2",

@@ -144,8 +144,8 @@ function rgbToHsl(r: number, g: number, b: number): string {
  * @throws if the input is malformed.
  *
  * @example
- *   hex("#A855F7")   // "oklch(0.628 0.225 296)"
- *   hex("#a855f7")   // same — case-insensitive
+ *   hex("#C4E34F")   // "oklch(0.866 0.174 120.3)"
+ *   hex("#c4e34f")   // same — case-insensitive
  *   hex("#abc")      // expanded to "#aabbcc"
  */
 export function hex(input: string): string {

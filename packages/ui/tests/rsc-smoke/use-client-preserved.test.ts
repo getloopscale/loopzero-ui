@@ -1,6 +1,6 @@
 /**
  * RSC smoke test — asserts the `"use client"` directive is preserved in the
- * built artifact so `@getloopscale/loopzero-ui` works in Next.js App Router (Server
+ * built artifact so `loopzero-ui` works in Next.js App Router (Server
  * Components) when consumed via npm.
  *
  * Background: esbuild strips module-level directives under `splitting: true`.
@@ -39,7 +39,7 @@ describe.skipIf(!hasDist)("RSC: use client preserved in dist", () => {
   });
 
   it("the component chunk a client shim re-exports also carries the directive", () => {
-    // Barrel path correctness: `@getloopscale/loopzero-ui` re-exports from the same chunk.
+    // Barrel path correctness: `loopzero-ui` re-exports from the same chunk.
     const chunk = firstChunkReexport("primitives/agent-event/index.js");
     expect(chunk).toBeTruthy();
     expect(head(chunk as string)).toMatch(/^"use client"/);

@@ -47,16 +47,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-      - run: pnpm --filter=@getloopscale/loopzero-ui format:check
-      - run: pnpm --filter=@getloopscale/loopzero-ui lint:ci
-      - run: pnpm --filter=@getloopscale/loopzero-ui validate:naming
-      - run: pnpm --filter=@getloopscale/loopzero-ui typecheck
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:knip
-      - run: pnpm --filter=@getloopscale/loopzero-ui registry:check
-      - run: pnpm --filter=@getloopscale/loopzero-ui registry:validate
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:structure
-      - run: pnpm --filter=@getloopscale/loopzero-ui classify:check
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:contrast
+      - run: pnpm --filter=loopzero-ui format:check
+      - run: pnpm --filter=loopzero-ui lint:ci
+      - run: pnpm --filter=loopzero-ui validate:naming
+      - run: pnpm --filter=loopzero-ui typecheck
+      - run: pnpm --filter=loopzero-ui quality:knip
+      - run: pnpm --filter=loopzero-ui registry:check
+      - run: pnpm --filter=loopzero-ui registry:validate
+      - run: pnpm --filter=loopzero-ui quality:structure
+      - run: pnpm --filter=loopzero-ui classify:check
+      - run: pnpm --filter=loopzero-ui quality:contrast
       # The published-manifest contract, checked instead of remembered. Audited across 50
       # packages on 2026-09-01: 38 did not export "./package.json" — reproduced as
       # `ERR_PACKAGE_PATH_NOT_EXPORTED` against a real tarball — 30 had no keywords and 18
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-      - run: pnpm --filter=@getloopscale/loopzero-ui test
+      - run: pnpm --filter=loopzero-ui test
 
   package:
     permissions:
@@ -90,11 +90,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-      - run: pnpm --filter=@getloopscale/loopzero-ui build
-      - run: pnpm --filter=@getloopscale/loopzero-ui test:contract
-      - run: pnpm --filter=@getloopscale/loopzero-ui validate:packaged
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:publint
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:bundle
+      - run: pnpm --filter=loopzero-ui build
+      - run: pnpm --filter=loopzero-ui test:contract
+      - run: pnpm --filter=loopzero-ui validate:packaged
+      - run: pnpm --filter=loopzero-ui quality:publint
+      - run: pnpm --filter=loopzero-ui quality:bundle
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ui-dist
@@ -125,9 +125,9 @@ jobs:
       - name: Install Playwright Chromium
         working-directory: packages/ui
         run: pnpm exec playwright install chromium
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:a11y
-      - run: pnpm --filter=@getloopscale/loopzero-ui quality:visual
-      - run: pnpm --filter=@getloopscale/loopzero-ui ladle:build
+      - run: pnpm --filter=loopzero-ui quality:a11y
+      - run: pnpm --filter=loopzero-ui quality:visual
+      - run: pnpm --filter=loopzero-ui ladle:build
 
   dogfood:
     permissions:
@@ -144,12 +144,12 @@ jobs:
         with:
           name: ui-dist
           path: packages/ui/dist
-      - run: pnpm --filter=@getloopscale/loopzero-ui dogfood:whiteboard
-      - run: pnpm --filter=@getloopscale/loopzero-ui dogfood:slide
-      - run: pnpm --filter=@getloopscale/loopzero-ui dogfood:slide-deck
-      - run: pnpm --filter=@getloopscale/loopzero-ui dogfood:slide-rich
-      - run: pnpm --filter=@getloopscale/loopzero-ui dogfood:v4-zero-config
-      - run: pnpm --filter=@getloopscale/loopzero-ui dogfood:precompiled-utilities
+      - run: pnpm --filter=loopzero-ui dogfood:whiteboard
+      - run: pnpm --filter=loopzero-ui dogfood:slide
+      - run: pnpm --filter=loopzero-ui dogfood:slide-deck
+      - run: pnpm --filter=loopzero-ui dogfood:slide-rich
+      - run: pnpm --filter=loopzero-ui dogfood:v4-zero-config
+      - run: pnpm --filter=loopzero-ui dogfood:precompiled-utilities
 
   # T6.3 (agent-team-audit-fixes plan): React 19 compatibility job.
   # Overrides React to 19.x over the locked tree, then runs typecheck +
@@ -267,10 +267,10 @@ jobs:
           fi
 
       - name: Typecheck against React 19
-        run: pnpm --filter=@getloopscale/loopzero-ui run typecheck
+        run: pnpm --filter=loopzero-ui run typecheck
 
       - name: Test against React 19
-        run: pnpm --filter=@getloopscale/loopzero-ui run test
+        run: pnpm --filter=loopzero-ui run test
 
   # The one check branch protection should require.
   #

@@ -37,14 +37,14 @@ describe("checkClassification (pure drift + consistency)", () => {
       name: "agent-event",
       layer: "primitive",
       tier: "ai",
-      target: "@getloopscale/loopzero-ui",
+      target: "loopzero-ui",
       rationale: "agent surface",
     },
     {
       name: "chat-message",
       layer: "composite",
       tier: "ai",
-      target: "@getloopscale/loopzero-ui",
+      target: "loopzero-ui",
       rationale: "chat surface",
     },
   ];
@@ -103,7 +103,7 @@ describe("checkClassification (pure drift + consistency)", () => {
 
   it("fails_when_duplicate_entry", () => {
     const r = checkClassification(
-      [validEntry, { ...validEntry, tier: "ai", target: "@getloopscale/loopzero-ui" }],
+      [validEntry, { ...validEntry, tier: "ai", target: "loopzero-ui" }],
       { primitive: ["button"], composite: [] },
     );
     expect(r.ok).toBe(false);
@@ -137,7 +137,15 @@ describe("checkClassification (pure drift + consistency)", () => {
     // F-arch-1: identity is (layer, name). A composite entry named "x" must NOT
     // satisfy an on-disk primitive dir "x" — name-only keying would miss this.
     const r = checkClassification(
-      [{ name: "x", layer: "composite", tier: "generic", target: "@getloopscale/ui", rationale: "y" }],
+      [
+        {
+          name: "x",
+          layer: "composite",
+          tier: "generic",
+          target: "@getloopscale/ui",
+          rationale: "y",
+        },
+      ],
       { primitive: ["x"], composite: [] },
     );
     expect(r.ok).toBe(false);
@@ -218,7 +226,7 @@ describe("component-classification.json (authored manifest — T1.2)", () => {
     expect(manifest.length).toBe(87);
     for (const e of manifest) {
       expect(e.tier).toBe("ai");
-      expect(e.target).toBe("@getloopscale/loopzero-ui");
+      expect(e.target).toBe("loopzero-ui");
     }
   });
 
@@ -226,7 +234,7 @@ describe("component-classification.json (authored manifest — T1.2)", () => {
   // STAY in loopzero-ui are all ai. Assert the ones that were near the boundary remain ai.
   it("boundary_components_that_stay_are_ai", () => {
     for (const name of ["terminal-panel", "build-log-stream", "cron-job-card", "cron-jobs-list"]) {
-      expect(byName.get(name)?.target, `${name} should stay in @getloopscale/loopzero-ui`).toBe("@getloopscale/loopzero-ui");
+      expect(byName.get(name)?.target, `${name} should stay in loopzero-ui`).toBe("loopzero-ui");
     }
     // moved components must be ABSENT from loopzero-ui's manifest
     for (const name of ["button", "env-var-editor", "deployment-row", "metrics-panel"]) {

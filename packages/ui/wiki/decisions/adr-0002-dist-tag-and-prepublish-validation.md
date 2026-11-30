@@ -23,8 +23,8 @@ status: stable
 
 # Context
 
-`@getloopscale/loopzero-ui` shipped with `npm dist-tag latest = 0.1.0-next.0` while the workspace was on
-`0.12.0-next.0`. A stranger running `npm install @getloopscale/loopzero-ui` got a version **eleven
+`loopzero-ui` shipped with `npm dist-tag latest = 0.1.0-next.0` while the workspace was on
+`0.12.0-next.0`. A stranger running `npm install loopzero-ui` got a version **eleven
 minors behind**. Root cause: the dist-tag was not updated during a prior release.
 
 Separately, no pre-publish check existed to prevent `exports['.']` from breaking before
@@ -44,7 +44,7 @@ Three decisions accepted.
 
 ## D1 — Operational hotfix
 
-`npm dist-tag add @getloopscale/loopzero-ui@0.12.0-next.0 latest`. One command, reversible, resets the
+`npm dist-tag add loopzero-ui@0.12.0-next.0 latest`. One command, reversible, resets the
 stranger experience immediately.
 
 ## D9 — Pre-publish hook validates the exports map

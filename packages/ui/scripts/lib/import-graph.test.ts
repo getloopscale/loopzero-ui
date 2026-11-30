@@ -125,7 +125,7 @@ describe("findPrimitiveOffenses (the gate behavior)", () => {
     const content = [
       `import { cn } from "../../../lib/cn.js";`,
       `import type { ReactNode } from "react";`,
-      `import { violetForge } from "../../../themes/index.js";`,
+      `import { loopscale } from "../../../themes/index.js";`,
     ].join("\n");
     const offenses = findPrimitiveOffenses(fromAgentEditor, "agent-editor", content, layers);
     expect(offenses).toHaveLength(0);

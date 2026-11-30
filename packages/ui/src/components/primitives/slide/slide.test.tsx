@@ -39,9 +39,9 @@ describe("<Slide>", () => {
   });
 
   it("applies data-loopzero-slide-theme attribute", () => {
-    render(<Slide markdown="# t" theme="violet-forge" />);
+    render(<Slide markdown="# t" theme="loopscale" />);
     const section = screen.getByRole("region");
-    expect(section.getAttribute("data-loopzero-slide-theme")).toBe("violet-forge");
+    expect(section.getAttribute("data-loopzero-slide-theme")).toBe("loopscale");
   });
 
   it("defaults theme to 'default' when prop omitted", () => {

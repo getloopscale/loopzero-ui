@@ -1,7 +1,7 @@
 /**
  * Pure mapping core for {@link useAgentStream}: folds an SDK stream message into
  * the render state consumed by `<AgentStream items={…} />`. No React, no I/O, no
- * `@getloopscale/loopzero-sdk` import — exhaustively unit-testable (M5 T1.1).
+ * `loopzero-sdk` import — exhaustively unit-testable (M5 T1.1).
  *
  * Handles both stream granularities:
  * - `text-delta` (the SDK's name) / `text_delta` (legacy alias) — append to the live buffer,

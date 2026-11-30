@@ -1,7 +1,7 @@
 ---
 type: Architecture Reference
 title: Subpath exports — from cosmetic aliases to real per-component bundles
-description: What @getloopscale/loopzero-ui/<name> resolves to today, the measured bundle history that forced the change, and the DTS trade-off that remains.
+description: What loopzero-ui/<name> resolves to today, the measured bundle history that forced the change, and the DTS trade-off that remains.
 tags: [architecture, bundling, tree-shaking, exports, tsup]
 sources:
   - id: arch-doc
@@ -26,8 +26,8 @@ is generated: `tsup.config.ts` discovers entries by globbing
 `scripts/regen-subpath-exports.ts` rewrites the exports map after every build.
 
 ```
-import { AgentEvent } from "@getloopscale/loopzero-ui";              // barrel — still works, non-breaking
-import { AgentEvent } from "@getloopscale/loopzero-ui/agent-event";  // per-component dist file
+import { AgentEvent } from "loopzero-ui";              // barrel — still works, non-breaking
+import { AgentEvent } from "loopzero-ui/agent-event";  // per-component dist file
 ```
 
 Both forms are supported. Consumers opt into bundle savings file-by-file at their own
@@ -37,13 +37,13 @@ pace.
 
 From `0.7.0` to `0.9.x` the subpaths were **cosmetic**: all ~100 entries pointed at the
 same `./dist/index.js` (a 417 KB barrel), so
-`import { Alert } from "@getloopscale/loopzero-ui/alert"` resolved byte-identical to the barrel import.
+`import { Alert } from "loopzero-ui/alert"` resolved byte-identical to the barrel import.
 
 The LoopScaleCloud dashboard team measured the consequence:
 
 | Metric | Measured |
 | --- | --- |
-| `@getloopscale/loopzero-ui` chunk | 43.05 KB brotli / 240.56 KB minified |
+| `loopzero-ui` chunk | 43.05 KB brotli / 240.56 KB minified |
 | Components actually used | ~30 of 116 |
 | Tree-shaking drop | **0 bytes** |
 
@@ -71,7 +71,7 @@ entries — it dies with `ERR_WORKER_OUT_OF_MEMORY` even under
 
 Resolution: `dts: { entry: … }` is restricted to the barrel plus the isolated engines.
 Per-component subpaths point their `types` field at the barrel `dist/index.d.ts`.
-TypeScript still resolves `import { Alert } from "@getloopscale/loopzero-ui/alert"` because `Alert` is
+TypeScript still resolves `import { Alert } from "loopzero-ui/alert"` because `Alert` is
 exported from the barrel `.d.ts` too.
 
 **What this costs:** a consumer's typecheck pulls in the full type graph regardless of
@@ -87,8 +87,8 @@ Because `splitting: true` emits one chunk per component, and both `dist/index.js
 one module:
 
 ```js
-import { Alert } from "@getloopscale/loopzero-ui";
-import { Alert as AlertSub } from "@getloopscale/loopzero-ui/alert";
+import { Alert } from "loopzero-ui";
+import { Alert as AlertSub } from "loopzero-ui/alert";
 Alert === AlertSub; // true
 ```
 

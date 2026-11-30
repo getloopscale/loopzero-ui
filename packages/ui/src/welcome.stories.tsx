@@ -41,7 +41,7 @@ const SECTIONS = [
   {
     icon: Brush,
     title: "Themes",
-    description: "Switch between Violet Forge, Classic Paper, Aurora Terminal.",
+    description: "Switch between LoopScale, Classic Paper, Aurora Terminal.",
     path: "?story=themes-themeswitcher--all-themes",
     cta: "Try themes",
   },
@@ -86,8 +86,8 @@ const HIGHLIGHTS = [
   },
   {
     icon: Flame,
-    title: "Violet Forge identity",
-    body: "LoopZero violet primary + burnt sienna accent. Geist Sans/Mono by default. Three built-in themes, runtime-swappable.",
+    title: "LoopScale identity",
+    body: "Ink and paper neutrals with lime as the one brand color. Hanken Grotesk and JetBrains Mono by default. Ten bundled themes, runtime-swappable.",
   },
 ];
 
@@ -96,14 +96,14 @@ export const Default: Story = () => (
     {/* Hero */}
     <header className="relative grid gap-6 overflow-hidden rounded-3xl border bg-card bg-hero-glow px-10 py-12">
       <span className="font-mono text-label-caps text-primary uppercase tracking-wider">
-        @getloopscale/loopzero-ui · 0.0.0
+        loopzero-ui · 0.0.0
       </span>
       <h1 className="text-balance font-display text-display-2xl tracking-tight">
-        Forged for <span className="text-accent">AI agents</span>.
+        Forged for <span className="text-primary">AI agents</span>.
       </h1>
       <p className="max-w-2xl text-balance text-body-lg text-muted-foreground">
-        Framework-agnostic React component library with a dark-first violet palette, burnt-sienna
-        accents, editorial typography, and a shadcn-compatible registry. Built to power{" "}
+        Framework-agnostic React component library in the LoopScale brand: ink and paper neutrals,
+        one lime accent, editorial typography, and a shadcn-compatible registry. Built to power{" "}
         <code className="font-mono text-primary">loopcode</code>,{" "}
         <code className="font-mono text-primary">loopzero-agents</code>, and any tool that needs to
         render an AI agent in production.
@@ -159,7 +159,7 @@ export const Default: Story = () => (
               key={h.title}
               className="grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border bg-card p-5"
             >
-              <span className="grid size-10 place-items-center rounded-lg bg-accent/15 text-accent">
+              <span className="grid size-10 place-items-center rounded-lg bg-accent text-accent-foreground">
                 <Icon className="size-5" />
               </span>
               <div className="grid gap-1">
@@ -176,12 +176,12 @@ export const Default: Story = () => (
     <section className="grid gap-3">
       <h2 className="font-display text-headline tracking-tight">Quickstart</h2>
       <pre className="overflow-x-auto rounded-2xl border bg-card p-5 font-mono text-code-md">
-        {`pnpm add @getloopscale/loopzero-ui
+        {`pnpm add loopzero-ui
 
 # in your app root
-import { ThemeProvider, builtinThemes, Button } from "@getloopscale/loopzero-ui";
-import "@getloopscale/loopzero-ui/tokens.css";
-import "@getloopscale/loopzero-ui/styles.css";
+import { ThemeProvider, builtinThemes, Button } from "loopzero-ui";
+import "loopzero-ui/tokens.css";
+import "loopzero-ui/styles.css";
 
 <ThemeProvider themes={builtinThemes}>
   <Button><Rocket /> Deploy</Button>
@@ -195,7 +195,7 @@ import "@getloopscale/loopzero-ui/styles.css";
         {RAW_STATS.tests} tests
       </p>
       <p className="text-body-sm text-muted-foreground">
-        <Rocket className="-mt-0.5 inline size-3.5" /> Forge violet · since 2026
+        <Rocket className="-mt-0.5 inline size-3.5" /> LoopScale · since 2026
       </p>
     </footer>
   </div>

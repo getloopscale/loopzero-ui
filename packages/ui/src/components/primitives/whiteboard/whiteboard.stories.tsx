@@ -118,7 +118,7 @@ const sketch: WhiteboardData = {
       type: "freedraw",
       x: 0,
       y: 0,
-      stroke: "#A855F7",
+      stroke: "#C4E34F",
       points: [
         [40, 40],
         [60, 60],

@@ -25,11 +25,11 @@ status: stable
 Two subpath exports so LoopZero's `integrateUseLoopZeroUI()` Vite plugin can auto-wire Tailwind
 v4 with zero further consumer configuration:
 
-- **`@getloopscale/loopzero-ui/vite-plugin`** — a default-export factory returning **one** Vite `Plugin`.
+- **`loopzero-ui/vite-plugin`** — a default-export factory returning **one** Vite `Plugin`.
   Dynamic-imports `@tailwindcss/vite` v4 and chains it into the consumer's plugin array via
   the `config()` hook. Degrades via `console.warn` — **never throws** — when the peer is
   missing.
-- **`@getloopscale/loopzero-ui/preset`** — a Tailwind preset mirroring `tokens.css`.
+- **`loopzero-ui/preset`** — a Tailwind preset mirroring `tokens.css`.
 
 **This RFC implements exactly the contract LoopZero specified — no more, no less.** Before
 it, LoopZero's detection unconditionally returned `[]` and consumers fell back to
@@ -45,7 +45,7 @@ hand-authoring a `tailwind.config.ts`.
 | D4 | `vite` peer is `^6.0.0 \|\| ^7.0.0` | LoopZero ships on Vite 6+. The Plugin API has been stable since 3.x, so this is the framework-side requirement, not a technical floor. |
 | D5 | `./preset` delegates to `src/styles/tailwind-preset.ts` | Single source of truth; the v3 registry preset and the v4 import preset stay aligned |
 | D6 | `config()` returns `{ plugins }` despite Vite 5+ types forbidding it | Vite tightened the signature to nudge authors toward `Plugin[]` factories, but the runtime still honors the merge. The contract requires one plugin object, so the cast is honest and documented. |
-| D7 | Virtual module `virtual:@getloopscale/loopzero-ui/library-sources.css` for `@source` | Tailwind v4 `@source` is CSS-side; a virtual module is the cleanest hook |
+| D7 | Virtual module `virtual:loopzero-ui/library-sources.css` for `@source` | Tailwind v4 `@source` is CSS-side; a virtual module is the cleanest hook |
 | D8 | Minor bump | Convention from RFCs 0005–0007: minor on API-surface additions |
 
 D2 is the non-obvious one. A naive `await import("@tailwindcss/vite")` would fail at

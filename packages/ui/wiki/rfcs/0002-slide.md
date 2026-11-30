@@ -19,7 +19,7 @@ status: stable
 | Author | paulohenriquevn |
 | Date | 2026-05-19 |
 | Status | **Implemented** (2026-05-19) |
-| Subpath | `@getloopscale/loopzero-ui/slide` |
+| Subpath | `loopzero-ui/slide` |
 
 # Motivation
 
@@ -42,7 +42,7 @@ mdast/hast utilities), staying under budget and owning the surface actually ship
 | D3 | Isolated `dist/slide/`, not a barrel re-export | Barrel baseline unchanged ±0%; reuses Whiteboard's infrastructure |
 | D4 | YAML frontmatter only — no HTML-comment directives | Simpler surface, LLM-friendlier, single source of truth |
 | D5 | Multi-slide input is a `MULTIPLE_SLIDES` validation error | `<Slide>` is single-slide by contract; multi-slide is SlideDeck's job |
-| D6 | Normal DOM scoped by `.loopzero-slide` — no Shadow DOM in the MVP | Violet Forge tokens inherit naturally; opt-in `isolate` prop later |
+| D6 | Normal DOM scoped by `.loopzero-slide` — no Shadow DOM in the MVP | Theme tokens inherit naturally; opt-in `isolate` prop later |
 | D7 | Fixed canvas + Reveal.js scale-to-fit | Predictable layout, GPU-accelerated transform, canvas dims independent of host |
 | D8 | `hast-util-sanitize.defaultSchema` with no extensions | Safest starting point; a loose schema is opt-in with security review |
 | D9 | Real React VDOM via `hast-util-to-jsx-runtime` | SSR-safe, DevTools-introspectable, `components` overrides work |

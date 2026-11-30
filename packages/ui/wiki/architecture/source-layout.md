@@ -1,6 +1,6 @@
 ---
 type: Architecture Reference
-title: Source layout of @getloopscale/loopzero-ui
+title: Source layout of loopzero-ui
 description: What each top-level folder under src/ owns, and which of them are published.
 tags: [architecture, layout, conventions]
 sources:
@@ -22,7 +22,7 @@ src/
 ├── themes/                Theme registry + ThemeProvider + ThemeSwitcher + density.
 ├── types/                 Shared domain models (UIMessage, AgentEvent, …).
 ├── components/
-│   ├── primitives/        Atomic components. Import no other @getloopscale/loopzero-ui component.
+│   ├── primitives/        Atomic components. Import no other loopzero-ui component.
 │   └── composites/        Compose >= 1 primitive.
 ├── screens/               Example screens (Ladle stories only — NOT exported).
 └── test/                  Vitest setup.

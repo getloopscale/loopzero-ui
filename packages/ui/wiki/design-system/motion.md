@@ -39,7 +39,7 @@ Card entrance
   `ease-out-soft`.
 
 Status pulse
-: A `running` state triggers a violet halo pulse — scale `1 → 1.02 → 1`, 1.5s
+: A `running` state triggers a pulse in the primary color — scale `1 → 1.02 → 1`, 1.5s
   `ease-in-out`, infinite.
 
 # Reduced motion

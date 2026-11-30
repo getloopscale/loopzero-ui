@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 export type Tier = "ai" | "generic" | "cloud-ops";
 export type Layer = "primitive" | "composite";
-export type Target = "@getloopscale/loopzero-ui" | "@getloopscale/ui";
+export type Target = "loopzero-ui" | "@getloopscale/ui";
 
 export interface ClassificationEntry {
   name: string;
@@ -42,7 +42,7 @@ export interface OnDisk {
 }
 
 const TIERS: readonly Tier[] = ["ai", "generic", "cloud-ops"];
-const expectedTarget = (tier: Tier): Target => (tier === "ai" ? "@getloopscale/loopzero-ui" : "@getloopscale/ui");
+const expectedTarget = (tier: Tier): Target => (tier === "ai" ? "loopzero-ui" : "@getloopscale/ui");
 
 /**
  * Pure drift + consistency check. No I/O — testable in isolation.

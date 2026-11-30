@@ -33,46 +33,35 @@ Card padding at the default `md` density is `--space-5` (20px). See
 
 # Radii
 
-Each step has an intended surface. Picking by feel rather than by role is how a design
-system drifts.
+The LoopScale brand uses four radii: 4px, 7px, 10px and full. The larger steps resolve to 10px,
+so a component that asks for `rounded-xl` or `rounded-2xl` still lands on the brand panel radius.
 
 | Token | Value | Intended for |
 | --- | --- | --- |
-| `--radius-none` | 0px | — |
-| `--radius-sm` | 4px | Dense tables, utility controls |
-| `--radius-md` | 6px | Inputs, small buttons |
-| `--radius-lg` | 10px | Buttons, small cards |
-| `--radius-xl` | 14px | Default cards |
-| `--radius-2xl` | 20px | Hero cards, modals |
-| `--radius-full` | 9999px | Badges, pills |
+| `--radius-none` | 0px | (none) |
+| `--radius-sm` | 4px | Chips, color swatches, dense tables |
+| `--radius-md` | 7px | Buttons, inputs |
+| `--radius-lg` | 10px | Panels, cards, terminals |
+| `--radius-xl` | 10px | Same as `lg` |
+| `--radius-2xl` | 10px | Same as `lg` |
+| `--radius-full` | 999px | Status pills, badges |
 
-`--radius: 14px` is also exposed bare, for shadcn compatibility.
+`--radius: 10px` is also exposed bare, for shadcn compatibility.
 
 # Elevation
 
-Shadow tokens derive from `--foreground` (ink) and `--primary` (the signature glow), so
-they **recolor automatically when the theme swaps**. A hardcoded `rgba(0,0,0,0.1)` would
-not.
+Surfaces are flat. Depth comes from two background steps (`--background`, `--card`) and a 1px
+`--border`. Every shadow token is `none` in both modes:
 
 ```
---shadow-sm:    0 1px 2px 0 hsl(var(--foreground) / 0.06)
---shadow-md:    0 2px 8px -2px hsl(var(--foreground) / 0.08),
-                0 1px 3px hsl(var(--foreground) / 0.06)
---shadow-lg:    0 12px 32px -8px hsl(var(--foreground) / 0.12),
-                0 4px 12px hsl(var(--foreground) / 0.08)
---shadow-glow:        0 0 24px hsl(var(--primary) / 0.25)
---shadow-glow-strong: 0 0 32px hsl(var(--primary) / 0.4)
+--shadow-sm:          none
+--shadow-md:          none
+--shadow-lg:          none
+--shadow-glow:        none
+--shadow-glow-strong: none
 ```
 
-In dark mode ink shadows are heavier (pure black against a dark surface reads as almost
-nothing otherwise) and the glow brightens.
-
-**Post-OKLCH note:** composed alpha in shadows migrated to
-`color-mix(in oklch, var(--foreground) 6%, transparent)`. The `hsl(var(--x) / a)` form
-above is the pre-migration shape, preserved here because the v3 runtime variable layer is
-deliberately retained — see [`/design-system/color-tokens.md`](/design-system/color-tokens.md)
-§ Tailwind v4 indirection.
-
-`--shadow-glow` is reserved for CTAs. Material-style heavy blur shadows are a refused
-aesthetic; so is `backdrop-filter` on any surface
+The tokens stay, so a component that reads `shadow-md` or `shadow-glow` keeps working, and a
+theme that wants elevation can set them through `Theme.shadows`. Material-style heavy blur
+shadows are a refused aesthetic; so is `backdrop-filter` on any surface
 ([`/design-system/anti-glass.md`](/design-system/anti-glass.md)).

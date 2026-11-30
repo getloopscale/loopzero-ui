@@ -10,7 +10,7 @@ export type SkillState = "enabled" | "disabled";
 
 const SOURCE_CONFIG: Record<SkillSource, { label: string; icon: IconComponent; tone: string }> = {
   builtin: { label: "Built-in", icon: Sparkles, tone: "text-primary" },
-  project: { label: "Project", icon: BookOpen, tone: "text-accent" },
+  project: { label: "Project", icon: BookOpen, tone: "bg-accent text-accent-foreground" },
   user: { label: "User", icon: User, tone: "text-info" },
   plugin: { label: "Plugin", icon: Users, tone: "text-muted-foreground" },
 };

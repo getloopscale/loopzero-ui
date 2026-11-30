@@ -3,18 +3,21 @@
  * src/styles/layer-order.test.ts + getloopscale/loopzero-ui#20. */
 @layer theme, base, components, utilities;
 
-/* LoopZero UI — Design System "Violet Forge" tokens.
+/* LoopZero UI design tokens: the LoopScale brand.
  *
- * Tokens normativos. Não edite valores aqui sem revisão do design system.
- * Referência: wiki/design-system/color-tokens.md
+ * Ink and paper neutrals and one brand color, lime (#C4E34F). Ink is a very dark gray pulled
+ * toward green and the text is a slightly warm bone, so the dark theme sits at 14.8:1 where pure
+ * white on pure black would be 21:1.
  *
- * Estratégia:
- *   - CSS custom properties para todas as cores, scales e durations.
- *   - Default é light. Dark é ativado via [data-theme="dark"] ou .dark.
- *   - HSL split (h s l) em vez de hex permite alpha via color-mix() ou hsl(var(--x) / .5).
+ *   - Every color, scale and duration is a CSS custom property.
+ *   - Light is the default. The `.dark` class on an ancestor switches to dark.
+ *   - `primary` is the brand color where it has to work as text: lime on ink, olive on paper.
+ *     `accent` is lime as a fill, always with ink text on top.
+ *   - Surfaces are flat: depth comes from two background steps and a 1px border, so the shadow
+ *     and glow tokens are `none`.
  *
- * Roxo LoopZero: #A855F7  →  oklch(0.5 0.16 296.97)  (electric violet — unified 2026-06-09)
- * Burnt sienna:  #C96442  →  hsl(15 54% 53%)
+ * `src/themes/loopscale.ts` carries the same values for `data-theme="loopscale"`, and
+ * `tests/brand-tokens.test.ts` holds both in place, contrast ratios included.
  */
 
 /* The palette lives in `@layer theme` — the first layer of the canonical order above.
@@ -29,86 +32,86 @@
  */
 @layer theme {
   :root {
-    /* Base palette ------------------------------------------------------- *
-     * Neutrals are 100% desaturated (Vercel-style). Color comes from the
-     * primary (violet) + accent (burnt sienna) tokens below — never from
-     * surface tints.
+    /* Neutrals: paper ---------------------------------------------------- */
+    --background: #f4f3ef; /* paper */
+    --foreground: #16191a; /* ink, 15.9:1 */
+
+    --card: #fbfaf7; /* paper-raised */
+    --card-foreground: #16191a;
+
+    --popover: #fbfaf7;
+    --popover-foreground: #16191a;
+
+    /* Primary: the brand color where it has to work as text ------------- *
+     * Lime has no contrast on paper, so the light theme uses its dark olive
+     * for links, focus and filled controls. Post-T3.1 (ADR-0006): -deep and
+     * -glow are derived with OKLCH relative-color syntax; the clamps keep L
+     * inside the gamut (EC-7).
      */
-    --background: oklch(1 0 0); /* #FFFFFF */
-    --foreground: oklch(0.146 0 0); /* #0A0A0A */
-
-    --card: oklch(1 0 0); /* #FFFFFF */
-    --card-foreground: oklch(0.146 0 0);
-
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.146 0 0);
-
-    /* Primary — LoopZero violet (equity) ------------------------------------- *
-   * Post-T3.1 (ADR-0006): -deep and -glow are derived algorithmically via
-   * OKLCH relative-color syntax. Themes that need a per-token override may
-   * still declare these explicitly — the cascade resolves the override.
-   * `max()`/`min()` clamps protect dark/light themes from L overflow (EC-7).
-   */
-    --primary: oklch(0.5 0.16 296.97); /* #6F49B1 — LoopZero violet (deep-anchored, hue 296.97, 2026-07-17) */
-    --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.16)) c h);
+    --primary: #556b00; /* lime as text on paper, 5.4:1 */
+    --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.08)) c h);
     --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.18)) c h);
-    --primary-foreground: oklch(1 0 0);
+    --primary-foreground: #fbfaf7;
 
-    /* Secondary — neutral muted ----------------------------------------- */
-    --secondary: oklch(0.97 0 0); /* #F5F5F5 */
-    --secondary-foreground: oklch(0.146 0 0);
+    /* Secondary: one step below paper ----------------------------------- */
+    --secondary: #eae8e2;
+    --secondary-foreground: #16191a;
 
-    /* Accent — burnt sienna --------------------------------------------- *
-   * T3.1: accent-deep derived. Override path identical to primary.
-   */
-    --accent: oklch(0.621 0.132 39); /* #C96442 */
-    --accent-deep: oklch(from var(--accent) max(0.05, calc(l - 0.13)) c h);
-    --accent-foreground: oklch(1 0 0);
+    /* Accent: lime as a fill, always with ink on top -------------------- *
+     * Reserved for the one highlighted action on a screen. Never a text
+     * color: on paper it fails contrast.
+     */
+    --accent: #c4e34f; /* lime */
+    --accent-deep: oklch(from var(--accent) max(0.05, calc(l - 0.06)) c h);
+    --accent-foreground: #111415; /* 12.7:1 */
 
     /* Muted ------------------------------------------------------------- */
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.555 0 0); /* #737373 */
+    --muted: #eae8e2;
+    --muted-foreground: #5a615f; /* 5.7:1 on paper */
 
-    /* Surfaces, borders, inputs ----------------------------------------- */
-    --border: oklch(0.931 0 0); /* #E8E8E8 — Vercel-style hairline */
-    --input: oklch(0.931 0 0);
-    --ring: oklch(0.5 0.16 296.97); /* matches primary */
+    /* Borders, inputs, focus -------------------------------------------- */
+    --border: #dcdad3; /* paper outline */
+    --input: #dcdad3;
+    --ring: #556b00; /* matches primary */
 
-    /* Semantics --------------------------------------------------------- */
-    --success: oklch(0.611 0.161 149.7); /* #16A34A */
-    --success-foreground: oklch(1 0 0);
-    --warning: oklch(0.67 0.154 60.6); /* #D97706 */
-    --warning-foreground: oklch(1 0 0);
-    --destructive: oklch(0.579 0.214 27.2); /* #DC2626 */
-    --destructive-foreground: oklch(1 0 0);
-    --info: oklch(0.626 0.186 259.6); /* #3B82F6 */
-    --info-foreground: oklch(1 0 0);
+    /* Semantics: state only, never decoration --------------------------- */
+    --success: #1f7a4f;
+    --success-foreground: #fbfaf7;
+    --warning: #7a6200;
+    --warning-foreground: #fbfaf7;
+    --destructive: #b3372a;
+    --destructive-foreground: #fbfaf7;
+    --info: #2c5e99;
+    --info-foreground: #fbfaf7;
 
-    /* Status (D4 — operational state group) ----------------------------- *
-   * Separate from semantic group (success/destructive/warning/info, which
-   * are action-result colors). Status describes component liveness:
-   * online (alive), offline (dead), degraded (alive-but-slow), info (flag).
-   * Defaults mirror semantic counterparts; themes override for distinction.
-   */
-    --status-online: oklch(0.611 0.161 149.7);
-    --status-online-foreground: oklch(1 0 0);
-    --status-offline: oklch(0.579 0.214 27.2);
-    --status-offline-foreground: oklch(1 0 0);
-    --status-degraded: oklch(0.67 0.154 60.6);
-    --status-degraded-foreground: oklch(1 0 0);
-    --status-info: oklch(0.626 0.186 259.6);
-    --status-info-foreground: oklch(1 0 0);
+    /* Status (D4, operational state group) ------------------------------ *
+     * Separate from the semantic group (success/destructive/warning/info,
+     * which are action-result colors). Status describes component liveness:
+     * online, offline, degraded, info. Lime sits between the warning yellow
+     * and the success green, so a status always carries a text label.
+     */
+    --status-online: #1f7a4f;
+    --status-online-foreground: #fbfaf7;
+    --status-offline: #b3372a;
+    --status-offline-foreground: #fbfaf7;
+    --status-degraded: #7a6200;
+    --status-degraded-foreground: #fbfaf7;
+    --status-info: #2c5e99;
+    --status-info-foreground: #fbfaf7;
 
     /* Radii ------------------------------------------------------------- */
+    /* The brand has four radii: 4px for chips, 7px for buttons and inputs, 10px for panels, and
+     * full for pills. `xl` and `2xl` stay as names so existing utilities resolve, and land on the
+     * panel radius. */
     --radius-none: 0px;
     --radius-sm: 4px;
-    --radius-md: 6px;
+    --radius-md: 7px;
     --radius-lg: 10px;
-    --radius-xl: 14px;
-    --radius-2xl: 20px;
-    --radius-full: 9999px;
+    --radius-xl: 10px;
+    --radius-2xl: 10px;
+    --radius-full: 999px;
     /* shadcn compat */
-    --radius: 14px;
+    --radius: 10px;
 
     /* Spacing scale (4px base) ------------------------------------------ */
     --space-1: 4px;
@@ -125,18 +128,15 @@
     --space-24: 96px;
     --space-32: 128px;
 
-    /* Elevation — theme-aware (uses --foreground for shadow ink,
-     * --primary for the signature glow, so swapping themes recolors them).
-     * Post-T2.5: tokens are OKLCH; we compose alpha via color-mix(in oklch, ...)
-     * which is perceptually correct AND works with any color-space variable.
+    /* Elevation: none. The brand is flat, with no shadows, glows or gradients. The tokens
+     * stay so a consumer theme can set them (`Theme.shadows`), and every `shadow-*` utility in
+     * the components resolves to nothing by default.
      */
-    --shadow-sm: 0 1px 2px 0 color-mix(in oklch, var(--foreground) 6%, transparent);
-    --shadow-md: 0 2px 8px -2px color-mix(in oklch, var(--foreground) 8%, transparent), 0 1px 3px
-      color-mix(in oklch, var(--foreground) 6%, transparent);
-    --shadow-lg: 0 12px 32px -8px color-mix(in oklch, var(--foreground) 12%, transparent), 0 4px
-      12px color-mix(in oklch, var(--foreground) 8%, transparent);
-    --shadow-glow: 0 0 24px color-mix(in oklch, var(--primary) 25%, transparent);
-    --shadow-glow-strong: 0 0 32px color-mix(in oklch, var(--primary) 40%, transparent);
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-glow: none;
+    --shadow-glow-strong: none;
 
     /* Motion ------------------------------------------------------------ */
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -147,85 +147,67 @@
     --duration-slow: 360ms;
     --stagger: 60ms;
 
-    /* Typography (Geist family — Vercel-inspired Violet Forge) ---------- */
-    --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Typography: Hanken Grotesk for text, JetBrains Mono for code, labels and numbers. */
+    --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
 
-  /* Dark mode — dominante --------------------------------------------- *
-   * Vercel-aligned grayscale: pure neutrals (0% saturation) for every
-   * surface and text layer. Color only in primary (violet), accent (burnt
-   * sienna), and semantic tokens (success/warning/destructive/info).
-   *
-   * Activated exclusively via the `.dark` class on `<html>` (set by
-   * `ThemeProvider`, `ThemeScript`, or consumers manually). The previous
-   * `[data-theme="dark"]` companion selector was dead — `data-theme` holds
-   * the theme NAME, never the literal `"dark"`.
+  /* Dark theme: ink. Activated exclusively via the `.dark` class on `<html>` (set by
+   * `ThemeProvider`, `ThemeScript`, or consumers manually). `data-theme` holds the theme NAME,
+   * never the literal `"dark"`.
    */
   .dark {
-    --background: oklch(0.146 0 0); /* #0A0A0A */
-    --foreground: oklch(0.97 0 0); /* #F5F5F5 */
+    --background: #111415; /* ink */
+    --foreground: #e7e6e0; /* bone, 14.8:1 */
 
-    --card: oklch(0.182 0 0); /* #121212 */
-    --card-foreground: oklch(0.97 0 0);
+    --card: #181c1d; /* ink-raised */
+    --card-foreground: #e7e6e0;
 
-    --popover: oklch(0.182 0 0); /* #121212 — igual ao --card: menus/popovers no tom escuro do card */
-    --popover-foreground: oklch(0.97 0 0);
+    --popover: #1d2223;
+    --popover-foreground: #e7e6e0;
 
-    --primary: oklch(0.5 0.16 296.97);
-    --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.16)) c h);
-    --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.18)) c h);
-    --primary-foreground: oklch(1 0 0);
+    --primary: #c4e34f; /* lime, 12.7:1 */
+    --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.08)) c h);
+    --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.08)) c h);
+    --primary-foreground: #111415;
 
-    --secondary: oklch(0.227 0 0); /* #1C1C1C */
-    --secondary-foreground: oklch(0.97 0 0);
+    --secondary: #202526;
+    --secondary-foreground: #e7e6e0;
 
-    --accent: oklch(0.621 0.132 39);
-    --accent-deep: oklch(from var(--accent) max(0.05, calc(l - 0.13)) c h);
-    --accent-foreground: oklch(1 0 0);
+    --accent: #c4e34f;
+    --accent-deep: oklch(from var(--accent) max(0.05, calc(l - 0.06)) c h);
+    --accent-foreground: #111415;
 
-    --muted: oklch(0.227 0 0);
-    --muted-foreground: oklch(0.683 0 0); /* #999 — Vercel gray-500 */
+    --muted: #202526;
+    --muted-foreground: #9ba29f; /* 7.1:1 on ink */
 
-    --border: oklch(0.28 0 0); /* #292929 */
-    --input: oklch(0.34 0 0); /* #3a3a3a — borda de input perceptível (0.227 ficava a só 0.045 de luz do bg-card 0.182) */
-    --ring: oklch(0.5 0.16 296.97);
+    --border: #2a3032; /* ink outline */
+    --input: #2a3032;
+    --ring: #c4e34f;
 
-    --success: oklch(0.814 0.192 155.7); /* #22E58C */
-    --success-foreground: oklch(0.146 0 0);
-    --warning: oklch(0.77 0.165 70.6); /* #F59E0B */
-    --warning-foreground: oklch(0.146 0 0);
-    --destructive: oklch(0.677 0.213 15.6); /* #FF4F6D */
-    --destructive-foreground: oklch(0.146 0 0);
-    --info: oklch(0.732 0.142 254.4); /* #5FB3FF */
-    --info-foreground: oklch(0.146 0 0);
+    --success: #5db98a;
+    --success-foreground: #111415;
+    --warning: #e6c84f;
+    --warning-foreground: #111415;
+    --destructive: #e8705f;
+    --destructive-foreground: #111415;
+    --info: #7fa8d9;
+    --info-foreground: #111415;
 
-    /* Status (D4 — dark mode mirror of light defaults) ------------------ */
-    --status-online: oklch(0.814 0.192 155.7);
-    --status-online-foreground: oklch(0.146 0 0);
-    --status-offline: oklch(0.677 0.213 15.6);
-    --status-offline-foreground: oklch(0.146 0 0);
-    --status-degraded: oklch(0.77 0.165 70.6);
-    --status-degraded-foreground: oklch(0.146 0 0);
-    --status-info: oklch(0.732 0.142 254.4);
-    --status-info-foreground: oklch(0.146 0 0);
-
-    /* In dark mode, shadows are heavier ink (against the dark surface) and
-     * the glow brightens. Both still derive from theme tokens.
-     * Post-T2.5: OKLCH-aware composition via color-mix() — black ink via
-     * the literal oklch(0 0 0) (no theme indirection needed).
-     */
-    --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.4);
-    --shadow-md: 0 2px 8px -2px oklch(0 0 0 / 0.5), 0 1px 3px oklch(0 0 0 / 0.4);
-    --shadow-lg: 0 12px 32px -8px oklch(0 0 0 / 0.6), 0 4px 12px oklch(0 0 0 / 0.4);
-    --shadow-glow: 0 0 24px color-mix(in oklch, var(--primary-glow) 40%, transparent);
-    --shadow-glow-strong: 0 0 36px color-mix(in oklch, var(--primary-glow) 60%, transparent);
+    --status-online: #5db98a;
+    --status-online-foreground: #111415;
+    --status-offline: #e8705f;
+    --status-offline-foreground: #111415;
+    --status-degraded: #e6c84f;
+    --status-degraded-foreground: #111415;
+    --status-info: #7fa8d9;
+    --status-info-foreground: #111415;
   }
 }
 
 /* Forced colors (Windows High Contrast Mode) — D7 / ADR-0008 ----------- *
- * Maps LoopZero's semantic tokens to system colors so the UI remains usable
+ * Maps the semantic tokens to system colors so the UI remains usable
  * (and required by WCAG 1.4.1) when the OS forces a high-contrast palette.
  * Decorative textures opt out via `forced-color-adjust: none` (the dotted
  * patterns and hero glow would invert into solid blocks otherwise).
@@ -255,8 +237,8 @@
   }
 
   /* Texture utilities are decorative — keep them out of the system-color map. */
-  .bg-dotted-violet,
-  .bg-dotted-violet-strong,
+  .bg-dotted-brand,
+  .bg-dotted-brand-strong,
   .bg-hero-glow,
   .bg-paper-grain {
     forced-color-adjust: none;
@@ -287,12 +269,12 @@
   }
 }
 
-/* Texture utilities (signature) ---------------------------------------- *
- * Post-T2.5: tokens are OKLCH; we compose alpha via color-mix(in oklch, …),
- * which is perceptually correct and works with any color-space variable.
+/* Texture utilities, opt-in and decorative. The brand screens do not use them; they stay for
+ * consumers who already do. Alpha goes through color-mix(in oklch, …), which works with any
+ * color-space variable.
  */
 @layer utilities {
-  .bg-dotted-violet {
+  .bg-dotted-brand {
     background-image: radial-gradient(
       color-mix(in oklch, var(--primary) 8%, transparent) 1px,
       transparent 1px
@@ -300,7 +282,7 @@
     background-size: 20px 20px;
   }
 
-  .bg-dotted-violet-strong {
+  .bg-dotted-brand-strong {
     background-image: radial-gradient(
       color-mix(in oklch, var(--primary) 16%, transparent) 1px,
       transparent 1px

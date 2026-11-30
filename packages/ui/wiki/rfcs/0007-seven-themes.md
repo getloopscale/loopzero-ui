@@ -26,16 +26,16 @@ Grows the built-in catalogue from **3 → 10** themes with palettes recognizable
 AI/dev segment: Vercel Mono, GitHub Dark, Dracula, One Dark, Anthropic-style, OpenAI-style,
 Linear Glass. Each ships both modes, validated by a new `validateThemeContrast` gate. The
 public API gains seven named exports; no visual break for existing consumers, since the
-default remains `violet-forge`.
+default theme did not change.
 
 # Decision — four ADRs
 
 | ID | Decision | Why |
 | --- | --- | --- |
-| D1 | Every theme keeps Geist | Söhne / Mona Sans / Inter Display would cost ~250 KB extra; **color carries more than 80% of the "feels like X" signal** |
+| D1 | Every theme keeps the default typeface pair | Söhne / Mona Sans / Inter Display would cost ~250 KB extra; **color carries more than 80% of the "feels like X" signal** |
 | D1.1 | Brand-derived slugs use a descriptive suffix | Avoids trademark dilution and false affiliation (Lanham Act § 43(a)) |
 | D2 | `validateThemeContrast` enforces WCAG 2.1 AA | 10 themes × 2 modes × 4 pairs = 80 checks, unsustainable by hand |
-| D3 | `builtinThemes` grows to 10; default stays `violet-forge` | Backwards compatibility preserved |
+| D3 | `builtinThemes` grows to 10; default theme unchanged | Backwards compatibility preserved |
 | D4 | Ship as a minor | The API surface grows |
 
 # D1.1 — trademark-safe slugs
@@ -99,4 +99,4 @@ in [`/design-system/themes.md`](/design-system/themes.md).
 Canonical upstream repositories: [dracula/dracula-theme.github.io](https://github.com/dracula/dracula-theme.github.io) (MIT),
 [atom/one-dark-syntax](https://github.com/atom/one-dark-syntax) (MIT),
 [primer/primitives](https://github.com/primer/primitives) (MIT),
-[vercel/geist](https://github.com/vercel/geist) (MIT).
+and Vercel's published design system (MIT).

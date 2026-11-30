@@ -1,7 +1,7 @@
 ---
 type: Token Reference
 title: Color tokens — the four semantic groups
-description: Every color token @getloopscale/loopzero-ui defines, grouped by intent, in the canonical OKLCH format with the legacy HSL values that preceded it.
+description: Every color token loopzero-ui defines, grouped by intent, in the canonical OKLCH format with the legacy HSL values that preceded it.
 tags: [design-system, tokens, color, oklch, semantic]
 sources:
   - id: ds-doc
@@ -27,7 +27,7 @@ utility classes (`bg-emerald-500`, `text-red-600/40`, `border-amber-500`) are **
 source** and blocked by a build gate.[^adr-0007]
 
 This is a correctness rule, not a style preference: `bg-emerald-500` resolves to a fixed
-hex independent of the active theme, so switching from `violet-forge` to `dracula`
+hex independent of the active theme, so switching from `loopscale` to `dracula`
 silently fails to propagate. See
 [`/decisions/adr-0004-no-literal-tailwind-colors.md`](/decisions/adr-0004-no-literal-tailwind-colors.md).
 
@@ -40,11 +40,11 @@ never "what hue do I want?"
 
 | Token | Role |
 | --- | --- |
-| `--primary` | The one dominant CTA per context |
+| `--primary` | The brand color where it works as text: links, focus, selected state |
 | `--primary-deep` | Pressed state |
 | `--primary-glow` | Hover halo |
 | `--primary-foreground` | Text on primary |
-| `--accent` | Celebration: critical success, milestones, beta tags |
+| `--accent` | Lime fill for the one highlighted action on a screen, always with `--accent-foreground` (ink) on top |
 | `--accent-deep` | Deep accent |
 | `--accent-foreground` | Text on accent |
 
@@ -81,8 +81,8 @@ Rationale in [`/decisions/adr-0007-status-semantic-tokens.md`](/decisions/adr-00
 # Canonical format: OKLCH
 
 ```css
---primary: oklch(0.542 0.245 293);
---primary-foreground: oklch(1 0 0);
+--primary: oklch(0.866 0.174 120.3);   /* lime, #C4E34F */
+--primary-foreground: #111415;
 ```
 
 `COLOR_VALUE_PATTERN` (`src/themes/color-value-pattern.ts`) accepts OKLCH and oklab
@@ -96,57 +96,52 @@ and browser-support numbers in
 [`/decisions/adr-0005-oklch-as-canonical-color-format.md`](/decisions/adr-0005-oklch-as-canonical-color-format.md);
 the upgrade path is [`/migrations/hsl-to-oklch.md`](/migrations/hsl-to-oklch.md).
 
-# Reference values — Violet Forge (pre-OKLCH HSL split)
+# Reference values: `loopscale`
 
-These were the normative values before the OKLCH migration. They remain useful as the
-perceptual reference for what the OKLCH triplets encode, and they still validate.
+The default theme stores plain hex values, which `COLOR_VALUE_PATTERN` accepts. These are the
+LoopScale brand values; `tests/brand-tokens.test.ts` pins them.
 
-## Light mode
-
-```
---background:          0 0% 100%       /* #FFFFFF — pure white, Vercel-style */
---foreground:          0 0% 4%         /* #0A0A0A */
---card:                0 0% 100%       /* #FFFFFF */
---popover:             0 0% 100%
---primary:             262 83% 58%     /* #7C3AED — LoopZero violet */
---primary-deep:        263 70% 42%     /* #5B21B6 — pressed */
---primary-glow:        263 90% 76%     /* #A78BFA — hover halo */
---secondary:           0 0% 96%        /* #F5F5F5 */
---accent:              15 54% 53%      /* #C96442 — burnt sienna */
---accent-deep:         15 55% 40%      /* #9C4A2E */
---muted:               0 0% 96%
---muted-foreground:    0 0% 45%        /* #737373 */
---border:              0 0% 91%        /* #E8E8E8 — Vercel-style hairline */
---input:               0 0% 91%
---ring:                262 83% 58%
---success:             142 71% 36%     /* #16A34A */
---warning:             33 92% 44%      /* #D97706 */
---destructive:         0 72% 51%       /* #DC2626 */
---info:                217 91% 60%     /* #3B82F6 */
-```
-
-## Dark mode (dominant)
+## Light mode (paper)
 
 ```
---background:          0 0% 4%         /* #0A0A0A */
---foreground:          0 0% 96%        /* #F5F5F5 */
---card:                0 0% 7%         /* #121212 */
---popover:             0 0% 9%         /* #171717 */
---primary:             262 83% 58%     /* same hue across modes */
---secondary:           0 0% 11%        /* #1C1C1C */
---accent:              15 54% 53%
---muted:               0 0% 11%
---muted-foreground:    0 0% 60%        /* #999 — Vercel gray-500 */
---border:              0 0% 16%        /* #292929 */
---ring:                262 83% 58%
---success:             152 79% 52%     /* #22E58C */
---warning:             38 92% 50%      /* #F59E0B */
---destructive:         350 100% 65%    /* #FF4F6D */
---info:                213 100% 70%    /* #5FB3FF */
+--background:          #f4f3ef   /* paper */
+--foreground:          #16191a   /* ink, 15.9:1 */
+--card:                #fbfaf7   /* paper raised */
+--popover:             #fbfaf7
+--primary:             #556b00   /* lime as text on paper, 5.4:1 */
+--primary-foreground:  #fbfaf7
+--accent:              #c4e34f   /* lime fill */
+--accent-foreground:   #111415   /* ink */
+--muted-foreground:    #5a615f
+--border:              #dcdad3
+--ring:                #556b00
+--success:             #1f7a4f
+--warning:             #7a6200
+--destructive:         #b3372a
+--info:                #2c5e99
 ```
 
-Note the hue-holding invariant: `--primary` and `--accent` are identical across modes.
-Only surfaces and semantic states re-tune.
+## Dark mode (ink)
+
+```
+--background:          #111415   /* ink */
+--foreground:          #e7e6e0   /* bone, 14.8:1 */
+--card:                #181c1d   /* ink raised */
+--primary:             #c4e34f   /* lime, 12.7:1 */
+--primary-foreground:  #111415
+--accent:              #c4e34f
+--accent-foreground:   #111415
+--muted-foreground:    #9ba29f
+--border:              #2a3032
+--ring:                #c4e34f
+--success:             #5db98a
+--warning:             #e6c84f
+--destructive:         #e8705f
+--info:                #7fa8d9
+```
+
+`--primary` changes between modes and `--accent` does not: lime has no contrast as text on
+paper, so the light theme uses its dark olive wherever the brand color has to be read.
 
 # Migration cheat sheet
 

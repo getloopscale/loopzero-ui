@@ -81,7 +81,7 @@ const ITEMS_TO_INSTALL = [
  * Utility classes the preset MUST emit when the build runs against a file
  * that uses them. If any of these is missing from the compiled CSS, the
  * preset is broken (BLOCKER-002 regression). Each class corresponds to a
- * Geist-inspired typescale entry in the preset.
+ * typescale entry in the preset.
  */
 const REQUIRED_TAILWIND_CLASSES = [
   ".text-body-md",
@@ -263,7 +263,7 @@ export function App() {
     process.stderr.write(
       `Tailwind output missing ${missingClasses.length} required utility classes:\n${missingClasses
         .map((c) => `  - ${c}`)
-        .join("\n")}\nThe preset is not delivering the Violet Forge typescale to consumers.\n`,
+        .join("\n")}\nThe preset is not delivering the typescale to consumers.\n`,
     );
     process.exit(1);
   }

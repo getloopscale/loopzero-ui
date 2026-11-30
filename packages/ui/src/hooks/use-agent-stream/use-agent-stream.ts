@@ -3,7 +3,7 @@
  * render state for `<AgentStream items={…} />`. Transport-agnostic: pass a
  * `Run.stream()` async iterable (local) or a `subscribe()` iterable (browser,
  * reconnect + `lastEventId` resume shipped SDK-side). loopzero-ui keeps ZERO runtime
- * coupling to `@getloopscale/loopzero-sdk` — the input is the structural {@link SdkStreamMessage}
+ * coupling to `loopzero-sdk` — the input is the structural {@link SdkStreamMessage}
  * (the SDK's real output is structurally assignable). See M5 ADR-1/ADR-2.
  *
  * The heavy lifting is the pure {@link agentStreamReducer}; this hook only wires

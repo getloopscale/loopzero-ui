@@ -5,12 +5,12 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Button — primitive action element in the Violet Forge design system.
+ * Button — primitive action element.
  *
  * Variants:
- *   - primary    LoopZero violet fill, glow on hover (signature)
+ *   - primary    brand-color fill
  *   - secondary  surface with hairline border
- *   - accent     burnt-sienna fill, celebratory actions
+ *   - accent     accent fill, the one highlighted action
  *   - ghost      transparent, hover lifts surface
  *   - link       text-only, primary color, underline on hover
  *   - destructive  for irreversible actions

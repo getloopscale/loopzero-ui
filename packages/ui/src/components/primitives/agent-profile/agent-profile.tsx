@@ -53,7 +53,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ref={ref}
             type="button"
             className={cn(
-              "inline-flex h-[var(--loopzero-control-h,2.25rem)] items-center gap-2 rounded-full border border-border/60 bg-card pr-3 pl-1",
+              "inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-2 rounded-full border border-border/60 bg-card pr-3 pl-1",
               "transition-colors hover:bg-muted",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               className,
@@ -113,7 +113,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     <span className="flex items-center gap-2">
                       <span className="font-medium text-body-sm">{agent.name}</span>
                       {agent.badge ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-1.5 py-0 font-mono text-accent text-label uppercase">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-accent px-1.5 py-0 font-mono text-accent-foreground text-label uppercase">
                           <Sparkles className="size-2.5" aria-hidden="true" />
                           {agent.badge}
                         </span>

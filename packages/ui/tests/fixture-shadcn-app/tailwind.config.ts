@@ -9,7 +9,7 @@ export default {
   darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   presets: [loopZeroUIPreset],
-  // Force-emit the full Violet Forge typescale so the registry CSS-build
+  // Force-emit the full typescale so the registry CSS-build
   // gate (scripts/test-registry-install.ts) can prove every preset entry
   // actually compiles, even when the fixture App.tsx doesn't reference
   // every utility class. Without this, Tailwind's content-based JIT

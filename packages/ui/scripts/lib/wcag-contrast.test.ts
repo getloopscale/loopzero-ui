@@ -45,7 +45,7 @@ describe("contrastRatio", () => {
     expect(ratio).toBeGreaterThan(4.5);
   });
 
-  it("violetForge primary (262 83 58) vs primary-foreground (0 0 100) passes AA", () => {
+  it("a saturated purple primary (262 83 58) vs white foreground passes AA", () => {
     const ratio = contrastRatio("262 83% 58%", "0 0% 100%");
     expect(ratio).toBeGreaterThan(4.0); // strict AA on this pair is borderline
     expect(ratio).toBeLessThan(21);

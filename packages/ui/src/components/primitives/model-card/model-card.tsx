@@ -46,7 +46,7 @@ const formatUsd = (n: number) =>
 
 interface ModelCardProps extends Omit<HTMLAttributes<HTMLElement>, "onSelect"> {
   model: ModelInfo;
-  /** Render as the currently-selected variant (violet ring). */
+  /** Render as the currently-selected variant (brand-color ring). */
   selected?: boolean;
   /** Fires when user clicks to select. */
   onSelect?: (id: string) => void;
@@ -87,7 +87,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
             </p>
           </div>
           {model.tag ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 font-mono text-accent text-label uppercase">
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label uppercase">
               {typeof model.tag === "string" && model.tag.toLowerCase() === "smart" ? (
                 <Sparkles className="size-3" />
               ) : null}

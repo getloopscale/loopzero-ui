@@ -1,8 +1,8 @@
-import type { Story } from "@ladle/react";
 import { Button } from "@getloopscale/ui";
 import { Input } from "@getloopscale/ui";
 import { LoginSplit } from "@getloopscale/ui";
 import { SocialAuthRow } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { Github, Mail } from "lucide-react";
 import { useState } from "react";
 import type { SVGProps } from "react";
@@ -105,7 +105,7 @@ export const Default: Story = () => {
         right={
           <div className="grid gap-4 text-center">
             <h2 className="font-black font-display text-display-lg text-foreground tracking-tight">
-              DESIGN <span className="text-accent">LAB</span>
+              DESIGN <span className="text-primary">LAB</span>
             </h2>
             <div className="relative mx-auto grid h-72 w-full max-w-sm place-items-center rounded-2xl border border-primary/30 bg-card shadow-glow">
               <div className="absolute inset-0 m-6 rounded-xl border border-border/40 border-dashed" />
@@ -116,7 +116,7 @@ export const Default: Story = () => {
             <div className="grid gap-1 rounded-xl border border-border/40 bg-card p-4 text-left">
               <p className="font-display text-title-md">Engineered for Precision</p>
               <p className="text-body-sm text-muted-foreground">
-                The Violet Forge design system delivers a confident, premium aesthetic for modern
+                The LoopScale design system delivers a confident, premium aesthetic for modern
                 technical platforms.
               </p>
             </div>

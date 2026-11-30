@@ -48,10 +48,10 @@ describe("slideFrontmatterJsonSchema", () => {
     }
   });
 
-  it("theme property exposes the enum (default, violet-forge)", () => {
+  it("theme property exposes the enum (default, loopscale)", () => {
     const r = resolved();
     const theme = r.properties?.theme;
-    expect(theme?.enum).toEqual(["default", "violet-forge"]);
+    expect(theme?.enum).toEqual(["default", "loopscale"]);
   });
 
   it("layout property exposes the 7-layout enum", () => {
@@ -75,7 +75,7 @@ describe("slideFrontmatterJsonSchema", () => {
 
   it("instances valid via JSON Schema also pass Zod (round-trip sanity)", () => {
     // No structural assertion — just confirm both layers accept the same minimal object.
-    const sample = { theme: "violet-forge" as const, paginate: true };
+    const sample = { theme: "loopscale" as const, paginate: true };
     expect(slideFrontmatter.safeParse(sample).success).toBe(true);
   });
 });

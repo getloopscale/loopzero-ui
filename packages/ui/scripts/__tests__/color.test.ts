@@ -25,7 +25,7 @@ describe("HSL_SPLIT_PATTERN", () => {
 
   it("rejects wrapped or malformed values", () => {
     expect(HSL_SPLIT_PATTERN.test("hsl(262 83% 58%)")).toBe(false);
-    expect(HSL_SPLIT_PATTERN.test("#7C3AED")).toBe(false);
+    expect(HSL_SPLIT_PATTERN.test("#C4E34F")).toBe(false);
     expect(HSL_SPLIT_PATTERN.test("oklch(0.5 0.2 270)")).toBe(false);
     expect(HSL_SPLIT_PATTERN.test("262 83 58")).toBe(false); // missing %
   });
@@ -47,12 +47,12 @@ describe("parseColorScaleValue (EC-3)", () => {
   });
 
   it("accepts hex", () => {
-    const c = parseColorScaleValue("#7C3AED");
+    const c = parseColorScaleValue("#C4E34F");
     expect(c).toBeDefined();
     if (!c) return;
-    // OKLCH violet ~ L 0.54-0.56
-    expect(c.l).toBeGreaterThan(0.5);
-    expect(c.l).toBeLessThan(0.6);
+    // OKLCH lime ~ L 0.86-0.87
+    expect(c.l).toBeGreaterThan(0.8);
+    expect(c.l).toBeLessThan(0.9);
   });
 
   it("accepts existing oklch()", () => {
@@ -98,7 +98,7 @@ describe("formatOklch", () => {
 });
 
 describe("hslSplitToOklch", () => {
-  it("converts violet-forge primary", () => {
+  it("converts a saturated HSL split colour", () => {
     const out = hslSplitToOklch("262 83% 58%");
     expect(out).toBeDefined();
     expect(out).toMatch(/^oklch\(0\.\d+ 0\.\d+ \d+(?:\.\d+)?\)$/);
@@ -111,7 +111,7 @@ describe("hslSplitToOklch", () => {
 
   it("returns undefined for non-HSL-split input", () => {
     expect(hslSplitToOklch("hsl(262 83% 58%)")).toBeUndefined();
-    expect(hslSplitToOklch("#7C3AED")).toBeUndefined();
+    expect(hslSplitToOklch("#C4E34F")).toBeUndefined();
   });
 });
 

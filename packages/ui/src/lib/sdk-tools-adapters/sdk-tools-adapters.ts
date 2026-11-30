@@ -1,13 +1,13 @@
 import type { CreatedFile } from "../../components/primitives/created-files-card/index.js";
 /**
- * `@getloopscale/loopzero-ui/sdk-tools-adapters` (M5-4) — pure converters from
- * `@getloopscale/loopzero-sdk-tools` tool results into loopzero-ui rich-primitive props.
+ * `loopzero-ui/sdk-tools-adapters` (M5-4) — pure converters from
+ * `loopzero-sdk-tools` tool results into loopzero-ui rich-primitive props.
  *
  * Each adapter takes a tool's result (a JSON STRING or an already-parsed object
  * of shape `{ ok: true, ... }`) and returns the matching primitive's props, or
  * `null` when the result is an error / wrong shape / unparseable — so the caller
  * keeps the `<ToolCallPart>` fallback (ADR D1). The adapters are PURE and import
- * NOTHING from `@getloopscale/loopzero-sdk-tools` at runtime (ADR D2) — consumers of this
+ * NOTHING from `loopzero-sdk-tools` at runtime (ADR D2) — consumers of this
  * subpath gain zero new runtime dependency. The contract test (dev-only) imports
  * the real factories to guard against result-shape drift.
  */

@@ -15,11 +15,12 @@ import type { Theme } from "./types.js";
 export const dracula: Theme = {
   name: "dracula",
   label: "Dracula",
-  description: "Cult OSS theme (draculatheme.com, MIT). Light mode is LoopZero-adapted for WCAG AA.",
+  description:
+    "Cult OSS theme (draculatheme.com, MIT). Light mode is LoopZero-adapted for WCAG AA.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(0.977 0.008 106.5)",

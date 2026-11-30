@@ -24,11 +24,11 @@ status: stable
 
 # Context
 
-`@getloopscale/loopzero-ui` exports `./vite-plugin`, `./preset`, `./styles.css`, `./fonts.css`, and
+`loopzero-ui` exports `./vite-plugin`, `./preset`, `./styles.css`, `./fonts.css`, and
 `./fonts-cdn.css`. `loopzero`'s `packages/loopzero/src/vite-plugin/integrate-ui.ts` consumes
 them via a filesystem walk plus dynamic import.
 
-Before this ADR there was **no producer-side contract test**. `@getloopscale/loopzero-ui` could break its
+Before this ADR there was **no producer-side contract test**. `loopzero-ui` could break its
 consumer and only find out when someone ran `pnpm install` and hit an error in production.
 `loopzero` already operated with a contract test and a peer-dep; this record is the
 UI-side mirror.

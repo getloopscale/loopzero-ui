@@ -12,8 +12,8 @@ describe("slideFrontmatter", () => {
     expect(result.success).toBe(true);
   });
 
-  it("accepts theme: 'violet-forge'", () => {
-    const result = slideFrontmatter.safeParse({ theme: "violet-forge" });
+  it("accepts theme: 'loopscale'", () => {
+    const result = slideFrontmatter.safeParse({ theme: "loopscale" });
     expect(result.success).toBe(true);
   });
 
@@ -80,9 +80,9 @@ describe("slideInput", () => {
 });
 
 describe("slideTheme", () => {
-  it("includes 'default' and 'violet-forge'", () => {
+  it("includes 'default' and 'loopscale'", () => {
     expect(slideTheme.safeParse("default").success).toBe(true);
-    expect(slideTheme.safeParse("violet-forge").success).toBe(true);
+    expect(slideTheme.safeParse("loopscale").success).toBe(true);
   });
 });
 

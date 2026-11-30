@@ -35,8 +35,8 @@ interface AgentEditorProps extends Omit<HTMLAttributes<HTMLFormElement>, "onSubm
 }
 
 const TONES: Array<{ id: NonNullable<AgentProfileDescriptor["tone"]>; label: string }> = [
-  { id: "primary", label: "Primary (violet)" },
-  { id: "accent", label: "Accent (sienna)" },
+  { id: "primary", label: "Primary (brand)" },
+  { id: "accent", label: "Accent (lime)" },
   { id: "success", label: "Success (green)" },
   { id: "warning", label: "Warning (amber)" },
   { id: "info", label: "Info (blue)" },

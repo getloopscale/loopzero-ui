@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Dogfood QA for the Slide subpath. Simulates a real consumer:
- *   1. Imports `@getloopscale/loopzero-ui/slide` resolved via the local dist (after `pnpm build`).
+ *   1. Imports `loopzero-ui/slide` resolved via the local dist (after `pnpm build`).
  *   2. Feeds it markdown a Claude / GPT agent could realistically emit.
  *   3. Renders to a static HTML string via React's renderToString (SSR path).
  *   4. Asserts the output is well-formed and contains expected elements.
@@ -101,7 +101,7 @@ theme: nonexistent
 
   // Scenario 4 — Empty body (frontmatter only).
   const emptyBodyMarkdown = `---
-theme: violet-forge
+theme: loopscale
 ---
 `;
   const emptyHtml = renderToString(React.createElement(mod.Slide, { markdown: emptyBodyMarkdown }));
