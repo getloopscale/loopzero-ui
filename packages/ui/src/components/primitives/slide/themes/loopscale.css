@@ -1,0 +1,273 @@
+/*
+ * Slide primitive: `loopscale` theme.
+ *
+ * Branded variant: same inherit-first foundation as the `default` theme, with the LoopScale brand
+ * color as the accent (links, code backgrounds, blockquote bar), blended with `currentColor` via
+ * `color-mix()`. The accent reads `--primary` from the page tokens: lime on ink, olive on paper,
+ * so it stays legible on both surfaces. Outside a page that loads the tokens it falls back to the
+ * olive, which works as text on light surfaces.
+ */
+
+@import "./layouts.css";
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] {
+  --loopzero-slide-canvas-width: 1280px;
+  --loopzero-slide-canvas-height: 720px;
+  --loopzero-slide-padding: 64px;
+  --loopzero-slide-font-base: 28px;
+  --loopzero-slide-font-family: var(
+    --font-body,
+    "Hanken Grotesk",
+    ui-sans-serif,
+    system-ui,
+    "Segoe UI",
+    sans-serif
+  );
+  --loopzero-slide-font-mono: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+
+  /* The brand color. Used for relative mixing so it adapts to light/dark
+     surfaces (mixed with `currentColor`). */
+  --loopzero-slide-accent: var(--primary, #556b00);
+
+  /* Derived tints — relative to inherited `currentColor` so they auto-flip
+     when the parent surface flips. */
+  --loopzero-slide-color-muted: color-mix(in srgb, currentColor 60%, transparent);
+  --loopzero-slide-color-tint-strong: color-mix(
+    in srgb,
+    var(--loopzero-slide-accent) 15%,
+    transparent
+  );
+  --loopzero-slide-color-tint-weak: color-mix(in srgb, var(--loopzero-slide-accent) 7%, transparent);
+  --loopzero-slide-color-border: color-mix(in srgb, var(--loopzero-slide-accent) 30%, transparent);
+  --loopzero-slide-color-link: color-mix(in srgb, var(--loopzero-slide-accent) 70%, currentColor);
+  --loopzero-slide-color-blockquote-bar: color-mix(
+    in srgb,
+    var(--loopzero-slide-accent) 60%,
+    currentColor
+  );
+
+  color: inherit;
+  background: transparent;
+  font-family: var(--loopzero-slide-font-family);
+  font-size: var(--loopzero-slide-font-base);
+  line-height: 1.5;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h1,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h2,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h3,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h4,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h5,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h6 {
+  color: inherit;
+  line-height: 1.2;
+  margin: 0 0 0.5em 0;
+  font-weight: 600;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h1 {
+  font-size: 1.8em;
+  letter-spacing: -0.02em;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h2 {
+  font-size: 1.4em;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h3 {
+  font-size: 1.2em;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h4 {
+  font-size: 1.05em;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h5 {
+  font-size: 1em;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] h6 {
+  font-size: 0.9em;
+  color: var(--loopzero-slide-color-muted);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] p {
+  margin: 0 0 0.75em 0;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] ul,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] ol {
+  margin: 0 0 0.75em 0;
+  padding-left: 1.5em;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] li {
+  margin: 0.25em 0;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] blockquote {
+  margin: 0 0 0.75em 0;
+  padding: 0.25em 0.75em;
+  border-left: 4px solid var(--loopzero-slide-color-blockquote-bar);
+  color: var(--loopzero-slide-color-muted);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] a {
+  color: var(--loopzero-slide-color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] code {
+  font-family: var(--loopzero-slide-font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  background: var(--loopzero-slide-color-tint-strong);
+  color: inherit;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] pre {
+  font-family: var(--loopzero-slide-font-mono);
+  background: var(--loopzero-slide-color-tint-strong);
+  color: inherit;
+  padding: 0.75em 1em;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 0.85em;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] hr {
+  border: none;
+  border-top: 1px solid var(--loopzero-slide-color-border);
+  margin: 1em 0;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] table {
+  border-collapse: collapse;
+  margin: 0 0 0.75em 0;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] th,
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] td {
+  border: 1px solid var(--loopzero-slide-color-border);
+  padding: 0.4em 0.75em;
+  text-align: left;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] thead th {
+  background: var(--loopzero-slide-color-tint-weak);
+  font-weight: 600;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] tbody tr:nth-child(even) td {
+  background: var(--loopzero-slide-color-tint-weak);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] em {
+  font-style: italic;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] strong {
+  font-weight: 600;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] del {
+  text-decoration: line-through;
+  color: var(--loopzero-slide-color-muted);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] kbd {
+  font-family: var(--loopzero-slide-font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--loopzero-slide-color-border);
+  border-radius: 4px;
+  background: var(--loopzero-slide-color-tint-weak);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * GFM alerts (rich-content T1.2): LoopScale status colors.
+ * Same structure as `default`; the colors come from the state tokens
+ * (info, success, primary, warning, destructive), with the light-theme
+ * values as fallbacks. Each alert keeps its text label, so state is
+ * never carried by color alone.
+ * ───────────────────────────────────────────────────────────────── */
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] aside.loopzero-slide-alert {
+  margin: 0 0 0.75em 0;
+  padding: 0.75em 1em;
+  border-left: 4px solid currentColor;
+  border-radius: 0.4em;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] aside.loopzero-slide-alert::before {
+  display: block;
+  margin-bottom: 0.35em;
+  font-weight: 600;
+  font-size: 0.9em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] aside.loopzero-slide-alert > :first-child {
+  margin-top: 0;
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] aside.loopzero-slide-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="note"] {
+  border-color: var(--info, #2c5e99);
+  background: color-mix(in srgb, var(--info, #2c5e99) 12%, transparent);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="note"]::before {
+  content: "ⓘ Note";
+  color: var(--info, #2c5e99);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] aside[data-loopzero-slide-alert-type="tip"] {
+  border-color: var(--success, #1f7a4f);
+  background: color-mix(in srgb, var(--success, #1f7a4f) 12%, transparent);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="tip"]::before {
+  content: "✓ Tip";
+  color: var(--success, #1f7a4f);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="important"] {
+  border-color: var(--primary, #556b00);
+  background: color-mix(in srgb, var(--primary, #556b00) 12%, transparent);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="important"]::before {
+  content: "★ Important";
+  color: var(--primary, #556b00);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="warning"] {
+  border-color: var(--warning, #7a6200);
+  background: color-mix(in srgb, var(--warning, #7a6200) 12%, transparent);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="warning"]::before {
+  content: "⚠ Warning";
+  color: var(--warning, #7a6200);
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="caution"] {
+  border-color: var(--destructive, #b3372a);
+  background: color-mix(in srgb, var(--destructive, #b3372a) 12%, transparent);
+}
+.loopzero-slide[data-loopzero-slide-theme="loopscale"]
+  aside[data-loopzero-slide-alert-type="caution"]::before {
+  content: "✗ Caution";
+  color: var(--destructive, #b3372a);
+}

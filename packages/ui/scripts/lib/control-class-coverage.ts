@@ -2,7 +2,7 @@
  * Does our precompiled stylesheet actually cover the classes the resolved peer renders?
  *
  * `@getloopscale/ui` ships no CSS of its own — neither 0.22.0 nor 0.35.1 has a single `.css`
- * file — so `@getloopscale/loopzero-ui` precompiles its utilities by `@source`-scanning that package's
+ * file — so `loopzero-ui` precompiles its utilities by `@source`-scanning that package's
  * dist at OUR build time. The emitted selectors therefore carry the literal class strings
  * of whichever version we happened to build against.
  *

@@ -34,7 +34,9 @@ describe("findUncoveredControlClasses", () => {
   it("reports the drift when the peer's default value moved", () => {
     // The measured 0.22.0 -> 0.35.1 change: 2.25rem became 2rem. Our selectors are
     // exact-match on the whole arbitrary value, so both classes lose their rule.
-    const peer035 = ['x({icon:"h-[var(--loopscale-control-h,2rem)] w-[var(--loopscale-control-h,2rem)]"})'];
+    const peer035 = [
+      'x({icon:"h-[var(--loopscale-control-h,2rem)] w-[var(--loopscale-control-h,2rem)]"})',
+    ];
 
     expect(findUncoveredControlClasses(peer035, CSS_022)).toEqual([
       "h-[var(--loopscale-control-h,2rem)]",
@@ -44,9 +46,9 @@ describe("findUncoveredControlClasses", () => {
 
   it("matches through the selector escaping Tailwind emits", () => {
     // `.w-\[var\(--loopscale-control-h\,2\.25rem\)\]` must count as covering the plain class.
-    expect(findUncoveredControlClasses(['"w-[var(--loopscale-control-h,2.25rem)]"'], CSS_022)).toEqual(
-      [],
-    );
+    expect(
+      findUncoveredControlClasses(['"w-[var(--loopscale-control-h,2.25rem)]"'], CSS_022),
+    ).toEqual([]);
   });
 });
 

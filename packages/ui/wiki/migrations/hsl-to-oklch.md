@@ -52,7 +52,7 @@ Eight new keys, mandatory on the raw `Theme` interface (defense in depth —
 ```
 
 Consumers using `defineTheme(partial)` are **unaffected** — the helper auto-populates from
-violet-forge defaults. The code below is identical before and after:
+the default theme. The code below is identical before and after:
 
 ```ts
 export const corp = defineTheme({
@@ -84,11 +84,11 @@ HSL split themes continue to validate and render.
 # 2. Helper output changed
 
 ```ts
-hex("#7C3AED");      // "oklch(0.542 0.245 293)"   ← NEW
-rgb(124, 58, 237);   // "oklch(0.542 0.245 293)"   ← NEW
+hex("#C4E34F");      // "oklch(0.866 0.174 120.3)"   ← NEW
+rgb(196, 227, 79);   // "oklch(0.866 0.174 120.3)"   ← NEW
 
-hexToHsl("#7C3AED");          // "262 83% 58%"     — deprecated, removed next major
-rgbToHslLegacy(124, 58, 237); // "262 83% 58%"     — deprecated
+hexToHsl("#C4E34F");          // "73 73% 60%"     — deprecated, removed next major
+rgbToHslLegacy(196, 227, 79); // "73 73% 60%"     — deprecated
 ```
 
 The signatures are unchanged; only the **output format** moved. If downstream code depends
@@ -108,7 +108,7 @@ is OKLCH, because the value is no longer an HSL triplet.
 ```
 
 `tokens.css` (shadows, textures) and `tokens-v4.css` (animations) are already migrated. Apps
-inheriting `@getloopscale/loopzero-ui/tokens.css` need no change. **Apps with custom shadows or gradients
+inheriting `loopzero-ui/tokens.css` need no change. **Apps with custom shadows or gradients
 composing alpha on theme tokens must update their own CSS** — nothing will error, the color
 will simply not render.
 
@@ -157,7 +157,7 @@ skips the theme, and the per-value fallback keeps the app rendering.
 # 8. Rollback
 
 ```json
-{ "dependencies": { "@getloopscale/loopzero-ui": "0.13.0" } }
+{ "dependencies": { "loopzero-ui": "0.13.0" } }
 ```
 
 A single npm version cut. **No data migration** — CSS regenerates from theme objects on

@@ -19,8 +19,8 @@ itself, and a maintainer will open the private thread.
 
 ### What to include
 
-- Affected version (`@getloopscale/loopzero-ui@1.4.1`), and whether the entry point matters — the
-  barrel (`@getloopscale/loopzero-ui`) and a component subpath (`@getloopscale/loopzero-ui/chat-message`) resolve
+- Affected version (`loopzero-ui@1.4.1`), and whether the entry point matters — the
+  barrel (`loopzero-ui`) and a component subpath (`loopzero-ui/chat-message`) resolve
   to different bundles.
 - What an attacker can do, stated concretely — execute script in the consumer's page,
   read a token out of the DOM, navigate the user somewhere they did not choose.
@@ -61,9 +61,9 @@ report — that changes the timeline and we will treat it accordingly.
 
 | Version | Supported |
 | --- | --- |
-| `@getloopscale/loopzero-ui` 1.x (latest minor) | Yes |
-| `@getloopscale/loopzero-ui` 1.x (older minors) | Upgrade to the latest 1.x |
-| `@getloopscale/loopzero-ui` 0.x | No |
+| `loopzero-ui` 1.x (latest minor) | Yes |
+| `loopzero-ui` 1.x (older minors) | Upgrade to the latest 1.x |
+| `loopzero-ui` 0.x | No |
 
 Fixes land on the latest minor. We do not backport.
 
@@ -143,7 +143,7 @@ When in doubt, report it. Deciding scope is our job, not yours.
 - **The `validateNpmTarball` gate** keeps `.env`, `.git`, test files and the internal
   screens out of the published tarball.
 - **No published version carries an npm provenance attestation, and that is worth knowing
-  before you rely on one.** `npm view @getloopscale/loopzero-ui@<version> dist --json` returns
+  before you rely on one.** `npm view loopzero-ui@<version> dist --json` returns
   `signatures` — which the registry adds to every package automatically and which is not
   provenance — and no `attestations` key, for every version to date. The release workflow
   requests provenance and always has; it never produced one because the npm CLI in the job

@@ -22,7 +22,7 @@ interface RecentFoldersListProps
  * RecentFoldersList — recently-used folders for the Files picker.
  *
  * Visual: a stack of rows with folder icon + name + path (smaller, muted),
- * active row highlighted with violet bg.
+ * active row highlighted with a brand-color bg.
  */
 const RecentFoldersList = forwardRef<HTMLDivElement, RecentFoldersListProps>(
   ({ className, title = "Recent folders", folders, onSelect, ...props }, ref) => (

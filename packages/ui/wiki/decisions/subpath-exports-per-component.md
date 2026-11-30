@@ -37,7 +37,7 @@ The decision was not accepted on the strength of its reasoning. It was accepted 
 to a measured outcome**:
 
 > The hard merge gate requires **≥ 10 KB brotli reduction** on the consumer's
-> `@getloopscale/loopzero-ui` chunk after migrating its top-10 imports to subpath form. If savings fall
+> `loopzero-ui` chunk after migrating its top-10 imports to subpath form. If savings fall
 > below 8 KB, the plan investigates side effects in primitive `index.ts` files or missing
 > externals **before merging**.
 
@@ -46,7 +46,7 @@ The verification workflow:
 1. `pnpm build && pnpm pack` in the library.
 2. Install the tarball (or `pnpm link`) into the consuming dashboard.
 3. Manually split multi-component imports across the consumer's ~13 files — one line per
-   top-10 component using `@getloopscale/loopzero-ui/<kebab-name>`.
+   top-10 component using `loopzero-ui/<kebab-name>`.
 4. `pnpm run build && pnpm run size`, compared against the pre-migration baseline.
 
 This is the pattern worth carrying forward: **a bundling decision states the number it must

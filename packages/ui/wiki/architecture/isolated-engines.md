@@ -30,11 +30,11 @@ heavy dependencies as **optional peer-deps**, and stays out of `src/index.ts`.
 
 ```mermaid
 flowchart LR
-  Barrel["@getloopscale/loopzero-ui<br/>(barrel, ~49 KB)"]
-  WB["@getloopscale/loopzero-ui/whiteboard<br/>dist/whiteboard/"]
-  SL["@getloopscale/loopzero-ui/slide<br/>dist/slide/"]
-  SD["@getloopscale/loopzero-ui/slide-deck<br/>dist/slide-deck/"]
-  PL["@getloopscale/loopzero-ui/slide/plugins/*<br/>shiki · math · mermaid · emoji"]
+  Barrel["loopzero-ui<br/>(barrel, ~49 KB)"]
+  WB["loopzero-ui/whiteboard<br/>dist/whiteboard/"]
+  SL["loopzero-ui/slide<br/>dist/slide/"]
+  SD["loopzero-ui/slide-deck<br/>dist/slide-deck/"]
+  PL["loopzero-ui/slide/plugins/*<br/>shiki · math · mermaid · emoji"]
 
   Barrel -.->|no import| WB
   Barrel -.->|no import| SL
@@ -57,7 +57,7 @@ flowchart LR
 4. **RFC-gated.** Every engine lands through an RFC — [0001](/rfcs/0001-whiteboard.md), [0002](/rfcs/0002-slide.md), [0003](/rfcs/0003-slide-deck.md), [0004](/rfcs/0004-slide-rich-content.md). This is a
    `CLAUDE.md` roadmap rule, not a preference.
 5. **Do not reinvent the algorithmic core.** Markdown parsing, DSL parsing, graph layout,
-   and freedraw stroke rendering use mature OSS. `@getloopscale/loopzero-ui` ships the React shell,
+   and freedraw stroke rendering use mature OSS. `loopzero-ui` ships the React shell,
    theming, a11y, and the agent-surface integration — never the algorithm.
 6. **Apache-2.0-compatible deps only.** No GPL, including transitively.
 7. **YAGNI gate.** No engine leaves "Explorer" status without a documented agent-surface
@@ -67,14 +67,14 @@ flowchart LR
 
 | Subpath | Engine | Upstream core | Peer-deps |
 | --- | --- | --- | --- |
-| `@getloopscale/loopzero-ui/whiteboard` | [Whiteboard](/engines/whiteboard.md) | `roughjs`, `perfect-freehand` | 2, optional |
-| `@getloopscale/loopzero-ui/slide` | [Slide](/engines/slide.md) | micromark + mdast/hast utilities | 7, optional |
-| `@getloopscale/loopzero-ui/slide-deck` | [SlideDeck](/engines/slide-deck.md) | reuses Slide's stack | 0 new |
-| `@getloopscale/loopzero-ui/slide/plugins/shiki` | Syntax highlighting | `shiki` | 1, optional |
-| `@getloopscale/loopzero-ui/slide/plugins/math` | KaTeX math | `katex`, `hast-util-from-html`, `unist-util-visit` | 3, optional |
-| `@getloopscale/loopzero-ui/slide/plugins/mermaid` | Mermaid diagrams | `mermaid` | 1, optional |
-| `@getloopscale/loopzero-ui/slide/plugins/emoji` | Emoji shortcodes | none | 0 |
-| `@getloopscale/loopzero-ui/vite-plugin` | Tailwind v4 auto-wiring | `@tailwindcss/vite` | 3, optional |
+| `loopzero-ui/whiteboard` | [Whiteboard](/engines/whiteboard.md) | `roughjs`, `perfect-freehand` | 2, optional |
+| `loopzero-ui/slide` | [Slide](/engines/slide.md) | micromark + mdast/hast utilities | 7, optional |
+| `loopzero-ui/slide-deck` | [SlideDeck](/engines/slide-deck.md) | reuses Slide's stack | 0 new |
+| `loopzero-ui/slide/plugins/shiki` | Syntax highlighting | `shiki` | 1, optional |
+| `loopzero-ui/slide/plugins/math` | KaTeX math | `katex`, `hast-util-from-html`, `unist-util-visit` | 3, optional |
+| `loopzero-ui/slide/plugins/mermaid` | Mermaid diagrams | `mermaid` | 1, optional |
+| `loopzero-ui/slide/plugins/emoji` | Emoji shortcodes | none | 0 |
+| `loopzero-ui/vite-plugin` | Tailwind v4 auto-wiring | `@tailwindcss/vite` | 3, optional |
 
 # Roadmap
 

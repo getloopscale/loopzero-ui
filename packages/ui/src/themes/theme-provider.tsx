@@ -80,7 +80,7 @@ const IS_DEV = isDev();
 function rejectOrFallback(scope: string, value: string, fallback: string): string {
   if (IS_DEV) {
     throw new Error(
-      `[@getloopscale/loopzero-ui] invalid ${scope} value: ${JSON.stringify(value)}. Theme values must match the allowlist (see src/themes/theme-provider.tsx). Refusing to inject potentially unsafe CSS.`,
+      `[loopzero-ui] invalid ${scope} value: ${JSON.stringify(value)}. Theme values must match the allowlist (see src/themes/theme-provider.tsx). Refusing to inject potentially unsafe CSS.`,
     );
   }
   return fallback;
@@ -256,16 +256,16 @@ interface ThemeProviderProps {
   children: ReactNode;
   /**
    * Theme to start with. Must match the `name` of an entry in `themes`.
-   * Defaults to `"violet-forge"` for backward compat — if you don't pass
-   * `violet-forge` in `themes`, set this prop explicitly.
+   * Defaults to `"loopscale"`, the brand theme. If you don't pass
+   * `loopscale` in `themes`, set this prop explicitly.
    */
   defaultTheme?: string;
   /** Mode to start with. Defaults to `"dark"` (library is dark-first). */
   defaultMode?: ThemeMode;
   /**
    * Available themes. **Required**: ThemeProvider does not auto-include any
-   * built-in theme since v0.1.0-next.0 — pass `builtinThemes` for all three
-   * Violet Forge defaults, or your own array for a slimmer bundle.
+   * built-in theme since v0.1.0-next.0 — pass `builtinThemes` for every
+   * bundled theme, or your own array for a slimmer bundle.
    *
    * Migration: consumers previously calling `<ThemeProvider>` without this
    * prop now must pass `themes={builtinThemes}` (or use `<LoopZeroUIProvider>`
@@ -311,7 +311,7 @@ interface ThemeProviderProps {
 function warnStorageFailure(scope: string, err: unknown): void {
   if (!isDev()) return;
   // biome-ignore lint/suspicious/noConsole: dev-only diagnostic for storage failures (HIGH-006)
-  console.warn(`[@getloopscale/loopzero-ui] theme storage failure (${scope}):`, err);
+  console.warn(`[loopzero-ui] theme storage failure (${scope}):`, err);
 }
 
 // T2.7: production-mode diagnostic for invalid themes that fall through
@@ -336,7 +336,7 @@ function warnInvalidTheme(message: string): void {
  */
 function ThemeProvider({
   children,
-  defaultTheme = "violet-forge",
+  defaultTheme = "loopscale",
   defaultMode = "dark",
   themes: themesProp,
   storageKey = "loopzero-ui:theme",
@@ -345,13 +345,13 @@ function ThemeProvider({
 }: ThemeProviderProps): JSX.Element {
   // Themes prop is required since v0.1.0-next.0 — see migration note in
   // the JSDoc on ThemeProviderProps. Pass `builtinThemes` for the legacy
-  // default behavior (violet-forge + classic-paper + aurora-terminal), or
+  // default behavior (loopscale first, then the opt-in alternatives), or
   // an array of your own. Empty array is rejected: ThemeProvider has no
   // valid state without at least one registered theme.
   if (!themesProp || themesProp.length === 0) {
     throw new Error(
       "<ThemeProvider> requires the `themes` prop with at least one Theme. " +
-        "Pass `themes={builtinThemes}` for the Violet Forge defaults (importable " +
+        "Pass `themes={builtinThemes}` for the bundled themes (importable " +
         "via the package barrel), or use <LoopZeroUIProvider> which sets this for you.",
     );
   }
@@ -365,7 +365,7 @@ function ThemeProvider({
   // Re-audit NEW-3: wrapped in useMemo so the validation cost (O(themes *
   // tokens), ~60 ops per built-in theme) only runs when themesProp's
   // reference changes — not on every parent re-render. Consumers passing
-  // inline array literals (`themes={[violetForge, classicPaper]}`) would
+  // inline array literals (`themes={[loopscale, classicPaper]}`) would
   // otherwise pay this on every parent update.
   const mergedThemes = useMemo<Theme[]>(() => {
     // T2.7 (D5): valibot shape validation runs FIRST — catches missing keys,

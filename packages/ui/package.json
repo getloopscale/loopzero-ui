@@ -1,7 +1,7 @@
 {
-  "name": "@getloopscale/loopzero-ui",
+  "name": "loopzero-ui",
   "version": "0.1.0",
-  "description": "LoopZero UI — React component library with the Violet Forge design system, built for AI-agent surfaces (coding agents and chat). Generic, auth, and cloud-ops primitives live in @getloopscale/ui.",
+  "description": "LoopZero UI — React component library in the LoopScale brand, built for AI-agent surfaces (coding agents and chat). Generic, auth, and cloud-ops primitives live in @getloopscale/ui.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -29,7 +29,7 @@
     "./fonts.css": "./dist/fonts.css",
     "./fonts-cdn.css": "./dist/fonts-cdn.css",
     "./slide/themes/default.css": "./dist/slide/themes/default.css",
-    "./slide/themes/violet-forge.css": "./dist/slide/themes/violet-forge.css",
+    "./slide/themes/loopscale.css": "./dist/slide/themes/loopscale.css",
     "./package.json": "./package.json",
     "./agent-composer": {
       "types": "./dist/components/composites/agent-composer/index.d.ts",
@@ -581,7 +581,7 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
-    "@getloopscale/loopzero-plugin-canvas": "0.1.0",
+    "loopzero-plugin-canvas": "0.1.0",
     "@types/culori": "^4.0.1",
     "@types/hast": "^3.0.4",
     "@types/mdast": "^4.0.4",
@@ -592,7 +592,6 @@
     "@vitest/coverage-v8": "4.1.8",
     "autoprefixer": "^10.4.20",
     "culori": "^4.0.2",
-    "geist": "^1.7.0",
     "happy-dom": "^20.9.0",
     "hast-util-from-html": "^2.0.3",
     "hast-util-sanitize": "^5.0.2",

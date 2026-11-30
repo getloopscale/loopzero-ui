@@ -7,7 +7,7 @@ export const Provider: GlobalProvider = ({ children, globalState }) => {
   const mode = globalState.theme === "dark" ? "dark" : "light";
   return (
     <ThemeProvider themes={builtinThemes} defaultMode={mode} storageKey={null}>
-      <div className="min-h-screen bg-background bg-dotted-violet text-foreground">
+      <div className="min-h-screen bg-background text-foreground">
         <div className="container py-12">{children}</div>
       </div>
     </ThemeProvider>

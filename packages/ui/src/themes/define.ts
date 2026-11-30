@@ -3,28 +3,28 @@
  *
  * Reduces the boilerplate of authoring a custom theme from 58 colour
  * keys (`light` × 29 + `dark` × 29) to "just what you want to change".
- * The merge always uses `violetForge` as the base — this is a pure,
+ * The merge always uses `loopscale` as the base — this is a pure,
  * deterministic helper that does not depend on whatever theme is active
  * at the call site.
  *
  * The `Theme` object it returns is drop-in compatible with
- * `<ThemeProvider themes={[...]}>` — same shape as `violetForge`,
+ * `<ThemeProvider themes={[...]}>` — same shape as `loopscale`,
  * `classicPaper`, and `auroraTerminal`.
  *
  * Honest caveat: if you override `light.primary` but NOT `dark.primary`,
  * the two modes will use different colours — your override in light,
- * Violet Forge's default in dark. That's intentional. Pass both sides
+ * the LoopScale default in dark. That's intentional. Pass both sides
  * to keep them in sync.
  *
  * Omitting a mode *entirely* is the same rule with a much larger blast
  * radius, so it warns in development: a theme that defines only `dark`
- * renders as Violet Forge for every visitor whose system is set to light,
+ * renders as LoopScale for every visitor whose system is set to light,
  * which `ThemeProvider` follows by default via `respectSystemMode`. Pass
  * an empty object (`light: {}`) to say the inheritance is deliberate and
  * silence the warning.
  *
  * @example
- *   import { defineTheme, hex } from "@getloopscale/loopzero-ui";
+ *   import { defineTheme, hex } from "loopzero-ui";
  *   export const corp = defineTheme({
  *     name: "corp",
  *     light: { primary: hex("#0EA5E9") },
@@ -34,6 +34,7 @@
  * RFC: `wiki/rfcs/0005-theming-and-sizes.md`.
  */
 import { isDev } from "../lib/env.js";
+import { loopscale } from "./loopscale.js";
 import type {
   ColorScale,
   MotionScale,
@@ -43,7 +44,6 @@ import type {
   Theme,
   ThemeFonts,
 } from "./types.js";
-import { violetForge } from "./violet-forge.js";
 
 const NAME_PATTERN = /^[a-z][a-z0-9-]*$/i;
 
@@ -62,7 +62,7 @@ export interface DefineThemeInput {
   description?: string;
   /**
    * Override light-mode colours. Any key omitted is inherited from
-   * `violetForge.light`. See `ColorScale` for the full list.
+   * `loopscale.light`. See `ColorScale` for the full list.
    *
    * Leaving this out while `dark` is set warns in development — pass `{}`
    * to declare the inheritance deliberate.
@@ -70,7 +70,7 @@ export interface DefineThemeInput {
   light?: Partial<ColorScale>;
   /**
    * Override dark-mode colours. Any key omitted is inherited from
-   * `violetForge.dark`.
+   * `loopscale.dark`.
    *
    * Leaving this out while `light` is set warns in development — pass `{}`
    * to declare the inheritance deliberate.
@@ -78,16 +78,16 @@ export interface DefineThemeInput {
   dark?: Partial<ColorScale>;
   /**
    * Override fonts (`display`, `body`, `mono`). Any key omitted is
-   * inherited from `violetForge.fonts`.
+   * inherited from `loopscale.fonts`.
    */
   fonts?: Partial<ThemeFonts>;
   /**
    * Remote stylesheets to load for this theme's fonts, injected as
    * `<link rel="stylesheet">`.
    *
-   * Omit it, which is what every built-in theme except `classicPaper` now does: Geist and Geist
-   * Mono are self-hosted by `@getloopscale/loopzero-ui/styles.css`, so no request is needed and none is made.
-   * This used to default to `violetForge.fontUrls` and fetch from a CDN — redundant, and blocked
+   * Omit it, which is what every built-in theme except `classicPaper` now does: Hanken Grotesk and
+   * JetBrains Mono are self-hosted by `loopzero-ui/styles.css`, so no request is needed and none is made.
+   * This used to default to the default theme's `fontUrls` and fetch from a CDN — redundant, and blocked
    * by loopzero's default `style-src 'self' 'unsafe-inline'` (#125).
    *
    * Supplying one is a deliberate choice with a consequence: the consumer must widen their CSP to
@@ -95,13 +95,13 @@ export interface DefineThemeInput {
    */
   fontUrls?: string[];
   /**
-   * Corner radii. Unlike the colour scales, these do NOT inherit from Violet Forge: an omitted
+   * Corner radii. Unlike the colour scales, these do NOT inherit from LoopScale: an omitted
    * key emits nothing and the scale in `tokens.css` stands.
    *
    * The difference is deliberate. Colour has to be complete — a palette missing `background` is
    * not a palette — so the merge fills the gaps. Shape is a set of independent adjustments, and
    * inheriting them from another theme would mean a theme that only wants square corners silently
-   * adopts Violet Forge's spacing and elevation too.
+   * adopts the default theme's spacing and elevation too.
    */
   radius?: RadiusScale;
   /** The spacing base every `p-*`/`gap-*`/`m-*` utility multiplies. Omitted leaves it alone. */
@@ -123,7 +123,7 @@ function defaultLabel(name: string): string {
  * Warn when a theme paints one mode and leaves the other entirely absent.
  *
  * The merge below is documented and deliberate, but the failure it produces is silent and total:
- * every key of the missing mode comes from Violet Forge, so a theme that defines only `dark` is a
+ * every key of the missing mode comes from LoopScale, so a theme that defines only `dark` is a
  * different product in light — different background, different accent, different brand. Nothing
  * in `tsc`, lint, tests or build sees it, because it is a valid `Theme`; it surfaces only when
  * somebody opens the app on a system set to the other mode.
@@ -143,9 +143,9 @@ function warnOneSidedTheme(name: string, input: DefineThemeInput): void {
 
   // biome-ignore lint/suspicious/noConsole: dev-only authoring diagnostic (#81)
   console.warn(
-    `[@getloopscale/loopzero-ui] defineTheme("${name}") sets ${String(overrides)} ${given}-mode colour${
+    `[loopzero-ui] defineTheme("${name}") sets ${String(overrides)} ${given}-mode colour${
       overrides === 1 ? "" : "s"
-    } but omits \`${missing}\` entirely, so every ${missing}-mode key falls back to Violet Forge — a different palette, not a dimmer or brighter version of yours. ThemeProvider follows the system preference by default (respectSystemMode), so visitors in ${missing} mode see Violet Forge. Define \`${missing}\`, or pass \`${missing}: {}\` if inheriting it is deliberate.`,
+    } but omits \`${missing}\` entirely, so every ${missing}-mode key falls back to LoopScale — a different palette, not a dimmer or brighter version of yours. ThemeProvider follows the system preference by default (respectSystemMode), so visitors in ${missing} mode see LoopScale. Define \`${missing}\`, or pass \`${missing}: {}\` if inheriting it is deliberate.`,
   );
 }
 
@@ -170,10 +170,10 @@ export function defineTheme(input: DefineThemeInput): Theme {
     name: input.name,
     label: input.label ?? defaultLabel(input.name),
     description: input.description,
-    fonts: { ...violetForge.fonts, ...fontsOverride },
-    light: { ...violetForge.light, ...lightOverride },
-    dark: { ...violetForge.dark, ...darkOverride },
-    // No `?? violetForge.fontUrls` any more: Violet Forge no longer carries any, so the
+    fonts: { ...loopscale.fonts, ...fontsOverride },
+    light: { ...loopscale.light, ...lightOverride },
+    dark: { ...loopscale.dark, ...darkOverride },
+    // No `?? loopscale.fontUrls`: the default theme carries none, so the
     // fallback resolved to `undefined` while reading as though a default existed (#125).
     fontUrls: input.fontUrls,
   };

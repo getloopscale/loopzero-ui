@@ -139,7 +139,7 @@ function suggestFor(family: string): string[] {
       return ["bg-info / text-info", "bg-primary (brand)", "bg-status-info (operational)"];
     case "violet":
     case "purple":
-      return ["bg-primary / text-primary (Violet Forge default)"];
+      return ["bg-primary / text-primary (brand default)"];
     case "slate":
     case "gray":
     case "zinc":

@@ -1,28 +1,26 @@
-/* LoopZero UI — font loading via Google Fonts CDN (opt-in).
+/* LoopZero UI font loading via the Google Fonts CDN (opt-in).
  *
- * Use this entrypoint instead of `@getloopscale/loopzero-ui/fonts.css` if you prefer to
- * fetch Geist + Geist Mono from `fonts.googleapis.com` rather than ship the
- * 290 KB of woff2 assets that the self-hosted entrypoint includes.
+ * Use this entrypoint instead of `loopzero-ui/fonts.css` to fetch Hanken Grotesk
+ * and JetBrains Mono from `fonts.googleapis.com` rather than ship the woff2 files that the
+ * self-hosted entrypoint includes.
  *
  * Trade-offs:
- *   - PRO: zero static assets to host; smaller npm tarball footprint for
- *     consumers who use a `pnpm dlx` workflow.
- *   - CON: third-party network request on every page load; conflicts with
- *     strict CSP and GDPR jurisdictions; render-blocking on cold cache.
+ *   - PRO: zero static assets to host.
+ *   - CON: a third-party network request on every page load; it conflicts with strict CSP and
+ *     GDPR jurisdictions, and it blocks rendering on a cold cache.
  *
- * The default for `@getloopscale/loopzero-ui/styles.css` (and `@getloopscale/loopzero-ui/fonts.css`)
- * is the self-hosted path (HIGH-002 / D6). Switch to this only if your
- * threat model permits the third-party fetch.
+ * The default for `loopzero-ui/styles.css` (and `loopzero-ui/fonts.css`)
+ * is the self-hosted path (HIGH-002 / D6). Switch to this only if your threat model permits the
+ * third-party fetch.
  *
  * Usage:
  *
- *   @import "@getloopscale/loopzero-ui/tokens.css";
- *   @import "@getloopscale/loopzero-ui/fonts-cdn.css";  // NOT styles.css (which bundles
- *                                          // the self-hosted @font-face)
+ *   @import "loopzero-ui/tokens.css";
+ *   @import "loopzero-ui/fonts-cdn.css";  // NOT styles.css (which bundles
+ *                                                       // the self-hosted @font-face)
  *
- * The CSS variables (`--font-display`, `--font-body`, `--font-mono`) in
- * tokens.css already reference `"Geist"` / `"Geist Mono"`; no component
- * change required when switching entrypoints.
+ * `--font-display`, `--font-body` and `--font-mono` in tokens.css already name both families, so
+ * no component changes when switching entrypoints.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap");

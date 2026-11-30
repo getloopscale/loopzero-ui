@@ -1,75 +1,34 @@
-/* LoopZero UI — font loading (self-hosted by default).
+/* LoopZero UI font loading, self-hosted by default.
  *
- * Default theme (Violet Forge): Geist Sans + Geist Mono.
- * Vercel-inspired typographic vocabulary — tight letter-spacing on display,
- * 3 strict weights (400 body / 500 UI / 600 display), OpenType "liga"
- * enabled globally. Geist is Vercel's open-source typeface, optimized for
- * product UIs and code surfaces. Licensed under SIL Open Font License
- * (LICENSE-GEIST.txt sits next to the woff2 files in `dist/fonts/`).
+ * The LoopScale brand sets interface text and headings in Hanken Grotesk and code, labels and
+ * numbers in JetBrains Mono. Both are variable fonts under the SIL Open Font License; the license
+ * texts (LICENSE-HANKEN-GROTESK.txt, LICENSE-JETBRAINS-MONO.txt) sit next to the woff2 files in
+ * `dist/fonts/`.
  *
- * ── Why self-hosted by default (HIGH-002 / D6) ────────────────────────────
- * The previous default `@import url("https://fonts.googleapis.com/...")`
- * triggered a third-party network request on every page load — friction for
- * CSP-strict deployments, GDPR jurisdictions, and offline-first products.
- * The fonts ship as woff2 next to this CSS; consumers who installed
- * `@getloopscale/loopzero-ui/styles.css` get Geist with zero external dependencies.
+ * Why self-hosted by default (HIGH-002 / D6): a stylesheet import from a font CDN is a
+ * third-party request on every page load, which strict CSP deployments, GDPR jurisdictions and
+ * offline products cannot make. Consumers who import `loopzero-ui/styles.css` get
+ * both families with zero external dependencies.
  *
- * Asset budget: 6 woff2 files (~290 KB total). Three weights per family
- * cover the entire Violet Forge typescale (display-2xl through code-sm).
+ * Asset budget: two variable woff2 files, one per family, covering every weight the typescale
+ * uses (400 body, 500 UI, 600 display).
  *
- * ── Opt-in CDN ────────────────────────────────────────────────────────────
- * Consumers who prefer Google Fonts CDN (e.g. don't want to host static
- * assets) can use the parallel entrypoint instead:
- *
- *   @import "@getloopscale/loopzero-ui/fonts-cdn.css";
- *
- * That file keeps the legacy @import to fonts.googleapis.com.
+ * Opt-in CDN: `@import "loopzero-ui/fonts-cdn.css";` loads the same families from
+ * fonts.googleapis.com instead.
  */
 
 @font-face {
-  font-family: "Geist";
+  font-family: "Hanken Grotesk";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("./fonts/geist-400.woff2") format("woff2");
+  src: url("./fonts/hanken-grotesk-variable.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Geist";
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 800;
   font-display: swap;
-  src: url("./fonts/geist-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Geist";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./fonts/geist-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./fonts/geist-mono-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./fonts/geist-mono-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./fonts/geist-mono-600.woff2") format("woff2");
+  src: url("./fonts/jetbrains-mono-variable.woff2") format("woff2");
 }

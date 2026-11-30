@@ -40,11 +40,11 @@ const ICON_FOR_KIND: Record<AgentErrorKind, LucideIcon> = {
 /**
  * G5 T2.3 — derive an AgentErrorKind from a LoopZeroErrorEnvelope `code` string.
  *
- * Maps the canonical LoopZeroErrorCode union (@getloopscale/loopzero/server + @getloopscale/loopzero-sdk
+ * Maps the canonical LoopZeroErrorCode union (loopzero/server + loopzero-sdk
  * cross-layer envelope) to the AgentErrorKind that drives the icon + visual
  * severity in this primitive. Unknown codes fall back to 'generic'.
  *
- * Consumer pattern (without coupling to @getloopscale/loopzero/server types):
+ * Consumer pattern (without coupling to loopzero/server types):
  *
  * ```tsx
  * <AgentErrorCard envelopeCode={env.code} title={env.message} />
@@ -86,7 +86,7 @@ interface AgentErrorCardProps extends Omit<HTMLAttributes<HTMLElement>, "title">
    * G5 T2.3 — canonical LoopZeroErrorCode (e.g. `"UNAUTHORIZED"`, `"RATE_LIMITED"`)
    * used to derive `kind` automatically. The explicit `kind` prop takes
    * precedence when both are passed. Pass `envelope.code` from a
-   * `LoopZeroErrorEnvelope` directly — no coupling to @getloopscale/loopzero/server types.
+   * `LoopZeroErrorEnvelope` directly — no coupling to loopzero/server types.
    */
   envelopeCode?: string;
   title: ReactNode;

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { builtinThemes } from "./themes/index.js";
 import { LoopZeroUIProvider } from "./loopzero-ui-provider.js";
+import { builtinThemes } from "./themes/index.js";
 
 /**
  * Tests for `<LoopZeroUIProvider>` — the primary entry point that composes
@@ -41,13 +41,13 @@ describe("LoopZeroUIProvider", () => {
     expect(screen.getByTestId("child")).toHaveTextContent("hello");
   });
 
-  it("applies default theme (violet-forge) to <html>", () => {
+  it("applies default theme (loopscale) to <html>", () => {
     render(
       <LoopZeroUIProvider>
         <div>content</div>
       </LoopZeroUIProvider>,
     );
-    expect(document.documentElement.getAttribute("data-theme")).toBe("violet-forge");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("loopscale");
   });
 
   it("applies default mode (dark) to <html>", () => {

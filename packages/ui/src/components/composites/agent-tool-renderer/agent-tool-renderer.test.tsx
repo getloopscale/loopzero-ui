@@ -231,7 +231,7 @@ describe("ChatMessage classifyTool prop threading (M5-3)", () => {
 
 /* ─── T4.1 — barrel wiring ───────────────────────────────────────────── */
 
-describe("@getloopscale/loopzero-ui/agent-tool-renderer subpath (M5-3 wiring)", () => {
+describe("loopzero-ui/agent-tool-renderer subpath (M5-3 wiring)", () => {
   it("exposes the registry + classify + resolve + component through the public subpath barrel", async () => {
     const mod = await import("./index.js");
     expect(typeof mod.AgentToolRenderer).toBe("function");

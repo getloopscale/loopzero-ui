@@ -3,7 +3,7 @@
   "name": "theme-provider",
   "type": "registry:lib",
   "title": "ThemeProvider",
-  "description": "Theme + dark mode provider with built-in Violet Forge, Classic Paper, and Aurora Terminal themes.",
+  "description": "Theme + dark mode provider with the LoopScale brand theme as the default and nine opt-in alternatives.",
   "dependencies": [
     "@radix-ui/react-dropdown-menu",
     "clsx",
@@ -24,9 +24,9 @@
       "target": "themes/types.ts"
     },
     {
-      "path": "themes/violet-forge.ts",
+      "path": "themes/loopscale.ts",
       "type": "registry:lib",
-      "target": "themes/violet-forge.ts"
+      "target": "themes/loopscale.ts"
     },
     {
       "path": "themes/classic-paper.ts",
@@ -87,11 +87,6 @@
       "path": "themes/dracula.ts",
       "type": "registry:lib",
       "target": "themes/dracula.ts"
-    },
-    {
-      "path": "themes/falcon-red.ts",
-      "type": "registry:lib",
-      "target": "themes/falcon-red.ts"
     },
     {
       "path": "themes/github-dark.ts",

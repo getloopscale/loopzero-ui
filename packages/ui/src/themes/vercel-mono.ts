@@ -3,8 +3,8 @@ import type { Theme } from "./types.js";
 /**
  * Vercel Mono — razor-sharp monochrome + signature blue.
  *
- * Inspired by, not affiliated with Vercel. Based on Geist Design tokens
- * (https://github.com/vercel/geist). Light = pure white + black ink + blue
+ * Inspired by, not affiliated with Vercel. Based on Vercel's published design
+ * tokens. Light = pure white + black ink + blue
  * accent (#0070F3); dark = near-black canvas + white text + same blue.
  *
  * RFC: wiki/rfcs/0007-seven-themes.md
@@ -14,9 +14,9 @@ export const vercelMono: Theme = {
   label: "Vercel Mono",
   description: "Inspired by, not affiliated with Vercel. Monochrome canvas + signature blue.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(1 0 0)",

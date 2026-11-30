@@ -1,8 +1,8 @@
 ---
 type: Token Reference
-title: Typography — Geist Sans, Geist Mono, and the Vercel-derived type scale
+title: Typography, Hanken Grotesk, JetBrains Mono and the type scale
 description: The three font roles, the fourteen typescale tiers with their exact line-height and tracking, and the three-weight rule.
-tags: [design-system, tokens, typography, geist, gated]
+tags: [design-system, tokens, typography, gated]
 sources:
   - id: ds-doc
     resource: "archive:94d9b11:docs/design-system.md"
@@ -10,9 +10,6 @@ sources:
     resource: "scripts/validate-quality-gates.ts"
   - id: rfc-0006
     resource: "archive:94d9b11:docs/rfcs/0006-density-faang.md"
-generated:
-  by: "claude-code/opus-5"
-  at: "2026-08-11"
 status: stable
 ---
 
@@ -20,19 +17,25 @@ status: stable
 
 | Family | Font | Use | Weights |
 | --- | --- | --- | --- |
-| Display | **Geist Sans** | Headlines, hero, section titles | 400, 500, 600 |
-| Body | **Geist Sans** | Body, UI, navigation | 400, 500, 600 |
-| Mono | **Geist Mono** | Code, paths, metrics, timestamps | 400, 500, 600 |
+| Display | **Hanken Grotesk** | Headlines, hero, section titles | 600 |
+| Body | **Hanken Grotesk** | Body, UI, navigation | 400, 500 |
+| Mono | **JetBrains Mono** | Code, paths, metrics, timestamps, uppercase labels | 400, 500 |
 
-Geist Sans and Geist Mono are Vercel's open-source typefaces (Apache-2.0), optimized for
-product UIs and code surfaces. OpenType `liga` is enabled globally; tabular numerals apply
-to `<code>`, `<pre>`, `<kbd>`, and `<samp>`.
+Both are the LoopScale brand typefaces, variable fonts under the SIL Open Font License,
+self-hosted as one woff2 file each (`src/styles/fonts/hanken-grotesk-variable.woff2`,
+`src/styles/fonts/jetbrains-mono-variable.woff2`) with their license texts next to them.
+`fonts-cdn.css` is the opt-in alternative that loads both from Google Fonts. OpenType `liga`
+is enabled globally; tabular numerals apply to `<code>`, `<pre>`, `<kbd>`, and `<samp>`.
+
+Fallbacks: `ui-sans-serif, system-ui, "Segoe UI", sans-serif` for Hanken Grotesk and
+`ui-monospace, "SF Mono", Menlo, monospace` for JetBrains Mono.
 
 **This is gated.** `validateDocsTypography` reads this concept and fails the build if it
-loses its `Geist` reference, or if it names a superseded font family in the normative
-section above `## Histórico`. The gate exists because the superseded families appeared in
-stale docs and stale JSDoc for a full release cycle while the code already shipped Geist —
-see [`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md).
+loses its `Hanken Grotesk` or `JetBrains Mono` reference, or if it names a superseded font
+family in the normative section above `## Histórico`. The gate exists because superseded
+families once appeared in stale docs and stale JSDoc for a full release cycle while the code
+already shipped something else. See
+[`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md).
 
 # Schema — the type scale
 
@@ -69,7 +72,7 @@ Exactly three weights carry meaning:
 : Display. Only at `≥ headline` sizes. Never at body sizes.
 
 Aggressive negative letter-spacing applies across the display tier — it is what makes
-large Geist read as a designed headline rather than scaled-up body text.
+large Hanken Grotesk read as a designed headline rather than scaled-up body text.
 
 # `body-md` is 14px, and that was a change
 
@@ -79,11 +82,11 @@ large Geist read as a designed headline rather than scaled-up body text.
 | System | Body size |
 | --- | --- |
 | shadcn/ui | 14px |
-| Vercel (Geist) | 14px |
+| Vercel | 14px |
 | Linear | 14px |
 | Stripe Dashboard | 14px |
 | Mantine `default` | 14px |
-| `@getloopscale/loopzero-ui` before RFC 0006 | 15px |
+| `loopzero-ui` before RFC 0006 | 15px |
 
 Fourteen components had `text-body-md` hardcoded and absorbed the change automatically via
 `tailwind-preset.ts`. Consumers who depended on the old 15px should move to `body-lg`
@@ -95,12 +98,12 @@ Nothing below this heading is normative. It records the superseded direction so 
 above has something to point at, and so a reader encountering the old names in git history
 knows they were deliberately abandoned.
 
-The original Violet Forge specification paired **Boska** (Indian Type Foundry) for display
-with **Switzer** for body and **JetBrains Mono** for code. After early integration into
-the playground app, readers reported Boska was hard to read at body sizes and Switzer's
-variable weight rendered inconsistently across platforms. The team migrated to Geist Sans
-and Geist Mono, and re-balanced the palette toward Vercel-style pure neutrals at the same
-time.
+The original specification of the first default theme paired **Boska** (Indian Type
+Foundry) for display with **Switzer** for body and **JetBrains Mono** for code. After early
+integration into the playground app, readers reported Boska was hard to read at body sizes and
+Switzer's variable weight rendered inconsistently across platforms. The team moved to a single
+neutral sans and mono pair and re-balanced the palette toward pure neutrals at the same time.
+That pair was later replaced by the LoopScale brand pair, Hanken Grotesk and JetBrains Mono.
 
 The superseded type scale, for reference:
 

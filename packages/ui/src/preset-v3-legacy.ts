@@ -1,12 +1,12 @@
 /**
- * `@getloopscale/loopzero-ui/preset-v3-legacy` — Tailwind v3 JS preset (legacy path).
+ * `loopzero-ui/preset-v3-legacy` — Tailwind v3 JS preset (legacy path).
  *
  * Default-export a `Partial<Config>` mirroring the design tokens shipped
- * in `@getloopscale/loopzero-ui/tokens.css`. Adds a `content` field covering the
+ * in `loopzero-ui/tokens.css`. Adds a `content` field covering the
  * library's published artifact tree so v3-based Tailwind builds emit
- * the utilities used by `@getloopscale/loopzero-ui` components.
+ * the utilities used by `loopzero-ui` components.
  *
- * **Tailwind v4 consumers MUST use `@getloopscale/loopzero-ui/preset.css`**, not this
+ * **Tailwind v4 consumers MUST use `loopzero-ui/preset.css`**, not this
  * file — Tailwind v4 dropped the JS preset format entirely. This file
  * exists for any remaining `tailwindcss@^3` consumer (notably the
  * shadcn-style copy-paste registry path); new code should not import
@@ -19,7 +19,7 @@
  * v3 consumer usage:
  *
  *   // tailwind.config.ts (Tailwind v3 only)
- *   import preset from "@getloopscale/loopzero-ui/preset-v3-legacy";
+ *   import preset from "loopzero-ui/preset-v3-legacy";
  *   export default {
  *     presets: [preset],
  *     content: ["./app/**\/*.{ts,tsx}"],
@@ -32,9 +32,9 @@ import { loopZeroUIPreset } from "./styles/tailwind-preset.js";
 
 const LIBRARY_CONTENT_GLOBS: string[] = [
   // Resolved relative to the consumer's `tailwind.config.{ts,js}`.
-  "./node_modules/@getloopscale/loopzero-ui/dist/**/*.{js,mjs,cjs}",
+  "./node_modules/loopzero-ui/dist/**/*.{js,mjs,cjs}",
   // Yarn PnP / pnpm hoist fallback — Tailwind's globbing tolerates both.
-  "./node_modules/@getloopscale/loopzero-ui/dist/**/*.{ts,tsx}",
+  "./node_modules/loopzero-ui/dist/**/*.{ts,tsx}",
 ];
 
 // `loopZeroUIPreset` is shape-compatible with v3 `Partial<Config>` at runtime

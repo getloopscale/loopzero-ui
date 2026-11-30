@@ -85,7 +85,9 @@ describe("<Thumbnails>", () => {
     const secondButton = buttons[1];
     if (!secondButton) throw new Error("expected second button");
     fireEvent.click(secondButton);
-    const thumb2 = container.querySelectorAll("[data-loopzero-slide-deck-thumbnail]")[1] as HTMLElement;
+    const thumb2 = container.querySelectorAll(
+      "[data-loopzero-slide-deck-thumbnail]",
+    )[1] as HTMLElement;
     expect(thumb2.getAttribute("data-current")).toBe("true");
   });
 

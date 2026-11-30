@@ -1,7 +1,7 @@
 ---
 type: Historical Record
 title: Competitor visual audit (2026-05)
-description: Empirical extraction of six PaaS competitors' design tokens from their served CSS, and the occupied-space analysis that shaped what Violet Forge refuses.
+description: Empirical extraction of six PaaS competitors' design tokens from their served CSS, and the occupied-space analysis that shaped what the previous default theme refused.
 tags: [history, design-system, competitive-analysis, empirical, provenance]
 sources:
   - id: audit
@@ -40,10 +40,10 @@ The findings below preserve those markers where they matter.
 
 Nearly eliminates color from the identity — extreme black/white with pointed semantic
 accents. Extracted: `#FAFAFA` off-white, `#45DEC4` mint, `#00DC82` green, `#0096FF` blue,
-`#FF1E56` red-pink, `#E5484D` red. The neutral scale is Geist Gray, not literally exposed
+`#FF1E56` red-pink, `#E5484D` red. The neutral scale is Vercel's own gray scale, not literally exposed
 in the HTML **[knowledge]**.
 
-**Geist Sans + Geist Mono [extracted]** — a proprietary Vercel family derived from Inter.
+**Vercel's own sans + mono family [extracted]**, derived from Inter.
 The audit's verdict: *already Vercel's territory — we should not use it.*
 
 Tone: premium engineering, no ornament, terminal vibe.
@@ -121,7 +121,7 @@ neutral, which the audit read as a clear differentiation opportunity.
 
 | Space | Owned by |
 | --- | --- |
-| Violet / purple | **Saturated** — Railway, Render |
+| Purple | **Saturated** — Railway, Render |
 | Teal / turquoise | Netlify |
 | Orange + magenta | Fly.io |
 | Near-neutral | Vercel |
@@ -133,23 +133,23 @@ persimmon/coral, sage/forest, electric navy, rose-tinted neutrals.
 
 ## The anti-pattern list
 
-Saturated territory to avoid: violet gradient on white (Railway, Render); the Geist family
-(Vercel's); IBM Plex Sans; Inter / Roboto / Space Grotesk / Helvetica ("default
+Saturated territory to avoid: purple gradient on white (Railway, Render); Vercel's own type
+family; IBM Plex Sans; Inter / Roboto / Space Grotesk / Helvetica ("default
 AI-generated"); Mackinac (Fly's); teal primary (Netlify's); dark slate hacker default
 (Coolify's).
 
-Several of these survive verbatim in the current
-[identity guardrails](/design-system/violet-forge-identity.md) — the "no violet→magenta
-gradients (Railway territory)" rule is a direct descendant.
+Several of these shaped the guardrails of the previous default theme. The current
+[identity guardrails](/design-system/loopscale-identity.md) go further and refuse every
+gradient, and still refuse Inter, Roboto and Space Grotesk.
 
 ## Two findings that were overruled
 
-The audit recommended **avoiding violet** (saturated space) and **avoiding Geist** (Vercel's
-territory). Violet Forge does both.
+The audit recommended **avoiding purple** (saturated space) and **avoiding Vercel's type
+family** (Vercel's territory). The previous default theme did both.
 
-Both reversals were deliberate and reasoned. Violet was kept because brand equity in
-`#7C3AED` outweighed the crowding, with differentiation carried by the terracotta accent and
-Vercel-aligned neutrals rather than by hue alone. Geist was adopted later, after Boska and
+Both reversals were deliberate and reasoned. Purple was kept because the equity of the
+existing brand color outweighed the crowding, with differentiation carried by the terracotta accent and
+Vercel-aligned neutrals rather than by hue alone. Vercel's type family was adopted later, after Boska and
 Switzer failed on legibility — see
 [`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md).
 

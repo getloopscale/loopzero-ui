@@ -46,7 +46,7 @@ interface ProjectSwitcherProps
   branch?: ReactNode;
   /** Optional status dot. Defaults to "idle". */
   status?: ProjectStatus;
-  /** Brand letter / icon shown in the violet tile. Default: first char of workspace if string. */
+  /** Brand letter / icon shown in the brand tile. Default: first char of workspace if string. */
   brand?: ReactNode;
 }
 

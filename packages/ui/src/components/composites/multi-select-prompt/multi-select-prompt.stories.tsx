@@ -57,7 +57,7 @@ export const WithPreview: Story = () => {
         options={[
           { value: "dark", label: "Dark", preview: "bg: #0a0a0a\nfg: #fafafa" },
           { value: "light", label: "Light", preview: "bg: #ffffff\nfg: #0a0a0a" },
-          { value: "violet", label: "Violet Forge", preview: "bg: #1a0a2e\nfg: #e9d5ff" },
+          { value: "loopscale", label: "LoopScale", preview: "bg: #111415\nfg: #e7e6e0" },
         ]}
         onConfirm={(r: MultiSelectPromptResult) => alert(JSON.stringify(r))}
       />

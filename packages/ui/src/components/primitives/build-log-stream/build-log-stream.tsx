@@ -70,7 +70,7 @@ const ALL_LEVELS: LogLevel[] = ["info", "warn", "error", "success", "debug"];
 /**
  * BuildLogStream — terminal-like log viewer with timestamps + level coloring.
  *
- * Used in Code workspace and PaaS deployment views. Geist Mono throughout.
+ * Used in Code workspace and PaaS deployment views. JetBrains Mono throughout.
  * Lines fade in via animate-fade-in-up on mount; new lines (when prepended/appended)
  * are not animated to avoid feedback noise (consumer's responsibility to render
  * incrementally if needed).
@@ -111,7 +111,7 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
       if (wasControlled.current !== isControlled) {
         // biome-ignore lint/suspicious/noConsole: dev-only diagnostic (MEDIUM-002)
         console.warn(
-          `[@getloopscale/loopzero-ui] BuildLogStream: \`visibleLevels\` prop switched between ${
+          `[loopzero-ui] BuildLogStream: \`visibleLevels\` prop switched between ${
             wasControlled.current ? "controlled" : "uncontrolled"
           } and ${isControlled ? "controlled" : "uncontrolled"} between renders. Pick one mode and keep it consistent.`,
         );

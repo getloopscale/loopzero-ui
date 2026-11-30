@@ -4,7 +4,7 @@
  * Each component subpath ships its OWN isolated `.d.ts` (emitted by
  * `tsc -p tsconfig.dts.json` under `dist/components/`) instead of pointing
  * `types` at the whole barrel. This keeps the type surface a consumer loads
- * for `@getloopscale/loopzero-ui/cost-meter` scoped to Button, not all 135 components.
+ * for `loopzero-ui/cost-meter` scoped to Button, not all 135 components.
  *
  * Reads the real `dist/` + `package.json#exports`. Skips gracefully pre-build.
  */

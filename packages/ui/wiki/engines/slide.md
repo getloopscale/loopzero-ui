@@ -31,7 +31,7 @@ Design rationale: [RFC 0002](/rfcs/0002-slide.md). Rich content:
 # Install
 
 ```bash
-pnpm add @getloopscale/loopzero-ui \
+pnpm add loopzero-ui \
   mdast-util-from-markdown mdast-util-gfm micromark-extension-gfm \
   mdast-util-to-hast hast-util-sanitize hast-util-to-jsx-runtime yaml
 ```
@@ -43,7 +43,7 @@ Seven optional peer-deps. Barrel consumers install none of them.
 ```ts
 export interface SlideProps {
   markdown: string;
-  theme?: "default" | "violet-forge";
+  theme?: "default" | "loopscale";
   aspectRatio?: "16:9" | "4:3" | { width: number; height: number };
   minScale?: number;
   maxScale?: number;
@@ -56,10 +56,10 @@ export interface SlideProps {
 ```
 
 ```tsx
-import { Slide } from "@getloopscale/loopzero-ui/slide";
-import "@getloopscale/loopzero-ui/slide/themes/default.css";
+import { Slide } from "loopzero-ui/slide";
+import "loopzero-ui/slide/themes/default.css";
 
-<Slide markdown={md} theme="violet-forge" />
+<Slide markdown={md} theme="loopscale" />
 ```
 
 # Frontmatter schema
@@ -69,7 +69,7 @@ offending field path.
 
 | Field | Type |
 | --- | --- |
-| `theme` | `"default" \| "violet-forge"` |
+| `theme` | `"default" \| "loopscale"` |
 | `layout` | `"default" \| "title" \| "two-column" \| "image-right" \| "image-left" \| "code-output" \| "section"` |
 | `backgroundImage` | http(s) URL, ≤ 500 000 chars. **`data:` URLs rejected.** |
 | `backgroundGradient` | String starting with `linear-`, `radial-`, or `conic-gradient(` |
@@ -131,7 +131,7 @@ Seven CSS grid templates, selected via frontmatter `layout:`.
   transform is GPU-accelerated, independent of host dimensions.
 - Real React VDOM via `hast-util-to-jsx-runtime` — SSR-safe, DevTools-introspectable, and
   `components` overrides work.
-- Normal DOM scoped by `.loopzero-slide`, so Violet Forge tokens inherit naturally. No Shadow
+- Normal DOM scoped by `.loopzero-slide`, so the theme tokens inherit naturally. No Shadow
   DOM.
 - Slide detection uses the mdast `thematicBreak` node, never a regex — so a `---` inside a
   fenced code block never splits a slide.
@@ -139,7 +139,7 @@ Seven CSS grid templates, selected via frontmatter `layout:`.
 # JSON Schema for tool calling
 
 ```ts
-import { slideFrontmatterJsonSchema } from "@getloopscale/loopzero-ui/slide";
+import { slideFrontmatterJsonSchema } from "loopzero-ui/slide";
 
 const tool = {
   name: "render_slide",

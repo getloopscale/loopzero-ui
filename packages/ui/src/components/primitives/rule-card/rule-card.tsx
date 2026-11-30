@@ -17,7 +17,7 @@ const SCOPE_LABEL: Record<RuleScope, string> = {
 
 const SCOPE_CLASS: Record<RuleScope, string> = {
   global: "bg-primary/15 text-primary",
-  project: "bg-accent/15 text-accent",
+  project: "bg-accent text-accent-foreground",
 };
 
 interface RuleCardProps

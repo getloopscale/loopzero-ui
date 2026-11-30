@@ -2,7 +2,7 @@
  * `<InlineCode>` — styled inline `<code>` for markdown rendering.
  *
  * Differentiates inline code from fenced code-blocks (which use `<CodeBlock>`)
- * via subtle surface treatment. Per Violet Forge: muted background, mono
+ * via subtle surface treatment. Per the design system: muted background, mono
  * font, slight horizontal padding.
  */
 import type { HTMLAttributes } from "react";

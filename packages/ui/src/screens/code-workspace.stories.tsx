@@ -1,7 +1,7 @@
-import type { Story } from "@ladle/react";
 import { Button } from "@getloopscale/ui";
 import { Sidebar } from "@getloopscale/ui";
 import { TopNav } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { GitBranch } from "lucide-react";
 import { useState } from "react";
 import { AgentTimeline } from "../components/composites/agent-timeline/agent-timeline.js";

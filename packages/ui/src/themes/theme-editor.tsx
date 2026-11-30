@@ -462,7 +462,7 @@ function ThemeEditor({
    *
    * The editor edits whichever mode is active, but a theme is not one palette — it is two, and a
    * person who tunes the dark one and switches to light should not find their work replaced by
-   * Violet Forge. Keeping a single scale meant the mode not being edited was emitted as `{}`, which
+   * the default theme. Keeping a single scale meant the mode not being edited was emitted as `{}`, which
    * inherits: exactly the silent one-sided theme that `defineTheme` warns about
    * (getloopscale/loopzero-ui#81), produced by the tool that is supposed to prevent it.
    */
@@ -505,8 +505,8 @@ function ThemeEditor({
       defineTheme({
         name,
         label: "Custom",
-        // BOTH modes, always. Emitting `{}` for the one not being edited inherits it from Violet
-        // Forge — the silent one-sided theme `defineTheme` warns about, produced by the very tool
+        // BOTH modes, always. Emitting `{}` for the one not being edited inherits it from the default
+        // theme — the silent one-sided theme `defineTheme` warns about, produced by the very tool
         // meant to prevent it. Seeded from the active theme, so an untouched mode carries what it
         // already had rather than nothing.
         light: nextByMode.light,

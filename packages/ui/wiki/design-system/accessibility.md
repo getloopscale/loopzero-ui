@@ -1,7 +1,7 @@
 ---
 type: Design Policy
 title: Accessibility contract
-description: The WCAG targets @getloopscale/loopzero-ui commits to, the automated contrast and axe gates, forced-colors support, and the known limitations that are documented rather than hidden.
+description: The WCAG targets loopzero-ui commits to, the automated contrast and axe gates, forced-colors support, and the known limitations that are documented rather than hidden.
 tags: [design-system, accessibility, wcag, a11y, gated, forced-colors]
 sources:
   - id: gates-doc
@@ -87,7 +87,7 @@ palette — in WHCM the OS owns color, so theme switching is intentionally a no-
 Decorative textures opt out with `forced-color-adjust: none`.
 
 Satisfies WCAG 2.2 SC 1.4.1 and SC 1.4.3 automatically for any app inheriting
-`@getloopscale/loopzero-ui/tokens.css`. Details in
+`loopzero-ui/tokens.css`. Details in
 [`/decisions/adr-0008-forced-colors-whcm-support.md`](/decisions/adr-0008-forced-colors-whcm-support.md).
 
 # Known limitations (documented, not hidden)

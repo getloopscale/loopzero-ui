@@ -9,14 +9,14 @@ import { spawnSync } from "node:child_process";
  * included) to `dist/components.css`.
  *
  * `dist/styles.css` is then amended to `@import "./components.css"`,
- * so a single `@import "@getloopscale/loopzero-ui/styles.css"` in the consumer's CSS
+ * so a single `@import "loopzero-ui/styles.css"` in the consumer's CSS
  * pulls in every utility the library uses — no filesystem scanning,
  * no symlink dependency, no package-manager fragility.
  *
  * Why this exists: Tailwind v4's `@source` glob does not follow
- * symlinks. Under pnpm, `node_modules/@getloopscale/loopzero-ui` is a symlink to a
+ * symlinks. Under pnpm, `node_modules/loopzero-ui` is a symlink to a
  * deep `.pnpm` content-hash directory, and the consumer-side
- * `@source "node_modules/@getloopscale/loopzero-ui/dist/**\/*.{js,mjs,cjs}"` pattern
+ * `@source "node_modules/loopzero-ui/dist/**\/*.{js,mjs,cjs}"` pattern
  * expands to zero files. Pre-compiling at the library side fixes that
  * for every consumer regardless of package manager.
  *
@@ -115,7 +115,7 @@ async function ensureTailwindV4Resolvable(): Promise<void> {
 
 function resolveGetloopscaleUiDist(): string {
   // The precompiled sheet MUST scan @getloopscale/ui's compiled primitives too:
-  // @getloopscale/loopzero-ui re-exports them (e.g. ChatComposer renders @getloopscale/ui's icon
+  // loopzero-ui re-exports them (e.g. ChatComposer renders @getloopscale/ui's icon
   // Button), so a utility used ONLY by a @getloopscale/ui primitive — like the icon
   // Button's `w-[var(--loopscale-control-h,2.25rem)]` — never materializes if we
   // scan only this repo's `src/`, and consumers get a squished (content-width)

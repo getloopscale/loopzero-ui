@@ -14,9 +14,9 @@ export const oneDark: Theme = {
   label: "One Dark",
   description: "Atom's One Dark + One Light syntax theme (MIT). Iconic IDE look.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(0.985 0 0)",

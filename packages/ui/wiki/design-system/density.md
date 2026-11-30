@@ -18,7 +18,7 @@ status: stable
 
 # The three tiers
 
-Violet Forge defaults target FAANG-modern dashboards (Vercel · Linear · Stripe-aligned).
+The defaults target FAANG-modern dashboards (Vercel · Linear · Stripe-aligned).
 
 | Density | Button / Input / Select.Trigger | Textarea min-h | Card `md` padding | Body text |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Violet Forge defaults target FAANG-modern dashboards (Vercel · Linear · Stripe
 # API
 
 ```tsx
-import { ThemeProvider, builtinThemes, useDensity } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, builtinThemes, useDensity } from "loopzero-ui";
 
 <ThemeProvider themes={builtinThemes} defaultDensity="compact">
   {children}
@@ -81,7 +81,7 @@ recalibration is documented rather than silently applied.
 30px sits below the WCAG 2.5.8 AA comfortable minimum and outside the range of every
 mainstream design system. The measured industry delta is ~10%:
 
-| Control | `@getloopscale/loopzero-ui` before | shadcn | Mantine `md` | Linear | Vercel | Shipped |
+| Control | `loopzero-ui` before | shadcn | Mantine `md` | Linear | Vercel | Shipped |
 | --- | --- | --- | --- | --- | --- | --- |
 | Button `md` | 40px | 36px | 36px | ~36px | ~36px | **36px** |
 | Input `md` | 40px | 36px | 36px | ~36px | ~36px | **36px** |
@@ -94,7 +94,7 @@ track 20×36 (already tighter than shadcn's 24×44), Avatar `md` 36px, Badge `md
 
 # Tap targets
 
-`@getloopscale/loopzero-ui` targets **WCAG 2.5.8 Level AA** — 24×24 CSS pixels of effective tap area.
+`loopzero-ui` targets **WCAG 2.5.8 Level AA** — 24×24 CSS pixels of effective tap area.
 
 | Standard | Requirement | `compact` (32px) | `comfortable` (36px) | `spacious` (44px) |
 | --- | --- | --- | --- | --- |

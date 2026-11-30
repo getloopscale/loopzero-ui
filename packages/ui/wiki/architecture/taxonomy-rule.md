@@ -1,7 +1,7 @@
 ---
 type: Architecture Rule
 title: Primitive vs composite — the mechanical taxonomy rule
-description: A component is a primitive if and only if it imports no other @getloopscale/loopzero-ui component; the import graph decides, not domain feeling.
+description: A component is a primitive if and only if it imports no other loopzero-ui component; the import graph decides, not domain feeling.
 tags: [architecture, taxonomy, invariant, gated]
 sources:
   - id: arch-doc
@@ -20,7 +20,7 @@ status: stable
 # The rule
 
 > **A component is a primitive if and only if it does NOT import any other
-> `@getloopscale/loopzero-ui` component. Otherwise it is a composite.**
+> `loopzero-ui` component. Otherwise it is a composite.**
 
 The split between `src/components/primitives/` and `src/components/composites/` is
 decided by the **import graph**, not by domain feeling.[^arch-doc] A cross-import over the
@@ -39,7 +39,7 @@ this is a gate, not a convention.[^gate-source]
 | `class-variance-authority`, `clsx`, `tailwind-merge` | Yes | |
 | `../../../lib/cn.js`, `../../../types/*.js` | Yes | Shared utilities and structural types |
 | Subparts inside the same component folder | Yes | e.g. `ChatMessage`'s `parts/` |
-| Another `@getloopscale/loopzero-ui` component | **No** | This is exactly what makes it a composite |
+| Another `loopzero-ui` component | **No** | This is exactly what makes it a composite |
 
 ## Rules for a composite
 

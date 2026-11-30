@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
 import { Button } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { ArtifactPreview } from "./artifact-preview.js";
 
 export default { title: "Primitives / Files / ArtifactPreview" };

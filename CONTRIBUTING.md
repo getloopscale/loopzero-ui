@@ -1,10 +1,10 @@
-# Contributing to `@getloopscale/loopzero-ui`
+# Contributing to `loopzero-ui`
 
 Welcome — this document is the operational handbook for the library. The
 strategic context (mission, narrative, four pillars) lives in the package's
 `packages/ui/README.md`, and the normative knowledge (architecture, design system,
 ADRs, RFCs, quality gates) in `packages/ui/wiki/` — see `packages/ui/wiki/index.md`.
-This file is about the day-to-day mechanics of shipping code to `@getloopscale/loopzero-ui`.
+This file is about the day-to-day mechanics of shipping code to `loopzero-ui`.
 
 By taking part you agree to the [Code of Conduct](./CODE_OF_CONDUCT.md). Security
 problems do **not** go in an issue — see [SECURITY.md](./SECURITY.md).
@@ -38,7 +38,7 @@ pnpm dev   # Ladle on http://localhost:61000
 Requirements:
 - Node.js >= 22.12.0
 - pnpm 10.x (we pin via `packageManager`)
-- A terminal that handles UTF-8 (Geist sample text contains diacritics)
+- A terminal that handles UTF-8 (font sample text contains diacritics)
 
 ### Where things live
 
@@ -48,7 +48,7 @@ root carries CI, the git hooks and the workspace manifests; everything else — 
 
 **Every relative path in this document is relative to `packages/ui/`**, and so is every
 command that is not one of the root-level ones below. `cd packages/ui` first, or reach
-them from the root with `pnpm --filter=@getloopscale/loopzero-ui run <script>`.
+them from the root with `pnpm --filter=loopzero-ui run <script>`.
 
 Root-level commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm typecheck`,
 `pnpm lint`, `pnpm dev`, `pnpm quality:gates`, `pnpm changeset`.
@@ -58,7 +58,7 @@ Root-level commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm typecheck`
 ## The taxonomy rule (non-negotiable)
 
 A component goes under `primitives/` **if and only if** it does not value-import
-another `@getloopscale/loopzero-ui` component. Otherwise it goes under `composites/`.
+another `loopzero-ui` component. Otherwise it goes under `composites/`.
 
 This is enforced mechanically by `pnpm quality:structure` — there's no
 discretionary call. The full spec lives in [`wiki/architecture/index.md`](./packages/ui/wiki/architecture/index.md).
@@ -147,7 +147,7 @@ pnpm ladle:build         # Ladle SSR build (story smoke)
 |---|---|
 | `validateGovernanceFiles` | LICENSE, CHANGELOG, README presence |
 | `validateReadmeDrift` | every backticked capitalized word in README is exported |
-| `validateDocsTypography` | Geist normative; `fonts.css` self-hosted; `fonts-cdn.css` exists |
+| `validateDocsTypography` | Hanken Grotesk and JetBrains Mono normative; `fonts.css` self-hosted; `fonts-cdn.css` exists |
 | `validateCompositeBarrel` | composites import primitives via `/index.js`, not raw |
 | `validateCompoundPattern` | compounds use `Object.assign /*#__PURE__*/`, not mutation |
 | `validateComponentStructure` | path-resolved taxonomy rule (BLOCKER-001 fix) |
@@ -160,7 +160,7 @@ pnpm ladle:build         # Ladle SSR build (story smoke)
 | `validateArchitectureCensus` | `wiki/architecture/index.md` lists every exported component |
 | `validateAxeCoverage` | ≥30 interactive primitives run vitest-axe |
 | `validateNoStrayArtifacts` | no `.bak`, `.tmp`, `.orig`, `.rej` files in the tree |
-| `validateDesignSystemFidelity` | Geist tokens in tokens.css + preset; type scale |
+| `validateDesignSystemFidelity` | brand fonts (Hanken Grotesk, JetBrains Mono) in tokens.css and the default theme; type scale |
 | `validateNoLiteralTailwindColors` | components MUST consume semantic tokens (ADR-0004) — `bg-emerald-500` etc. blocked |
 | `validateThemeContrast` | 10 themes × 2 modes × 8 pairs against WCAG 2.x AA (4.5:1 body / 3:1 large) |
 | `validateScriptsAndCi` | required npm scripts + `.github/workflows/ci.yml` |
@@ -194,8 +194,8 @@ file is out of sync. The error message tells you exactly how to fix it
 
 Every component is shipped two ways:
 
-1. **As part of the package** — `pnpm add @getloopscale/loopzero-ui`, then
-   `import { AgentEvent } from "@getloopscale/loopzero-ui"`. ESM-only, tree-shakable.
+1. **As part of the package** — `pnpm add loopzero-ui`, then
+   `import { AgentEvent } from "loopzero-ui"`. ESM-only, tree-shakable.
 2. **As copy-paste via shadcn CLI** — `npx shadcn add https://getloopscale.github.io/loopzero-ui/r/<name>.json` (branded `ui.getloopscale.com` URL pending DNS CNAME).
    The consumer's project receives the source `.tsx` file under
    `components/ui/<name>.tsx` (primitives) or `components/blocks/<name>.tsx`
@@ -368,7 +368,7 @@ Readiness checklist.
 
 ## Local development (cross-repo)
 
-When developing a project that consumes `@getloopscale/loopzero-ui` locally (e.g., LoopCode, LoopZero examples):
+When developing a project that consumes `loopzero-ui` locally (e.g., LoopCode, LoopZero examples):
 
 ### Why not `npm link`?
 

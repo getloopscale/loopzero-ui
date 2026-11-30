@@ -7,7 +7,7 @@
  *     `@tailwind base/components/utilities` directives that Tailwind v4
  *     emits as literal strings (the bug 0.5.0-next.0 shipped under v4 peer).
  *   - `dist/tokens-v4.css` defines a `@theme { --color-* }` namespace
- *     covering all 25 color tokens + the Violet Forge typescale + radii
+ *     covering all 25 color tokens + the typescale + radii
  *     + shadows + animations.
  *   - `dist/preset.css` imports `tokens.css` (runtime vars) and
  *     `tokens-v4.css` (@theme aliases).

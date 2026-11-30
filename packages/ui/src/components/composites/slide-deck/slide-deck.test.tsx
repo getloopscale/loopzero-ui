@@ -302,7 +302,7 @@ describe("<SlideDeck>", () => {
   });
 
   it("deck with no components keeps the package defaults", async () => {
-    // FR-003 must-not-regress: green before this change and after it. `@getloopscale/loopzero-plugin-canvas`
+    // FR-003 must-not-regress: green before this change and after it. `loopzero-plugin-canvas`
     // renders <SlideDeck> supplying no components, and depends on these defaults staying in force.
     const { container } = render(<SlideDeck slides={imageMd} enableHashRouting={false} />);
     await waitFor(() => {
@@ -318,8 +318,8 @@ describe("<SlideDeck>", () => {
  * B-271 — the two slots the framework injects into.
  *
  * The item asked that markdown `![]()` render through the framework's `Image` and `[]()` through its
- * `Link`. Importing either is impossible and always was: `@getloopscale/loopzero-ui` names no `loopzero` dependency
- * in any of its four manifest fields, and the graph runs `loopzero -> @getloopscale/loopzero-ui`, so an import
+ * `Link`. Importing either is impossible and always was: `loopzero-ui` names no `loopzero` dependency
+ * in any of its four manifest fields, and the graph runs `loopzero -> loopzero-ui`, so an import
  * would invert it. The remedy a component library has is a seam the consumer fills, and B-286
  * finished it — `SlideDeck`, the composite a production consumer actually reaches, now declares
  * `components` and relays it to all five internal `<Slide>` render sites.
@@ -431,7 +431,7 @@ describe("<SlideDeck> markdown slots the framework fills (B-271)", () => {
   });
 
   it("supplying neither slot keeps this package's defaults", async () => {
-    // The "behaves exactly as it does today" half of the item. `@getloopscale/loopzero-plugin-canvas` renders
+    // The "behaves exactly as it does today" half of the item. `loopzero-plugin-canvas` renders
     // <SlideDeck> supplying no components and depends on these staying in force.
     const { container } = render(<SlideDeck slides={slotsMd} enableHashRouting={false} />);
     await waitFor(() => {

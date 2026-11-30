@@ -1,4 +1,4 @@
-@getloopscale/loopzero-ui
+loopzero-ui
 Copyright 2026 getloopscale.com
 
 This product includes software developed at Vercel, Inc.
@@ -15,7 +15,7 @@ the canonical shape declared in `vercel/ai` `packages/ai/src/ui/ui-messages.ts`
 (also Apache-2.0) so consumers using `useChat()` from `@ai-sdk/react` get
 zero-adapter interop with `<ChatMessage>`.
 
-`@getloopscale/loopzero-ui` itself is licensed under the Apache License, Version 2.0, the
+`loopzero-ui` itself is licensed under the Apache License, Version 2.0, the
 same terms — see LICENSE.
 
 This product also bundles or peer-depends on the following third-party
@@ -35,4 +35,5 @@ libraries, distributed under their own licenses:
   - mermaid                (MIT, optional peer-dep)
   - roughjs                (MIT, optional peer-dep)
   - perfect-freehand       (MIT, optional peer-dep)
-  - geist (font)           (SIL OFL 1.1, self-hosted)
+  - Hanken Grotesk (font)  (SIL OFL 1.1, self-hosted)
+  - JetBrains Mono (font)  (SIL OFL 1.1, self-hosted)

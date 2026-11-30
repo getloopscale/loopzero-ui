@@ -277,6 +277,12 @@
       "description": "React context that coordinates aria-live declarations across nested components to prevent screen-reader double-announcement (T4.1)."
     },
     {
+      "name": "loopzero-ui-provider",
+      "type": "registry:lib",
+      "title": "LoopZeroUIProvider",
+      "description": "Primary entry-point provider — composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps."
+    },
+    {
       "name": "markdown",
       "type": "registry:ui",
       "title": "Markdown",
@@ -466,7 +472,7 @@
       "name": "slide-deck",
       "type": "registry:block",
       "title": "SlideDeck",
-      "description": "Composite engine that orchestrates N <Slide> primitives. Keyboard / touch / hash routing, thumbnails, presenter view, fullscreen, CSS transitions, Marpit-style fragments, PDF export. Subpath-isolated bundle in @getloopscale/loopzero-ui."
+      "description": "Composite engine that orchestrates N <Slide> primitives. Keyboard / touch / hash routing, thumbnails, presenter view, fullscreen, CSS transitions, Marpit-style fragments, PDF export. Subpath-isolated bundle in loopzero-ui."
     },
     {
       "name": "slide-plugin-emoji",
@@ -496,7 +502,7 @@
       "name": "slide",
       "type": "registry:ui",
       "title": "Slide",
-      "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in @getloopscale/loopzero-ui."
+      "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in loopzero-ui."
     },
     {
       "name": "steps-rail",
@@ -550,19 +556,13 @@
       "name": "theme-provider",
       "type": "registry:lib",
       "title": "ThemeProvider",
-      "description": "Theme + dark mode provider with built-in Violet Forge, Classic Paper, and Aurora Terminal themes."
+      "description": "Theme + dark mode provider with the LoopScale brand theme as the default and nine opt-in alternatives."
     },
     {
       "name": "theme-script",
       "type": "registry:lib",
       "title": "ThemeScript",
       "description": "Inline script for SSR-safe theme initialization in Next.js / Astro / Remix. Place in <head> to read persisted theme + mode from localStorage BEFORE React hydrates, eliminating FOUC and hydration mismatch."
-    },
-    {
-      "name": "loopzero-ui-provider",
-      "type": "registry:lib",
-      "title": "LoopZeroUIProvider",
-      "description": "Primary entry-point provider — composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps."
     },
     {
       "name": "token-usage-chart",
@@ -573,8 +573,8 @@
     {
       "name": "tokens",
       "type": "registry:lib",
-      "title": "Violet Forge tokens",
-      "description": "Design system CSS variables (light + dark) for the LoopZero UI 'Violet Forge' theme. Mirrors src/styles/tokens.css verbatim — the embedded files content is the single source of truth."
+      "title": "LoopScale tokens",
+      "description": "Design system CSS variables (light + dark) for the LoopScale brand, the default LoopZero UI theme. Mirrors src/styles/tokens.css verbatim — the embedded files content is the single source of truth."
     },
     {
       "name": "tool-call-card",
@@ -616,7 +616,7 @@
       "name": "whiteboard",
       "type": "registry:ui",
       "title": "Whiteboard",
-      "description": "View-only primitive that renders a declarative JSON scene as SVG with a hand-drawn aesthetic. Pan + zoom built-in; no editor surface. Subpath-isolated bundle in @getloopscale/loopzero-ui."
+      "description": "View-only primitive that renders a declarative JSON scene as SVG with a hand-drawn aesthetic. Pan + zoom built-in; no editor surface. Subpath-isolated bundle in loopzero-ui."
     },
     {
       "name": "work-log",

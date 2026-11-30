@@ -22,7 +22,7 @@ status: stable
 
 # Summary
 
-Realigns the Violet Forge defaults to the FAANG-modern density baseline measured across
+Realigns the defaults to the FAANG-modern density baseline measured across
 shadcn-ui, Linear, Vercel, Stripe, and Mantine. Form-control `md` shrinks 40px → 36px,
 `body-md` goes 15px → 14px, Card `md` padding goes 24px → 20px. A `useDensity()` hook lets
 consumers switch globally between three tiers without rewriting `size` props per call site.

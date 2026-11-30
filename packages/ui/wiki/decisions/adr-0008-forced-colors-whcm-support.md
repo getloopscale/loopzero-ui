@@ -26,7 +26,7 @@ the `forced-color-adjust` property. WCAG 2.2 SC 1.4.1 (Use of Color) and SC 1.4.
 (Contrast) require the UI to remain usable — enterprise and government adoption depends on
 it.
 
-Before this change, `@getloopscale/loopzero-ui` rendered correctly in WHCM **by accident** (Tailwind and
+Before this change, `loopzero-ui` rendered correctly in WHCM **by accident** (Tailwind and
 Radix defaults are mostly system-color-aware), but the brand surfaces — `--primary`,
 `--accent`, hover states like `bg-primary/10`, decorative textures — either inverted into
 solid blocks or disappeared into the system background.
@@ -49,8 +49,8 @@ semantic tokens to CSS system colors:
     --ring: Highlight;
     /* … */
   }
-  .bg-dotted-violet,
-  .bg-dotted-violet-strong,
+  .bg-dotted-brand,
+  .bg-dotted-brand-strong,
   .bg-hero-glow,
   .bg-paper-grain {
     forced-color-adjust: none;

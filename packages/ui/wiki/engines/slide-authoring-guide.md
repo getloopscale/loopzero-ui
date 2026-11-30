@@ -13,7 +13,7 @@ status: stable
 ---
 
 > Paste the sections below verbatim into an LLM's context when you want it to emit markdown
-> for `@getloopscale/loopzero-ui/slide` or `@getloopscale/loopzero-ui/slide-deck`. Every example is valid input.
+> for `loopzero-ui/slide` or `loopzero-ui/slide-deck`. Every example is valid input.
 
 # Output contract
 
@@ -35,7 +35,7 @@ path. The full table is in [`/engines/slide.md`](/engines/slide.md).
 
 ```markdown
 ---
-theme: violet-forge
+theme: loopscale
 layout: two-column
 header: "ACME — Q2 review"
 footer: "© 2026 ACME"
@@ -199,7 +199,7 @@ the original content survives as plain markdown.
 
 ````markdown
 ---
-theme: violet-forge
+theme: loopscale
 paginate: true
 header: "ACME — Release notes"
 footer: "May 19, 2026"

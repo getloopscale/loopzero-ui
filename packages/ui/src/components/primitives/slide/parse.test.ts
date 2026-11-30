@@ -180,8 +180,8 @@ describe("parseSlide orchestrator (T2.5)", () => {
   });
 
   it("populates frontmatter correctly", async () => {
-    const result = await parseSlide("---\ntheme: violet-forge\n---\n# title");
-    expect(result.frontmatter.theme).toBe("violet-forge");
+    const result = await parseSlide("---\ntheme: loopscale\n---\n# title");
+    expect(result.frontmatter.theme).toBe("loopscale");
   });
 
   it("returns INVALID_FRONTMATTER error and still renders body", async () => {

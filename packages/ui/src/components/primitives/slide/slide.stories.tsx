@@ -53,7 +53,7 @@ export const GfmTable: Story = () => {
 // 3 — Frontmatter populated (theme switched via frontmatter).
 export const WithFrontmatter: Story = () => {
   const md = `---
-theme: violet-forge
+theme: loopscale
 lang: en-US
 ---
 
@@ -67,20 +67,20 @@ Theme + language come from the YAML block above. Render uses them automatically.
   );
 };
 
-// 4 — Violet Forge theme via prop.
-export const VioletForgeTheme: Story = () => {
-  const md = `# Violet Forge
+// 4 — LoopScale theme via prop.
+export const LoopScaleTheme: Story = () => {
+  const md = `# LoopScale
 
 The branded palette running on the slide canvas.
 
-> Tokens live in \`@getloopscale/loopzero-ui/slide/themes/violet-forge.css\`.
+> Tokens live in \`loopzero-ui/slide/themes/loopscale.css\`.
 
 \`\`\`ts
-const slide = <Slide markdown={md} theme="violet-forge" />
+const slide = <Slide markdown={md} theme="loopscale" />
 \`\`\``;
   return (
     <div style={hostStyle}>
-      <Slide markdown={md} theme="violet-forge" />
+      <Slide markdown={md} theme="loopscale" />
     </div>
   );
 };

@@ -3,7 +3,7 @@ import type { Theme } from "./types.js";
 /**
  * Linear Glass — linear.app-inspired glassy indigo.
  *
- * Inspired by, not affiliated with Linear. Refined indigo-violet primary
+ * Inspired by, not affiliated with Linear. Refined indigo primary
  * (#5E6AD2) on near-black canvas in dark, pure white in light. Subtle
  * glassmorphic surface temperature.
  *
@@ -14,9 +14,9 @@ export const linearGlass: Theme = {
   label: "Linear Glass",
   description: "Inspired by, not affiliated with Linear. Refined indigo on glassy surfaces.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(1 0 0)",

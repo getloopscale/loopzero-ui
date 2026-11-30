@@ -1,34 +1,34 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { defineTheme } from "./define.js";
-import { violetForge } from "./violet-forge.js";
+import { loopscale } from "./loopscale.js";
 
 describe("defineTheme", () => {
-  it("returns a complete Theme when given only a name (all keys inherit violetForge)", () => {
+  it("returns a complete Theme when given only a name (all keys inherit loopscale)", () => {
     const theme = defineTheme({ name: "corp" });
     expect(theme.name).toBe("corp");
     expect(theme.label).toBe("Corp");
-    expect(theme.light).toEqual(violetForge.light);
-    expect(theme.dark).toEqual(violetForge.dark);
-    expect(theme.fonts).toEqual(violetForge.fonts);
+    expect(theme.light).toEqual(loopscale.light);
+    expect(theme.dark).toEqual(loopscale.dark);
+    expect(theme.fonts).toEqual(loopscale.fonts);
   });
 
-  it("merges a partial light override into violetForge.light", () => {
+  it("merges a partial light override into loopscale.light", () => {
     const theme = defineTheme({
       name: "red",
       light: { primary: "0 100% 50%" },
     });
     expect(theme.light.primary).toBe("0 100% 50%");
-    // Untouched keys inherit from violetForge.
-    expect(theme.light.foreground).toBe(violetForge.light.foreground);
-    expect(theme.light.background).toBe(violetForge.light.background);
+    // Untouched keys inherit from loopscale.
+    expect(theme.light.foreground).toBe(loopscale.light.foreground);
+    expect(theme.light.background).toBe(loopscale.light.background);
   });
 
-  it("dark inherits violetForge.dark when only light is overridden", () => {
+  it("dark inherits loopscale.dark when only light is overridden", () => {
     const theme = defineTheme({
       name: "red",
       light: { primary: "0 100% 50%" },
     });
-    expect(theme.dark).toEqual(violetForge.dark);
+    expect(theme.dark).toEqual(loopscale.dark);
   });
 
   it("merges fonts partials independently of light/dark", () => {
@@ -37,8 +37,8 @@ describe("defineTheme", () => {
       fonts: { mono: '"Custom Mono", monospace' },
     });
     expect(theme.fonts.mono).toBe('"Custom Mono", monospace');
-    expect(theme.fonts.body).toBe(violetForge.fonts.body);
-    expect(theme.fonts.display).toBe(violetForge.fonts.display);
+    expect(theme.fonts.body).toBe(loopscale.fonts.body);
+    expect(theme.fonts.display).toBe(loopscale.fonts.display);
   });
 
   it("throws when name is empty", () => {
@@ -61,17 +61,17 @@ describe("defineTheme", () => {
 
   // EC-3: nome conflitando com built-in. ThemeProvider dedup keeps the
   // last writer; defineTheme returns a fresh object, so the caller can
-  // intentionally override violetForge by passing the same name.
+  // intentionally override loopscale by passing the same name.
   it("overrides a built-in theme when the same name is reused (last-writer-wins)", () => {
     const overridden = defineTheme({
-      name: "violet-forge",
+      name: "loopscale",
       light: { primary: "0 0% 0%" },
     });
-    expect(overridden.name).toBe(violetForge.name);
+    expect(overridden.name).toBe(loopscale.name);
     expect(overridden.light.primary).toBe("0 0% 0%");
-    // All other keys still resolve from violetForge — this is the intended
+    // All other keys still resolve from loopscale — this is the intended
     // partial-override behavior.
-    expect(overridden.light.foreground).toBe(violetForge.light.foreground);
+    expect(overridden.light.foreground).toBe(loopscale.light.foreground);
   });
 });
 
@@ -79,7 +79,7 @@ describe("defineTheme", () => {
  * One-sided themes — getloopscale/loopzero-ui#81.
  *
  * A theme that defines only `dark` is a valid `Theme` and passes every gate, but it renders as
- * Violet Forge for every visitor whose system is set to light — which `ThemeProvider` follows by
+ * LoopScale for every visitor whose system is set to light — which `ThemeProvider` follows by
  * default. The failure is total (background, accent, brand) and completely silent, so the only
  * place it can be caught cheaply is here, at authoring time.
  */
@@ -101,7 +101,7 @@ describe("defineTheme warns about a mode omitted entirely", () => {
     const message = String(warn.mock.calls[0]?.[0]);
     expect(message).toContain("desk");
     expect(message).toContain("light");
-    expect(message).toContain("Violet Forge");
+    expect(message).toContain("LoopScale");
   });
 
   it("warns symmetrically when light is painted and dark is absent", () => {
@@ -129,7 +129,7 @@ describe("defineTheme warns about a mode omitted entirely", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it("stays silent for a name-only alias of violetForge — nothing was lost", () => {
+  it("stays silent for a name-only alias of loopscale — nothing was lost", () => {
     defineTheme({ name: "alias" });
 
     expect(warn).not.toHaveBeenCalled();
@@ -145,6 +145,6 @@ describe("defineTheme warns about a mode omitted entirely", () => {
     const theme = defineTheme({ name: "desk", dark: { background: "#131314" } });
 
     expect(theme.dark.background).toBe("#131314");
-    expect(theme.light.background).toBe(violetForge.light.background);
+    expect(theme.light.background).toBe(loopscale.light.background);
   });
 });

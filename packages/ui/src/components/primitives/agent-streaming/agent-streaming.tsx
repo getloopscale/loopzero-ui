@@ -8,7 +8,7 @@ import { useInLiveRegion } from "../../../lib/live-region-context.js";
  * AgentStreaming — inline "agent is thinking / typing" indicator.
  *
  * Renders inside an agent stream while the model is producing a response.
- * Default visual is 3 violet dots pulsing. If `partial` is provided, renders
+ * Default visual is 3 brand-color dots pulsing. If `partial` is provided, renders
  * the streamed-so-far text with a caret. Optional `model` label on the right.
  */
 

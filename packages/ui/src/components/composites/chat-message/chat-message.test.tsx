@@ -79,7 +79,9 @@ describe("ChatMessage — part dispatch", () => {
       ],
     };
     const { container } = render(<ChatMessage message={msg} />);
-    expect(container.querySelector('[data-loopzero-tool-call="output-available"]')).toBeInTheDocument();
+    expect(
+      container.querySelector('[data-loopzero-tool-call="output-available"]'),
+    ).toBeInTheDocument();
     expect(screen.getByText(/fetch_weather/i)).toBeInTheDocument();
     expect(screen.getByText(/completed/i)).toBeInTheDocument();
   });

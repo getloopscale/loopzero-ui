@@ -1,4 +1,3 @@
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { DeploymentRow } from "@getloopscale/ui";
 import { DomainConfig } from "@getloopscale/ui";
 import { EnvVarEditor } from "@getloopscale/ui";
@@ -8,6 +7,7 @@ import { MetricsPanel } from "@getloopscale/ui";
 import { Sheet } from "@getloopscale/ui";
 import { Sidebar } from "@getloopscale/ui";
 import { TopNav } from "@getloopscale/ui";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   Bot,
   Check,

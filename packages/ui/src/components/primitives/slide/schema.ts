@@ -18,7 +18,7 @@
 import { z } from "zod";
 
 /** Built-in slide themes. Adding a theme means landing a CSS file in `themes/`. */
-export const slideTheme = z.enum(["default", "violet-forge"]);
+export const slideTheme = z.enum(["default", "loopscale"]);
 export type SlideTheme = z.infer<typeof slideTheme>;
 
 /** Built-in slide layouts (rich-content plan T2.1). */

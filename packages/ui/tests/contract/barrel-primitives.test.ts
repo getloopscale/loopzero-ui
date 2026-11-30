@@ -1,21 +1,21 @@
 /**
- * Contract: the barrel root re-exports the generic primitives that `@getloopscale/loopzero-*`
+ * Contract: the barrel root re-exports the generic primitives that `loopzero-*`
  * packages consume.
  *
  * Why this gate exists — measured, not hypothetical:
  *
  * `@getloopscale/ui` is the non-AI foundation of this package (see both packages'
  * descriptions) and holds the generic primitives; this package holds the
- * agent-specific ones. Consumers inside the `@getloopscale/loopzero-*` scope should not have
- * to know that split — they import from `@getloopscale/loopzero-ui` and get a button.
+ * agent-specific ones. Consumers inside the `loopzero-*` scope should not have
+ * to know that split — they import from `loopzero-ui` and get a button.
  *
  * Up to 0.19.0 the barrel re-exported them. 1.0.0 stopped, and nothing caught
  * it: `validate-exports.mjs` checks the export MAP shape (does the subpath
  * resolve, does it import at runtime) and never which SYMBOLS the barrel
  * carries, so five releases shipped without a Button.
  *
- * The cost landed on the consumer: `@getloopscale/loopzero-plugin-canvas` and
- * `@getloopscale/loopzero-plugin-forms` import these seven symbols from `@getloopscale/loopzero-ui` and had
+ * The cost landed on the consumer: `loopzero-plugin-canvas` and
+ * `loopzero-plugin-forms` import these seven symbols from `loopzero-ui` and had
  * `typecheck` (10 × TS2305), `build` (DTS error) and 4 test suites red, with
  * both packages already published broken.
  * See getloopscale/loopzero-plugins#9 and getloopscale/loopzero-ui#40.
@@ -35,7 +35,7 @@ const PKG_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DIST_INDEX = join(PKG_ROOT, "dist", "index.js");
 
 /**
- * Generic primitives the `@getloopscale/loopzero-*` packages import from this barrel.
+ * Generic primitives the `loopzero-*` packages import from this barrel.
  * `DiffViewer` is deliberately absent — it is this package's own primitive and
  * is covered by the ordinary export surface.
  */
@@ -81,8 +81,8 @@ describe.skipIf(!distBuilt)(
       mod = (await import(pathToFileURL(DIST_INDEX).href)) as Record<string, unknown>;
     }, 60_000);
 
-    it("exports every primitive the @getloopscale/loopzero-* packages import", () => {
-      // Given the plugins import these seven symbols from '@getloopscale/loopzero-ui',
+    it("exports every primitive the loopzero-* packages import", () => {
+      // Given the plugins import these seven symbols from 'loopzero-ui',
       // When we import the built barrel,
       // Then each one must be present — a missing name is a broken consumer.
       const missing = CONSUMED_PRIMITIVES.filter((name) => mod[name] === undefined);

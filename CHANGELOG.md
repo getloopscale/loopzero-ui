@@ -476,7 +476,7 @@
 - ce362d7: `ThemeEditor` and the contrast helpers are actually importable.
 
   `1.6.0` announced them and did not export them. They were added to `themes/index.ts`, but
-  `src/index.ts` re-exports by explicit list, so `import { ThemeEditor } from "@getloopscale/loopzero-ui"` resolved
+  `src/index.ts` re-exports by explicit list, so `import { ThemeEditor } from "loopzero-ui"` resolved
   to `undefined` — the code shipped, bundled and tested, and could not be reached.
 
   Every gate passed, which is the part worth fixing rather than the missing line. `barrel-exports.test.ts`
@@ -680,8 +680,8 @@
 
 ### Changed
 
-- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
-- `ContextWindowBar` default `warnAt` is now 0.75 (was 0.7), matching `contextPressure` in `@getloopscale/loopzero-agents`
+- The packages in this repository are published without an npm scope as `loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- `ContextWindowBar` default `warnAt` is now 0.75 (was 0.7), matching `contextPressure` in `loopzero-agents`
 
 ### Added
 
@@ -720,7 +720,7 @@
   tests, and timed out four times on the busiest branch while passing everywhere else — reporting
   "Test timed out", which reads as infrastructure and invites a re-run. The import now happens
   once, with a budget proportionate to loading a compiled component library (#124)
-- `@getloopscale/loopzero-ui` can publish again. The package had no npm trusted-publisher connection, so the
+- `loopzero-ui` can publish again. The package had no npm trusted-publisher connection, so the
   publish answered `E404 Not Found - PUT` — npm returns 404 rather than 403 for an unauthorised
   publish to a scoped package, so the error never said what was wrong. Published versions will
   now carry a provenance attestation (#54)
@@ -741,7 +741,7 @@
 
 - **Um gate que recusa publicar uma versão que o registry já serve.** O `cycle-release` deriva a próxima versão de `git describe --tags` e para se a _tag_ já existir — um guard mirado no eixo errado. Medido em 2026-08-21: a tag mais nova do git era `v1.3.2` enquanto o npm já servia 1.4.0 e 1.4.1, publicadas fora da CI e nunca taggeadas; o próximo corte teria computado `v1.4.0`, não encontrado tag alguma para tropeçar, e produzido uma tag e um release descrevendo conteúdo que na verdade é 1.5.0. O `check:release-version` roda no `prepublishOnly`, consulta o registry, recusa a versão candidata se ela já estiver publicada e reporta a defasagem git↔npm. Rodado contra o estado atual ele encontrou **14** versões publicadas sem tag, não duas. Recusa também quando o registry está inacessível: "não deu para conferir" não é "conferido e limpo". (getloopscale/loopzero-ui#46)
 
-- **`CODE_OF_CONDUCT.md`, `.editorconfig`, `.ls-lint.yml` e `assets/banner.svg`,** alinhando o conjunto de documentos e ferramental com o `loopzero-sdk`. O Código de Conduta é o do SDK sem alteração — ele já vale para todo o `@getloopscale/loopzero-*` e não citava nada específico daquele pacote. O `.ls-lint.yml` trava a convenção de nomes de arquivo, que já era honrada por 538 de 538 arquivos sem nada enforçando; agora uma regressão falha em vez de ser descoberta numa review. O banner foi escrito para este pacote a partir dos tokens do tema Violet Forge, não copiado — o do SDK é branded como "LoopZero SDK" —, e o README o referencia por URL absoluta, porque o npmjs.com não resolve caminho relativo de imagem e este README é o do pacote publicado.
+- **`CODE_OF_CONDUCT.md`, `.editorconfig`, `.ls-lint.yml` e `assets/banner.svg`,** alinhando o conjunto de documentos e ferramental com o `loopzero-sdk`. O Código de Conduta é o do SDK sem alteração — ele já vale para todo o `loopzero-*` e não citava nada específico daquele pacote. O `.ls-lint.yml` trava a convenção de nomes de arquivo, que já era honrada por 538 de 538 arquivos sem nada enforçando; agora uma regressão falha em vez de ser descoberta numa review. O banner foi escrito para este pacote a partir dos tokens do tema Violet Forge, não copiado — o do SDK é branded como "LoopZero SDK" —, e o README o referencia por URL absoluta, porque o npmjs.com não resolve caminho relativo de imagem e este README é o do pacote publicado.
 
 - **Um gate novo confere que cada regra do `.ls-lint.yml` aponta para um diretório que existe.** O `ls-lint` sai 0 quando uma regra não casa com nada: ele varre a árvore, não encontra ninguém e reporta sucesso. Uma renomeação de pasta aposentaria o gate de nomenclatura em silêncio, com um check verde como único sinal.
 
@@ -773,7 +773,7 @@
 
 - **O codemod de migração da v1 não reescrevia nada em projetos sem ponto e vírgula, ignorava imports de tipo, e reportava sucesso de qualquer jeito.** A regex exigia `;` no fim do import, então num projeto com Prettier `semi: false` — a configuração do `loopzero-plugins` — ela não casava com nada; e `import type { ButtonProps }` nunca casava com `import\s+\{`, apesar de o conjunto `MOVED` ser metade nomes de tipo. Pior: a contagem impressa era `process.argv.length - 2`, o número de caminhos passados, não de arquivos alterados. Rodado sobre 192 arquivos ele imprimia `codemod applied to 192 file(s)` e o `git diff` voltava vazio. O `;` virou opcional, `import type` passou a casar, o estilo de aspas e de ponto e vírgula do arquivo é preservado em vez de sobrescrito, só os arquivos realmente alterados são reescritos (não churna mais o mtime dos intocados), e o relatório passou a ser `changed N of M file(s) inspected` com a lista do que mudou — mais uma dica explícita quando nada casa. (getloopscale/loopzero-ui#41)
 
-- **Importar `@getloopscale/loopzero-ui/tokens.css` antes do `tailwindcss` invertia a ordem das camadas e o preflight passava a vencer todas as utilities.** A CSS Cascade 5 fixa a posição de uma layer na primeira aparição dela, e o `tokens.css` abria um bloco `@layer utilities` sem declarar a ordem antes. Num entrypoint que importa os tokens primeiro — a ordem natural de se escrever —, `utilities` era registrada antes de `theme`, `base` e `components`, então o preflight (`*, ::before, ::after { padding: 0; border: 0 }`) ganhava de todo padding, margin e border: `.px-6` existia no CSSOM e nunca aplicava. O sintoma era difícil de localizar porque as cores continuavam funcionando — a página renderizava "pelada", não obviamente quebrada. Os três arquivos distribuídos que abrem camada (`tokens.css`, `styles.css`, `styles-v3-legacy.css`) passaram a declarar `@layer theme, base, components, utilities;` como primeira regra, o que os torna independentes da ordem de import. Verificado que o Tailwind 3.4.19 aceita o statement, para não quebrar o caminho v3 legado. (getloopscale/loopzero-ui#20)
+- **Importar `loopzero-ui/tokens.css` antes do `tailwindcss` invertia a ordem das camadas e o preflight passava a vencer todas as utilities.** A CSS Cascade 5 fixa a posição de uma layer na primeira aparição dela, e o `tokens.css` abria um bloco `@layer utilities` sem declarar a ordem antes. Num entrypoint que importa os tokens primeiro — a ordem natural de se escrever —, `utilities` era registrada antes de `theme`, `base` e `components`, então o preflight (`*, ::before, ::after { padding: 0; border: 0 }`) ganhava de todo padding, margin e border: `.px-6` existia no CSSOM e nunca aplicava. O sintoma era difícil de localizar porque as cores continuavam funcionando — a página renderizava "pelada", não obviamente quebrada. Os três arquivos distribuídos que abrem camada (`tokens.css`, `styles.css`, `styles-v3-legacy.css`) passaram a declarar `@layer theme, base, components, utilities;` como primeira regra, o que os torna independentes da ordem de import. Verificado que o Tailwind 3.4.19 aceita o statement, para não quebrar o caminho v3 legado. (getloopscale/loopzero-ui#20)
 
 - **Os gates regeneravam o registry e validavam a própria saída, então a defasagem contra o `src/` era invisível.** `pnpm quality:gates` rodava `registry:build && registry:validate`: a CI sobrescrevia os artefatos no workspace dela e conferia o que acabara de escrever, sem nunca comparar com o que está commitado — foi assim que `registry/r/theme-script.json` ficou quatro dias entregando a versão anterior à correção de FOUC. O `build-registry.ts` ganhou `--check`, que constrói em memória, não escreve nada, compara byte a byte com o disco e falha listando os artefatos defasados. Os dois gates passaram a usá-lo. Falha também quando inspeciona zero itens, para que um bug de descoberta não passe como conferência limpa.
 
@@ -787,7 +787,7 @@
 
 - **O `SECURITY.md` afirmava três coisas falsas sobre o próprio repositório.** Dizia que o pacote era "pre-1.0 (currently `0.0.0`)" quando a versão publicada é 1.4.1, e a matriz de versões suportadas listava só `0.x`; o link de reporte apontava para `github.com/getloopscale/loopzero-ui`, org e repo que não são os nossos, então quem tentasse abrir um advisory privado caía em lugar nenhum; e afirmava que nenhum componente usa `dangerouslySetInnerHTML` fora do `<ThemeScript>`, quando há mais quatro em produção (KaTeX, Shiki e Mermaid em dois pontos). A descrição do escape do `<ThemeScript>` também estava ilegível — dizia escapar `<` para `<`, sendo que o que o código faz é reescrever para `\u003c`. A política agora descreve o que o código faz, com a estrutura do `SECURITY.md` do `loopzero-sdk` (o que incluir, o que esperar, divulgação coordenada) e diz explicitamente que `safeHref()` não é API pública, para ninguém procurar por ela.
 
-- **O barril raiz voltou a exportar os sete primitivos genéricos que os pacotes `@getloopscale/loopzero-*` importam.** `Alert`, `Button`, `CodeBlock`, `CopyButton`, `DropdownMenu`, `FormField` e `Tooltip` saíram do barril na 1.0.0 e nada percebeu: o `validate-exports.mjs` confere o _mapa_ de exports (o subpath resolve? importa em runtime?) e nunca quais _símbolos_ o barril carrega, então cinco releases saíram sem `Button`. `@getloopscale/loopzero-plugin-canvas` e `@getloopscale/loopzero-plugin-forms` foram publicados quebrados — 10 × TS2305 no typecheck, erro de DTS no build e 4 suítes vermelhas. Os sete vêm de `@getloopscale/ui`, que já é peer dependency obrigatória (`>=0.22.0 <1`) e já é importada em produção por mais de vinte componentes, então nada novo é embutido no bundle. (getloopscale/loopzero-ui#40)
+- **O barril raiz voltou a exportar os sete primitivos genéricos que os pacotes `loopzero-*` importam.** `Alert`, `Button`, `CodeBlock`, `CopyButton`, `DropdownMenu`, `FormField` e `Tooltip` saíram do barril na 1.0.0 e nada percebeu: o `validate-exports.mjs` confere o _mapa_ de exports (o subpath resolve? importa em runtime?) e nunca quais _símbolos_ o barril carrega, então cinco releases saíram sem `Button`. `loopzero-plugin-canvas` e `loopzero-plugin-forms` foram publicados quebrados — 10 × TS2305 no typecheck, erro de DTS no build e 4 suítes vermelhas. Os sete vêm de `@getloopscale/ui`, que já é peer dependency obrigatória (`>=0.22.0 <1`) e já é importada em produção por mais de vinte componentes, então nada novo é embutido no bundle. (getloopscale/loopzero-ui#40)
 - **Os artefatos do registry shadcn voltaram a refletir o código-fonte.** `registry/r/theme-provider.json` e `registry/r/theme-script.json` ficaram parados na versão anterior à correção de FOUC do `<ThemeScript>`, então quem copiasse o componente via `npx shadcn add` recebia a implementação que pintava a página duas vezes na primeira visita. Nenhum gate detecta essa defasagem: a CI roda `registry:build` e valida o que ela mesma acabou de gerar, sem nunca comparar com o que está commitado. (getloopscale/loopzero-ui#42)
 
 - **`<ThemeScript>` provocava FOUC na primeira visita — o oposto do que existe para fazer.** O script aplicava `defaultMode` quando não havia nada persistido, enquanto o `ThemeProvider`, com `respectSystemMode` ligado por padrão, alinha com o `prefers-color-scheme` do sistema ao montar. Com o default `"dark"` e um sistema em claro, a página pintava escura e repintava clara no instante da hidratação — em toda primeira visita, que é justamente quando não há nada persistido. A ADR-0009 e a documentação já descreviam o comportamento correto ("reads `matchMedia` plus `localStorage`"); a implementação é que nunca leu `matchMedia`. O script passa a resolver o modo com os mesmos três ramos do provider, na mesma ordem, incluindo o caso sem `matchMedia`, e passa a validar os valores lidos do storage em vez de confiar neles. `theme-boot-agreement.test.tsx` executa o script real contra o DOM e compara com o que o provider real assenta, na matriz completa (persistido ou não × sistema claro ou escuro) — as duas implementações não podem compartilhar código, então o teste é o que as mantém de acordo. (getloopscale/loopzero-ui#42)
@@ -796,7 +796,7 @@
 
 ### Fixed
 
-- **`falconRed` não era exportado pela raiz do pacote.** O tema entrou em `builtinThemes` e no barrel de `themes/`, mas ficou de fora de `src/index.ts`, então `import { falconRed } from "@getloopscale/loopzero-ui"` — a forma documentada — não compilava na 1.4.0. `barrel-exports.test.ts` passa a exigir que todo tema nomeado alcance a raiz, que é onde a omissão passou. (brand-theme-2026-08)
+- **`falconRed` não era exportado pela raiz do pacote.** O tema entrou em `builtinThemes` e no barrel de `themes/`, mas ficou de fora de `src/index.ts`, então `import { falconRed } from "loopzero-ui"` — a forma documentada — não compilava na 1.4.0. `barrel-exports.test.ts` passa a exigir que todo tema nomeado alcance a raiz, que é onde a omissão passou. (brand-theme-2026-08)
 
 ## [1.4.0] - 2026-08-17
 
@@ -835,7 +835,7 @@
 ### Removed
 
 - Pastas `docs/` e `.claude/knowledge-base/` — o conhecimento normativo migrou para `wiki/`. Os artefatos de processo já executados (planos, edge-case reviews, baselines, announcements) **não** ficaram no histórico do git: a reescrita de 2026-08-17 os purgou. Sobrevivem apenas no bundle offline descrito em `wiki/log.md`. (docs-reorg-2026-08)
-- devDependencies `ts-morph` e `@getloopscale/loopzero-sdk` — nenhum arquivo do projeto as importa. `@getloopscale/loopzero-sdk` nunca foi import de runtime: `src/hooks/use-agent-stream/types.ts` espelha a superfície do SDK estruturalmente, por decisão de design. (tooling-restore-2026-08)
+- devDependencies `ts-morph` e `loopzero-sdk` — nenhum arquivo do projeto as importa. `loopzero-sdk` nunca foi import de runtime: `src/hooks/use-agent-stream/types.ts` espelha a superfície do SDK estruturalmente, por decisão de design. (tooling-restore-2026-08)
 - Scripts npm `playground`, `playground:build`, `playground:preview`, `playground:builder` e `dogfood:v4-real-build` — os arquivos que executavam não existem mais. (tooling-restore-2026-08)
 - Ferramental one-off que já cumpriu sua função: codemods de `data-slot`/`data-variant` aplicados, migração de temas para OKLCH concluída, rename de escopo executado, âncoras de demo que dependiam de `examples/` e o diretório `scripts/archive/`. (tooling-restore-2026-08)
 - `DESIGN.md` saiu de `package.json > files`. O conteúdo normativo que ele carregava vive em `wiki/design-system/`, e o `llms.txt` deixa de anunciá-lo como parte do tarball. (tooling-restore-2026-08)
@@ -874,7 +874,7 @@
 
 ### Changed
 
-- **Identidade — `--primary` padronizado** para `oklch(0.50 0.16 296.97)` (#6F49B1, violeta deep-anchored, hue 296.97), substituindo o electric-violet `oklch(0.628 0.225 296)` (#A855F7). O ramp derivado (ADR-0006) faz `--primary-deep` emergir como **#431A7A — a cor da marca/logo** (variação-1). `--ring` acompanha. Alinha `@getloopscale/loopzero-ui` à padronização de identidade do ecossistema LoopZero (dashboard, docs, blog, website). Contraste validado: branco-sobre-primary 6.43:1 (AA), primary-sobre-escuro 3.09:1 (objetos gráficos ≥3). `--primary-glow`/`-deep` derivam algoritmicamente, sem edição manual. (#brand-standardization)
+- **Identidade — `--primary` padronizado** para `oklch(0.50 0.16 296.97)` (#6F49B1, violeta deep-anchored, hue 296.97), substituindo o electric-violet `oklch(0.628 0.225 296)` (#A855F7). O ramp derivado (ADR-0006) faz `--primary-deep` emergir como **#431A7A — a cor da marca/logo** (variação-1). `--ring` acompanha. Alinha `loopzero-ui` à padronização de identidade do ecossistema LoopZero (dashboard, docs, blog, website). Contraste validado: branco-sobre-primary 6.43:1 (AA), primary-sobre-escuro 3.09:1 (objetos gráficos ≥3). `--primary-glow`/`-deep` derivam algoritmicamente, sem edição manual. (#brand-standardization)
 
 ## [1.2.1] - 2026-07-16
 
@@ -887,30 +887,30 @@
 ### Added
 
 - **Builder parity — host-app parametrization (additive, retrocompatible)**: four agent-surface components gain opt-in props so the loopzero-studio Builder can adopt them at 0-diff instead of keeping hand-rolled copies. `IntentSelector` — `IntentOption.tileClassName` overrides the per-tile icon-chip hue in `tiles` layout (default stays `bg-primary/15 text-primary`), for build-intent grids with distinct colors. `ChatComposer` — `submitIcon` + `submitLabel` override the send button's icon/accessible name (defaults stay `Send` + "Send message"), for hosts with their own send verb (e.g. an arrow + "Start build session"). `CreatedFilesCard` — `headerAggregate` shows summed `+/-` next to the title and `ctaPlacement="header"` moves the CTA inline on the title row (default stays footer), for the coding-agent edited-files card. `SessionListItem` — `status` is now optional (no dot when omitted) and `pinned` renders a pin indicator, for sidebar sessions with no run-state model. TDD (regression + new tests), all defaults unchanged; `pnpm quality:gates` green (1457 tests). (#builder-ui-migration)
-- **Builder parity playground demo** (`playground/builder-parity-demo.tsx` + `builder-parity.html` + `builder-parity-main.tsx`) — a standalone reconstruction of the loopzero-studio Agent Builder built almost entirely from `@getloopscale/loopzero-ui` public components (`AgentComposer`, `ModelEffortPicker`, `ApprovalModeSelector`, `IntentSelector` tiles, `WorkLog`, `CreatedFilesCard` edited, `CodeReviewPanel`, `SessionListItem`, `ChatMessage`), for side-by-side comparison against the studio's hand-rolled original. Runs via a dedicated Vite config + script (`pnpm playground:builder`) that scopes the dep scan to `builder-parity.html` only, so it is isolated from the pre-pivot `playground/catalog.tsx` (which still imports components moved to `@getloopscale/ui` and breaks the main playground entry). Dev-only — the `playground/` directory is excluded from the published package; no change to the shipped component surface.
+- **Builder parity playground demo** (`playground/builder-parity-demo.tsx` + `builder-parity.html` + `builder-parity-main.tsx`) — a standalone reconstruction of the loopzero-studio Agent Builder built almost entirely from `loopzero-ui` public components (`AgentComposer`, `ModelEffortPicker`, `ApprovalModeSelector`, `IntentSelector` tiles, `WorkLog`, `CreatedFilesCard` edited, `CodeReviewPanel`, `SessionListItem`, `ChatMessage`), for side-by-side comparison against the studio's hand-rolled original. Runs via a dedicated Vite config + script (`pnpm playground:builder`) that scopes the dep scan to `builder-parity.html` only, so it is isolated from the pre-pivot `playground/catalog.tsx` (which still imports components moved to `@getloopscale/ui` and breaks the main playground entry). Dev-only — the `playground/` directory is excluded from the published package; no change to the shipped component surface.
 
 ## [1.1.0] - 2026-07-16
 
 ### Added
 
 - **M3 — Code-agent Builder parity extensions (additive, no breaking change to the 82)**: `diff-viewer` now accepts a unified `diff: string` (via the new exported `parseUnifiedDiffToHunks` helper) in addition to structured `hunks`; `created-files-card` gains a `variant="edited"` ("Edited N files", SquarePen icon, per-file `+/-` from optional `additions`/`deletions`); `intent-selector` gains `layout="tiles"` (a responsive build-intent grid) alongside the default `menu`; `chat-message` already covers the Builder thread (user `contained` bubble + assistant `flat`) — demonstrated via a story, no code change (YAGNI). These complete 1:1 parity with the studio Builder so its hand-rolled UI can be replaced (Fase B). All extensions are additive with regression tests; suite 1444 green.
-- **M2 — Code-agent Builder gap components (4 new primitives)**: `WorkLog` (collapsible "Worked for {duration}" + steps), `ApprovalModeSelector` (ask / auto-approve edits / read-only), `ModelEffortPicker` (single dropdown for model + reasoning effort), `CodeReviewPanel` (aggregate change counters + Commit + per-file unified diffs + All-files tree). Each is sourced 1:1 from the studio Builder's hand-rolled UI (the fidelity spec from the `loopzero-studio/builder` × `@getloopscale/loopzero-ui` cross-validation) so the studio can adopt the library with no UX change. TDD (24 tests), Ladle stories, registry entries, `data-slot` on each, diff coloring via the canonical `success`/`destructive` tokens (ADR-0004). `pnpm quality:gates` green.
-- Roadmap amended: added M2 Code-agent Builder gap components + M3 parity extensions (`/roadmap-feature code-agent-builder-parity`) — from the cross-validation `loopzero-studio/builder` × `@getloopscale/loopzero-ui`
+- **M2 — Code-agent Builder gap components (4 new primitives)**: `WorkLog` (collapsible "Worked for {duration}" + steps), `ApprovalModeSelector` (ask / auto-approve edits / read-only), `ModelEffortPicker` (single dropdown for model + reasoning effort), `CodeReviewPanel` (aggregate change counters + Commit + per-file unified diffs + All-files tree). Each is sourced 1:1 from the studio Builder's hand-rolled UI (the fidelity spec from the `loopzero-studio/builder` × `loopzero-ui` cross-validation) so the studio can adopt the library with no UX change. TDD (24 tests), Ladle stories, registry entries, `data-slot` on each, diff coloring via the canonical `success`/`destructive` tokens (ADR-0004). `pnpm quality:gates` green.
+- Roadmap amended: added M2 Code-agent Builder gap components + M3 parity extensions (`/roadmap-feature code-agent-builder-parity`) — from the cross-validation `loopzero-studio/builder` × `loopzero-ui`
 - Roadmap created (`ROADMAP.md` at repo root — M0 records the shipped AI-exclusive pivot) and
   amended: added M1 Voice-agent surface cluster (`/roadmap-feature voice-agent-surface`)
 
 ### Changed
 
 - **Naming decision (documented, no code change):** `@getloopscale/ui` stays a **second npm scope** (the
-  neutral/community generic layer), deliberately NOT folded into `@getloopscale/loopzero-*` (the AI product). Recorded
+  neutral/community generic layer), deliberately NOT folded into `loopzero-*` (the AI product). Recorded
   as a Locked name in `CLAUDE.md`. Rationale: the two-scope split signals neutrality; renaming a published
   package is costly churn with no consumer benefit at current adoption.
 - Repo renamed `loopzero-ui` → `loopzero-ui` (aligns the repo/folder name with the npm scope
-  `@getloopscale/loopzero-ui`). The shadcn registry now serves at `https://getloopscale.github.io/loopzero-ui/r/*.json`
+  `loopzero-ui`). The shadcn registry now serves at `https://getloopscale.github.io/loopzero-ui/r/*.json`
   (the old `.../loopzero-ui/r/` URL 404s — GitHub Pages does not redirect on rename). Registry
   descriptors, README, and CONTRIBUTING updated to the new URL. The **npm package name is
-  unchanged** (`@getloopscale/loopzero-ui`).
-- `@getloopscale/loopzero-sdk` devDependency swapped from the local `file:../loopzero-sdk/packages/sdk` path to the
+  unchanged** (`loopzero-ui`).
+- `loopzero-sdk` devDependency swapped from the local `file:../loopzero-sdk/packages/sdk` path to the
   published `^2.18.1` (unblocks the GitHub Pages registry-deploy CI, which checks out a single repo).
   devDependency only (the real-LLM demo); not in the tarball. typecheck 0.
 
@@ -941,7 +941,7 @@
 
 ### Fixed
 
-- `@getloopscale/loopzero-ui/styles.css` chained `@import "./components.css"` at the END of the file (after `@layer base`),
+- `loopzero-ui/styles.css` chained `@import "./components.css"` at the END of the file (after `@layer base`),
   which is invalid CSS — `@import` must precede all other statements. A spec-correct PostCSS pipeline (a
   vanilla `vite` build, e.g. the `create-loopzero --surface desktop` webview) hard-errored with
   "@import must precede all other statements", breaking the desktop scaffold's stylesheet. The precompile
@@ -955,7 +955,7 @@
 
 - Icon buttons (`<Button size="icon">`, including the Send button inside `ChatComposer`) rendered
   squished — full height but collapsed to the icon's content width — for any consumer loading the
-  precompiled `@getloopscale/loopzero-ui/styles.css`. The precompile only `@source`-scanned this repo's own `src/`,
+  precompiled `loopzero-ui/styles.css`. The precompile only `@source`-scanned this repo's own `src/`,
   so `w-[var(--loopscale-control-h,2.25rem)]` — which lives ONLY in `@getloopscale/ui`'s icon Button — was never
   materialized (the `h-[…]` twin shipped because this repo's inputs use it). The precompile now also
   scans `@getloopscale/ui`'s real (realpath-resolved) dist, so every utility used by the re-exported
@@ -964,14 +964,14 @@
 
 ## [1.0.0] - 2026-07-03
 
-> **Record note (2026-07-03):** the published npm tarball `@getloopscale/loopzero-ui@1.0.0` was cut from
+> **Record note (2026-07-03):** the published npm tarball `loopzero-ui@1.0.0` was cut from
 > `develop` HEAD, so it also includes the items below — briefly staged under `[Unreleased]`
 > but actually part of what shipped. The git tag `v1.0.0` predates these commits; `main` was
 > later reconciled to match npm. Folded here so the record matches the published package.
 > (`examples/*` are not in the npm tarball; the `files` field ships `dist` + `registry` only.)
 >
 > - **Changed:** `@getloopscale/ui` dependency swapped from `file:../getloopscale-ui` to the published
->   `^0.14.0` range (makes `@getloopscale/loopzero-ui` installable from the registry). Validated: typecheck 0,
+>   `^0.14.0` range (makes `loopzero-ui` installable from the registry). Validated: typecheck 0,
 >   build, 1401 tests green against the published `@getloopscale/ui@0.14.0`.
 > - **Fixed:** `useAgentStream` / `agentStreamReducer` now renders a tool result correctly when
 >   the Harness wraps a handler's return in a shell-style `{ stdout, stderr, exitCode }` envelope
@@ -989,8 +989,8 @@
   success/failed) by `call_id`. The mapping core is a pure, exhaustively-tested
   reducer (`agentStreamReducer`); the hook wires it into a React lifecycle with
   AbortController cleanup on unmount. loopzero-ui keeps ZERO runtime coupling to
-  `@getloopscale/loopzero-sdk` — the input is a structural `SdkStreamMessage` the SDK's real
-  output satisfies; `@getloopscale/loopzero-sdk` is a devDependency (the real-LLM demo) only.
+  `loopzero-sdk` — the input is a structural `SdkStreamMessage` the SDK's real
+  output satisfies; `loopzero-sdk` is a devDependency (the real-LLM demo) only.
   Reconnect/resume across a dropped connection is delegated to the SDK's
   `subscribe()` (opaque `lastEventId`); the hook renders continuously across a
   drop+resume (covered by a reconnect test). Validated end-to-end against a real
@@ -999,11 +999,11 @@
   tagging all 136 component directories as `ai` / `generic` / `cloud-ops`, plus a
   `classify:check` quality gate (wired into the `quality:gates` CI chain) that fails
   on any unclassified or drifted component. Current split: 82 `ai` stay in
-  `@getloopscale/loopzero-ui`; 54 (47 `generic` + 7 `cloud-ops`) are earmarked for a separate
+  `loopzero-ui`; 54 (47 `generic` + 7 `cloud-ops`) are earmarked for a separate
   `@getloopscale/ui` package. The AI boundary follows a scope decision covering both
   coding-agent and chat/agent surfaces; every entry was verified against component
   source, with 3 genuinely-dual components carried forward as `disputed`.
-  Groundwork for the planned AI-exclusive split of `@getloopscale/loopzero-ui`; no public API
+  Groundwork for the planned AI-exclusive split of `loopzero-ui`; no public API
   change yet.
 
 ### Changed
@@ -1011,14 +1011,14 @@
 - **Repositioning (pivot M-E):** public narrative reframed to **AI-native**. Dropped the
   co-equal "cloud dashboards" categorical wedge (the generic + cloud-ops layer moved to
   `@getloopscale/ui` in M-B/M-C); README HERO, `package.json` description, `CLAUDE.md` narrative
-  anchor, and `docs/` now position `@getloopscale/loopzero-ui` for AI-agent surfaces (coding agents +
+  anchor, and `docs/` now position `loopzero-ui` for AI-agent surfaces (coding agents +
   chat) and point generic/cloud consumers to `@getloopscale/ui`. Component count corrected to
   the gate-authoritative **99** (was a stale 153); moved components no longer appear as
-  `@getloopscale/loopzero-ui` exports/examples (grep-proof: 0). Docs-only; no code change.
-- **BREAKING (pivot M-C):** `@getloopscale/loopzero-ui` is now an **AI-exclusive** component library
+  `loopzero-ui` exports/examples (grep-proof: 0). Docs-only; no code change.
+- **BREAKING (pivot M-C):** `loopzero-ui` is now an **AI-exclusive** component library
   and **depends on `@getloopscale/ui`**. The 54 non-AI components (generic primitives +
   cloud/PaaS composites) + the shared Violet Forge foundation moved to the new
-  `@getloopscale/ui` package; `@getloopscale/loopzero-ui` now exports only the 82 AI components. AI
+  `@getloopscale/ui` package; `loopzero-ui` now exports only the 82 AI components. AI
   components re-point their generic-primitive imports to `@getloopscale/ui`. Migrate with the
   codemod at `codemod/split-getloopscale.mjs` — see `docs/migration/v1-getloopscale-ui-split.md`.
 
@@ -1030,7 +1030,7 @@
 
 ### Removed
 
-- **BREAKING:** 54 non-AI components removed from `@getloopscale/loopzero-ui` (moved to `@getloopscale/ui`):
+- **BREAKING:** 54 non-AI components removed from `loopzero-ui` (moved to `@getloopscale/ui`):
   the generic shadcn-like primitives (`Button`, `Card`, `Dialog`, `Input`, `Table`, …)
   and cloud/PaaS composites (`DeploymentRow`, `DomainConfig`, `RollbackUI`,
   `EnvVarEditor`, …). Import them from `@getloopscale/ui` instead. Full list + codemod in
@@ -1082,7 +1082,7 @@
   grouped bars instead of stacked). Plus pure `toUsageMetrics(points)` (totals +
   peak per-period total) and `splitUsagePoints(points)` (transpose into parallel
   `labels`/`input`/`output` series) helpers, exported from
-  `@getloopscale/loopzero-ui/token-usage-chart` and the root barrel. (M5-7)
+  `loopzero-ui/token-usage-chart` and the root barrel. (M5-7)
 - `toAgentStreamItems({ history, live }, { classifyTool? })` — a pure, order-aware
   builder that merges completed conversation `UIMessage`s with live `AgentEvent`s
   into the `AgentStreamItem[]` that `<AgentStream>` renders: history becomes
@@ -1099,16 +1099,16 @@
   like images finishing load. Encapsulates the Radix
   `[data-radix-scroll-area-viewport]` selector: attach `scrollRef` to a
   `<ScrollArea>` and the hook resolves the real scrollable node internally.
-  Ships the pure `isNearBottom` helper too. Exported from `@getloopscale/loopzero-ui/scroll-area`
+  Ships the pure `isNearBottom` helper too. Exported from `loopzero-ui/scroll-area`
   and the root barrel. (M5-5)
-- `@getloopscale/loopzero-ui/sdk-tools-adapters` — pure converters from `@getloopscale/loopzero-sdk-tools`
+- `loopzero-ui/sdk-tools-adapters` — pure converters from `loopzero-sdk-tools`
   tool results into loopzero-ui rich-primitive props: `adaptGitDiffResult`
   (parses a unified diff into `DiffViewer` hunks), `adaptReadFileResult`
   (`CodeBlock`), `adaptShellResult` (`TerminalPanel` lines), `adaptListDirResult`
   (`DataTable` rows), `adaptApplyPatchResult` (`CreatedFilesCard` files), plus the
   reusable `parseUnifiedDiff`. Each returns `null` on an error/unparseable result
   so a tool card keeps its `ToolCallPart` fallback. The adapters are pure and
-  import nothing from `@getloopscale/loopzero-sdk-tools` at runtime — consumers gain zero new
+  import nothing from `loopzero-sdk-tools` at runtime — consumers gain zero new
   runtime dependency; a dev-only contract test imports the real factories and
   runs their handlers to guard against result-shape drift. (M5-4)
 - `AgentToolRenderer` — an overridable tool-renderer registry for the chat
@@ -1117,7 +1117,7 @@
   `ToolCallPart` for anything unmapped. `<ChatMessage>` now accepts
   `toolRenderers` (shallow-merged over the default) and `classifyTool` props
   alongside the existing `partRenderers` / `dataRenderers`; `partRenderers.tool`
-  still takes priority. Exposed via `@getloopscale/loopzero-ui/agent-tool-renderer` and the
+  still takes priority. Exposed via `loopzero-ui/agent-tool-renderer` and the
   root barrel: `AgentToolRenderer`, `defaultToolRegistry`, `defaultClassifyTool`,
   `resolveToolRenderer`, and the `ToolRenderer` / `ToolRendererKind` /
   `ToolRendererRegistry` / `ClassifyTool` types. `ToolCallPart` now lives in this
@@ -1138,7 +1138,7 @@
   Tailwind package that pairs with LoopZero or runs standalone, with the RSC
   fix described as "Server-Component safe" rather than a marketed Next.js
   target. Counts corrected to 153 components / 1,513 tests / 151 stories and the
-  stale `@getloopscale/loopzero-ui@next` install snippets updated to `@getloopscale/loopzero-ui` (now
+  stale `loopzero-ui@next` install snippets updated to `loopzero-ui` (now
   published to `latest`).
 - README refreshed: component count corrected to 153, the v0.16.0 shadcn-v4
   features documented (`data-slot`, `"use client"`/RSC, per-subpath types), and
@@ -1186,7 +1186,7 @@
   genuinely hung test. (#15)
 - **`quality:gates` typecheck no longer blocks on dev-only playground demos.**
   `playground/**` self-imports the package's own built subpaths
-  (`@getloopscale/loopzero-ui/slide`, `/slide-deck`, `/slide/plugins/*`), which resolve to
+  (`loopzero-ui/slide`, `/slide-deck`, `/slide/plugins/*`), which resolve to
   `dist/*.d.ts` — absent when `pnpm typecheck` runs before `pnpm build`, so the
   gate had failed (TS2307) on every release since 0.14.0. Playground is
   non-shipped demo code exercised via Ladle, so it is excluded from the gate
@@ -1198,8 +1198,8 @@
   install, so `pnpm build` failed and the tagged release never published. Now
   resolves the package's own declared `bin` entry from its `package.json` and
   runs it via `node`, independent of any `.bin` shim. (#14)
-- **`@getloopscale/loopzero-sdk-tools` file-link devDependency removed.** The M5-4 contract
-  test had pulled in `@getloopscale/loopzero-sdk-tools: file:../loopzero-sdk/...`, which does
+- **`loopzero-sdk-tools` file-link devDependency removed.** The M5-4 contract
+  test had pulled in `loopzero-sdk-tools: file:../loopzero-sdk/...`, which does
   not resolve under `pnpm install --frozen-lockfile` in CI (no sibling repo) and
   blocked the publish. The 25 adapter unit tests validate against the documented
   `{ ok: true, ... }` result shapes; the factory result contract is owned by the
@@ -1231,7 +1231,7 @@
   override styles via stable attribute selectors instead of relying on Tailwind
   class order. New quality gate `validateDataSlot` enforces presence on every
   component. (community-standard-componentization, T2.1)
-- **Per-subpath TypeScript declarations.** Importing `@getloopscale/loopzero-ui/button` now
+- **Per-subpath TypeScript declarations.** Importing `loopzero-ui/button` now
   resolves an isolated `Button`-only `.d.ts` instead of the entire barrel's
   type surface, so type-checking a single subpath no longer loads all 135
   components' types. Declarations are emitted by `tsc -p tsconfig.dts.json`
@@ -1274,13 +1274,13 @@
 
 ### Fixed
 
-- **`@getloopscale/loopzero-ui` now works in Next.js App Router (React Server Components).**
+- **`loopzero-ui` now works in Next.js App Router (React Server Components).**
   The `"use client"` directive is preserved in the published build so importing
   a client component (anything using hooks) no longer throws _"useState only
   works in a Client Component"_. Previously esbuild stripped the directive under
   code-splitting, so every npm-installed client component was broken in RSC
-  projects. Both consumption paths are fixed — subpath (`@getloopscale/loopzero-ui/agent-event`)
-  and barrel (`@getloopscale/loopzero-ui`). (community-standard-componentization, T1.1)
+  projects. Both consumption paths are fixed — subpath (`loopzero-ui/agent-event`)
+  and barrel (`loopzero-ui`). (community-standard-componentization, T1.1)
 
 ## [0.15.0] - 2026-06-16
 
@@ -1382,13 +1382,13 @@ this commit is bundled into `0.14.2` (see above) along with those fixes.
 
 ### Changed
 
-- **LoopZero violet primary unified to `#A855F7` electric violet**. The Violet Forge theme's `--primary` (and matching `--ring`) moved from `#7C3AED` (`oklch(0.542 0.245 293)`) to `#A855F7` (`oklch(0.628 0.225 296)`) — same family, higher chroma at higher lightness, calmer execution without cyberpunk halos. Decision based on cross-surface unification (marketing + cloud/dashboard share one cor): the new value reads as production-grade premium and works consistently across light + dark surfaces. Burnt sienna accent `#C96442` is preserved (warmth complement unchanged). `--primary-deep` and `--primary-glow` continue to derive algorithmically via OKLCH relative-color syntax — no manual override needed. Files touched: `src/styles/tokens.css` (light + dark `--primary` and `--ring`), `src/themes/violet-forge.ts` (light + dark `primary` and `ring`), `src/components/primitives/slide/themes/violet-forge.css` (`--loopzero-slide-accent`), `src/components/primitives/whiteboard/whiteboard.stories.tsx` (stroke demo), `src/themes/color.ts` (JSDoc examples refreshed). Tests in `src/themes/color.test.ts` intentionally left unchanged — they test the `hex()` function with `#7C3AED` as a static example, decoupled from brand color choice. Consumers (loopzero-website, loopscale-cloud/dashboard, loopzero framework) pick up the new color automatically on next install/rebuild via `@getloopscale/loopzero-ui/preset.css`.
+- **LoopZero violet primary unified to `#A855F7` electric violet**. The Violet Forge theme's `--primary` (and matching `--ring`) moved from `#7C3AED` (`oklch(0.542 0.245 293)`) to `#A855F7` (`oklch(0.628 0.225 296)`) — same family, higher chroma at higher lightness, calmer execution without cyberpunk halos. Decision based on cross-surface unification (marketing + cloud/dashboard share one cor): the new value reads as production-grade premium and works consistently across light + dark surfaces. Burnt sienna accent `#C96442` is preserved (warmth complement unchanged). `--primary-deep` and `--primary-glow` continue to derive algorithmically via OKLCH relative-color syntax — no manual override needed. Files touched: `src/styles/tokens.css` (light + dark `--primary` and `--ring`), `src/themes/violet-forge.ts` (light + dark `primary` and `ring`), `src/components/primitives/slide/themes/violet-forge.css` (`--loopzero-slide-accent`), `src/components/primitives/whiteboard/whiteboard.stories.tsx` (stroke demo), `src/themes/color.ts` (JSDoc examples refreshed). Tests in `src/themes/color.test.ts` intentionally left unchanged — they test the `hex()` function with `#7C3AED` as a static example, decoupled from brand color choice. Consumers (loopzero-website, loopscale-cloud/dashboard, loopzero framework) pick up the new color automatically on next install/rebuild via `loopzero-ui/preset.css`.
 
 ## [0.14.0] - 2026-06-03
 
 **Minor (additive — full backward-compat preserved via legacy helpers).**
 
-Community best practices alignment cohort. Migrates `@getloopscale/loopzero-ui` from HSL split to OKLCH as the canonical color format, introduces status semantic tokens, two new composites (StatusIndicator + MetricCard), a lint rule banning literal Tailwind color classes in components, `prefers-color-scheme` auto-detect, forced-colors (Windows High Contrast Mode) support, and a Playwright visual regression baseline. All 6 ADRs (0004-0009), full migration guide, and 5 new test files shipped. WCAG AA preserved across 10 themes × 2 modes. `classic-paper` rebalanced to visibly warm cream (per Vintage Paper + Anthropic Claude UI references) for reduced vision fatigue on long agent sessions.
+Community best practices alignment cohort. Migrates `loopzero-ui` from HSL split to OKLCH as the canonical color format, introduces status semantic tokens, two new composites (StatusIndicator + MetricCard), a lint rule banning literal Tailwind color classes in components, `prefers-color-scheme` auto-detect, forced-colors (Windows High Contrast Mode) support, and a Playwright visual regression baseline. All 6 ADRs (0004-0009), full migration guide, and 5 new test files shipped. WCAG AA preserved across 10 themes × 2 modes. `classic-paper` rebalanced to visibly warm cream (per Vintage Paper + Anthropic Claude UI references) for reduced vision fatigue on long agent sessions.
 
 See [docs/migration/hsl-to-oklch.md](docs/migration/hsl-to-oklch.md) for the full upgrade guide.
 
@@ -1453,7 +1453,7 @@ See [docs/migration/hsl-to-oklch.md](docs/migration/hsl-to-oklch.md) for the ful
 Seven new components shipped as Phase 1 of the `loopzero-ui-parity` plan
 (`.claude/knowledge-base/plans/loopzero-ui-parity-plan.md` v1.1). All seven
 mirror OpenClaw Control UI patterns the framework lacked, designed to be
-composable into any loopzero app via `@getloopscale/loopzero-ui` barrel.
+composable into any loopzero app via `loopzero-ui` barrel.
 
 ### Added — Phase 2 component
 
@@ -1544,7 +1544,7 @@ pnpm quality:structure` regressed every time. The validator and the
 
 **Stable release — promoted from `0.12.0-next.0` after dogfood validation + cross-repo contract gates landed.**
 
-First `@getloopscale/loopzero-ui` release on the npm `latest` tag without a `-next.*` pre-release suffix. Content is the union of everything shipped in `0.12.0-next.0` (2026-05-25) plus the additions below from `[Unreleased]` consolidation. **Zero breaking changes vs `0.12.0-next.0`** — consumers on `^0.12.0-next.0` upgrade transparently.
+First `loopzero-ui` release on the npm `latest` tag without a `-next.*` pre-release suffix. Content is the union of everything shipped in `0.12.0-next.0` (2026-05-25) plus the additions below from `[Unreleased]` consolidation. **Zero breaking changes vs `0.12.0-next.0`** — consumers on `^0.12.0-next.0` upgrade transparently.
 
 ### Added (dogfood-fixes-and-coverage-expansion T4.1, 2026-05-28)
 
@@ -1566,14 +1566,14 @@ that complement the existing `llms.txt`: a structured visual spec
 ### Added
 
 - **`DESIGN.md` at repo root (NEW)** — plain-text design system spec
-  for LLM assistants generating UI against `@getloopscale/loopzero-ui`. Follows the
+  for LLM assistants generating UI against `loopzero-ui`. Follows the
   awesome-design-md 9-section canonical structure (Visual Theme &
   Atmosphere · Color Palette & Roles · Typography Rules · Layout
   Principles · Depth & Elevation · Component Stylings · Responsive
   Behavior · Do's and Don'ts · Agent Prompt Guide). Tokens mirror
   `src/styles/tokens.css` and `src/themes/violet-forge.ts`. Shipped
   via `package.json > files` alongside `llms.txt` and `CHANGELOG.md`
-  so consumers see the visual spec at `node_modules/@getloopscale/loopzero-ui/DESIGN.md`.
+  so consumers see the visual spec at `node_modules/loopzero-ui/DESIGN.md`.
   Reference research lives at
   `.claude/knowledge-base/reference/design-md-convention.md`.
 - **`skills/loopzero-ui/` companion agent skill (NEW)** — library-aware
@@ -1616,7 +1616,7 @@ Brief: `loopzero/docs/handoff/2026-05-25-loopzero-ui-cloud-dashboard-brief-5.md`
   `Object.assign`: `Trigger`, `Portal`, `Content`, `Item`,
   `CheckboxItem`, `RadioItem`, `Label`, `Separator`, `Shortcut`,
   `Group`, `Sub`, `SubTrigger`, `SubContent`, `RadioGroup`. Styled
-  with `@getloopscale/loopzero-ui` design tokens. Consolidates 5 prior direct-
+  with `loopzero-ui` design tokens. Consolidates 5 prior direct-
   Radix usages (`model-selector`, `intent-selector`, `agent-profile`,
   `theme-switcher`, `loopcode-shell`) under a single styled
   wrapper. 6 unit tests + 5 Ladle stories. SSR-safe.
@@ -1690,7 +1690,7 @@ new primitives yet — pure version bump):
 
 | Metric              | 0.10.0-next.0    | 0.11.0-next.0    | Δ                    |
 | ------------------- | ---------------- | ---------------- | -------------------- |
-| `@getloopscale/loopzero-ui` chunk | 10.96 KB brotli  | 10.98 KB brotli  | **+0.02 KB (+0.2%)** |
+| `loopzero-ui` chunk | 10.96 KB brotli  | 10.98 KB brotli  | **+0.02 KB (+0.2%)** |
 | TOTAL initial JS    | 134.68 KB brotli | 135.56 KB brotli | +0.88 KB (+0.6%)     |
 
 Per-chunk cap (18 KB): passes with 7.02 KB headroom.
@@ -1713,8 +1713,8 @@ defect surfaced by the LoopScaleCloud dashboard bundle audit
 exports declared in `package.json#exports` (`./alert`, `./button`,
 `./table`, …) were **cosmetic** — each pointed at the same
 `./dist/index.js` (the 417 KB barrel). `import { Alert } from
-"@getloopscale/loopzero-ui/alert"` resolved byte-identical to
-`import { Alert } from "@getloopscale/loopzero-ui"`, and barrel tree-shaking
+"loopzero-ui/alert"` resolved byte-identical to
+`import { Alert } from "loopzero-ui"`, and barrel tree-shaking
 failed in consumers because of `forwardRef` side-effect bailouts,
 `Object.assign` compound components, and `sideEffects: ["**/*.css"]`
 conservatism. LoopScaleCloud measured **0 KB dropped** from the 240 KB
@@ -1722,7 +1722,7 @@ minified barrel regardless of how few exports were used.
 
 This release extends the per-component dist pattern that already
 worked for `whiteboard` / `slide` / `slide-deck` to every primitive
-and composite. The barrel `import { X } from "@getloopscale/loopzero-ui"` is
+and composite. The barrel `import { X } from "loopzero-ui"` is
 preserved unchanged (additive migration shape, same as `@mui/material`).
 
 Plan: `.claude/knowledge-base/plans/subpath-tree-shaking-plan.md`
@@ -1748,7 +1748,7 @@ Brief: `loopzero/docs/handoff/2026-05-24-loopzero-ui-subpath-tree-shaking-brief-
   `NODE_OPTIONS=--max-old-space-size=8192` (the flag does not
   propagate to workers). Per-component subpaths resolve their `types`
   field at the barrel `dist/index.d.ts` — TypeScript still finds
-  `Alert`/`AlertProps` from `import { Alert } from "@getloopscale/loopzero-ui/alert"`.
+  `Alert`/`AlertProps` from `import { Alert } from "loopzero-ui/alert"`.
   Trade-off: consumers' typecheck pulls the full type graph regardless
   of subpath, but the JS dist (where tree-shaking matters) is
   per-component and small.
@@ -1790,7 +1790,7 @@ chunks. **Consumer-side bundle delta against LoopScaleCloud dashboard
 
 | Metric              | 0.9.0-next.0     | 0.10.0-next.0    | Δ                      |
 | ------------------- | ---------------- | ---------------- | ---------------------- |
-| `@getloopscale/loopzero-ui` chunk | 36.96 KB brotli  | 10.96 KB brotli  | **−26.00 KB (−70.3%)** |
+| `loopzero-ui` chunk | 36.96 KB brotli  | 10.96 KB brotli  | **−26.00 KB (−70.3%)** |
 | TOTAL initial JS    | 176.27 KB brotli | 134.68 KB brotli | −41.59 KB (−23.6%)     |
 
 Per-chunk cap (50 KB): passes with 39 KB headroom (was 13 KB).
@@ -1809,16 +1809,16 @@ Evidence file:
 ### Migration (consumer-side, opt-in)
 
 ```diff
-- import { Card, Button, Alert } from "@getloopscale/loopzero-ui";
-+ import { Card } from "@getloopscale/loopzero-ui/card";
-+ import { Button } from "@getloopscale/loopzero-ui/button";
-+ import { Alert } from "@getloopscale/loopzero-ui/alert";
+- import { Card, Button, Alert } from "loopzero-ui";
++ import { Card } from "loopzero-ui/card";
++ import { Button } from "loopzero-ui/button";
++ import { Alert } from "loopzero-ui/alert";
 ```
 
 The barrel import keeps working — migration is gradual, file by
 file. CSS, themes, and isolated engines stay barrel-imported:
-`import { ThemeProvider, violetForge } from "@getloopscale/loopzero-ui"`,
-`import "@getloopscale/loopzero-ui/styles.css"`.
+`import { ThemeProvider, violetForge } from "loopzero-ui"`,
+`import "loopzero-ui/styles.css"`.
 
 ## [0.9.0-next.0] - 2026-05-23
 
@@ -1970,7 +1970,7 @@ Consumer brief: `loopzero/docs/handoff/2026-05-23-loopzero-ui-cloud-dashboard-ga
 - **Taxonomy gate** classified ConfirmDialog + CodeBlock as composites
   (D2 in the plan). Brief #2 listed all 8 as primitives, but the
   validate-quality-gates.ts script is hard-fail for any
-  `primitives/` file that imports another `@getloopscale/loopzero-ui` component.
+  `primitives/` file that imports another `loopzero-ui` component.
 - **Timestamp uses native `title` HTML attribute** (D3) instead of
   the `<Tooltip>` component, to keep the file a true primitive
   without sibling-primitive imports.
@@ -2050,7 +2050,7 @@ Consumer brief: `loopzero/docs/handoff/2026-05-23-loopzero-ui-cloud-dashboard-ga
 - **Taxonomy invariant preserved.** `UsageMeter → Progress` and
   `AccountMenu → Avatar + PlanBadge` use relative-path imports
   (`../{slug}/index.js`), not barrel imports, so primitives still have
-  zero `@getloopscale/loopzero-ui` cross-dependencies per the structural gate.
+  zero `loopzero-ui` cross-dependencies per the structural gate.
 - **Bundle delta.** `dist/index.js` grows by ~6 KB (4 primitives + types
   - small imports). Within the ±5% baseline tolerance (rebaselined).
 - **Subpath exports.** `package.json#exports` gains `./usage-meter`,
@@ -2128,7 +2128,7 @@ every `<button>` rendered by `Sidebar.Item`, `QuickActionChips`,
 `ChatComposer`, `ContextWindowBar`, `ToolCallCard`, `AgentProfile`,
 `CommandPalette`, etc. was showing the default arrow cursor instead of
 the pointing hand. Visual regression observed in LoopZero
-`examples/full-stack-agent` against `@getloopscale/loopzero-ui@0.6.1-next.0`.
+`examples/full-stack-agent` against `loopzero-ui@0.6.1-next.0`.
 
 ### Fixed
 
@@ -2153,7 +2153,7 @@ aria-disabled:cursor-default` in its CVA base — explicit per
      accessibility convention. (#TBD)
 
 The fix is opt-in by consumer choice — they imported
-`@getloopscale/loopzero-ui/styles.css`. Tailwind v4's global preflight remains
+`loopzero-ui/styles.css`. Tailwind v4's global preflight remains
 untouched; only this stylesheet's `@layer base` adds the rule. (#TBD)
 
 ### Notes
@@ -2166,7 +2166,7 @@ untouched; only this stylesheet's `@layer base` adds the rule. (#TBD)
   #    pointing-hand icon (not the default arrow).
   #
   # CSS grep test:
-  grep -c "button:not(:disabled)" node_modules/@getloopscale/loopzero-ui/dist/styles.css
+  grep -c "button:not(:disabled)" node_modules/loopzero-ui/dist/styles.css
   # MUST return >= 1 (pre-fix: 0)
   ```
 
@@ -2181,12 +2181,12 @@ the entire library rendered flat under pnpm.
 
 - **pnpm symlink + Tailwind v4 `@source` bug** — Tailwind v4's
   `tinyglobby`-based scanner does **not** follow symbolic links. Under a
-  pnpm install, `node_modules/@getloopscale/loopzero-ui` is a symlink to a deep
-  `node_modules/.pnpm/@getloopscale+loopzero-ui@…/node_modules/@getloopscale/loopzero-ui` directory,
+  pnpm install, `node_modules/loopzero-ui` is a symlink to a deep
+  `node_modules/.pnpm/loopzero-ui@…/node_modules/loopzero-ui` directory,
   and the consumer-side pattern
-  `@source "node_modules/@getloopscale/loopzero-ui/dist/**/*.{js,mjs,cjs}"` (the one
+  `@source "node_modules/loopzero-ui/dist/**/*.{js,mjs,cjs}"` (the one
   the `vite-plugin` previously emitted via the
-  `virtual:@getloopscale/loopzero-ui/library-sources.css` virtual module) expanded to
+  `virtual:loopzero-ui/library-sources.css` virtual module) expanded to
   **zero** matches. Every `hover:bg-muted`, `hover:text-foreground`,
   `data-[state=active]:…` variant the library's 79 primitives + 41
   composites use was therefore never emitted into the consumer's CSS,
@@ -2208,7 +2208,7 @@ the entire library rendered flat under pnpm.
   gzipped. This is the canonical Tailwind v4 library pattern used by
   Radix UI Themes, shadcn/ui pre-compiled, and Mantine v7. (#TBD)
 - **`dist/styles.css` chains `@import "./components.css"`** at the end,
-  so a single `@import "@getloopscale/loopzero-ui/styles.css"` in the consumer's CSS
+  so a single `@import "loopzero-ui/styles.css"` in the consumer's CSS
   now transitively pulls in every utility the library uses — zero
   filesystem scanning required. Consumer-side `@theme` overrides still
   win via the runtime CSS-var cascade (every utility resolves
@@ -2225,9 +2225,9 @@ the entire library rendered flat under pnpm.
 
 ### Changed
 
-- **`@getloopscale/loopzero-ui/vite-plugin` virtual module** — the
-  `virtual:@getloopscale/loopzero-ui/library-sources.css` module no longer emits the
-  broken `@source "node_modules/@getloopscale/loopzero-ui/..."` default globs. It is
+- **`loopzero-ui/vite-plugin` virtual module** — the
+  `virtual:loopzero-ui/library-sources.css` module no longer emits the
+  broken `@source "node_modules/loopzero-ui/..."` default globs. It is
   retained for backwards compatibility (LoopZero's earlier integration
   code may still resolve it) but now emits only an explanatory comment
   block when no `contentExtra` option is passed. The plugin's primary
@@ -2243,7 +2243,7 @@ the entire library rendered flat under pnpm.
   starter, Mantine v7.
 - Verification recipe matching LoopZero's reproduction script:
   ```bash
-  grep -c "\.hover\\:bg-muted" node_modules/.pnpm/@getloopscale+loopzero-ui@*/node_modules/@getloopscale/loopzero-ui/dist/components.css
+  grep -c "\.hover\\:bg-muted" node_modules/.pnpm/loopzero-ui@*/node_modules/loopzero-ui/dist/components.css
   # MUST return >= 1 (pre-fix: 0)
   ```
 
@@ -2312,7 +2312,7 @@ branching navigation, and a streaming-safe markdown preprocess.
 
 ### Breaking changes
 
-- **`Message` type removed.** `import type { Message } from "@getloopscale/loopzero-ui"`
+- **`Message` type removed.** `import type { Message } from "loopzero-ui"`
   now fails — use `UIMessage` instead. TypeScript will hint
   `Did you mean 'UIMessage'?`.
 - **`message.content` removed.** Replace every callsite:
@@ -2339,7 +2339,7 @@ branching navigation, and a streaming-safe markdown preprocess.
   `<ChatMessage>` — fold them into custom UI under the message body, or
   attach via `metadata?: unknown` (consumer-typed) and read from there.
 - **`./components/primitives/chat-message/`** deleted. Imports must move
-  to `./components/composites/chat-message/` (the public `@getloopscale/loopzero-ui`
+  to `./components/composites/chat-message/` (the public `loopzero-ui`
   barrel handles this; only relative imports inside the repo need
   updating).
 
@@ -2379,12 +2379,12 @@ ships a fixture-backed real-build dogfood so the regression cannot recur.
 - **`./preset` subpath is now a CSS file.** Tailwind v4 dropped the v3 JS
   preset format — `theme.extend.colors.{name}` declarations are a no-op for
   v4. The new `dist/preset.css` simply chains `@import "./tokens.css"` and
-  `@import "./tokens-v4.css"` so consumers can `@import "@getloopscale/loopzero-ui/preset.css"`
+  `@import "./tokens-v4.css"` so consumers can `@import "loopzero-ui/preset.css"`
   from their own Tailwind v4 entry CSS. (#TBD)
 
 ### Added
 
-- **`@getloopscale/loopzero-ui/tokens-v4.css` (NEW)** — `@theme {}` block declaring 28
+- **`loopzero-ui/tokens-v4.css` (NEW)** — `@theme {}` block declaring 28
   `--color-*` aliases (full color set), 14 `--text-*` typescale tiers
   (Violet Forge — `--text-display-2xl` through `--text-code-sm` with companion
   `--*--line-height`, `--*--letter-spacing`, `--*--font-weight`), 3 `--font-*`
@@ -2393,14 +2393,14 @@ ships a fixture-backed real-build dogfood so the regression cannot recur.
   uses `hsl(var(--*))` indirection so `<ThemeProvider>`'s runtime
   `[data-theme]` cascade keeps working — switching themes still recolors
   every utility. (#TBD)
-- **`@getloopscale/loopzero-ui/styles-v3-legacy.css` (NEW)** — the previous v3-shaped
+- **`loopzero-ui/styles-v3-legacy.css` (NEW)** — the previous v3-shaped
   `@tailwind base/components/utilities` entry. Pinned consumers on
   `tailwindcss@^3` who still want a prebuilt stylesheet can import this
-  subpath. New code SHOULD use `@getloopscale/loopzero-ui/styles.css` (v4) instead.
-- **`@getloopscale/loopzero-ui/preset-v3-legacy` (NEW)** — the v3 JS `Partial<Config>`
+  subpath. New code SHOULD use `loopzero-ui/styles.css` (v4) instead.
+- **`loopzero-ui/preset-v3-legacy` (NEW)** — the v3 JS `Partial<Config>`
   preset that previously lived at `./preset`. Renamed so the canonical
   `./preset` subpath can host the v4 CSS preset. v3 consumers update
-  imports from `@getloopscale/loopzero-ui/preset` to `@getloopscale/loopzero-ui/preset-v3-legacy`.
+  imports from `loopzero-ui/preset` to `loopzero-ui/preset-v3-legacy`.
 - **Dogfood scripts** — `pnpm dogfood:v4-zero-config` (shape check, runs in
   `quality:gates`) and `pnpm dogfood:v4-real-build` (end-to-end: packs the
   tarball, installs in a tmp project alongside `@tailwindcss/cli@^4`, runs
@@ -2414,8 +2414,8 @@ ships a fixture-backed real-build dogfood so the regression cannot recur.
 
 - **Breaking for any 0.5.0-next.0 consumer.** The `./preset` subpath changed
   from JS (`Partial<Config>` default-export) to CSS file. Code importing
-  `import preset from "@getloopscale/loopzero-ui/preset"` will break and must migrate to
-  `@import "@getloopscale/loopzero-ui/preset.css"` in an entry CSS. Blast radius: LoopZero
+  `import preset from "loopzero-ui/preset"` will break and must migrate to
+  `@import "loopzero-ui/preset.css"` in an entry CSS. Blast radius: LoopZero
   (already reverted away from 0.5.x by the time this fix shipped) plus any
   community consumer that adopted 0.5.0-next.0 in the same day — likely zero.
 - The runtime indirection via `hsl(var(--*))` aliases keeps `<ThemeProvider>`
@@ -2432,31 +2432,31 @@ Zero visual break and no runtime behavior change for existing consumers.
 
 ### Added
 
-- **`@getloopscale/loopzero-ui/vite-plugin` (NEW, RFC 0008)** — Default-export factory
+- **`loopzero-ui/vite-plugin` (NEW, RFC 0008)** — Default-export factory
   returning one Vite `Plugin`. The plugin's `config()` hook
   dynamic-imports `@tailwindcss/vite` v4 and chains it into the
   consumer's plugin array when resolvable, and degrades to `console.warn`
-  - CSS-only mode (via the pre-built `@getloopscale/loopzero-ui/styles.css` subpath)
+  - CSS-only mode (via the pre-built `loopzero-ui/styles.css` subpath)
     when the peer is not installed. A virtual module
-    `virtual:@getloopscale/loopzero-ui/library-sources.css` provides the `@source`
-    directive covering `node_modules/@getloopscale/loopzero-ui/dist/**/*.{js,mjs,cjs}`
+    `virtual:loopzero-ui/library-sources.css` provides the `@source`
+    directive covering `node_modules/loopzero-ui/dist/**/*.{js,mjs,cjs}`
     so Tailwind scans the library's published JS for utilities. Plugin
-    name slug: `@getloopscale/loopzero-ui/vite-plugin`. Options: `tailwind?: boolean`
+    name slug: `loopzero-ui/vite-plugin`. Options: `tailwind?: boolean`
     (default `true`), `contentExtra?: string[]` (extra `@source` globs).
     (#TBD)
-- **`@getloopscale/loopzero-ui/preset` (NEW, RFC 0008)** — Default-export Tailwind v4
+- **`loopzero-ui/preset` (NEW, RFC 0008)** — Default-export Tailwind v4
   `Partial<Config>` mirroring the design tokens in `tokens.css`
   (colors via `hsl(var(--x) / <alpha-value>)`, font families, the
   Violet Forge typescale, radii, shadows, animations, motion timing)
-  with `content` paths covering `./node_modules/@getloopscale/loopzero-ui/dist/**` and
+  with `content` paths covering `./node_modules/loopzero-ui/dist/**` and
   the `tailwindcss-animate` plugin. Consumer usage:
-  `import preset from "@getloopscale/loopzero-ui/preset"; export default { presets: [preset] }`.
+  `import preset from "loopzero-ui/preset"; export default { presets: [preset] }`.
   Internally delegates to the existing `src/styles/tailwind-preset.ts` —
   the v3 shadcn-registry preset and the v4 import preset stay
   byte-for-byte aligned and impossible to drift. (#TBD)
 - **`@tailwindcss/vite ^4`, `tailwindcss ^4`, `vite ^6 || ^7` peer-deps
   (all optional)** — added to `peerDependenciesMeta` so consumers
-  importing `@getloopscale/loopzero-ui` standalone (no framework) are not forced into
+  importing `loopzero-ui` standalone (no framework) are not forced into
   Tailwind v4. Required only when consuming via LoopZero's auto-wire path
   or the new `./vite-plugin` subpath. (#TBD)
 
@@ -2464,7 +2464,7 @@ Zero visual break and no runtime behavior change for existing consumers.
 
 - Existing `tailwindcss@^3` consumers continue to work via the shadcn
   registry preset (`registry/r/tailwind-preset.json`) and the prebuilt
-  `@getloopscale/loopzero-ui/styles.css`. The new subpaths are additive — they do not
+  `loopzero-ui/styles.css`. The new subpaths are additive — they do not
   break v3-based setups.
 - The `vite-plugin` returns ONE `Plugin` object (not `Plugin[]`) per the
   cross-repo contract with LoopZero's `integrateUseLoopZeroUI()`. The chain
@@ -2536,10 +2536,10 @@ preserves rendered markup for callers that don't pass `size`.
 
 ### Added
 
-- **Slide rich content — Tier 1 baked-in + Tier 2 plugin system (2026-05-19, RFC 0004)** — Estende `<Slide>` (RFC 0002) e `<SlideDeck>` (RFC 0003) com conteúdo rico nível PowerPoint sem reinventar parsers. **Tier 1 (zero peer-deps novas):** (a) GFM alerts `> [!NOTE/TIP/IMPORTANT/WARNING/CAUTION]` detectados em mdast post-process (alerts.ts) → `<aside class="loopzero-slide-alert" data-loopzero-slide-alert-type>` temado em ambos os themes (default + violet-forge); (b) 7 layouts via frontmatter `layout` (`default`, `title`, `two-column`, `image-right`, `image-left`, `code-output`, `section`) em CSS grid templates (themes/layouts.css importado pelos dois themes); (c) backgroundImage + backgroundGradient com `sanitizeBgUrl` rejeitando `javascript:`/`vbscript:`/TODO data: URLs (EC-7), cap 500_000 chars; (d) Marpit `![bg](url)` syntax extraído em mdast walker → `ParsedSlide.extractedBackground = { url, modifier }` (D18/EC-5), sanitizado antes de armazenar com fallback `MARPIT_BG_UNSAFE_URL`, modifier-aware (`cover`/`fit`/`left`/`right`); (e) header/footer/paginate overlays via frontmatter (plain text ≤200 chars cada), CSS absolute positioned. **Tier 2 (opt-in plugin system):** plugin architecture com `<Slide plugins={SlidePlugin[]}>` e relay `<SlideDeck plugins>` para cada slide interno. `SlidePlugin` shape: `{ name, mdastTransform?, hastTransform?, components?, sanitizeSchemaExtension? }` com error isolation D16 (cada chamada em try/catch, throws agregadas em `errors[]` com `code: "PLUGIN_ERROR"`; pipeline **nunca** propaga exception) e sanitize-schema merge D17 (extensions unionadas com defaultSchema + Tier 1 baseline). Quatro plugins shipados em sub-subpaths `@getloopscale/loopzero-ui/slide/plugins/{shiki,math,mermaid,emoji}`: **shikiPlugin** (peer-dep `shiki`; lazy + singleton highlighter; pre-renderiza `<pre><code class="language-XXX">` em HTML temado dual-theme com sanitize ext `<span> style/className`); **mathPlugin** (peer-deps `katex` + `hast-util-from-html`; substitui `$inline$` + `$$block$$` por KaTeX displayMode/inline; skip em `<code>`/`<pre>`; sanitize ext com lista completa de ≥30 tags MathML — `math`, `mfrac`, `msqrt`, `msup`, `msub`, `msubsup`, `munder`, `mover`, `mtable`, `mtr`, `mtd`, `mphantom`, `mstyle`, `annotation`, etc. — EC-4); **mermaidPlugin** (peer-dep `mermaid`; converte `<pre><code class="language-mermaid">` em `<loopzero-mermaid source>` com React `<MermaidDiagram>` que lazy-importa mermaid e injeta SVG via innerHTML; SSR placeholder distinguível de erro com `role="img"` + source code preservado, EC-10; sanitize ext com ≥30 tags SVG — `svg`, `g`, `path`, `rect`, `circle`, `text`, `marker`, `foreignObject`, etc. — EC-4); **emojiPlugin** (zero peer-deps de runtime, usa `unist-util-visit-parents` já no stack; 100 shortcodes Unicode embedded; **EC-6: ancestor check** via `isInsideCodeOrPre` skipa replace dentro de `<code>`/`<pre>` para preservar type hints Python / YAML keys / Ruby symbols). Pipeline order: `validateSlide → parseBody → detectAlerts (Tier 1) → extractMarpitBackgrounds (Tier 1) → plugin.mdastTransform[] → mdastToHast → plugin.hastTransform[] → sanitize(defaultSchema + extensions) → hastToReact (consumer + plugin components)`. Bundle isolation invariant preservada: barrel `dist/index.js` **inalterado**; cada plugin é entry tsup próprio com peer-deps externalizados. `scripts/sync-exports.ts` ganha 4 entries em `ISOLATED_SUBPATHS`. `package.json` ganha 9 peer-deps opcionais (`shiki`, `katex`, `mermaid`, `micromark-extension-math`, `mdast-util-math`, `hast-util-from-html`, `unist-util-visit`, `unist-util-visit-parents`). RFC `docs/rfcs/0004-slide-rich-content.md` status `Implemented`. **128 testes novos** distribuídos em 13 phases (T0.1 plugin contract: 13 testes; T0.2 parseSlide integration: 11 testes; T1.1 alerts: 8 testes; T2/T3/T5 schema: 25 testes; T4.1 Marpit bg: 9 testes; T6.1 Shiki: 6 testes; T7.1 Math: 7 testes; T8.1 Mermaid: 7 testes; T9.1 Emoji: 10 testes; Slide component: 32 testes). Suite total: 1174 testes verdes. Codes de erro novos: `PLUGIN_ERROR`, `PLUGIN_PEER_DEP_MISSING`, `MARPIT_BG_UNSAFE_URL`. (#TBD)
-- **SlideDeck composite engine — multi-slide deck w/ navigation, presenter, fullscreen, PDF (2026-05-19)** — `@getloopscale/loopzero-ui/slide-deck` agora orquestra N `<Slide>` primitives com navegação completa: keyboard (←/→/Space/Home/End/Esc/F/N/Ctrl+P, com guard contra inputs/contentEditable), touch swipe (Pointer Events nativos, multi-touch filtrado, pointercancel limpo — EC-6/EC-7), hash routing bidirectional (`#/N` 1-based, via `history.replaceState` para evitar loop — EC-10), lazy initializer SSR-safe (D17/EC-5). Sub-componentes em namespace dot: `<SlideDeck.Slides>` `<SlideDeck.Controls>` `<SlideDeck.ProgressBar>` `<SlideDeck.SlideNumber>` `<SlideDeck.Thumbnails>` (IntersectionObserver lazy + EC-13 fallback) `<SlideDeck.PresenterView>` (inline panel com timer + speaker notes) `<SlideDeck.FullscreenButton>` (cross-browser API + EC-8 iOS guard) `<SlideDeck.PrintButton>` (window.print + `@page` CSS, afterprint cleanup). Transitions CSS-only (`none`/`fade`/`slide`) com timeout fallback 300ms (D16/EC-3) e respeito a `prefers-reduced-motion`. Progressive fragments via Marpit-style `*` lists (D12, contagem por regex anti-falsos-positivos em `**bold**` ou fenced code). Speaker notes via `<!-- notes: ... -->` HTML comments (D11). Aceita `slides: string | SlideDeckSlide[]` (D4); split string via mdast `thematicBreak` reusando algoritmo do Slide D12 + strip global frontmatter primeiro (D15/EC-1 — evita phantom empty slide). `useReducer` state machine com `UPDATE_TOTAL_SLIDES` que clampa `currentIndex` (EC-4). Zero peer-deps novas — reusa as 7 do Slide. Bundle isolado em `dist/slide-deck/index.js` (~48 KB com Slide vendored); barrel principal `dist/index.js` **inalterado**. RFC `docs/rfcs/0003-slide-deck.md` status `Implemented`. 160 testes específicos do SlideDeck verdes. Stories Ladle: `DefaultDeck`, `WithGfmTable`, `WithSpeakerNotes`, `WithFragments`, `WithFadeTransition`, `WithSlideTransition`, `HashRouting`, `HeadlessLayout`, `WithThumbnails`, `PresenterModeOn`, `LargeDeck` (50 slides), `EmptyDeck`, `SingleSlideDeck`, `ControlledNavigation`. (#TBD)
-- **Slide engine — view-only primitive funcional (2026-05-19)** — `@getloopscale/loopzero-ui/slide` agora renderiza markdown + frontmatter YAML como surface temada com canvas lógico fixo (default 16:9 → 1280×720), espelhando o padrão de bundle isolado entregue pelo Whiteboard. Pipeline: `validateSlide` (async — D11) → `parseBody` (micromark + GFM) → `mdastToHast` (`allowDangerousHtml: false`) → `sanitizeHast` (`defaultSchema` sem extensões — D8, com diff de tag-count que emite `BANNED_TAG` — D13) → `hastToReact` (real React VDOM via `hast-util-to-jsx-runtime` — D9, **sem `dangerouslySetInnerHTML`**). Frontmatter YAML único (sem HTML comment syntax do Marpit — D4), validado com Zod `.strict()` (4 keys aceitos: `theme`, `lang`, `color`, `backgroundColor`). Multi-slide input (top-level `---` detectado via mdast `thematicBreak` — D12, sem false-positive em fenced code blocks) emite `MULTIPLE_SLIDES` e renderiza somente o primeiro slide. Input guards (D14): BOM strip, `aspectRatio` inválido → fallback 16:9 + `INVALID_ASPECT_RATIO`, raw frontmatter > 10 KB → `FRONTMATTER_TOO_LARGE`. Container fit (D7) via `useSlideFit` hook (algoritmo Reveal.js: `scale = clamp(min(W/cw, H/ch), minScale, maxScale)` em `ResizeObserver` callback). Dois temas built-in (`default`, `violet-forge`) via CSS variables `--loopzero-slide-*` layered sobre Violet Forge tokens, com `light-dark()` para dark mode automático. A11y: `<section role="region" aria-roledescription="slide" aria-label>`. Race-resistant re-parse via `versionRef` counter (EC-7). 7 markdown peer-deps são **opcionais**: `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime`, `yaml`. Bundle isolado em `dist/slide/index.js`; barrel principal `dist/index.js` **inalterado**. RFC `docs/rfcs/0002-slide.md` status `Implemented`. 12 Ladle stories: `HappyPath`, `GfmTable`, `WithFrontmatter`, `VioletForgeTheme`, `AspectFourByThree`, `MultiSlideTruncated`, `MalformedFrontmatter`, `BannedScript`, `LongContent`, `CustomComponents`, `SmallContainer`, `LargeContainer`. (#TBD)
-- **Whiteboard engine — view-only primitive funcional (2026-05-18)** — `@getloopscale/loopzero-ui/whiteboard` agora renderiza JSON declarativo (`WhiteboardData`) como SVG com estética hand-drawn estilo Excalidraw. **Sete tipos** de elemento suportados: `rect`, `ellipse`, `diamond`, `line`, `arrow`, `text`, `freedraw`. **Pan + zoom built-in** via `viewBox` (wheel = zoom-to-cursor, mouse drag = pan, Space = hand mode, pinch touch supported). **Prop `fitOnLoad`** centra automaticamente os elementos na viewport. Schema Zod com clamps de sanidade (EC-3 `.finite()` rejeita NaN/Infinity; EC-4 `.max(20000)` em dimensões; `.max(500)` em labels; `.max(5000)` em text e points/elements). `<Whiteboard>` valida JSON em `useMemo`, dispara `onValidationError` em `useEffect` (EC-6 — nunca durante render), e cai em SVG vazio com `data-whiteboard-state="invalid"` quando o JSON falha. SSR-safe (`renderToString` produz markup estático correto). `roughjs` + `perfect-freehand` são peer-deps **opcionais**; `zod` entra em `dependencies` regulares (EC-5 opção A). Bundle isolado em `dist/whiteboard/index.js` (21.53KB ESM); barrel principal `dist/index.js` **inalterado** (320.41KB). RFC `docs/rfcs/0001-whiteboard.md` status `Implemented`. 86 testes específicos do Whiteboard verdes + 776 testes totais do projeto. Stories Ladle: `Empty`, `Flowchart`, `Architecture`, `FreedrawSketch`, `MixedAll`, `InvalidJSON`. (#TBD)
+- **Slide rich content — Tier 1 baked-in + Tier 2 plugin system (2026-05-19, RFC 0004)** — Estende `<Slide>` (RFC 0002) e `<SlideDeck>` (RFC 0003) com conteúdo rico nível PowerPoint sem reinventar parsers. **Tier 1 (zero peer-deps novas):** (a) GFM alerts `> [!NOTE/TIP/IMPORTANT/WARNING/CAUTION]` detectados em mdast post-process (alerts.ts) → `<aside class="loopzero-slide-alert" data-loopzero-slide-alert-type>` temado em ambos os themes (default + violet-forge); (b) 7 layouts via frontmatter `layout` (`default`, `title`, `two-column`, `image-right`, `image-left`, `code-output`, `section`) em CSS grid templates (themes/layouts.css importado pelos dois themes); (c) backgroundImage + backgroundGradient com `sanitizeBgUrl` rejeitando `javascript:`/`vbscript:`/TODO data: URLs (EC-7), cap 500_000 chars; (d) Marpit `![bg](url)` syntax extraído em mdast walker → `ParsedSlide.extractedBackground = { url, modifier }` (D18/EC-5), sanitizado antes de armazenar com fallback `MARPIT_BG_UNSAFE_URL`, modifier-aware (`cover`/`fit`/`left`/`right`); (e) header/footer/paginate overlays via frontmatter (plain text ≤200 chars cada), CSS absolute positioned. **Tier 2 (opt-in plugin system):** plugin architecture com `<Slide plugins={SlidePlugin[]}>` e relay `<SlideDeck plugins>` para cada slide interno. `SlidePlugin` shape: `{ name, mdastTransform?, hastTransform?, components?, sanitizeSchemaExtension? }` com error isolation D16 (cada chamada em try/catch, throws agregadas em `errors[]` com `code: "PLUGIN_ERROR"`; pipeline **nunca** propaga exception) e sanitize-schema merge D17 (extensions unionadas com defaultSchema + Tier 1 baseline). Quatro plugins shipados em sub-subpaths `loopzero-ui/slide/plugins/{shiki,math,mermaid,emoji}`: **shikiPlugin** (peer-dep `shiki`; lazy + singleton highlighter; pre-renderiza `<pre><code class="language-XXX">` em HTML temado dual-theme com sanitize ext `<span> style/className`); **mathPlugin** (peer-deps `katex` + `hast-util-from-html`; substitui `$inline$` + `$$block$$` por KaTeX displayMode/inline; skip em `<code>`/`<pre>`; sanitize ext com lista completa de ≥30 tags MathML — `math`, `mfrac`, `msqrt`, `msup`, `msub`, `msubsup`, `munder`, `mover`, `mtable`, `mtr`, `mtd`, `mphantom`, `mstyle`, `annotation`, etc. — EC-4); **mermaidPlugin** (peer-dep `mermaid`; converte `<pre><code class="language-mermaid">` em `<loopzero-mermaid source>` com React `<MermaidDiagram>` que lazy-importa mermaid e injeta SVG via innerHTML; SSR placeholder distinguível de erro com `role="img"` + source code preservado, EC-10; sanitize ext com ≥30 tags SVG — `svg`, `g`, `path`, `rect`, `circle`, `text`, `marker`, `foreignObject`, etc. — EC-4); **emojiPlugin** (zero peer-deps de runtime, usa `unist-util-visit-parents` já no stack; 100 shortcodes Unicode embedded; **EC-6: ancestor check** via `isInsideCodeOrPre` skipa replace dentro de `<code>`/`<pre>` para preservar type hints Python / YAML keys / Ruby symbols). Pipeline order: `validateSlide → parseBody → detectAlerts (Tier 1) → extractMarpitBackgrounds (Tier 1) → plugin.mdastTransform[] → mdastToHast → plugin.hastTransform[] → sanitize(defaultSchema + extensions) → hastToReact (consumer + plugin components)`. Bundle isolation invariant preservada: barrel `dist/index.js` **inalterado**; cada plugin é entry tsup próprio com peer-deps externalizados. `scripts/sync-exports.ts` ganha 4 entries em `ISOLATED_SUBPATHS`. `package.json` ganha 9 peer-deps opcionais (`shiki`, `katex`, `mermaid`, `micromark-extension-math`, `mdast-util-math`, `hast-util-from-html`, `unist-util-visit`, `unist-util-visit-parents`). RFC `docs/rfcs/0004-slide-rich-content.md` status `Implemented`. **128 testes novos** distribuídos em 13 phases (T0.1 plugin contract: 13 testes; T0.2 parseSlide integration: 11 testes; T1.1 alerts: 8 testes; T2/T3/T5 schema: 25 testes; T4.1 Marpit bg: 9 testes; T6.1 Shiki: 6 testes; T7.1 Math: 7 testes; T8.1 Mermaid: 7 testes; T9.1 Emoji: 10 testes; Slide component: 32 testes). Suite total: 1174 testes verdes. Codes de erro novos: `PLUGIN_ERROR`, `PLUGIN_PEER_DEP_MISSING`, `MARPIT_BG_UNSAFE_URL`. (#TBD)
+- **SlideDeck composite engine — multi-slide deck w/ navigation, presenter, fullscreen, PDF (2026-05-19)** — `loopzero-ui/slide-deck` agora orquestra N `<Slide>` primitives com navegação completa: keyboard (←/→/Space/Home/End/Esc/F/N/Ctrl+P, com guard contra inputs/contentEditable), touch swipe (Pointer Events nativos, multi-touch filtrado, pointercancel limpo — EC-6/EC-7), hash routing bidirectional (`#/N` 1-based, via `history.replaceState` para evitar loop — EC-10), lazy initializer SSR-safe (D17/EC-5). Sub-componentes em namespace dot: `<SlideDeck.Slides>` `<SlideDeck.Controls>` `<SlideDeck.ProgressBar>` `<SlideDeck.SlideNumber>` `<SlideDeck.Thumbnails>` (IntersectionObserver lazy + EC-13 fallback) `<SlideDeck.PresenterView>` (inline panel com timer + speaker notes) `<SlideDeck.FullscreenButton>` (cross-browser API + EC-8 iOS guard) `<SlideDeck.PrintButton>` (window.print + `@page` CSS, afterprint cleanup). Transitions CSS-only (`none`/`fade`/`slide`) com timeout fallback 300ms (D16/EC-3) e respeito a `prefers-reduced-motion`. Progressive fragments via Marpit-style `*` lists (D12, contagem por regex anti-falsos-positivos em `**bold**` ou fenced code). Speaker notes via `<!-- notes: ... -->` HTML comments (D11). Aceita `slides: string | SlideDeckSlide[]` (D4); split string via mdast `thematicBreak` reusando algoritmo do Slide D12 + strip global frontmatter primeiro (D15/EC-1 — evita phantom empty slide). `useReducer` state machine com `UPDATE_TOTAL_SLIDES` que clampa `currentIndex` (EC-4). Zero peer-deps novas — reusa as 7 do Slide. Bundle isolado em `dist/slide-deck/index.js` (~48 KB com Slide vendored); barrel principal `dist/index.js` **inalterado**. RFC `docs/rfcs/0003-slide-deck.md` status `Implemented`. 160 testes específicos do SlideDeck verdes. Stories Ladle: `DefaultDeck`, `WithGfmTable`, `WithSpeakerNotes`, `WithFragments`, `WithFadeTransition`, `WithSlideTransition`, `HashRouting`, `HeadlessLayout`, `WithThumbnails`, `PresenterModeOn`, `LargeDeck` (50 slides), `EmptyDeck`, `SingleSlideDeck`, `ControlledNavigation`. (#TBD)
+- **Slide engine — view-only primitive funcional (2026-05-19)** — `loopzero-ui/slide` agora renderiza markdown + frontmatter YAML como surface temada com canvas lógico fixo (default 16:9 → 1280×720), espelhando o padrão de bundle isolado entregue pelo Whiteboard. Pipeline: `validateSlide` (async — D11) → `parseBody` (micromark + GFM) → `mdastToHast` (`allowDangerousHtml: false`) → `sanitizeHast` (`defaultSchema` sem extensões — D8, com diff de tag-count que emite `BANNED_TAG` — D13) → `hastToReact` (real React VDOM via `hast-util-to-jsx-runtime` — D9, **sem `dangerouslySetInnerHTML`**). Frontmatter YAML único (sem HTML comment syntax do Marpit — D4), validado com Zod `.strict()` (4 keys aceitos: `theme`, `lang`, `color`, `backgroundColor`). Multi-slide input (top-level `---` detectado via mdast `thematicBreak` — D12, sem false-positive em fenced code blocks) emite `MULTIPLE_SLIDES` e renderiza somente o primeiro slide. Input guards (D14): BOM strip, `aspectRatio` inválido → fallback 16:9 + `INVALID_ASPECT_RATIO`, raw frontmatter > 10 KB → `FRONTMATTER_TOO_LARGE`. Container fit (D7) via `useSlideFit` hook (algoritmo Reveal.js: `scale = clamp(min(W/cw, H/ch), minScale, maxScale)` em `ResizeObserver` callback). Dois temas built-in (`default`, `violet-forge`) via CSS variables `--loopzero-slide-*` layered sobre Violet Forge tokens, com `light-dark()` para dark mode automático. A11y: `<section role="region" aria-roledescription="slide" aria-label>`. Race-resistant re-parse via `versionRef` counter (EC-7). 7 markdown peer-deps são **opcionais**: `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime`, `yaml`. Bundle isolado em `dist/slide/index.js`; barrel principal `dist/index.js` **inalterado**. RFC `docs/rfcs/0002-slide.md` status `Implemented`. 12 Ladle stories: `HappyPath`, `GfmTable`, `WithFrontmatter`, `VioletForgeTheme`, `AspectFourByThree`, `MultiSlideTruncated`, `MalformedFrontmatter`, `BannedScript`, `LongContent`, `CustomComponents`, `SmallContainer`, `LargeContainer`. (#TBD)
+- **Whiteboard engine — view-only primitive funcional (2026-05-18)** — `loopzero-ui/whiteboard` agora renderiza JSON declarativo (`WhiteboardData`) como SVG com estética hand-drawn estilo Excalidraw. **Sete tipos** de elemento suportados: `rect`, `ellipse`, `diamond`, `line`, `arrow`, `text`, `freedraw`. **Pan + zoom built-in** via `viewBox` (wheel = zoom-to-cursor, mouse drag = pan, Space = hand mode, pinch touch supported). **Prop `fitOnLoad`** centra automaticamente os elementos na viewport. Schema Zod com clamps de sanidade (EC-3 `.finite()` rejeita NaN/Infinity; EC-4 `.max(20000)` em dimensões; `.max(500)` em labels; `.max(5000)` em text e points/elements). `<Whiteboard>` valida JSON em `useMemo`, dispara `onValidationError` em `useEffect` (EC-6 — nunca durante render), e cai em SVG vazio com `data-whiteboard-state="invalid"` quando o JSON falha. SSR-safe (`renderToString` produz markup estático correto). `roughjs` + `perfect-freehand` são peer-deps **opcionais**; `zod` entra em `dependencies` regulares (EC-5 opção A). Bundle isolado em `dist/whiteboard/index.js` (21.53KB ESM); barrel principal `dist/index.js` **inalterado** (320.41KB). RFC `docs/rfcs/0001-whiteboard.md` status `Implemented`. 86 testes específicos do Whiteboard verdes + 776 testes totais do projeto. Stories Ladle: `Empty`, `Flowchart`, `Architecture`, `FreedrawSketch`, `MixedAll`, `InvalidJSON`. (#TBD)
 - **`scripts/validate-bundle-size.ts` ganha gate EC-1 anti-leak** — Após o check de tamanho, faz `grep` em `dist/index.js` por strings `roughjs` e `perfect-freehand`; falha o build se qualquer engine peer-dep aparecer no barrel. Previne regressões silenciosas onde uma engine vaze para o barrel principal e arraste KBs extras para todos os consumers, mesmo os que só usam shadcn primitives. Runtime-metric proof: `grep -c "roughjs\\|perfect-freehand" dist/index.js → 0` confirmado em 2026-05-18. (#TBD)
 - **`scripts/sync-exports.ts` ganha `ISOLATED_SUBPATHS`** — novo array de overrides para subpaths que devem apontar para `dist/<engine>/index.js` próprio, não re-export do barrel. Detecta colisão com auto-scanned subpaths e lança Error explícito. Suporta a regra de bundle isolation por engine declarada em `CLAUDE.md > Roadmap`. Cobertura via novo `scripts/sync-exports.test.ts` (6 testes). (#TBD)
 - **`tsup.config.ts` ganha multi-entry** — `entry` agora é objeto com `index` (barrel) + `whiteboard/index` (engine). External list inclui `roughjs`, `/^roughjs\//` e `perfect-freehand` para garantir que o engine bundle não vendoriza essas libs e o barrel não vaza. Build produz `dist/whiteboard/index.{js,d.ts}` ao lado de `dist/index.{js,d.ts}` sem afetar tamanho do barrel. (#TBD)
@@ -2550,7 +2550,7 @@ preserves rendered markup for callers that don't pass `size`.
 ## [0.1.0-next.0] - 2026-05-16
 
 First public pre-release on npm under the `next` dist-tag. Install with
-`pnpm add @getloopscale/loopzero-ui@next` (the default `latest` tag is intentionally
+`pnpm add loopzero-ui@next` (the default `latest` tag is intentionally
 unset until 1.0). Highlights from the agent-team-audit-fixes-2026-05-16
 remediation sprint:
 
@@ -2574,15 +2574,15 @@ remediation sprint:
 
   ```tsx
   // Before
-  import { ThemeProvider } from "@getloopscale/loopzero-ui";
+  import { ThemeProvider } from "loopzero-ui";
   <ThemeProvider>...</ThemeProvider>;
 
   // After — option A (recommended for parity with old behavior)
-  import { ThemeProvider, builtinThemes } from "@getloopscale/loopzero-ui";
+  import { ThemeProvider, builtinThemes } from "loopzero-ui";
   <ThemeProvider themes={builtinThemes}>...</ThemeProvider>;
 
   // After — option B (new in v0.1.0-next.0)
-  import { LoopZeroUIProvider } from "@getloopscale/loopzero-ui";
+  import { LoopZeroUIProvider } from "loopzero-ui";
   <LoopZeroUIProvider>...</LoopZeroUIProvider>;
   ```
 
@@ -2601,13 +2601,13 @@ remediation sprint:
 
 ### Documentation (Agent-team audit fixes, 2026-05-16)
 
-- **`PITCH.md`** — removed false claim that `npx @getloopscale/create-loopzero my-app` already imports `@getloopscale/loopzero-ui` when picking the dashboard template (verified via `grep -r "@getloopscale/loopzero-ui"` over the `loopzero` checkout, returning zero matches). Replaced with honest "LoopZero integration is on the roadmap." Aligned tertiary CTAs with reality (substituted dead `docs.getloopscale.com/ui` with GitHub anchor).
+- **`PITCH.md`** — removed false claim that `npx create-loopzero my-app` already imports `loopzero-ui` when picking the dashboard template (verified via `grep -r "loopzero-ui"` over the `loopzero` checkout, returning zero matches). Replaced with honest "LoopZero integration is on the roadmap." Aligned tertiary CTAs with reality (substituted dead `docs.getloopscale.com/ui` with GitHub anchor).
 - **`README.md`** — updated `pnpm quality:gates` pipeline listing to match `package.json#scripts['quality:gates']` exactly: now lists 11 gates (`format:check` → `lint:ci` → `typecheck` → `test` → `build` → `registry:build` → `registry:validate` → `quality:structure` → `quality:bundle` → `quality:a11y` → `ladle:build`). Previous text omitted `quality:bundle` and `quality:a11y`.
 - **CHANGELOG correction** — earlier entry under "Phase 3 — Build correctness + exports surface" stated `validateExportsMap` "locks `package.json#exports` to the canonical 5-entry set". Since commit `77b2f7a` (`feat(exports): subpath import for every component`) the strategy expanded to 107+ subpath entries generated by `scripts/sync-exports.ts`. Authoritative source is `package.json` itself. Prior entries in versioned releases stay immutable per Keep a Changelog; this correction lives in `[Unreleased]`.
 
 ### Added (Pitch + Voice and Tone formalization, 2026-05-15)
 
-- **`PITCH.md`** at project root — landing-page copy for `@getloopscale/loopzero-ui` (Violet Forge) using the LoopZero aspirational voice. Three layers: HERO (no jargon), BODY (benefit-first with one technical anchor per item), DEEP DIVE (full technical vocabulary, after the `## How it works` delimiter). Companion to `README.md` for marketing surfaces; verified component counts and quality metrics against `README.md` and `src/`.
+- **`PITCH.md`** at project root — landing-page copy for `loopzero-ui` (Violet Forge) using the LoopZero aspirational voice. Three layers: HERO (no jargon), BODY (benefit-first with one technical anchor per item), DEEP DIVE (full technical vocabulary, after the `## How it works` delimiter). Companion to `README.md` for marketing surfaces; verified component counts and quality metrics against `README.md` and `src/`.
 - **`CLAUDE.md`** at project root — contract between Claude and this project. Defines what LoopZeroUI is, the locked names (npm package, theme names, registry endpoint, module format, component taxonomy), the Voice and Tone section that formalizes adoption of the LoopZero aspirational voice for public copy (strategic review dated 2026-05-15), the relationship to the other LoopZero pillars (Harness, Skills, Runtime), and the quality-gate non-bypass rule.
 
 ### Changed (Cross-project, 2026-05-15)
@@ -2617,9 +2617,9 @@ remediation sprint:
 
 ### Changed (README alignment with PITCH, 2026-05-15)
 
-- `README.md` HERO + BODY layers rewritten in the LoopZero aspirational voice to match `PITCH.md`. New h1: _"The UI your agent already needs."_ Tagline calls out the 102 agent-shaped components. `@getloopscale/loopzero-ui` demoted from h1 to a small tag above it (discoverability preserved without dominating the HERO).
-- Added `## The shift` storytelling block between the HERO and `## Why @getloopscale/loopzero-ui`.
-- `## Why @getloopscale/loopzero-ui` now closes with the comparison table from `PITCH.md` (`@getloopscale/loopzero-ui` vs shadcn/Radix, Tremor, build-yourself) and the punch line _"Same Radix UI underneath as shadcn — no philosophy fight. We just shipped the next 102 components you were about to write."_
+- `README.md` HERO + BODY layers rewritten in the LoopZero aspirational voice to match `PITCH.md`. New h1: _"The UI your agent already needs."_ Tagline calls out the 102 agent-shaped components. `loopzero-ui` demoted from h1 to a small tag above it (discoverability preserved without dominating the HERO).
+- Added `## The shift` storytelling block between the HERO and `## Why loopzero-ui`.
+- `## Why loopzero-ui` now closes with the comparison table from `PITCH.md` (`loopzero-ui` vs shadcn/Radix, Tremor, build-yourself) and the punch line _"Same Radix UI underneath as shadcn — no philosophy fight. We just shipped the next 102 components you were about to write."_
 - Added `## What you'd build` (5 concrete surfaces) before `## Quickstart`.
 - Added `## How it works` DEEP DIVE delimiter before `## Quickstart`; everything from there downward stays technical-direct.
 - Quickstart code sample swapped from a generic `<Button>` example to `<AgentEvent>` + `<ToolCall>` + `<DeploymentRow>` — agent-shaped primitives nobody else ships.
@@ -2683,8 +2683,8 @@ remediation sprint:
 ### Changed (HIGH-002 / T4.1 — self-hosted fonts as default)
 
 - **`src/styles/fonts.css` no longer `@import`s from `fonts.googleapis.com`.** Now declares six `@font-face` rules pointing at `./fonts/geist-{400,500,600}.woff2` and `./fonts/geist-mono-{400,500,600}.woff2`. Total asset budget: ~290 KB of woff2 next to the CSS. Eliminates the render-blocking third-party fetch that previously hit `fonts.googleapis.com` on every cold page load — fixes GDPR / CSP friction for the enterprise audience.
-- `src/styles/fonts-cdn.css` (NEW) — opt-in entrypoint that preserves the legacy Google Fonts CDN behavior. Consumers who prefer not to host static assets can `@import "@getloopscale/loopzero-ui/fonts-cdn.css"` instead of `@getloopscale/loopzero-ui/fonts.css` / `@getloopscale/loopzero-ui/styles.css`.
-- `tsup.config.ts` `onSuccess` now also copies `src/styles/fonts/*.woff2` → `dist/fonts/` and `src/styles/fonts-cdn.css` → `dist/fonts-cdn.css`. The relative URLs in `fonts.css` (`./fonts/geist-400.woff2`) resolve correctly inside `node_modules/@getloopscale/loopzero-ui/dist/`.
+- `src/styles/fonts-cdn.css` (NEW) — opt-in entrypoint that preserves the legacy Google Fonts CDN behavior. Consumers who prefer not to host static assets can `@import "loopzero-ui/fonts-cdn.css"` instead of `loopzero-ui/fonts.css` / `loopzero-ui/styles.css`.
+- `tsup.config.ts` `onSuccess` now also copies `src/styles/fonts/*.woff2` → `dist/fonts/` and `src/styles/fonts-cdn.css` → `dist/fonts-cdn.css`. The relative URLs in `fonts.css` (`./fonts/geist-400.woff2`) resolve correctly inside `node_modules/loopzero-ui/dist/`.
 - Geist OFL license shipped at `src/styles/fonts/LICENSE-GEIST.txt` → `dist/fonts/LICENSE-GEIST.txt`. Apache-2.0 + OFL is a clean dual-license combination.
 - New `geist` devDependency: used only as the source of woff2 artifacts at install time; not bundled into `dist/index.js`.
 - `validateDocsTypography` now asserts that `src/styles/fonts.css` contains `@font-face` and does NOT `@import` from `fonts.googleapis.com`, and that `src/styles/fonts-cdn.css` exists.
@@ -2702,7 +2702,7 @@ remediation sprint:
 
 ### Breaking
 
-- **Reclassification of 7 components from `primitives/` to `composites/`** (BLOCKER-001 remediation, D2): `AgentEditor`, `RuleEditor`, `SkillEditor`, `ApprovalCard`, `CronJobsList`, `SkillsList`, `MCPServerList`. Each value-imported one or more sibling primitives, which violated the mechanical taxonomy rule in `docs/architecture.md`. They are composites by every reasonable definition (FormField+Input+Button = composite; list-of-card = composite). Public barrel (`@getloopscale/loopzero-ui`) is unchanged — named exports preserved. Registry consumers via `npx shadcn add`: `type` changed from `registry:ui` to `registry:block` and `target` from `components/ui/<name>` to `components/blocks/<name>`. Migration: re-run `npx shadcn add <name>` to relocate the file, or rename the import path manually.
+- **Reclassification of 7 components from `primitives/` to `composites/`** (BLOCKER-001 remediation, D2): `AgentEditor`, `RuleEditor`, `SkillEditor`, `ApprovalCard`, `CronJobsList`, `SkillsList`, `MCPServerList`. Each value-imported one or more sibling primitives, which violated the mechanical taxonomy rule in `docs/architecture.md`. They are composites by every reasonable definition (FormField+Input+Button = composite; list-of-card = composite). Public barrel (`loopzero-ui`) is unchanged — named exports preserved. Registry consumers via `npx shadcn add`: `type` changed from `registry:ui` to `registry:block` and `target` from `components/ui/<name>` to `components/blocks/<name>`. Migration: re-run `npx shadcn add <name>` to relocate the file, or rename the import path manually.
 - **`form-field` now imports `@radix-ui/react-label` directly** (BLOCKER-001 / D2 exception). Previously imported the sibling `Label` primitive. `form-field.tsx` now inlines the same Radix LabelPrimitive + identical Tailwind tokens. Visual parity preserved. `registry/form-field.json` adds `@radix-ui/react-label` to `dependencies` and removes `label` from `registryDependencies`.
 
 ### Fixed

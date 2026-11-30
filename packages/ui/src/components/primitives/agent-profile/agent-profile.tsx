@@ -113,7 +113,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     <span className="flex items-center gap-2">
                       <span className="font-medium text-body-sm">{agent.name}</span>
                       {agent.badge ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-1.5 py-0 font-mono text-accent text-label uppercase">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-accent px-1.5 py-0 font-mono text-accent-foreground text-label uppercase">
                           <Sparkles className="size-2.5" aria-hidden="true" />
                           {agent.badge}
                         </span>

@@ -12,7 +12,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { resolveTailwindCliBinary, resolveGetloopscaleUiDist } from "./build-precompiled-css.js";
+import { resolveGetloopscaleUiDist, resolveTailwindCliBinary } from "./build-precompiled-css.js";
 
 describe("resolveTailwindCliBinary", () => {
   it("resolves to an existing file (package-manager-agnostic)", () => {
@@ -31,7 +31,7 @@ describe("resolveTailwindCliBinary", () => {
 
 describe("resolveGetloopscaleUiDist (icon Button width regression)", () => {
   /**
-   * Regression for the squished-icon-Button bug: `@getloopscale/loopzero-ui/styles.css`
+   * Regression for the squished-icon-Button bug: `loopzero-ui/styles.css`
    * shipped `h-[var(--loopscale-control-h,2.25rem)]` (used by this repo's own
    * inputs) but NOT the `w-[…]` twin, which lives ONLY in @getloopscale/ui's icon
    * Button. The precompile now @source-scans @getloopscale/ui's real dist, so the

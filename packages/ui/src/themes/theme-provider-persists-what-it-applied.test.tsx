@@ -80,7 +80,7 @@ afterEach(() => {
 describe("ThemeProvider persists only what it actually applied (#116)", () => {
   it("does not persist a theme name it replaced with the app's own at apply time", async () => {
     // The app ships one theme and never passes `defaultTheme`, so state holds the library default
-    // `violet-forge` while the apply effect resolves `themes[0]` — devrel-desk — via its `?? themes[0]`
+    // `loopscale` while the apply effect resolves `themes[0]` — devrel-desk — via its `?? themes[0]`
     // fallback. What is on screen and what is in storage disagree, and storage wins next time.
     // System LIGHT against defaultMode dark, as in the report: that disagreement is what makes the
     // mode change after mount, which is what makes the persist effect run at all. With the system

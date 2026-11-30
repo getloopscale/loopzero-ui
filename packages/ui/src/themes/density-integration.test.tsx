@@ -33,7 +33,9 @@ describe("md-tier controls read the density variables", () => {
   it("QuickActionChips does", () => {
     render(<QuickActionChips actions={[{ id: "a", label: "One" }]} onSelect={() => undefined} />);
 
-    expect(screen.getByRole("button", { name: /One/ }).className).toContain("--loopscale-control-h");
+    expect(screen.getByRole("button", { name: /One/ }).className).toContain(
+      "--loopscale-control-h",
+    );
   });
 
   it("keeps a fallback, so a control still has a height without the provider", () => {

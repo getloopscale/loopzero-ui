@@ -2,9 +2,9 @@
 okf_version: "0.2"
 ---
 
-# `@getloopscale/loopzero-ui` knowledge bundle
+# `loopzero-ui` knowledge bundle
 
-Agent-readable knowledge for **`@getloopscale/loopzero-ui`** (codename **Violet Forge**) — the React
+Agent-readable knowledge for **`loopzero-ui`**, the React
 component library of the [LoopZero](https://getloopscale.com) ecosystem, built for AI-agent
 surfaces (coding agents and chat). Apache-2.0, ESM-only, published on npm.
 
@@ -37,7 +37,7 @@ export strategy, and the component lifecycle.
 
 ### [Design system](/design-system/index.md)
 
-Violet Forge: identity, color tokens, typography, spacing, motion, density, the ten
+The LoopScale brand: identity, color tokens, typography, spacing, motion, density, the ten
 built-in themes, and the accessibility contract.
 
 ### [Quality gates](/quality-gates/index.md)

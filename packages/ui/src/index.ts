@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-ui — barrel entry.
+// loopzero-ui — barrel entry.
 //
 // Architecture (see wiki/architecture/taxonomy-rule.md):
 //   - lib/         pure utilities (cn) — no React state
@@ -17,7 +17,7 @@ export * from "./lib/i18n/index.js";
 // `@getloopscale/ui` is this package's non-AI foundation and holds the generic
 // primitives; this package holds the agent-specific ones. It is a REQUIRED peer
 // dependency (`>=0.22.0 <1`, not listed in `peerDependenciesMeta` as optional),
-// so every consumer of `@getloopscale/loopzero-ui` already has it installed and the re-export
+// so every consumer of `loopzero-ui` already has it installed and the re-export
 // resolves at their node_modules — nothing is vendored, and `tsup` keeps the
 // specifier external the same way it already does for the `Toaster` import in
 // `loopzero-ui-provider.tsx`.
@@ -25,7 +25,7 @@ export * from "./lib/i18n/index.js";
 // The barrel carried these until 0.19.0 and stopped at 1.0.0. Nothing caught it:
 // `validate-exports.mjs` checks the export MAP (does the subpath resolve, does it
 // import) and never which SYMBOLS the barrel carries, so five releases shipped
-// without a Button and `@getloopscale/loopzero-plugin-canvas` / `@getloopscale/loopzero-plugin-forms` went out
+// without a Button and `loopzero-plugin-canvas` / `loopzero-plugin-forms` went out
 // broken — 10 x TS2305 on typecheck, a DTS error on build, 4 red suites.
 // See getloopscale/loopzero-plugins#9 and getloopscale/loopzero-ui#40.
 //
@@ -57,9 +57,7 @@ export {
   rgb,
   useDensity,
   useTheme,
-  violetForge,
-  // The LoopZero brand theme — primary measured from the falcon mark.
-  falconRed,
+  loopscale,
   // 7 new themes (RFC 0007)
   vercelMono,
   githubDark,
@@ -146,7 +144,7 @@ export type {
 export type { TaskStatus, TaskStep, TaskStepStatus } from "./types/task.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PRIMITIVES — atomic, do not depend on any other @getloopscale/loopzero-ui component.
+// PRIMITIVES — atomic, do not depend on any other loopzero-ui component.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Foundations

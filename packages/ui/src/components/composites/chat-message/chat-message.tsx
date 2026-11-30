@@ -7,7 +7,7 @@
  * Forked structural shell from `vercel/ai-elements` `<Message>` +
  * `<MessageContent>` (Apache-2.0, see NOTICE). The role-discriminated
  * styling (user-aligned right with secondary bubble, assistant-aligned
- * left with primary accent border) preserves LoopZeroUI's Violet Forge look.
+ * left with primary accent border) preserves the LoopScale look.
  *
  * Two consumption shapes:
  *

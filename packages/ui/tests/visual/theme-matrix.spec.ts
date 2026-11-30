@@ -56,8 +56,8 @@ interface ThemeFixture {
 //
 // This used to read a checked-in `theme-fixtures.ts` headed "Auto-generated theme
 // fixtures" — which nothing generated. It was last touched 2026-07-03 and froze ten
-// themes; the package has had eleven since falcon-red landed, so that theme has never
-// been in the visual matrix, and any change to a theme's tokens produced no visual signal
+// themes; the package had grown past that by one, so the newest theme was never
+// in the visual matrix, and any change to a theme's tokens produced no visual signal
 // at all. A regression suite comparing screenshots of a stale copy of its subject reports
 // on something that has not existed for weeks.
 //

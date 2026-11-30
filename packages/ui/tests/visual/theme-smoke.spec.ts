@@ -16,9 +16,11 @@ import { expect, test } from "@playwright/test";
  * EC-2: animations disabled via Playwright config.
  */
 
-const VIOLET_FORGE_PRIMARY = "oklch(0.542 0.245 293)";
-const VIOLET_FORGE_BG = "oklch(1 0 0)";
-const VIOLET_FORGE_FG = "oklch(0.146 0 0)";
+// The light-theme LoopScale values from src/styles/tokens.css.
+const LOOPSCALE_PRIMARY = "#556b00";
+const LOOPSCALE_PRIMARY_FOREGROUND = "#fbfaf7";
+const LOOPSCALE_BG = "#f4f3ef";
+const LOOPSCALE_FG = "#16191a";
 
 const PAGE = `
 <!doctype html>
@@ -28,10 +30,10 @@ const PAGE = `
   <title>Theme smoke</title>
   <style>
     :root {
-      --primary: ${VIOLET_FORGE_PRIMARY};
-      --primary-foreground: oklch(1 0 0);
-      --background: ${VIOLET_FORGE_BG};
-      --foreground: ${VIOLET_FORGE_FG};
+      --primary: ${LOOPSCALE_PRIMARY};
+      --primary-foreground: ${LOOPSCALE_PRIMARY_FOREGROUND};
+      --background: ${LOOPSCALE_BG};
+      --foreground: ${LOOPSCALE_FG};
     }
     body {
       background: var(--background);
@@ -44,7 +46,7 @@ const PAGE = `
       background: var(--primary);
       color: var(--primary-foreground);
       padding: 12px 20px;
-      border-radius: 10px;
+      border-radius: 7px;
       border: 0;
       font-size: 14px;
       font-weight: 500;
