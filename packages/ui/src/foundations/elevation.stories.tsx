@@ -3,11 +3,11 @@ import type { Story } from "@ladle/react";
 export default { title: "Foundations / Elevation" };
 
 const SHADOWS = [
-  { token: "shadow-sm", note: "Hairline elevation, default for cards" },
-  { token: "shadow-md", note: "Modals, popovers, dropdowns" },
-  { token: "shadow-lg", note: "Lifted surfaces, drawers" },
-  { token: "shadow-glow", note: "Signature violet glow — used on primary CTA hover" },
-  { token: "shadow-glow-strong", note: "Stronger violet glow — focus / pressed" },
+  { token: "shadow-sm", note: "none by default. Cards rely on the 1px border" },
+  { token: "shadow-md", note: "none by default. Popovers sit one background step up" },
+  { token: "shadow-lg", note: "none by default. Drawers sit one background step up" },
+  { token: "shadow-glow", note: "none by default. The brand uses no glows" },
+  { token: "shadow-glow-strong", note: "none by default. Set it in a theme to opt in" },
 ];
 
 export const Levels: Story = () => (
@@ -18,8 +18,8 @@ export const Levels: Story = () => (
       </p>
       <h1 className="font-display text-display-md tracking-tight">Elevation</h1>
       <p className="text-body-md text-muted-foreground">
-        Depth comes from violet glow + soft shadows. We don't stack blur for skeuomorphic
-        glassmorphism — it conflicts with the editorial direction.
+        Surfaces are flat. Depth comes from two background steps (background, card) and a 1px
+        border. The shadow tokens exist so a theme can set them, and are none by default.
       </p>
     </header>
 
@@ -40,14 +40,14 @@ export const Levels: Story = () => (
     <section className="grid gap-3">
       <h2 className="font-display text-title-lg">Background textures</h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="flex h-32 items-end rounded-2xl border bg-card bg-dotted-violet p-4">
+        <div className="flex h-32 items-end rounded-2xl border bg-card bg-dotted-brand p-4">
           <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
-            .bg-dotted-violet
+            .bg-dotted-brand
           </code>
         </div>
-        <div className="flex h-32 items-end rounded-2xl border bg-card bg-dotted-violet-strong p-4">
+        <div className="flex h-32 items-end rounded-2xl border bg-card bg-dotted-brand-strong p-4">
           <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
-            .bg-dotted-violet-strong
+            .bg-dotted-brand-strong
           </code>
         </div>
         <div className="flex h-32 items-end rounded-2xl border bg-card bg-hero-glow p-4">

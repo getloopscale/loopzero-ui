@@ -21,7 +21,7 @@ describe("useLoopZeroUIVite — factory shape (LoopZero contract)", () => {
 
   it("uses the documented name slug", () => {
     const plugin = useLoopZeroUIVite();
-    expect(plugin.name).toBe("@getloopscale/loopzero-ui/vite-plugin");
+    expect(plugin.name).toBe("loopzero-ui/vite-plugin");
   });
 
   it("exposes a config() hook", () => {
@@ -88,11 +88,11 @@ describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
 });
 
 describe("useLoopZeroUIVite — virtual library-sources module", () => {
-  it("resolves `virtual:@getloopscale/loopzero-ui/library-sources.css` via resolveId", () => {
+  it("resolves `virtual:loopzero-ui/library-sources.css` via resolveId", () => {
     const plugin = useLoopZeroUIVite();
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
     expect(typeof resolveId).toBe("function");
-    const resolved = resolveId("virtual:@getloopscale/loopzero-ui/library-sources.css");
+    const resolved = resolveId("virtual:loopzero-ui/library-sources.css");
     expect(resolved).toBeTruthy();
   });
 
@@ -100,11 +100,11 @@ describe("useLoopZeroUIVite — virtual library-sources module", () => {
     const plugin = useLoopZeroUIVite();
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
     const load = plugin.load as (id: string) => string | undefined;
-    const id = resolveId("virtual:@getloopscale/loopzero-ui/library-sources.css") as string;
+    const id = resolveId("virtual:loopzero-ui/library-sources.css") as string;
     const css = load(id);
     expect(css).toBeTruthy();
     // Default (no contentExtra) emits an explanatory comment block, NOT
-    // the broken `@source "node_modules/@getloopscale/loopzero-ui/..."` glob.
+    // the broken `@source "node_modules/loopzero-ui/..."` glob.
     expect(css).toMatch(/pre-compiled utility CSS/);
     expect(css).toContain("dist/components.css");
   });
@@ -113,7 +113,7 @@ describe("useLoopZeroUIVite — virtual library-sources module", () => {
     const plugin = useLoopZeroUIVite({ contentExtra: ["./my-app/**/*.tsx"] });
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
     const load = plugin.load as (id: string) => string | undefined;
-    const id = resolveId("virtual:@getloopscale/loopzero-ui/library-sources.css") as string;
+    const id = resolveId("virtual:loopzero-ui/library-sources.css") as string;
     const css = load(id);
     expect(css).toMatch(/@source "\.\/my-app\/\*\*\/\*\.tsx";/);
   });

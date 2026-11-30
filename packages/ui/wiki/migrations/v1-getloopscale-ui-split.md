@@ -1,6 +1,6 @@
 ---
 type: Migration Guide
-title: "Migration — @getloopscale/loopzero-ui v1 (the @getloopscale/ui split)"
+title: "Migration — loopzero-ui v1 (the @getloopscale/ui split)"
 description: The 54 components that moved to a separate package, the import rewrite, and the codemod that does it automatically.
 tags: [migration, breaking-change, v1, getloopscale-ui, codemod]
 sources:
@@ -17,10 +17,10 @@ status: stable
 # What changed
 
 **BREAKING.** The 54 non-AI components — generic primitives, cloud/PaaS composites, and the
-Violet Forge foundation — moved to the new **`@getloopscale/ui`** package. `@getloopscale/loopzero-ui` is now
+design-system foundation — moved to the new **`@getloopscale/ui`** package. `loopzero-ui` is now
 AI-exclusive and **depends on** `@getloopscale/ui`.
 
-AI components (`AgentEvent`, `ToolCall`, `ChatMessage`, …) stay in `@getloopscale/loopzero-ui`.
+AI components (`AgentEvent`, `ToolCall`, `ChatMessage`, …) stay in `loopzero-ui`.
 
 The strategic reasoning behind the split is
 [`/history/ai-exclusive-pivot.md`](/history/ai-exclusive-pivot.md).
@@ -40,15 +40,15 @@ npm i @getloopscale/ui
 ```
 
 ```diff
-- import { Button, Card, AgentEvent } from "@getloopscale/loopzero-ui";
-+ import { AgentEvent } from "@getloopscale/loopzero-ui";
+- import { Button, Card, AgentEvent } from "loopzero-ui";
++ import { AgentEvent } from "loopzero-ui";
 + import { Button, Card } from "@getloopscale/ui";
 ```
 
 ## Codemod
 
 ```bash
-node node_modules/@getloopscale/loopzero-ui/codemod/split-getloopscale.mjs $(git ls-files "*.ts" "*.tsx")
+node node_modules/loopzero-ui/codemod/split-getloopscale.mjs $(git ls-files "*.ts" "*.tsx")
 ```
 
 The codemod splits mixed import statements automatically. Review the diff — it rewrites
@@ -70,27 +70,28 @@ Import these from `@getloopscale/ui`:
 
 # One component that did not move
 
-`BuildLogStream` is cloud-ops-shaped but **stayed** in `@getloopscale/loopzero-ui`, because it renders
+`BuildLogStream` is cloud-ops-shaped but **stayed** in `loopzero-ui`, because it renders
 agent and build output — an AI-coworker surface. A PaaS dashboard consumes both packages.
 
-# Why two scopes
+# Why two packages
 
-`@getloopscale/loopzero-*` is the AI-native product. `@getloopscale/*` is the neutral, community-facing
-generic layer that `@getloopscale/loopzero-ui` builds on — Apache-2.0, usable standalone, outside any paid
+`loopzero-ui` is the AI-native product, published unscoped like every `loopzero-*` package.
+`@getloopscale/ui` is the neutral, community-facing
+generic layer that `loopzero-ui` builds on — Apache-2.0, usable standalone, outside any paid
 funnel.
 
-The split is **deliberate**, and folding `@getloopscale/ui` into the `@getloopscale` scope was
-explicitly considered and rejected: the two-scope split signals neutrality, and renaming a
+The split is **deliberate**, and folding `@getloopscale/ui` into `loopzero-ui` was
+explicitly considered and rejected: the two-package split signals neutrality, and renaming a
 published package is costly churn with no consumer benefit at current adoption.
 
 # Foundation
 
-`@getloopscale/ui` carries the Violet Forge design system — `lib/cn.ts`,
+`@getloopscale/ui` carries the design-system foundation — `lib/cn.ts`,
 `styles/tailwind-preset.ts`, `themes/`, `ThemeProvider`, and the shared libraries the
-primitives use (`safe-href`, `live-region-context`, `env`). `@getloopscale/loopzero-ui` consumes it rather
+primitives use (`safe-href`, `live-region-context`, `env`). `loopzero-ui` consumes it rather
 than duplicating it.
 
 This means the design-system concepts in this bundle — [tokens](/design-system/color-tokens.md), [typography](/design-system/typography.md), [themes](/design-system/themes.md) — describe
 tokens that physically live in `@getloopscale/ui`. They are documented here because
-`@getloopscale/loopzero-ui` components consume them and are judged against them by the
+`loopzero-ui` components consume them and are judged against them by the
 [quality gates](/quality-gates/gate-catalog.md).

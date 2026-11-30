@@ -29,11 +29,11 @@ literal color scale directly: `bg-emerald-500`, `bg-red-500`, `bg-amber-500`,
 These classes resolve to fixed hex values in Tailwind's palette — **independent of the
 active theme**.
 
-`@getloopscale/loopzero-ui` ships ten built-in themes plus arbitrary consumer themes via `defineTheme()`
+`loopzero-ui` ships ten built-in themes plus arbitrary consumer themes via `defineTheme()`
 / `registerTheme()`. Each theme defines its own `--success`, `--destructive`, `--warning`,
 `--info`, and the `--status-*` group.
 
-**The bug:** when a consumer switches from `violet-forge` to `dracula`, a component using
+**The bug:** when a consumer switches from `loopscale` to `dracula`, a component using
 `bg-emerald-500` still renders `#10B981`. The theme switch silently fails to propagate.
 This is a hidden correctness defect, not a stylistic preference — which is why it became a
 gate rather than a lint suggestion.

@@ -18,10 +18,10 @@ describe("validateSlide (async — D11)", () => {
   });
 
   it("returns ok with parsed frontmatter", async () => {
-    const result = await validateSlide("---\ntheme: violet-forge\nlang: pt-BR\n---\n# slide");
+    const result = await validateSlide("---\ntheme: loopscale\nlang: pt-BR\n---\n# slide");
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.input.frontmatter).toEqual({ theme: "violet-forge", lang: "pt-BR" });
+      expect(result.input.frontmatter).toEqual({ theme: "loopscale", lang: "pt-BR" });
       expect(result.input.body).toBe("# slide");
     }
   });

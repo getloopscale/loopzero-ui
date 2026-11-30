@@ -1,5 +1,5 @@
 /**
- * T1.3 — Contract test mirror: ensure @getloopscale/loopzero-ui's dist/ honors the
+ * T1.3 — Contract test mirror: ensure loopzero-ui's dist/ honors the
  * consumer (loopzero) expectations defined in ADR 0001.
  *
  * Roda como `pnpm test:contract`. Gateado por `prepublishOnly` —
@@ -51,7 +51,7 @@ const distBuilt = existsSync(DIST("vite-plugin.js"));
 assertDistPresent(distBuilt, "dist/vite-plugin.js");
 
 describe.skipIf(!distBuilt)(
-  "Contract: @getloopscale/loopzero-ui/vite-plugin honors loopzero consumer expectations (ADR 0001)",
+  "Contract: loopzero-ui/vite-plugin honors loopzero consumer expectations (ADR 0001)",
   () => {
     it("precondition — dist/ exists (run pnpm build first)", () => {
       expect(existsSync(DIST("vite-plugin.js"))).toBe(true);
@@ -92,7 +92,7 @@ describe.skipIf(!distBuilt)(
     });
 
     it("./preset is a .css file", () => {
-      // Given the consumer can `import preset from '@getloopscale/loopzero-ui/preset'`,
+      // Given the consumer can `import preset from 'loopzero-ui/preset'`,
       // When the dist is shipped,
       // Then preset.css must be present.
       expect(existsSync(DIST("preset.css"))).toBe(true);
@@ -100,7 +100,7 @@ describe.skipIf(!distBuilt)(
     });
 
     it("./styles.css and ./fonts.css subpaths exist", () => {
-      // Given loopzero injects `import '@getloopscale/loopzero-ui/styles.css'` (and fonts.css),
+      // Given loopzero injects `import 'loopzero-ui/styles.css'` (and fonts.css),
       // When the dist is shipped,
       // Then both files must be present.
       expect(existsSync(DIST("styles.css"))).toBe(true);

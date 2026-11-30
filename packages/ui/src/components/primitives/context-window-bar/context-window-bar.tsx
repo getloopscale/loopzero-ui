@@ -15,13 +15,13 @@ interface ContextWindowBarProps extends HTMLAttributes<HTMLDivElement> {
   compact?: boolean;
   /**
    * Override warning thresholds (0..1). Defaults: warn 0.75, danger 0.9
-   * (the same as `contextPressure` in `@getloopscale/loopzero-agents`).
+   * (the same as `contextPressure` in `loopzero-agents`).
    */
   warnAt?: number;
   dangerAt?: number;
   /**
    * Pressure computed by the caller (for example with `contextPressure` from
-   * `@getloopscale/loopzero-agents`). Wins over warnAt/dangerAt for the tone.
+   * `loopzero-agents`). Wins over warnAt/dangerAt for the tone.
    */
   pressure?: "ok" | "warn" | "critical";
   /** The token count is an estimate; render it with a leading "~". */

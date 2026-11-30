@@ -9,7 +9,7 @@ const FILES: ReviewFile[] = [
     deletions: 3,
     diff: `--- a/agents/support-agent.ts
 +++ b/agents/support-agent.ts
- import { defineAgent } from "@getloopscale/loopzero-agents";
+ import { defineAgent } from "loopzero-agents";
 -  model: "openai/gpt-4o-mini",
 +  model: "anthropic/claude-sonnet-4-6",
 +  tools: [lookupTool],
@@ -20,7 +20,7 @@ const FILES: ReviewFile[] = [
     additions: 22,
     deletions: 0,
     diff: `+++ b/agents/tools/lookup.ts
-+import { defineTool } from "@getloopscale/loopzero-agents";
++import { defineTool } from "loopzero-agents";
 +export const lookupTool = defineTool({
 +  name: "lookup",
 +});`,

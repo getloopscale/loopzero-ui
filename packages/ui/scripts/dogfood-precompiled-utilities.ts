@@ -8,7 +8,7 @@
  * pnpm-symlink bug fixed in 0.6.1-next.0 — the exact contract grep the
  * LoopZero reproduction script uses:
  *
- *   $ grep -c "\.hover\\:bg-muted" .../@getloopscale/loopzero-ui/dist/*.css
+ *   $ grep -c "\.hover\\:bg-muted" .../loopzero-ui/dist/*.css
  *   must return >= 1 (pre-fix: 0)
  *
  * If any required class fails to appear, the gate fails — meaning the
@@ -118,8 +118,8 @@ for (const rule of REQUIRED_VARIANT_RULES) {
 
 /* ─── Negative assertions: no broken legacy patterns ─────────────────── */
 assert(
-  "dist/components.css does NOT include the broken `node_modules/@getloopscale/loopzero-ui` @source pattern",
-  !components.includes("node_modules/@getloopscale/loopzero-ui"),
+  "dist/components.css does NOT include the broken `node_modules/loopzero-ui` @source pattern",
+  !components.includes("node_modules/loopzero-ui"),
 );
 
 /* ─── Report ─────────────────────────────────────────────────────────── */

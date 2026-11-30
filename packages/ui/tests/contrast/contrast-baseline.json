@@ -1,53 +1,53 @@
 {
-  "violet-forge": {
+  "loopscale": {
     "light": [
       {
         "fg": "foreground",
         "bg": "background",
         "threshold": 4.5,
-        "ratio": 19.769598292528755
+        "ratio": 15.9191339302084
       },
       {
         "fg": "card-foreground",
         "bg": "card",
         "threshold": 4.5,
-        "ratio": 19.769598292528755
+        "ratio": 16.934141731710845
       },
       {
         "fg": "popover-foreground",
         "bg": "popover",
         "threshold": 4.5,
-        "ratio": 19.769598292528755
+        "ratio": 16.934141731710845
       },
       {
         "fg": "primary-foreground",
         "bg": "primary",
         "threshold": 4.5,
-        "ratio": 6.44502887401781
+        "ratio": 5.765900223791655
       },
       {
         "fg": "secondary-foreground",
         "bg": "secondary",
         "threshold": 4.5,
-        "ratio": 18.125389044822416
+        "ratio": 14.426033368134112
       },
       {
         "fg": "accent-foreground",
         "bg": "accent",
         "threshold": 4.5,
-        "ratio": 5.162407227847299
+        "ratio": 12.732325607069738
       },
       {
         "fg": "destructive-foreground",
         "bg": "destructive",
         "threshold": 4.5,
-        "ratio": 4.788148320984934
+        "ratio": 5.753841302871137
       },
       {
         "fg": "muted-foreground",
         "bg": "muted",
         "threshold": 3,
-        "ratio": 4.356895754826658
+        "ratio": 5.178272653649871
       }
     ],
     "dark": [
@@ -55,151 +55,49 @@
         "fg": "foreground",
         "bg": "background",
         "threshold": 4.5,
-        "ratio": 18.125389044822416
+        "ratio": 14.799068631191362
       },
       {
         "fg": "card-foreground",
         "bg": "card",
         "threshold": 4.5,
-        "ratio": 17.181824100876533
+        "ratio": 13.734466032346146
       },
       {
         "fg": "popover-foreground",
         "bg": "popover",
         "threshold": 4.5,
-        "ratio": 17.181824100876533
+        "ratio": 12.864918893172774
       },
       {
         "fg": "primary-foreground",
         "bg": "primary",
         "threshold": 4.5,
-        "ratio": 6.44502887401781
+        "ratio": 12.732325607069738
       },
       {
         "fg": "secondary-foreground",
         "bg": "secondary",
         "threshold": 4.5,
-        "ratio": 15.603217416291784
+        "ratio": 12.4021388350271
       },
       {
         "fg": "accent-foreground",
         "bg": "accent",
         "threshold": 4.5,
-        "ratio": 5.162407227847299
+        "ratio": 12.732325607069738
       },
       {
         "fg": "destructive-foreground",
         "bg": "destructive",
         "threshold": 4.5,
-        "ratio": 6.117370727798084
+        "ratio": 6.093170955905387
       },
       {
         "fg": "muted-foreground",
         "bg": "muted",
         "threshold": 3,
-        "ratio": 5.9745448095171705
-      }
-    ]
-  },
-  "falcon-red": {
-    "light": [
-      {
-        "fg": "foreground",
-        "bg": "background",
-        "threshold": 4.5,
-        "ratio": 19.769598292528755
-      },
-      {
-        "fg": "card-foreground",
-        "bg": "card",
-        "threshold": 4.5,
-        "ratio": 19.769598292528755
-      },
-      {
-        "fg": "popover-foreground",
-        "bg": "popover",
-        "threshold": 4.5,
-        "ratio": 19.769598292528755
-      },
-      {
-        "fg": "primary-foreground",
-        "bg": "primary",
-        "threshold": 4.5,
-        "ratio": 4.80128063038045
-      },
-      {
-        "fg": "secondary-foreground",
-        "bg": "secondary",
-        "threshold": 4.5,
-        "ratio": 18.125389044822416
-      },
-      {
-        "fg": "accent-foreground",
-        "bg": "accent",
-        "threshold": 4.5,
-        "ratio": 9.139556594812523
-      },
-      {
-        "fg": "destructive-foreground",
-        "bg": "destructive",
-        "threshold": 4.5,
-        "ratio": 6.156407434098211
-      },
-      {
-        "fg": "muted-foreground",
-        "bg": "muted",
-        "threshold": 3,
-        "ratio": 4.356895754826658
-      }
-    ],
-    "dark": [
-      {
-        "fg": "foreground",
-        "bg": "background",
-        "threshold": 4.5,
-        "ratio": 18.125389044822416
-      },
-      {
-        "fg": "card-foreground",
-        "bg": "card",
-        "threshold": 4.5,
-        "ratio": 17.181824100876533
-      },
-      {
-        "fg": "popover-foreground",
-        "bg": "popover",
-        "threshold": 4.5,
-        "ratio": 17.181824100876533
-      },
-      {
-        "fg": "primary-foreground",
-        "bg": "primary",
-        "threshold": 4.5,
-        "ratio": 4.882258523973695
-      },
-      {
-        "fg": "secondary-foreground",
-        "bg": "secondary",
-        "threshold": 4.5,
-        "ratio": 15.603217416291784
-      },
-      {
-        "fg": "accent-foreground",
-        "bg": "accent",
-        "threshold": 4.5,
-        "ratio": 5.963482085046899
-      },
-      {
-        "fg": "destructive-foreground",
-        "bg": "destructive",
-        "threshold": 4.5,
-        "ratio": 6.247601908017154
-      },
-      {
-        "fg": "muted-foreground",
-        "bg": "muted",
-        "threshold": 3,
-        "ratio": 5.9745448095171705
+        "ratio": 5.954434041866371
       }
     ]
   },

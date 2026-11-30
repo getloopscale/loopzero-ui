@@ -62,9 +62,8 @@ describe("detectAlerts (T1.1)", () => {
       const result = detectAlerts(tree);
       const bq = result.children[0];
       expect(
-        (bq?.data as { hProperties?: { "data-loopzero-slide-alert-type"?: string } })?.hProperties?.[
-          "data-loopzero-slide-alert-type"
-        ],
+        (bq?.data as { hProperties?: { "data-loopzero-slide-alert-type"?: string } })
+          ?.hProperties?.["data-loopzero-slide-alert-type"],
       ).toBe(t);
     }
   });

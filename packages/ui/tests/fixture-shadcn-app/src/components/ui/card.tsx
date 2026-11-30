@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
  *   </Card>
  *
  * Variants are applied via Tailwind utility classes on the root.
- * Use `bg-dotted-violet` utility on a parent to get the signature page texture.
+ * Use the `bg-dotted-brand` utility on a parent to get the signature page texture.
  */
 
 const Root = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(

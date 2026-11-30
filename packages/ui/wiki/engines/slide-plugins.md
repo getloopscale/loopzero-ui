@@ -14,7 +14,7 @@ status: stable
 
 # The two tiers
 
-**Tier 1** is baked into `@getloopscale/loopzero-ui/slide` with zero new peer-deps: GFM alerts, seven
+**Tier 1** is baked into `loopzero-ui/slide` with zero new peer-deps: GFM alerts, seven
 layouts, backgrounds and gradients, Marpit `![bg](url)`, header/footer/pagination. Nothing
 to install, nothing to configure — documented in [`/engines/slide.md`](/engines/slide.md).
 
@@ -25,20 +25,20 @@ Opt-in by design, so the baseline slide bundle stays small.
 
 | Plugin | Import | Peer-deps |
 | --- | --- | --- |
-| `shikiPlugin({ themes, langs })` | `@getloopscale/loopzero-ui/slide/plugins/shiki` | `shiki` |
-| `mathPlugin({ katexOptions })` | `@getloopscale/loopzero-ui/slide/plugins/math` | `katex`, `hast-util-from-html`, `unist-util-visit` |
-| `mermaidPlugin({ theme })` | `@getloopscale/loopzero-ui/slide/plugins/mermaid` | `mermaid` |
-| `emojiPlugin({ extra })` | `@getloopscale/loopzero-ui/slide/plugins/emoji` | none |
+| `shikiPlugin({ themes, langs })` | `loopzero-ui/slide/plugins/shiki` | `shiki` |
+| `mathPlugin({ katexOptions })` | `loopzero-ui/slide/plugins/math` | `katex`, `hast-util-from-html`, `unist-util-visit` |
+| `mermaidPlugin({ theme })` | `loopzero-ui/slide/plugins/mermaid` | `mermaid` |
+| `emojiPlugin({ extra })` | `loopzero-ui/slide/plugins/emoji` | none |
 
 # Usage
 
 ```tsx
-import { Slide } from "@getloopscale/loopzero-ui/slide";
-import "@getloopscale/loopzero-ui/slide/themes/default.css";
-import { emojiPlugin } from "@getloopscale/loopzero-ui/slide/plugins/emoji";
-import { mathPlugin } from "@getloopscale/loopzero-ui/slide/plugins/math";
-import { mermaidPlugin } from "@getloopscale/loopzero-ui/slide/plugins/mermaid";
-import { shikiPlugin } from "@getloopscale/loopzero-ui/slide/plugins/shiki";
+import { Slide } from "loopzero-ui/slide";
+import "loopzero-ui/slide/themes/default.css";
+import { emojiPlugin } from "loopzero-ui/slide/plugins/emoji";
+import { mathPlugin } from "loopzero-ui/slide/plugins/math";
+import { mermaidPlugin } from "loopzero-ui/slide/plugins/mermaid";
+import { shikiPlugin } from "loopzero-ui/slide/plugins/shiki";
 import "katex/dist/katex.min.css";   // consumer serves KaTeX fonts/styles
 
 const plugins = [
@@ -48,7 +48,7 @@ const plugins = [
   shikiPlugin({ langs: ["ts", "python", "rust"] }), // last
 ];
 
-<Slide markdown={md} plugins={plugins} theme="violet-forge" />
+<Slide markdown={md} plugins={plugins} theme="loopscale" />
 ```
 
 `<SlideDeck>` accepts and relays the same `plugins` prop.

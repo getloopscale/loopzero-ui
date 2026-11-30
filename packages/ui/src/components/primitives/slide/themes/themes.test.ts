@@ -6,13 +6,13 @@ describe("slideThemes registry", () => {
     expect(slideThemes).toContain("default");
   });
 
-  it("includes 'violet-forge'", () => {
-    expect(slideThemes).toContain("violet-forge");
+  it("includes 'loopscale'", () => {
+    expect(slideThemes).toContain("loopscale");
   });
 
   it("isSlideTheme accepts known themes", () => {
     expect(isSlideTheme("default")).toBe(true);
-    expect(isSlideTheme("violet-forge")).toBe(true);
+    expect(isSlideTheme("loopscale")).toBe(true);
   });
 
   it("isSlideTheme rejects unknown themes and non-strings", () => {

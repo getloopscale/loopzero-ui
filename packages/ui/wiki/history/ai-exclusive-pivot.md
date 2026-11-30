@@ -1,7 +1,7 @@
 ---
 type: Historical Record
 title: The AI-exclusive pivot (M-A through M-E)
-description: How @getloopscale/loopzero-ui narrowed to AI-agent surfaces, why @getloopscale/ui was created as a separate package, and the five milestones that delivered it.
+description: How loopzero-ui narrowed to AI-agent surfaces, why @getloopscale/ui was created as a separate package, and the five milestones that delivered it.
 tags: [history, pivot, strategy, getloopscale-ui, milestones, breaking-change]
 sources:
   - id: roadmap
@@ -17,13 +17,13 @@ status: stable
 
 # What the pivot was
 
-Narrow `@getloopscale/loopzero-ui` to an **AI-exclusive** component library, and extract the non-AI
-surface — generic shadcn-like primitives, the shared Violet Forge foundation, and the
+Narrow `loopzero-ui` to an **AI-exclusive** component library, and extract the non-AI
+surface — generic shadcn-like primitives, the shared design-system foundation, and the
 cloud/PaaS components — into a separately published **`@getloopscale/ui`** repository.
-`@getloopscale/loopzero-ui` then depends on `@getloopscale/ui`. For consumers this is a **breaking major plus a
+`loopzero-ui` then depends on `@getloopscale/ui`. For consumers this is a **breaking major plus a
 codemod**.
 
-Completed 2026-07-03, shipped as `@getloopscale/loopzero-ui@1.0.0`.
+Completed 2026-07-03, shipped as `loopzero-ui@1.0.0`.
 
 # Locked decisions
 
@@ -32,7 +32,7 @@ Completed 2026-07-03, shipped as `@getloopscale/loopzero-ui@1.0.0`.
 | Structure | A separate published repository, not a monorepo |
 | Migration | Breaking major plus a codemod |
 | Scope | All 54 non-AI components at once (42 generic + 12 cloud-ops) |
-| `@getloopscale/ui` identity | Carries the Violet Forge design system — foundation plus primitives; `@getloopscale/loopzero-ui` depends on it |
+| `@getloopscale/ui` identity | Carries the design system, foundation plus primitives; `loopzero-ui` depends on it |
 | Move mechanism | Copy source and adapt imports — no `git-filter` |
 | Tooling | A full quality-gate mirror in the new repo, minus the AI-engine dogfood and classify checks |
 | Publish | npm, ESM-only, Apache-2.0, with a gh-pages registry |
@@ -69,8 +69,8 @@ flowchart LR
 | ID | Outcome |
 | --- | --- |
 | **M-A** | 82 `ai` / 54 non-AI classified, 3 disputed cases resolved from component evidence. Gate wired into `quality:gates`. 16 tests, 93% coverage. |
-| **M-B** | `@getloopscale/ui` stood up: 39 primitives + 15 composites + the Violet Forge foundation, mirrored toolchain, **664 tests**, 170 KB ESM build, **0 AI leakage** verified. |
-| **M-C** | `@getloopscale/loopzero-ui` consumes `@getloopscale/ui`; 54 components removed; imports re-pointed; **1400 tests**, bundle **−40%**. |
+| **M-B** | `@getloopscale/ui` stood up: 39 primitives + 15 composites + the design-system foundation, mirrored toolchain, **664 tests**, 170 KB ESM build, **0 AI leakage** verified. |
+| **M-C** | `loopzero-ui` consumes `@getloopscale/ui`; 54 components removed; imports re-pointed; **1400 tests**, bundle **−40%**. |
 | **M-D** | Two cross-referenced registries. All 15 cross-package `registryDependencies` URLs resolve `200`. |
 | **M-E** | Narrative repositioning. Component count corrected 153 → **99** (gate-authoritative). Moved components appear only as pointers; `package.json` exports **zero** moved slugs, proven programmatically. |
 
@@ -91,9 +91,9 @@ different 136-component line. Investigation via the npm downloads API and dist-t
 confirmed the project owner was the **sole consumer** — roughly 463 downloads/month were all
 their own installs. Reusing the name was therefore safe, and the line continued.
 
-Sequence: `@getloopscale/ui@0.14.0` published first; then `@getloopscale/loopzero-ui` swapped its dependency
+Sequence: `@getloopscale/ui@0.14.0` published first; then `loopzero-ui` swapped its dependency
 from `file:../getloopscale-ui` to `^0.14.0`, which also resolved a deferred `publint` failure;
-then `@getloopscale/loopzero-ui@1.0.0` published. A fresh `npm install @getloopscale/loopzero-ui@1.0.0` in a clean
+then `loopzero-ui@1.0.0` published. A fresh `npm install loopzero-ui@1.0.0` in a clean
 directory resolves both packages with zero vulnerabilities.
 
 # Honest divergences recorded at the time
@@ -110,8 +110,8 @@ not a release note.
 
 # What the pivot leaves behind
 
-Two scopes, deliberately. `@getloopscale/loopzero-*` is the AI-native product; `@getloopscale/*` is the
-neutral, community-facing generic layer. Folding the second into the first was considered
+Two packages, deliberately. `loopzero-ui` is the AI-native product, published unscoped like
+every `loopzero-*` package; `@getloopscale/ui` is the neutral, community-facing generic layer. Folding the second into the first was considered
 and **rejected** — the split signals neutrality, and renaming a published package is costly
 churn with no consumer benefit at current adoption. Revisit only if the strategy becomes a
 single unified brand.

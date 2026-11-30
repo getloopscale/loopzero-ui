@@ -27,7 +27,7 @@ export const Scale: Story = () => (
       <p className="text-body-md text-muted-foreground">
         Sizes / weights / line-heights configured in{" "}
         <code className="font-mono">tailwind.config.ts</code>. Default font is{" "}
-        <code className="font-mono text-primary">Geist Sans</code>; swap themes to see{" "}
+        <code className="font-mono text-primary">Hanken Grotesk</code>; swap themes to see{" "}
         <code className="font-mono">Inter</code>, etc.
       </p>
     </header>

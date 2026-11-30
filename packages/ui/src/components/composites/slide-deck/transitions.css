@@ -35,12 +35,14 @@
 /* slide preset */
 .loopzero-slide-deck-slide-frame[data-loopzero-slide-deck-transition="slide"][data-loopzero-slide-deck-direction="next"]
   > [data-loopzero-slide-deck-slide-state="incoming"] {
-  animation: loopzero-slide-deck-slide-in-right var(--loopzero-slide-deck-transition-duration) ease-out;
+  animation: loopzero-slide-deck-slide-in-right var(--loopzero-slide-deck-transition-duration)
+    ease-out;
 }
 
 .loopzero-slide-deck-slide-frame[data-loopzero-slide-deck-transition="slide"][data-loopzero-slide-deck-direction="prev"]
   > [data-loopzero-slide-deck-slide-state="incoming"] {
-  animation: loopzero-slide-deck-slide-in-left var(--loopzero-slide-deck-transition-duration) ease-out;
+  animation: loopzero-slide-deck-slide-in-left var(--loopzero-slide-deck-transition-duration)
+    ease-out;
 }
 
 @keyframes loopzero-slide-deck-slide-in-right {

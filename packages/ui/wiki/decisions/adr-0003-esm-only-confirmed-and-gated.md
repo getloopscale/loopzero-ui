@@ -1,7 +1,7 @@
 ---
 type: Architecture Decision Record
 title: "ADR 0003 — ESM-only is intentional; the consumer changes, not the library"
-description: Why @getloopscale/loopzero-ui ships no CJS build, the hydration incident that forced the decision to be made explicit, and the permanent gate that prevents the regression.
+description: Why loopzero-ui ships no CJS build, the hydration incident that forced the decision to be made explicit, and the permanent gate that prevents the regression.
 tags: [adr, esm, packaging, cross-repo, root-cause]
 sources:
   - id: adr
@@ -23,12 +23,12 @@ status: stable
 
 # Context
 
-`@getloopscale/loopzero-ui` is a modern React library (React 19+, Vite 6+). Its `package.json` declares
+`loopzero-ui` is a modern React library (React 19+, Vite 6+). Its `package.json` declares
 `"type": "module"` and an exports map with **no `require` condition** — by design.
 
 The decision became urgent through a real failure. During a 2026-05-28 dogfood run, a
 scaffolded page did not hydrate. Root cause: `loopzero`'s `loopzeroui-detect.ts` and
-`auto-detect.ts` were calling `createRequire(...).resolve()` against `@getloopscale/loopzero-ui`, and the
+`auto-detect.ts` were calling `createRequire(...).resolve()` against `loopzero-ui`, and the
 ESM-only package correctly returned `ERR_PACKAGE_PATH_NOT_EXPORTED`.
 
 The question was whether to add a `require` condition as a workaround, or to confirm
@@ -58,7 +58,7 @@ introduces CJS/ESM drift risk, and **no real CJS consumer was asking for it**.
 
 # Outcome
 
-`@getloopscale/loopzero-ui` changed nothing. `loopzero` changed:
+`loopzero-ui` changed nothing. `loopzero` changed:
 
 - `loopzeroui-detect.ts:resolveExportSubpath` now reads `package.json:exports[subpath]` plus a
   filesystem walk.

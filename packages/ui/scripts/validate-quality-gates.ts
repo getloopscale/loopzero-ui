@@ -349,22 +349,20 @@ async function validatePublicExports(): Promise<void> {
 
 function validateDesignSystemFidelity(): void {
   const tokens = readFileSync(join(ROOT, "src/styles/tokens.css"), "utf-8");
-  const theme = readFileSync(join(ROOT, "src/themes/violet-forge.ts"), "utf-8");
+  const theme = readFileSync(join(ROOT, "src/themes/loopscale.ts"), "utf-8");
   /* The typescale source of truth moved to src/styles/tailwind-preset.ts
    * (D3 / BLOCKER-002). tailwind.config.ts now imports the preset, so
    * the gate audits the preset directly. */
   const preset = readFileSync(join(ROOT, "src/styles/tailwind-preset.ts"), "utf-8");
 
-  /* Normative fonts for the Violet Forge identity (Geist Sans + Geist Mono,
-   * Vercel-inspired). Decided 2026-05-13 — see wiki/design-system/typography.md and the
-   * "Vercel-style typescale" sprint. The previous Boska/Switzer direction was
-   * replaced because users reported it was hard to read at body sizes. */
-  for (const font of ["Geist", "Geist Mono"]) {
+  /* Normative fonts of the LoopScale brand: Hanken Grotesk for interface text and headings,
+   * JetBrains Mono for code, labels and numbers. See wiki/design-system/typography.md. */
+  for (const font of ["Hanken Grotesk", "JetBrains Mono"]) {
     if (!tokens.includes(font)) fail("tokens.css", `missing normative font ${font}`);
-    if (!theme.includes(font)) fail("violet-forge.ts", `missing normative font ${font}`);
+    if (!theme.includes(font)) fail("loopscale.ts", `missing normative font ${font}`);
   }
 
-  /* Vercel-inspired type scale — aggressive negative tracking at display sizes,
+  /* Type scale: negative tracking at display sizes,
    * 3 strict weights (400 body / 500 UI / 600 display). Source of truth lives
    * in tailwind-preset.ts; this gate prevents accidental drift. */
   const requiredTypeScale = [
@@ -387,7 +385,7 @@ function validateDesignSystemFidelity(): void {
    */
   const fontsCss = readFileSync(join(ROOT, "src/styles/fonts.css"), "utf-8");
   if (!fontsCss.includes("@font-face")) {
-    fail("fonts.css", "default fonts.css must declare @font-face (self-hosted Geist).");
+    fail("fonts.css", "default fonts.css must declare @font-face (self-hosted brand fonts).");
   }
   // Strip block comments so we only audit declarations, not narrative.
   const stripped = fontsCss.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -493,7 +491,10 @@ function validateReadmeDrift(): void {
     "React",
     "Tailwind",
     "Radix",
-    "Geist",
+    "Hanken",
+    "Grotesk",
+    "JetBrains",
+    "LoopScale",
     "Sans",
     "Mono",
     "LoopZero",
@@ -548,20 +549,22 @@ function validateReadmeDrift(): void {
 
 function validateDocsTypography(): void {
   // Implemented in T1.9 — fails if wiki/design-system/typography.md mentions deprecated fonts
-  // outside a "Histórico" section, or doesn't mention Geist (the normative font).
+  // outside a "Histórico" section, or doesn't mention the normative brand fonts.
   const dsPath = join(ROOT, "wiki/design-system/typography.md");
   if (!existsSync(dsPath)) return;
   const ds = readFileSync(dsPath, "utf-8");
 
-  if (!ds.includes("Geist")) {
-    fail("wiki/design-system/typography.md", "missing normative font 'Geist' (must be cited)");
+  for (const font of ["Hanken Grotesk", "JetBrains Mono"]) {
+    if (!ds.includes(font)) {
+      fail("wiki/design-system/typography.md", `missing normative font '${font}' (must be cited)`);
+    }
   }
 
   // Split at "## Histórico" or "## Alternativas consideradas" — anything before
   // these headers must not mention deprecated fonts.
   const splitMarker = /^##\s+(Histórico|Alternativas consideradas|History|Appendix)/m;
   const normativeSection = ds.split(splitMarker)[0] ?? ds;
-  const deprecatedFonts = ["Boska", "Switzer", "JetBrains Mono"];
+  const deprecatedFonts = ["Boska", "Switzer"];
   for (const font of deprecatedFonts) {
     if (normativeSection.includes(font)) {
       fail(
@@ -1015,7 +1018,7 @@ async function validateNoLiteralTailwindColors(): Promise<void> {
  * declares `"use client"`) MUST carry the `"use client"` directive at the top
  * of its built subpath entry shim under `dist/`. Without it, consumers in
  * Next.js App Router get a "useState only works in a Client Component" error
- * when importing `@getloopscale/loopzero-ui` via npm. The directive is injected post-build by
+ * when importing `loopzero-ui` via npm. The directive is injected post-build by
  * `scripts/inject-use-client.ts` (esbuild strips it during `splitting`). This
  * gate is the regression guard. Skips gracefully when `dist/` is absent.
  */

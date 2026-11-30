@@ -1,7 +1,7 @@
 ---
 type: Architecture Contract
 title: Package shape — ESM-only, the exports map, and the pre-publish gate
-description: What @getloopscale/loopzero-ui publishes, why there is no CJS build, and the six runtime checks that block a broken publish.
+description: What loopzero-ui publishes, why there is no CJS build, and the six runtime checks that block a broken publish.
 tags: [architecture, packaging, esm, npm, publish, contract]
 sources:
   - id: adr-0003
@@ -22,7 +22,7 @@ status: stable
 # ESM-only, deliberately
 
 `package.json` declares `"type": "module"` and the exports map has **no `require`
-condition**. A CJS consumer calling `require("@getloopscale/loopzero-ui")` gets
+condition**. A CJS consumer calling `require("loopzero-ui")` gets
 `ERR_PACKAGE_PATH_NOT_EXPORTED` — a loud, named failure, not a silent one.[^adr-0003]
 
 This is a decision, not an omission. See
@@ -83,7 +83,7 @@ npm-publish hygiene against the packed tarball.
 
 `dist-tag` changes are **never automated**. They require a release engineer plus 2FA.
 The rule exists because `latest` once pointed at `0.1.0-next.0` while the workspace was on
-`0.12.0-next.0` — a stranger running `npm install @getloopscale/loopzero-ui` got a version eleven minors
+`0.12.0-next.0` — a stranger running `npm install loopzero-ui` got a version eleven minors
 behind.[^adr-0002] A CI regression guard (`validate-ui-latest-tag.mjs`, run by the
 `dogfood-stranger` workflow) now detects that drift before it reaches consumers.
 
@@ -99,6 +99,6 @@ behind.[^adr-0002] A CI regression guard (`validate-ui-latest-tag.mjs`, run by t
 | `dist/tokens.css` | Runtime CSS variables — what `<ThemeProvider>` mutates. |
 | `dist/tokens-v4.css` | Tailwind v4 `@theme` aliases layered on top of `tokens.css`. |
 | `dist/preset.css` | The v4 preset. `./preset-v3-legacy` still serves the JS preset. |
-| `dist/fonts.css`, `dist/fonts-cdn.css` | Geist Sans + Geist Mono. |
+| `dist/fonts.css`, `dist/fonts-cdn.css` | Hanken Grotesk + JetBrains Mono, self-hosted (`fonts.css`) or from Google Fonts (`fonts-cdn.css`). |
 | `dist/whiteboard/`, `dist/slide/`, `dist/slide-deck/` | [Isolated engines](/architecture/isolated-engines.md). |
 | `LICENSE`, `NOTICE`, `CHANGELOG.md`, `README.md` | Governance files — `validateGovernanceFiles` fails the build if any is missing or if `CHANGELOG.md` lacks `## [Unreleased]`. |

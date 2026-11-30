@@ -14,7 +14,7 @@ status: stable
 
 # What they are
 
-Full-page compositions assembled from `@getloopscale/loopzero-ui` primitives and composites, plus generic
+Full-page compositions assembled from `loopzero-ui` primitives and composites, plus generic
 and auth primitives from `@getloopscale/ui` (`Sidebar`, `TopNav`, `LoginSplit`, `SocialAuthRow`)
 where a full shell needs them.
 
@@ -49,7 +49,7 @@ version-negotiated.
 
 # Note on the historical version
 
-An earlier decomposition document motivated these screens using legacy product names and a
-pre-Geist component list. It was archived rather than updated, after being flagged as stale
+An earlier decomposition document motivated these screens using legacy product names and an
+older component list. It was archived rather than updated, after being flagged as stale
 in the 2026-05-14 review. That document was one of the sources removed with the `docs/`
 tree; the crawl boundary is recorded in the bundle log.

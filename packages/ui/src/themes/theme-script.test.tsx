@@ -8,7 +8,7 @@ describe("ThemeScript", () => {
     const script = container.querySelector("script");
     expect(script).not.toBeNull();
     expect(script?.innerHTML).toContain('"loopzero-ui:theme"');
-    expect(script?.innerHTML).toContain('"violet-forge"');
+    expect(script?.innerHTML).toContain('"loopscale"');
     expect(script?.innerHTML).toContain('"dark"');
   });
 
@@ -26,7 +26,7 @@ describe("ThemeScript", () => {
     const script = container.querySelector("script");
     expect(script?.innerHTML).toContain("null");
     // With null key, the script must still apply defaults.
-    expect(script?.innerHTML).toContain('"violet-forge"');
+    expect(script?.innerHTML).toContain('"loopscale"');
   });
 
   it("encodes defaults safely (no script injection via theme name)", () => {

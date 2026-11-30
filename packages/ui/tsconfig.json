@@ -23,9 +23,9 @@
     "baseUrl": ".",
     "paths": {
       "~/*": ["./src/*"],
-      "@getloopscale/loopzero-ui": ["./src/index.ts"],
-      "@getloopscale/loopzero-ui/whiteboard": ["./src/components/primitives/whiteboard/index.ts"],
-      "@getloopscale/loopzero-ui/*": ["./src/*"]
+      "loopzero-ui": ["./src/index.ts"],
+      "loopzero-ui/whiteboard": ["./src/components/primitives/whiteboard/index.ts"],
+      "loopzero-ui/*": ["./src/*"]
     }
   },
   "include": [

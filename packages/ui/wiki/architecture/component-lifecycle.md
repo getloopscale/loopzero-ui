@@ -44,7 +44,7 @@ it **only in the next major version**.
 # Moving primitive → composite
 
 - Announce via a `CHANGELOG.md` entry.
-- The public import from `@getloopscale/loopzero-ui` does **not** change — the barrel is the only stable
+- The public import from `loopzero-ui` does **not** change — the barrel is the only stable
   surface.
 - Internal callers (other composites) must be migrated in the same PR.
 

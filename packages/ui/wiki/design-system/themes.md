@@ -25,24 +25,26 @@ structure is type-checked by `Theme` / `ColorScale` in `src/themes/types.ts` and
 at runtime by a valibot schema (`src/themes/schema.ts`). Registry and runtime switching
 live in `<ThemeProvider>` / `<ThemeSwitcher>`.
 
-Ten themes ship built in. The default is and remains `violet-forge` — growing the
-catalogue was additive and broke nothing.
+Ten themes ship built in. The default is `loopscale`, the LoopScale brand (see
+[`/design-system/loopscale-identity.md`](/design-system/loopscale-identity.md)). The other
+nine are opt-in.
 
 # Schema — the catalogue
 
 Contrast columns are the measured `foreground`/`background` ratio from
-`validateThemeContrast` at the time the themes landed.
+`validateThemeContrast` at the time the themes landed. The `loopscale` row is the ratio of
+the brand values.
 
 | Slug | Label | Character | Light body | Dark body |
 | --- | --- | --- | --- | --- |
-| `violet-forge` | Violet Forge | **Default.** LoopZero identity | 19.6:1 | 16.1:1 |
+| `loopscale` | LoopScale | **Default.** The LoopScale brand: ink, paper and lime | 15.9:1 | 14.8:1 |
 | `classic-paper` | Classic Paper | Inter + warm paper, max legibility | 15.0:1 | 14.7:1 |
-| `aurora-terminal` | Aurora Terminal | Cyan-aurora, Geist Mono body | 17.2:1 | 13.4:1 |
+| `aurora-terminal` | Aurora Terminal | Cyan-aurora, JetBrains Mono body | 17.2:1 | 13.4:1 |
 | `vercel-mono` | Vercel Mono | Pure neutral, blue `#0070F3` | 21.0:1 | 17.5:1 |
 | `github-dark` | GitHub Dark | Primer primitives | 14.7:1 | 17.0:1 |
 | `dracula` | Dracula | Canonical dark; light is a LoopZero-original adaptation | 13.2:1 | 13.2:1 |
 | `one-dark` | One Dark | Atom One Dark / One Light | 11.0:1 | 7.3:1 |
-| `anthropic-style` | Anthropic-style | Warm neutrals, `#C96442` primary | 16.4:1 | 15.0:1 |
+| `anthropic-style` | Anthropic-style | Warm neutrals, terracotta primary | 16.4:1 | 15.0:1 |
 | `openai-style` | OpenAI-style | Green `#10A37F` primary | 16.1:1 | 14.0:1 |
 | `linear-glass` | Linear Glass | Indigo `#5E6AD2` | 16.3:1 | 16.3:1 |
 
@@ -61,15 +63,15 @@ names.
   darkens the canonical pink primary toward purple to clear WCAG AA. Stated in JSDoc.
 - **Derivative themes are not pixel-perfect.** Anthropic, OpenAI, and Linear publish no
   official token reference. The bar is "visually recognizable", not "replicated identity".
-- **All themes use Geist.** Replicating Söhne / Mona Sans / Inter Display would cost
-  roughly 250 KB extra. Color carries more than 80% of the "feels like X" signal.
+- **Every theme except `classic-paper` uses Hanken Grotesk and JetBrains Mono.** Replicating
+  Söhne / Mona Sans / Inter Display would cost roughly 250 KB extra. Color carries more than 80% of the "feels like X" signal.
 
 # Runtime API
 
 ## Basic
 
 ```tsx
-import { ThemeProvider, builtinThemes } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, builtinThemes } from "loopzero-ui";
 
 <ThemeProvider themes={builtinThemes} defaultTheme="dracula">
   {children}
@@ -88,14 +90,14 @@ disagree, and the page repaints the moment React takes over. That repaint is the
 script was added to remove.
 
 ```tsx
-import { ThemeProvider, ThemeScript } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, ThemeScript } from "loopzero-ui";
 
 <html lang="en" suppressHydrationWarning>
   <head>
-    <ThemeScript defaultTheme="violet-forge" defaultMode="dark" nonce={nonce} />
+    <ThemeScript defaultTheme="loopscale" defaultMode="dark" nonce={nonce} />
   </head>
   <body>
-    <ThemeProvider defaultTheme="violet-forge" defaultMode="dark">
+    <ThemeProvider defaultTheme="loopscale" defaultMode="dark">
       {children}
     </ThemeProvider>
   </body>
@@ -109,11 +111,11 @@ Omit the prop when there is no CSP nonce to give it.
 ## Custom themes — `defineTheme`
 
 `ColorScale` requires 29+ keys per mode. `defineTheme(partial)` merges against
-`violetForge` so a consumer declares only what changes — the design rationale is
+`loopscale` so a consumer declares only what changes — the design rationale is
 [RFC 0005](/rfcs/0005-theming-and-sizes.md):
 
 ```tsx
-import { defineTheme, hex, ThemeProvider, builtinThemes } from "@getloopscale/loopzero-ui";
+import { defineTheme, hex, ThemeProvider, builtinThemes } from "loopzero-ui";
 
 const corp = defineTheme({
   name: "corp",
@@ -133,20 +135,20 @@ interface DefineThemeInput {
   light?: Partial<ColorScale>;
   dark?: Partial<ColorScale>;
   fonts?: Partial<ThemeFonts>;
-  fontUrls?: string[];           // defaults to violetForge.fontUrls
+  fontUrls?: string[];           // no default, the brand fonts are self-hosted
 }
 ```
 
 Three behaviors worth knowing:
 
-- **The base is always `violetForge`**, never the currently active theme. `defineTheme` is
+- **The base is always `loopscale`**, never the currently active theme. `defineTheme` is
   a pure deterministic function that ignores call-site context. Choosing a different base
   means spreading it manually; a `defineTheme(partial, base)` overload is a 3-line change
   waiting on a real request.
 - **Overriding one mode does not touch the other.** `light.primary` without
-  `dark.primary` leaves dark on the violet-forge value. Intentional — pass both for
+  `dark.primary` leaves dark on the `loopscale` value. Intentional — pass both for
   parity.
-- **Last writer wins.** `defineTheme({ name: 'violet-forge', … })` overrides the built-in;
+- **Last writer wins.** `defineTheme({ name: 'loopscale', … })` overrides the built-in;
   `<ThemeProvider>` deduplicates by name and keeps the last entry. This is the documented
   mechanism for monkey-patching a built-in palette in tests or sandboxes.
 
@@ -166,13 +168,13 @@ That is acceptable for an app that genuinely exposes a ten-theme switcher. It is
 free**. For one or two themes, pass an explicit subset:
 
 ```tsx
-<ThemeProvider themes={[violetForge, dracula]} defaultTheme="violet-forge">
+<ThemeProvider themes={[loopscale, dracula]} defaultTheme="loopscale">
 ```
 
 Tree-shaking removes unimported theme source files from the **JS** bundle automatically.
 The payload concern is exclusively the runtime `<style>` block, not the barrel import.
 
-Packaging themes as separate subpaths (`@getloopscale/loopzero-ui/themes/dracula`) was considered and
+Packaging themes as separate subpaths (`loopzero-ui/themes/dracula`) was considered and
 rejected: real bundle isolation, but four imports instead of one, for a payload that is
 already opt-in.
 

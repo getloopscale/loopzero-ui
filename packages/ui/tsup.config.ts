@@ -81,7 +81,7 @@ export default defineConfig({
     "preset-v3-legacy": "src/preset-v3-legacy.ts",
     // M5-4 — pure sdk-tools result→props adapters. Lives in src/lib/ (utility,
     // not a component), so it needs a manual entry (the auto-glob only scans
-    // src/components/). Imports nothing from @getloopscale/loopzero-sdk-tools at runtime.
+    // src/components/). Imports nothing from loopzero-sdk-tools at runtime.
     "lib/sdk-tools-adapters/index": "src/lib/sdk-tools-adapters/index.ts",
     // Per-component entries (auto-discovered) — Brief #4 subpath
     // tree-shaking plan. The map is built from src/components/{primitives,
@@ -97,7 +97,7 @@ export default defineConfig({
   // aggregates the full type graph in memory and worker --max-old-space
   // does not propagate. Per-component types resolve via `index.d.ts`
   // (the barrel) — TypeScript still finds `Alert`/`AlertProps` from
-  // `import { Alert } from "@getloopscale/loopzero-ui/alert"` because regen-subpath-
+  // `import { Alert } from "loopzero-ui/alert"` because regen-subpath-
   // exports.ts points the `types` field at the barrel for entries
   // lacking a sibling .d.ts. Trade-off: slightly larger types resolved
   // per subpath import, but build completes and the JS dist (where
@@ -189,12 +189,12 @@ export default defineConfig({
     // v4 needs to actually emit `.bg-primary`, `.text-body-md`, etc.
     await copyFile("src/styles/tokens-v4.css", "dist/tokens-v4.css");
     // CSS preset for consumers running their own Tailwind v4 build (chain
-    // via `@import "@getloopscale/loopzero-ui/preset.css"`).
+    // via `@import "loopzero-ui/preset.css"`).
     await copyFile("src/styles/preset.css", "dist/preset.css");
-    // Geist woff2 assets — self-hosted by default per HIGH-002 / D6.
-    // dist/fonts/ mirrors src/styles/fonts/ so the relative URLs in
-    // fonts.css (`./fonts/geist-400.woff2`) resolve correctly inside the
-    // consumer's node_modules/@getloopscale/loopzero-ui/dist/ tree.
+    // Hanken Grotesk + JetBrains Mono woff2 assets and their OFL texts,
+    // self-hosted by default per HIGH-002 / D6. dist/fonts/ mirrors src/styles/fonts/
+    // so the relative URLs in fonts.css (`./fonts/hanken-grotesk-variable.woff2`)
+    // resolve correctly inside the consumer's node_modules/loopzero-ui/dist/ tree.
     await mkdir("dist/fonts", { recursive: true });
     for (const entry of await readdir("src/styles/fonts")) {
       await copyFile(join("src/styles/fonts", entry), join("dist/fonts", entry));
@@ -219,7 +219,7 @@ export default defineConfig({
     }
 
     // Slide theme CSS (D7 / T3.2 of the slide plan). Mirror src/themes/ to
-    // dist/slide/themes/ so consumers can `import "@getloopscale/loopzero-ui/slide/themes/default.css"`.
+    // dist/slide/themes/ so consumers can `import "loopzero-ui/slide/themes/default.css"`.
     await mkdir("dist/slide/themes", { recursive: true });
     for (const entry of await readdir("src/components/primitives/slide/themes")) {
       if (entry.endsWith(".css")) {

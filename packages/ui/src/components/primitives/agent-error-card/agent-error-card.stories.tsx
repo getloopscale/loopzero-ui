@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
 import { Button } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { AgentErrorCard } from "./agent-error-card.js";
 
 export default { title: "Primitives / Agent / AgentErrorCard" };

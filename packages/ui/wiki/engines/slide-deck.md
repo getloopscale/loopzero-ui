@@ -25,7 +25,7 @@ are all hand-rolled at under 50 lines each. Design rationale:
 # Install
 
 ```bash
-pnpm add @getloopscale/loopzero-ui   # plus Slide's seven peer-deps
+pnpm add loopzero-ui   # plus Slide's seven peer-deps
 ```
 
 # API

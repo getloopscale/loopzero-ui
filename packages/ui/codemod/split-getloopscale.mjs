@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Codemod: rewrite imports of moved components from `@getloopscale/loopzero-ui` to `@getloopscale/ui`.
+ * Codemod: rewrite imports of moved components from `loopzero-ui` to `@getloopscale/ui`.
  * Pivot v1 (AI-exclusive split). Usage: node split-getloopscale.mjs <file...>
  *
  * What it matches, and why each part is there (getloopscale/loopzero-ui#41):
@@ -151,7 +151,7 @@ for (const file of files) {
 
   //   1: `type ` when present   2: the names   3: the quote char   4: the `;` when present
   const after = before.replace(
-    /import\s+(type\s+)?\{([^}]*)\}\s*from\s*(["'])@getloopscale\/loopzero-ui\3(;?)/g,
+    /import\s+(type\s+)?\{([^}]*)\}\s*from\s*(["'])loopzero-ui\3(;?)/g,
     (_match, typePrefix, names, quote, semi) => {
       const list = names
         .split(",")
@@ -167,7 +167,7 @@ for (const file of files) {
       const head = `import ${typePrefix ?? ""}`;
       const out = [];
       if (stay.length)
-        out.push(`${head}{ ${stay.join(", ")} } from ${quote}@getloopscale/loopzero-ui${quote}${semi}`);
+        out.push(`${head}{ ${stay.join(", ")} } from ${quote}loopzero-ui${quote}${semi}`);
       if (move.length)
         out.push(`${head}{ ${move.join(", ")} } from ${quote}@getloopscale/ui${quote}${semi}`);
       return out.join("\n");
@@ -190,7 +190,7 @@ for (const file of changed) console.log(`  ${file}`);
 
 if (files.length > 0 && changed.length === 0) {
   console.log(
-    "\nNothing matched. If you expected changes, check that the imports name `@getloopscale/loopzero-ui` " +
+    "\nNothing matched. If you expected changes, check that the imports name `loopzero-ui` " +
       "and that the symbols are in this codemod's MOVED set.",
   );
 }

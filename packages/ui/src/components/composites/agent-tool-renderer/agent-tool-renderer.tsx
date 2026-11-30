@@ -14,7 +14,7 @@ import { DataTable } from "@getloopscale/ui";
  * `data-table` render their rich primitive only when the output already matches
  * the structured shape, else they degrade to `<ToolCallPart>` (never throw on
  * `unknown`). Faithful sdk-tools `ToolUIPart`→props adapters are the M5-4 slice
- * (`@getloopscale/loopzero-ui/sdk-tools-adapters`).
+ * (`loopzero-ui/sdk-tools-adapters`).
  */
 import type { JSX, ReactNode } from "react";
 import {

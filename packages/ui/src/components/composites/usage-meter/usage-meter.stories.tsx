@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
 import { Badge } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { UsageMeter } from "./usage-meter.js";
 
 export default { title: "Composites / Feedback / UsageMeter" };

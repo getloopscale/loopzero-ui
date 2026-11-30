@@ -2,21 +2,21 @@
 
 <!-- Absolute raw.githubusercontent URL on purpose: this README IS the npm package
      README, and npmjs.com does not resolve repository-relative image paths. -->
-<img src="https://raw.githubusercontent.com/getloopscale/loopzero-ui/main/assets/banner.svg" alt="@getloopscale/loopzero-ui — React components for AI-agent surfaces" width="840" />
+<img src="https://raw.githubusercontent.com/getloopscale/loopzero-ui/main/assets/banner.svg" alt="loopzero-ui — React components for AI-agent surfaces" width="840" />
 
-**`@getloopscale/loopzero-ui`** · the **Build** (UI) auxiliary of the [LoopScale ecosystem](https://getloopscale.com)
+**`loopzero-ui`** · the **Build** (UI) auxiliary of the [LoopScale ecosystem](https://getloopscale.com)
 
 # The UI your agent already needs.
 
 A React component library built for AI-agent surfaces — coding agents and chat. **104 components** designed for what you'd otherwise build from scratch. The visual surface verb of **Chat. Build. Deploy.**
 
-*Editorial typography. Three runtime-swappable themes. shadcn-compatible registry. Apache-2.0.*
+*The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0.*
 
 <!-- BEGIN:counts -->
-[![license](https://img.shields.io/badge/license-Apache--2.0-7C3AED?style=flat-square)](./LICENSE)
-[![react](https://img.shields.io/badge/react-18+-7C3AED?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![tests](https://img.shields.io/badge/tests-1786%20passing-success?style=flat-square)](#quality-gates)
-[![components](https://img.shields.io/badge/components-104-7C3AED?style=flat-square)](#component-catalog)
+[![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)
+[![react](https://img.shields.io/badge/react-18+-556B00?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![tests](https://img.shields.io/badge/tests-1861%20passing-success?style=flat-square)](#quality-gates)
+[![components](https://img.shields.io/badge/components-104-556B00?style=flat-square)](#component-catalog)
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
@@ -32,26 +32,26 @@ There is a version of your product where the agent UI is half-built before you s
 
 The chat thread, the tool calls, the streaming assistant message, the model selector, the cost meter, the context window indicator, the audit log row, the permission modal, the build log stream — all rendered. All themed. All accessible. You write product logic. The interface ships with you.
 
-## Why `@getloopscale/loopzero-ui`
+## Why `loopzero-ui`
 
-Most component libraries optimize for marketing pages. `@getloopscale/loopzero-ui` is built for the surfaces that AI agents actually need — surfaces where transparency, density of information, and developer trust matter more than hero sections.
+Most component libraries optimize for marketing pages. `loopzero-ui` is built for the surfaces that AI agents actually need — surfaces where transparency, density of information, and developer trust matter more than hero sections.
 
 - **Built for AI agents.** Primitives for skills, cron jobs, permission matrices, MCP servers, memory editing, hook config, audit logs, model cards, token usage charts, sub-agent dispatch — the components a transparent agent UI actually needs.
-- **Built on `@getloopscale/ui`.** Generic primitives, auth surfaces, and cloud-ops composites (project cards, deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels) live in [`@getloopscale/ui`](https://github.com/getloopscale/getloopscale-ui) — the community-standard layer `@getloopscale/loopzero-ui` builds on. Need those too? Install `@getloopscale/ui` alongside.
-- **Themeable at runtime.** Eleven themes out of the box, swapped live via `<ThemeProvider />` — or define your own with `defineTheme()`.
+- **Built on `@getloopscale/ui`.** Generic primitives, auth surfaces, and cloud-ops composites (project cards, deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels) live in [`@getloopscale/ui`](https://github.com/getloopscale/ui) — the community-standard layer `loopzero-ui` builds on. Need those too? Install `@getloopscale/ui` alongside.
+- **Themeable at runtime.** Ten themes out of the box, the LoopScale brand by default, swapped live via `<ThemeProvider />` — or define your own with `defineTheme()`.
 - **shadcn-compatible registry.** Copy individual components into your project (`npx shadcn add …`) or install the whole package — your call.
 - **shadcn v4 conventions.** Every component emits `data-slot` (and `data-variant`/`data-size` where it varies) so you target and override styles by attribute, not Tailwind class order. The `"use client"` directive is preserved in the build, so client components are safe to import into a React Server Component tree when installed from npm.
-- **Per-subpath types.** `import { AgentEvent } from "@getloopscale/loopzero-ui/agent-event"` resolves an isolated `AgentEvent` declaration, not the whole barrel's type surface.
+- **Per-subpath types.** `import { AgentEvent } from "loopzero-ui/agent-event"` resolves an isolated `AgentEvent` declaration, not the whole barrel's type surface.
 - **Standard React + Tailwind package.** React is the only required peer (18 or 19); Radix UI, CVA, cmdk, and lucide ship as dependencies. Pairs with LoopZero, or runs standalone in any React app.
 
 The agent UI gap is real — most teams reach for shadcn for the primitives and build the agent-specific parts from scratch, losing weeks before shipping a real surface.
 
-| Surface need | `@getloopscale/loopzero-ui` | shadcn / Radix | Tremor | Build it yourself |
+| Surface need | `loopzero-ui` | shadcn / Radix | Tremor | Build it yourself |
 |---|---|---|---|---|
 | Generic primitives (buttons, tables, dialogs) | **Via `@getloopscale/ui`** (same Radix foundation) | Yes | Limited | Slow |
 | Agent-specific primitives (`AgentEvent`, `ToolCall`, `MCPServerCard`) | **Yes** | None | None | Weeks |
 | cloud-ops composites (deploy, rollback, env vars) | **Via `@getloopscale/ui`** (`BuildLogStream` ships here) | None | None | Weeks |
-| Three runtime-swappable themes | **Built-in** | DIY | DIY | DIY |
+| Ten runtime-swappable themes | **Built-in** | DIY | DIY | DIY |
 | shadcn-compatible registry | **Yes** | Original | No | N/A |
 | ESM-only, tree-shake via barrel | **Yes** | Yes | Yes | DIY |
 | a11y enforced as a quality gate | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual | Often skipped |
@@ -65,7 +65,7 @@ Same Radix UI underneath as shadcn — no philosophy fight. We just shipped the 
 - **Internal AI tools.** Quick-action chips, intent selector, system-prompt editor, skill manager, rule editor, lane board.
 - **Coding-agent onboarding.** Folder selector, recent folders list, project switcher, build log stream.
 
-> Need generic primitives, auth surfaces, or the full cloud-ops dashboard (deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels)? Those moved to [`@getloopscale/ui`](https://github.com/getloopscale/getloopscale-ui) — `@getloopscale/loopzero-ui` builds on it.
+> Need generic primitives, auth surfaces, or the full cloud-ops dashboard (deployment rows, env var editors, domain config, preview environments, rollback flows, metrics panels)? Those moved to [`@getloopscale/ui`](https://github.com/getloopscale/ui) — `loopzero-ui` builds on it.
 
 ---
 
@@ -78,21 +78,21 @@ Below this line, full technical vocabulary is in play. Installation, themes, the
 ### Option A — install the package
 
 ```bash
-pnpm add @getloopscale/loopzero-ui
+pnpm add loopzero-ui
 ```
 
 ```css
 /* app entrypoint */
-@import "@getloopscale/loopzero-ui/tokens.css";
-@import "@getloopscale/loopzero-ui/styles.css";
+@import "loopzero-ui/tokens.css";
+@import "loopzero-ui/styles.css";
 ```
 
 ```tsx
-import { ThemeProvider, builtinThemes, AgentEvent, ToolCall } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, builtinThemes, AgentEvent, ToolCall } from "loopzero-ui";
 
 export default function App() {
   return (
-    <ThemeProvider themes={builtinThemes} defaultTheme="violet-forge" defaultMode="dark">
+    <ThemeProvider themes={builtinThemes} defaultTheme="loopscale" defaultMode="dark">
       <AgentEvent kind="thinking" text="Reading repository structure..." />
       <ToolCall name="readFile" status="completed" />
     </ThemeProvider>
@@ -120,14 +120,14 @@ props as the provider — the two resolve the mode separately, and a disagreemen
 page at hydration, which is the flash you were preventing:
 
 ```tsx
-import { ThemeProvider, ThemeScript, builtinThemes } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, ThemeScript, builtinThemes } from "loopzero-ui";
 
 <html lang="en" suppressHydrationWarning>
   <head>
-    <ThemeScript defaultTheme="violet-forge" defaultMode="dark" />
+    <ThemeScript defaultTheme="loopscale" defaultMode="dark" />
   </head>
   <body>
-    <ThemeProvider themes={builtinThemes} defaultTheme="violet-forge" defaultMode="dark">
+    <ThemeProvider themes={builtinThemes} defaultTheme="loopscale" defaultMode="dark">
       {children}
     </ThemeProvider>
   </body>
@@ -136,14 +136,14 @@ import { ThemeProvider, ThemeScript, builtinThemes } from "@getloopscale/loopzer
 
 ### Option C — point your AI assistant at `llms.txt`
 
-For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) is the factual ground truth of the library — package name, import paths, component inventory, the taxonomy rule, locked conventions and anti-patterns. It ships inside the npm tarball, so an assistant working in a consumer project can read it from `node_modules/@getloopscale/loopzero-ui/llms.txt`. Deeper normative knowledge (design system, ADRs, RFCs, quality gates) lives in [`wiki/`](./wiki/index.md).
+For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) is the factual ground truth of the library — package name, import paths, component inventory, the taxonomy rule, locked conventions and anti-patterns. It ships inside the npm tarball, so an assistant working in a consumer project can read it from `node_modules/loopzero-ui/llms.txt`. Deeper normative knowledge (design system, ADRs, RFCs, quality gates) lives in [`wiki/`](./wiki/index.md).
 
 ---
 
 ## Component catalog
 
 <!-- BEGIN:component-catalog-intro -->
-**104 components**, organized by mechanical rule: a *primitive* imports no other `@getloopscale/loopzero-ui` component; a *composite* does.
+**104 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
 <!-- END:component-catalog-intro -->
 
 <details>
@@ -198,12 +198,11 @@ pnpm playground   # http://localhost:5180
 
 ## Themes
 
-Eleven themes ship out of the box, all driven by the same token set. Swap at runtime with `<ThemeProvider />` + `<ThemeSwitcher />`; `builtinThemes` is the array of all of them.
+Ten themes ship out of the box, all driven by the same token set. `loopscale`, the brand, is the default and the values in `tokens.css`; the other nine are opt-in. Swap at runtime with `<ThemeProvider />` + `<ThemeSwitcher />`; `builtinThemes` is the array of all of them.
 
 | Theme | Vibe |
 |---|---|
-| `violet-forge` *(default)* | Editorial dark, AI workspace energy |
-| `falcon-red` | Dark with a signal-red accent |
+| `loopscale` *(default)* | The LoopScale brand: ink and paper, one lime accent |
 | `classic-paper` | Warm light, document-first reading |
 | `aurora-terminal` | High-contrast dev terminal feel |
 | `vercel-mono` | Monochrome, hairline borders |
@@ -215,9 +214,9 @@ Eleven themes ship out of the box, all driven by the same token set. Swap at run
 | `linear-glass` | Translucent surfaces, cool blues |
 
 ```tsx
-import { ThemeProvider, ThemeSwitcher, builtinThemes } from "@getloopscale/loopzero-ui";
+import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
 
-<ThemeProvider defaultTheme="violet-forge" themes={builtinThemes}>
+<ThemeProvider defaultTheme="loopscale" themes={builtinThemes}>
   <ThemeSwitcher />
   {/* your app */}
 </ThemeProvider>
@@ -226,7 +225,7 @@ import { ThemeProvider, ThemeSwitcher, builtinThemes } from "@getloopscale/loopz
 ### Your own theme
 
 ```ts
-import { defineTheme } from "@getloopscale/loopzero-ui";
+import { defineTheme } from "loopzero-ui";
 
 export const mine = defineTheme({
   name: "mine",
@@ -250,30 +249,44 @@ Full spec: [`wiki/design-system/index.md`](./wiki/design-system/index.md).
 
 ---
 
-## Design system: Violet Forge
+## Design system: LoopScale
+
+Ink and paper neutrals with lime as the only brand color. Dark is the default mode; light is a
+full peer.
 
 | Token | Light | Dark |
 |---|---|---|
-| Primary (LoopZero violet) | `#A855F7` | `#A855F7` |
-| Accent (burnt sienna) | `#C96442` | `#C96442` |
-| Background | `#FFFFFF` pure white (Vercel-style) | `#0A0A0A` charcoal |
-| Display font | **Geist Sans** | **Geist Sans** |
-| Body font | **Geist Sans** | **Geist Sans** |
-| Mono | **Geist Mono** | **Geist Mono** |
+| Background | `#F4F3EF` paper | `#111415` ink |
+| Card | `#FBFAF7` | `#181C1D` |
+| Border | `#DCDAD3` | `#2A3032` |
+| Text | `#16191A` | `#E7E6E0` bone |
+| Muted text | `#5A615F` | `#9BA29F` |
+| Primary (the brand color as text, links, focus) | `#556B00` olive | `#C4E34F` lime |
+| Accent (lime fill, ink text on top) | `#C4E34F` | `#C4E34F` |
+| Display and body font | **Hanken Grotesk** | **Hanken Grotesk** |
+| Mono (code, labels, numbers) | **JetBrains Mono** | **JetBrains Mono** |
 
-**Type scale (Vercel-inspired):** `64 / 48 / 40 / 32 / 28 / 24 / 20 / 18 / 15 / 14 / 12` px.
+Lime has no contrast as text on paper, so the light theme uses the olive for anything that has to
+be read, and lime appears there only as a fill with ink text. Status colors (`success`,
+`warning`, `destructive`, `info`) carry state and nothing else. Surfaces are flat: the shadow and
+glow tokens are `none`, and depth comes from the two background steps and a 1px border. Radii are
+4px (chips), 7px (buttons, inputs), 10px (panels) and full (pills). Every text pair clears WCAG AA
+(4.5:1) in both modes; `tests/brand-tokens.test.ts` holds the values and the ratios in place.
 
-Full spec: [`wiki/design-system/index.md`](./wiki/design-system/index.md). Visual audit of competitors (Vercel, Railway, Render, Fly.io, Netlify, Coolify): [`wiki/history/competitor-design-audit-2026-05.md`](./wiki/history/competitor-design-audit-2026-05.md).
+**Type scale:** `64 / 48 / 40 / 32 / 28 / 24 / 20 / 18 / 14 / 13 / 12` px.
 
-### Self-hosting fonts
+Full spec: [`wiki/design-system/index.md`](./wiki/design-system/index.md).
 
-By default `@getloopscale/loopzero-ui/styles.css` `@import`s Geist + Geist Mono from `fonts.googleapis.com`. For GDPR-sensitive deployments or strict CSP environments, self-host instead:
+### Fonts
 
-1. Download Geist from [Vercel](https://vercel.com/font) (or the `geist` npm package).
-2. Drop the assets into your `public/fonts/` folder.
-3. In your app's global CSS, comment the `@getloopscale/loopzero-ui/styles.css` `@import` rule for Google Fonts (or import `@getloopscale/loopzero-ui/tokens.css` only) and add your own `@font-face` blocks for `Geist` and `Geist Mono`.
+`loopzero-ui/styles.css` self-hosts Hanken Grotesk and JetBrains Mono as variable
+woff2 files under `dist/fonts/`, with their SIL Open Font License texts next to them. No request
+leaves your origin. To load them from Google Fonts instead, import
+`loopzero-ui/fonts-cdn.css` together with `loopzero-ui/tokens.css`
+rather than `styles.css`.
 
-The CSS variables (`--font-body`, `--font-display`, `--font-mono`) are already wired to consume whichever `@font-face` rules are present — no component changes needed.
+The CSS variables (`--font-body`, `--font-display`, `--font-mono`) already name both families, so
+no component changes when you switch.
 
 ---
 
@@ -287,7 +300,7 @@ pnpm quality:gates
 
 Runs in order: `format:check` → `lint:ci` → `typecheck` → `test` → `build` → `registry:build` → `registry:validate` → `quality:structure` → `quality:bundle` → `quality:a11y` → `ladle:build`.
 
-The structural validator ([`scripts/validate-quality-gates.ts`](./scripts/validate-quality-gates.ts)) enforces taxonomy (primitive vs composite by import graph), registry/test/story presence per item (test gate is **hard-fail**), public-export surface, design-system fidelity (Geist fonts + Vercel type scale), governance files (LICENSE + CHANGELOG), README ↔ exports drift, docs typography drift, composite-via-barrel imports, compound-pattern uniformity (`Object.assign /*#__PURE__*/`), README/architecture census consistency, vitest-axe coverage on ≥30 interactive primitives, and zero stray `*.bak` / `*.json.tmp` artifacts in the working tree. Full spec: [`wiki/quality-gates/index.md`](./wiki/quality-gates/index.md).
+The structural validator ([`scripts/validate-quality-gates.ts`](./scripts/validate-quality-gates.ts)) enforces taxonomy (primitive vs composite by import graph), registry/test/story presence per item (test gate is **hard-fail**), public-export surface, design-system fidelity (brand fonts + type scale), governance files (LICENSE + CHANGELOG), README ↔ exports drift, docs typography drift, composite-via-barrel imports, compound-pattern uniformity (`Object.assign /*#__PURE__*/`), README/architecture census consistency, vitest-axe coverage on ≥30 interactive primitives, and zero stray `*.bak` / `*.json.tmp` artifacts in the working tree. Full spec: [`wiki/quality-gates/index.md`](./wiki/quality-gates/index.md).
 
 ---
 
@@ -317,7 +330,7 @@ pnpm quality:gates     # full chain
 ```
 src/
   components/
-    primitives/    atomic building blocks (no internal @getloopscale/loopzero-ui deps)
+    primitives/    atomic building blocks (no internal loopzero-ui deps)
     composites/    assembled flows (compose primitives via barrel imports)
   foundations/     Ladle stories for colors, typography, spacing, elevation, motion
   themes/          ThemeProvider, ThemeScript, ThemeSwitcher, 3 themes
@@ -337,7 +350,7 @@ tests/             fixture-shadcn-app/ (registry install integration test)
 
 ## Bundle & module format
 
-- **ESM-only** — `@getloopscale/loopzero-ui` ships a single `dist/index.js` (ESM) plus
+- **ESM-only** — `loopzero-ui` ships a single `dist/index.js` (ESM) plus
   per-component `dist/components/.../index.d.ts` type declarations. No CJS
   build. Consumers running on CommonJS Node need to transpile or use a
   bundler. This is intentional: modern ESM-first React toolchains are the
@@ -345,25 +358,25 @@ tests/             fixture-shadcn-app/ (registry install integration test)
 - **Tree-shaking via the barrel** — modern bundlers (Vite, esbuild, Rollup,
   webpack 5, Bun) read the `sideEffects: ["**/*.css"]` hint and tree-shake
   unused components from the barrel import (`import { AgentEvent } from
-  "@getloopscale/loopzero-ui"` drops every other component from the final bundle). No
+  "loopzero-ui"` drops every other component from the final bundle). No
   per-component subpath exports are needed for this to work.
 - **Subpath imports are aliases (not separate bundles).** `package.json#exports`
-  publishes 99 component subpaths (`@getloopscale/loopzero-ui/agent-event`, `@getloopscale/loopzero-ui/tool-call`,
+  publishes 99 component subpaths (`loopzero-ui/agent-event`, `loopzero-ui/tool-call`,
   …). Every subpath resolves to the same `dist/index.js`. tsup is configured with
   `splitting: false` deliberately — a 99-entry split would duplicate shared code
   (cn, types, Radix runtime) into every chunk and inflate the tarball. Subpath
   imports exist for IDE intellisense and import organization. Modern bundlers
-  tree-shake the same way whether you write `import { AgentEvent } from "@getloopscale/loopzero-ui"`
-  or `import { AgentEvent } from "@getloopscale/loopzero-ui/agent-event"`. Runtimes that don't tree-shake
+  tree-shake the same way whether you write `import { AgentEvent } from "loopzero-ui"`
+  or `import { AgentEvent } from "loopzero-ui/agent-event"`. Runtimes that don't tree-shake
   (Jest classic, Node REPL, raw browser ESM) will load the full barrel either way
   — accept that cost or pre-bundle with the consumer's tooling.
 - **CSS distribution** — `dist/styles.css` is the recommended single import
   (combines tokens, fonts self-hosted, Tailwind base/components/utilities).
-  `@getloopscale/loopzero-ui/tokens.css`, `@getloopscale/loopzero-ui/fonts.css`, and
-  `@getloopscale/loopzero-ui/fonts-cdn.css` (opt-in) are available for finer control.
-- **Self-hosted fonts** — Geist Sans + Geist Mono ship as woff2 under
-  `dist/fonts/` (~290 KB total). Opt into Google Fonts CDN with
-  `@import "@getloopscale/loopzero-ui/fonts-cdn.css"` instead of the default if you
+  `loopzero-ui/tokens.css`, `loopzero-ui/fonts.css`, and
+  `loopzero-ui/fonts-cdn.css` (opt-in) are available for finer control.
+- **Self-hosted fonts** — Hanken Grotesk + JetBrains Mono ship as variable woff2
+  under `dist/fonts/` (about 130 KB total). Opt into Google Fonts CDN with
+  `@import "loopzero-ui/fonts-cdn.css"` instead of the default if you
   prefer not to host static assets.
 
 ---
@@ -373,7 +386,7 @@ tests/             fixture-shadcn-app/ (registry install integration test)
 Honest claims only.
 
 <!-- BEGIN:production-stats -->
-- **Production.** 104 components, 1786 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
+- **Production.** 104 components, 1861 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
 <!-- END:production-stats -->
 - **Registry distribution.** Served at [`https://getloopscale.github.io/loopzero-ui/r/`](https://getloopscale.github.io/loopzero-ui/r/) (GitHub Pages, auto-deploy on every push to `main`). The branded `https://ui.getloopscale.com/r/` URL is a single DNS CNAME away — point `ui.getloopscale.com` at `getloopscale.github.io` and add it as a custom domain in Pages settings.
 - **ESM-only.** Modern bundlers only. Consumers on CommonJS Node need to transpile or use a bundler.
@@ -381,15 +394,15 @@ Honest claims only.
 
 ## Engines (isolated subpaths)
 
-Engines ship as bundle-isolated subpaths — they are NOT in the main barrel (`@getloopscale/loopzero-ui`). Each one has its own dist file, its own optional peer-deps, and its own RFC.
+Engines ship as bundle-isolated subpaths — they are NOT in the main barrel (`loopzero-ui`). Each one has its own dist file, its own optional peer-deps, and its own RFC.
 
 ```bash
 # Whiteboard — view-only renderer for JSON in Excalidraw style.
-pnpm add @getloopscale/loopzero-ui roughjs perfect-freehand
+pnpm add loopzero-ui roughjs perfect-freehand
 ```
 
 ```tsx
-import { Whiteboard, type WhiteboardData } from "@getloopscale/loopzero-ui/whiteboard";
+import { Whiteboard, type WhiteboardData } from "loopzero-ui/whiteboard";
 
 const scene: WhiteboardData = {
   version: 1,
@@ -407,14 +420,14 @@ const scene: WhiteboardData = {
 
 ```bash
 # Slide — view-only renderer for markdown + YAML frontmatter, Marp-inspired.
-pnpm add @getloopscale/loopzero-ui mdast-util-from-markdown mdast-util-gfm \
+pnpm add loopzero-ui mdast-util-from-markdown mdast-util-gfm \
   micromark-extension-gfm mdast-util-to-hast hast-util-sanitize \
   hast-util-to-jsx-runtime yaml
 ```
 
 ```tsx
-import { Slide } from "@getloopscale/loopzero-ui/slide";
-import "@getloopscale/loopzero-ui/slide/themes/default.css";
+import { Slide } from "loopzero-ui/slide";
+import "loopzero-ui/slide/themes/default.css";
 
 const md = `---
 theme: default
@@ -435,14 +448,14 @@ Note: IDs generated from markdown headings are prefixed with `user-content-` by 
 
 ```bash
 # SlideDeck — multi-slide deck w/ navigation, presenter, fullscreen, PDF.
-pnpm add @getloopscale/loopzero-ui mdast-util-from-markdown mdast-util-gfm \
+pnpm add loopzero-ui mdast-util-from-markdown mdast-util-gfm \
   micromark-extension-gfm mdast-util-to-hast hast-util-sanitize \
   hast-util-to-jsx-runtime yaml
 ```
 
 ```tsx
-import { SlideDeck } from "@getloopscale/loopzero-ui/slide-deck";
-import "@getloopscale/loopzero-ui/slide/themes/default.css";
+import { SlideDeck } from "loopzero-ui/slide-deck";
+import "loopzero-ui/slide/themes/default.css";
 
 const deck = `# Welcome
 
@@ -465,9 +478,9 @@ Use ← / → / Space, swipe on mobile, or click thumbnails.
 
 | Engine | Subpath | Status | RFC |
 |---|---|---|---|
-| Whiteboard (view-only, JSON → SVG, Excalidraw aesthetic) | `@getloopscale/loopzero-ui/whiteboard` | Available | [RFC 0001](./wiki/rfcs/0001-whiteboard.md) |
-| Slide (view-only, markdown → themed surface, Marp-inspired) | `@getloopscale/loopzero-ui/slide` | Available | [RFC 0002](./wiki/rfcs/0002-slide.md) |
-| SlideDeck (multi-slide deck w/ navigation + presenter + fullscreen + PDF) | `@getloopscale/loopzero-ui/slide-deck` | Available | [RFC 0003](./wiki/rfcs/0003-slide-deck.md) |
+| Whiteboard (view-only, JSON → SVG, Excalidraw aesthetic) | `loopzero-ui/whiteboard` | Available | [RFC 0001](./wiki/rfcs/0001-whiteboard.md) |
+| Slide (view-only, markdown → themed surface, Marp-inspired) | `loopzero-ui/slide` | Available | [RFC 0002](./wiki/rfcs/0002-slide.md) |
+| SlideDeck (multi-slide deck w/ navigation + presenter + fullscreen + PDF) | `loopzero-ui/slide-deck` | Available | [RFC 0003](./wiki/rfcs/0003-slide-deck.md) |
 | Diagram | TBD | Roadmap | TBD |
 
 Each engine ships behind the same gate chain (test + story + a11y + registry + bundle isolation). No version commitment for the Roadmap items — these are not on the 0.1 / 1.0 line.

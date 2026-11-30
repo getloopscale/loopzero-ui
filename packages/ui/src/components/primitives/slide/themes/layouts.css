@@ -2,7 +2,7 @@
  * Slide layouts (rich-content plan T2.2).
  *
  * Selectors are scoped by `[data-loopzero-slide-layout]` on the outer `<section>`.
- * Themes (`default`, `violet-forge`) @import this file so layouts work across
+ * Themes (`default`, `loopscale`) @import this file so layouts work across
  * the design system without duplication.
  *
  * Each layout uses CSS grid for placement. `default` is a no-op so existing

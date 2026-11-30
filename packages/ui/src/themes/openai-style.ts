@@ -13,9 +13,9 @@ export const openaiStyle: Theme = {
   label: "OpenAI-style",
   description: "Inspired by, not affiliated with OpenAI. Minimal canvas + ChatGPT green.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(1 0 0)",

@@ -10,9 +10,9 @@ import {
 } from "./sdk-tools-adapters.js";
 
 // These unit tests validate the adapters against the documented `{ ok: true, ... }`
-// result shapes of the real @getloopscale/loopzero-sdk-tools factories (read_file/list_dir/shell/
+// result shapes of the real loopzero-sdk-tools factories (read_file/list_dir/shell/
 // git_diff/apply_patch). A live contract test against the real factory modules is
-// intentionally NOT run here: loopzero-ui declares no dependency on @getloopscale/loopzero-sdk-tools
+// intentionally NOT run here: loopzero-ui declares no dependency on loopzero-sdk-tools
 // (sibling repo, not on npm), and importing the sibling's built dist under vitest
 // fails because the sibling's own transitive deps are absent from loopzero-ui's
 // node_modules. The factory result contract is owned + tested in the SDK repo;
@@ -215,7 +215,7 @@ describe("adapter edge cases (review)", () => {
 
 /* ─── T3.1 — subpath barrel wiring ───────────────────────────────────── */
 
-describe("@getloopscale/loopzero-ui/sdk-tools-adapters subpath (M5-4 wiring)", () => {
+describe("loopzero-ui/sdk-tools-adapters subpath (M5-4 wiring)", () => {
   it("exposes the adapters + parser through the subpath barrel", async () => {
     const mod = await import("./index.js");
     expect(typeof mod.adaptGitDiffResult).toBe("function");

@@ -1,6 +1,6 @@
-import type { Story } from "@ladle/react";
 import { Sidebar } from "@getloopscale/ui";
 import { TopNav } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { BookOpen, Code2, Palette, Sparkles, User } from "lucide-react";
 import { useState } from "react";
 import { ChatComposer } from "../components/composites/chat-composer/chat-composer.js";
@@ -40,7 +40,7 @@ export const Default: Story = () => {
   const [prompt, setPrompt] = useState("");
   const [model, setModel] = useState("sonnet-4-6");
   return (
-    <div className="-m-12 flex h-[820px] overflow-hidden bg-background bg-dotted-violet">
+    <div className="-m-12 flex h-[820px] overflow-hidden bg-background">
       <Sidebar className="h-full">
         <Sidebar.Header>
           <span className="grid size-8 place-items-center rounded-lg bg-primary font-black font-display text-primary-foreground">
@@ -99,7 +99,7 @@ export const Default: Story = () => {
               @getloopscale · welcome back
             </span>
             <h1 className="text-balance font-display text-display-xl tracking-tight">
-              De volta ao trabalho, <span className="text-accent">Jane</span>?
+              De volta ao trabalho, <span className="text-primary">Jane</span>?
             </h1>
           </header>
           <ChatComposer

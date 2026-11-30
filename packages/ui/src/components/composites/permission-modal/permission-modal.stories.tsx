@@ -1,5 +1,5 @@
-import type { Story } from "@ladle/react";
 import { Button } from "@getloopscale/ui";
+import type { Story } from "@ladle/react";
 import { useState } from "react";
 import { PermissionModal } from "./permission-modal.js";
 

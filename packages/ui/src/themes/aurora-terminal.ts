@@ -1,20 +1,20 @@
 import type { Theme } from "./types.js";
 
 /**
- * Aurora Terminal — dark-first, cyan-aurora primary, Geist Mono everywhere.
+ * Aurora Terminal: dark-first, cyan-aurora primary, mono accents.
  *
  * Identity: deep oceanic background, cyan-aurora primary, aurora-pink accent.
- * Headers use Geist with heavier tracking; body uses Geist Mono for full
- * "developer console" feel. Suits CLI/devtools showcase.
+ * Text uses Hanken Grotesk and code uses JetBrains Mono, the bundled fonts,
+ * for a "developer console" feel. Suits CLI/devtools showcase.
  */
 export const auroraTerminal: Theme = {
   name: "aurora-terminal",
   label: "Aurora Terminal",
-  description: "Dark sci-fi developer console — cyan-aurora + Geist Mono body.",
+  description: "Dark sci-fi developer console: cyan-aurora primary, aurora-pink accent.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(0.966 0.006 264.5)",

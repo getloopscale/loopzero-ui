@@ -11,18 +11,18 @@ import type { JSX } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { cssColorToHex } from "./contrast.js";
+import { loopscale } from "./loopscale.js";
 import { DEFAULT_LABELS, ThemeEditor, buildRadius } from "./theme-editor.js";
 import { ThemeProvider, useTheme } from "./theme-provider.js";
 import type { Theme } from "./types.js";
-import { violetForge } from "./violet-forge.js";
 
 afterEach(cleanup);
 
 function mount(props: Parameters<typeof ThemeEditor>[0] = {}) {
   return render(
     <ThemeProvider
-      themes={[violetForge]}
-      defaultTheme={violetForge.name}
+      themes={[loopscale]}
+      defaultTheme={loopscale.name}
       defaultMode="light"
       respectSystemMode={false}
       storageKey={null}
@@ -40,7 +40,7 @@ describe("ThemeEditor", () => {
     // written in OKLCH — so the assertion is against the converted value, not the raw token. A
     // swatch reading #000000 here would mean the palette never reached the control.
     const background = screen.getByLabelText("Background") as HTMLInputElement;
-    expect(background.value.toLowerCase()).toBe(cssColorToHex(violetForge.light.background));
+    expect(background.value.toLowerCase()).toBe(cssColorToHex(loopscale.light.background));
     expect(background.value).not.toBe("#000000");
   });
 
@@ -340,7 +340,7 @@ describe("ThemeEditor brand seed", () => {
     mount();
     const before = (screen.getByLabelText("Background") as HTMLInputElement).value;
 
-    setColour("Brand colour", "#7C3AED");
+    setColour("Brand colour", "#8b5cf6");
 
     expect((screen.getByLabelText("Background") as HTMLInputElement).value).not.toBe(before);
     expect((screen.getByLabelText("Primary") as HTMLInputElement).value).not.toBe("#000000");
@@ -370,12 +370,12 @@ describe("ThemeEditor brand seed", () => {
     const onCommit = vi.fn();
     mount({ onCommit });
 
-    setColour("Brand colour", "#DE2329");
+    setColour("Brand colour", "#C4E34F");
     fireEvent.click(screen.getByRole("button", { name: /save/i }));
 
     const theme = onCommit.mock.calls[0]?.[0] as Theme;
     expect(theme.light.primary).toBeDefined();
-    expect(theme.light.primary).not.toBe(violetForge.light.primary);
+    expect(theme.light.primary).not.toBe(loopscale.light.primary);
   });
 });
 
@@ -391,7 +391,7 @@ describe("ThemeEditor covers the whole theme", () => {
   it("offers a control for every required colour token", () => {
     mount();
 
-    const required = Object.keys(violetForge.light).filter(
+    const required = Object.keys(loopscale.light).filter(
       // The tonal variants are derived in CSS from their base; a control would stop that.
       (k) => !k.endsWith("-deep") && !k.endsWith("-glow"),
     );
@@ -461,16 +461,16 @@ describe("ThemeEditor covers the whole theme", () => {
 /**
  * A theme is two palettes, and the editor emits both.
  *
- * Holding one scale meant the mode not being edited went out as `{}`, which inherits from Violet
- * Forge — the silent one-sided theme `defineTheme` warns about (getloopscale/loopzero-ui#81), produced
+ * Holding one scale meant the mode not being edited went out as `{}`, which inherits from the default
+ * theme — the silent one-sided theme `defineTheme` warns about (getloopscale/loopzero-ui#81), produced
  * by the tool built to prevent it. Somebody tuning dark and switching to light would have found
  * their work replaced by another product's palette.
  */
 describe("ThemeEditor emits both modes", () => {
   it("keeps an edit made in the other mode after switching", () => {
     // The test that actually distinguishes the two implementations. Asserting that the untouched
-    // mode "still looks like Violet Forge" proves nothing: emitting `{}` inherits from Violet
-    // Forge, so both the broken and the fixed version pass it. The difference only shows once BOTH
+    // mode "still looks like LoopScale" proves nothing: emitting `{}` inherits from the
+    // default theme, so both the broken and the fixed version pass it. The difference only shows once BOTH
     // modes have been edited — which is why this switches modes mid-edit.
     const onCommit = vi.fn();
 
@@ -485,8 +485,8 @@ describe("ThemeEditor emits both modes", () => {
 
     render(
       <ThemeProvider
-        themes={[violetForge]}
-        defaultTheme={violetForge.name}
+        themes={[loopscale]}
+        defaultTheme={loopscale.name}
         defaultMode="light"
         respectSystemMode={false}
         storageKey={null}
@@ -519,7 +519,7 @@ describe("ThemeEditor emits both modes", () => {
     const theme = onCommit.mock.calls[0]?.[0] as Theme;
 
     expect(theme.light.background).toBe("#f7f7f5");
-    expect(theme.dark.background).toBe(violetForge.dark.background);
+    expect(theme.dark.background).toBe(loopscale.dark.background);
   });
 });
 
@@ -539,9 +539,9 @@ describe("ThemeEditor typography", () => {
     fireEvent.click(screen.getByRole("button", { name: /save/i }));
     const theme = onCommit.mock.calls[0]?.[0] as Theme;
 
-    // `defineTheme` fills fonts from Violet Forge when the input omits them — which is the point:
+    // `defineTheme` fills fonts from LoopScale when the input omits them — which is the point:
     // an untouched typeface control must not overwrite what the theme already had.
-    expect(theme.fonts).toEqual(violetForge.fonts);
+    expect(theme.fonts).toEqual(loopscale.fonts);
   });
 
   it("carries a chosen typeface into the committed theme", () => {
@@ -637,7 +637,7 @@ describe("ThemeEditor custom typeface", () => {
 
     // An empty `font-family` erases the face instead of leaving it alone, so whitespace is dropped
     // and the theme keeps what it had.
-    expect((onCommit.mock.calls.at(-1)?.[0] as Theme).fonts.body).toBe(violetForge.fonts.body);
+    expect((onCommit.mock.calls.at(-1)?.[0] as Theme).fonts.body).toBe(loopscale.fonts.body);
   });
 
   it("marks a stack that cannot be injected, instead of taking the page down", () => {

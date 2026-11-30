@@ -58,29 +58,22 @@ const AA_LARGE = 3.0;
  * openai-style light 3.22, github-dark dark 3.44, vercel-mono dark 3.61, linear-glass dark
  * 3.70).
  *
- * The themes below are ours. Their contrast is a decision we make, so they are held to the
- * body threshold on the button-label pairs listed in OWN_BRAND_BODY_PAIRS.
+ * The theme below is ours. Its contrast is a decision we make, so it is held to the body
+ * threshold on the button-label pairs listed in OWN_BRAND_BODY_PAIRS.
  */
-const OWN_BRAND_THEMES = new Set(["violet-forge", "falcon-red"]);
+const OWN_BRAND_THEMES = new Set(["loopscale"]);
 
 /**
  * Pairs that are button-label text on our own themes, and are therefore normal text under
  * WCAG (a button label is ~14px; the large-text allowance starts at 24px, or 18.66px bold).
  *
  * getloopscale/loopzero-ui#26 reported `primary-foreground vs primary` at 3.89:1 while the
- * gate asked for 3.0 and passed it. The ratio recovered on its own when `--primary` was
- * deep-anchored to oklch(0.5 0.16 296.97) on 2026-07-17 — it now measures 6.45:1 in both
- * modes — but the threshold that let 3.89 through was never corrected, so the same
- * regression would pass again unnoticed. This raises the floor to what the shipped brand
- * already clears.
+ * gate asked for 3.0 and passed it, so the floor for our own theme is the body threshold, not
+ * the large-text one. `accent-foreground vs accent` joined the set in #47, once a near-black
+ * foreground on the accent fill could pass without touching the brand color.
  *
- * `accent-foreground vs accent` joined the set once it could pass without touching the brand
- * (#47). violet-forge measured 3.83:1 with a white foreground on its burnt sienna; the
- * accent sits at L=0.621, where white cannot reach 4.5:1 at all. A near-black foreground —
- * the theme's own `foreground` value — measures 5.16:1 against the identical accent. The
- * colour that carries the brand did not change; the text on it did. falcon-red keeps white,
- * where its darker accent measures 9.14:1 and black would measure 2.30:1 — which is why
- * this is derived per theme rather than fixed globally.
+ * In the LoopScale theme both hold with room: paper text on the olive primary measures 5.77:1,
+ * and ink text on the lime accent 12.73:1 in both modes.
  */
 const OWN_BRAND_BODY_PAIRS = new Set([
   "primary-foreground vs primary",

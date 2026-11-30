@@ -16,8 +16,8 @@
  * server-only consumers of those exports are not tainted as client.
  *
  * This makes BOTH consumption paths RSC-correct:
- *   - subpath:  `@getloopscale/loopzero-ui/agent-event` → the entry shim is `"use client"`
- *   - barrel:   `@getloopscale/loopzero-ui` → re-exports from the same client chunk, which
+ *   - subpath:  `loopzero-ui/agent-event` → the entry shim is `"use client"`
+ *   - barrel:   `loopzero-ui` → re-exports from the same client chunk, which
  *               now carries the directive, so the client boundary is at the chunk
  *
  * See plan ADR D2 + community-standard-componentization blueprint.

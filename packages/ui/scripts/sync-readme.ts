@@ -169,10 +169,10 @@ async function parseIndexExports(): Promise<{ primitives: string[]; composites: 
 
 function renderBadgeLine(counts: Counts): string {
   return [
-    "[![license](https://img.shields.io/badge/license-Apache--2.0-7C3AED?style=flat-square)](./LICENSE)",
-    "[![react](https://img.shields.io/badge/react-18+-7C3AED?style=flat-square&logo=react&logoColor=white)](https://react.dev)",
+    "[![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)",
+    "[![react](https://img.shields.io/badge/react-18+-556B00?style=flat-square&logo=react&logoColor=white)](https://react.dev)",
     `[![tests](https://img.shields.io/badge/tests-${counts.tests}%20passing-success?style=flat-square)](#quality-gates)`,
-    `[![components](https://img.shields.io/badge/components-${counts.components}-7C3AED?style=flat-square)](#component-catalog)`,
+    `[![components](https://img.shields.io/badge/components-${counts.components}-556B00?style=flat-square)](#component-catalog)`,
     "[![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)",
   ].join("\n");
 }
@@ -277,7 +277,7 @@ async function main(): Promise<void> {
   readme = replaceRegion(
     readme,
     "component-catalog-intro",
-    `**${counts.components} components**, organized by mechanical rule: a *primitive* imports no other \`@getloopscale/loopzero-ui\` component; a *composite* does.`,
+    `**${counts.components} components**, organized by mechanical rule: a *primitive* imports no other \`loopzero-ui\` component; a *composite* does.`,
   );
 
   // architecture.md census updates

@@ -14,7 +14,7 @@ interface AgentStartingStateProps extends OutputHTMLAttributes<HTMLOutputElement
 /**
  * AgentStartingState — full-width skeleton shown while the agent boots.
  *
- * Visual: violet spinner + label, optional hint below. Wrapped in a soft card.
+ * Visual: brand-color spinner + label, optional hint below. Wrapped in a soft card.
  * Uses semantic `<output aria-live="polite">` so screen readers announce the state.
  */
 const AgentStartingState = forwardRef<HTMLOutputElement, AgentStartingStateProps>(

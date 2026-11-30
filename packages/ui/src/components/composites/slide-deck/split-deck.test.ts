@@ -34,8 +34,7 @@ describe("splitDeck", () => {
   });
 
   it("strips global frontmatter first (D15 / EC-1)", async () => {
-    const md =
-      "---\ntheme: violet-forge\nlang: en-US\n---\n\n# Slide 1\n\nBody 1\n\n---\n\n# Slide 2";
+    const md = "---\ntheme: loopscale\nlang: en-US\n---\n\n# Slide 1\n\nBody 1\n\n---\n\n# Slide 2";
     const slides = await splitDeck(md);
     expect(slides).toHaveLength(2);
     expect(slides[0]?.markdown).toContain("Slide 1");

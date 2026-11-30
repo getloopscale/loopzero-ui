@@ -4,7 +4,7 @@
  *
  * Regression: getloopscale/loopzero-ui#41. Run over 192 files in loopzero-plugins it printed
  * `codemod applied to 192 file(s)` and left `git diff` empty — the seven imports that
- * needed moving still pointed at `@getloopscale/loopzero-ui`.
+ * needed moving still pointed at `loopzero-ui`.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -14,7 +14,10 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-const CODEMOD = join(dirname(fileURLToPath(import.meta.url)), "../../codemod/split-getloopscale.mjs");
+const CODEMOD = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../codemod/split-getloopscale.mjs",
+);
 
 let dir: string;
 
@@ -39,7 +42,7 @@ function run(...files: string[]): string {
 
 describe("split-getloopscale codemod", () => {
   it("rewrites an import that ends with a semicolon", () => {
-    const file = fixture("semi.tsx", 'import { Button } from "@getloopscale/loopzero-ui";\n');
+    const file = fixture("semi.tsx", 'import { Button } from "loopzero-ui";\n');
 
     run(file);
 
@@ -49,7 +52,7 @@ describe("split-getloopscale codemod", () => {
   it("rewrites an import with no semicolon", () => {
     // `semi: false` is a common Prettier setting and is loopzero-plugins' own. The original
     // regex ended in `;`, so in such a project the codemod matched nothing at all.
-    const file = fixture("no-semi.tsx", "import { Button } from '@getloopscale/loopzero-ui'\n");
+    const file = fixture("no-semi.tsx", "import { Button } from 'loopzero-ui'\n");
 
     run(file);
 
@@ -59,7 +62,7 @@ describe("split-getloopscale codemod", () => {
   it("rewrites a type-only import", () => {
     // MOVED carries as many type names as value names (ButtonProps, AlertIntent, …), and
     // `import type {` never matched `import\s+\{`.
-    const file = fixture("types.ts", 'import type { ButtonProps } from "@getloopscale/loopzero-ui";\n');
+    const file = fixture("types.ts", 'import type { ButtonProps } from "loopzero-ui";\n');
 
     run(file);
 
@@ -69,12 +72,12 @@ describe("split-getloopscale codemod", () => {
   });
 
   it("splits a mixed import, leaving what did not move", () => {
-    const file = fixture("mixed.tsx", 'import { Button, ChatMessage } from "@getloopscale/loopzero-ui";\n');
+    const file = fixture("mixed.tsx", 'import { Button, ChatMessage } from "loopzero-ui";\n');
 
     run(file);
     const out = readFileSync(file, "utf-8");
 
-    expect(out).toMatch(/import \{ ChatMessage \} from ["']@getloopscale\/loopzero-ui["']/);
+    expect(out).toMatch(/import \{ ChatMessage \} from ["']loopzero-ui["']/);
     expect(out).toMatch(/import \{ Button \} from ["']@getloopscale\/ui["']/);
   });
 
@@ -82,7 +85,7 @@ describe("split-getloopscale codemod", () => {
     // The count was `process.argv.length - 2`. Handed a file with nothing to migrate it
     // still reported it as done, which is the whole defect: success is indistinguishable
     // from no-op.
-    const untouched = fixture("untouched.tsx", 'import { ChatMessage } from "@getloopscale/loopzero-ui";\n');
+    const untouched = fixture("untouched.tsx", 'import { ChatMessage } from "loopzero-ui";\n');
 
     const stdout = run(untouched);
 
@@ -93,7 +96,7 @@ describe("split-getloopscale codemod", () => {
   it("does not rewrite a file it did not change", () => {
     // Writing every file unconditionally churns mtime on untouched sources, which
     // invalidates build caches for no reason.
-    const untouched = fixture("untouched.tsx", 'import { ChatMessage } from "@getloopscale/loopzero-ui";\n');
+    const untouched = fixture("untouched.tsx", 'import { ChatMessage } from "loopzero-ui";\n');
     const before = statSync(untouched).mtimeMs;
 
     run(untouched);
@@ -102,7 +105,7 @@ describe("split-getloopscale codemod", () => {
   });
 
   it("preserves the quote style and semicolon style of the file it edits", () => {
-    const file = fixture("style.tsx", "import { Button } from '@getloopscale/loopzero-ui'\n");
+    const file = fixture("style.tsx", "import { Button } from 'loopzero-ui'\n");
 
     run(file);
 

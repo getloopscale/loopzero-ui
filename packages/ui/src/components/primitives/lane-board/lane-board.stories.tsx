@@ -26,7 +26,7 @@ const LANES: Lane[] = [
     cards: [
       {
         id: "3",
-        title: "Publish @getloopscale/loopzero-ui to npm",
+        title: "Publish loopzero-ui to npm",
         description: "Waiting for org access from owner.",
         footer: "blocked by paulo · 1h",
       },
@@ -54,7 +54,7 @@ const LANES: Lane[] = [
       },
       {
         id: "6",
-        title: "Migrate to Geist tokens",
+        title: "Migrate to the brand tokens",
         description: "Vercel-inspired typescale applied.",
         footer: "agent · coder · 2h",
       },

@@ -8,8 +8,8 @@ import { cn } from "@/lib/cn";
  *
  * Variants:
  *   - default     muted surface, hairline border
- *   - primary     violet outline + soft violet bg
- *   - accent      burnt sienna (celebration / pro / beta)
+ *   - primary     brand-color outline + soft brand-color bg
+ *   - accent      accent fill (celebration / pro / beta)
  *   - success     deploy succeeded
  *   - warning     attention needed
  *   - destructive failed

@@ -32,7 +32,7 @@ import { ThemeProvider } from "./themes/theme-provider.js";
  *   - Wrap `<html lang="en" suppressHydrationWarning>`.
  *
  * @example
- *   import { LoopZeroUIProvider } from "@getloopscale/loopzero-ui";
+ *   import { LoopZeroUIProvider } from "loopzero-ui";
  *
  *   export default function App({ children }) {
  *     return <LoopZeroUIProvider>{children}</LoopZeroUIProvider>;
@@ -49,7 +49,11 @@ export interface LoopZeroUIProviderProps {
   toaster?: Omit<ComponentProps<typeof Toaster>, "children">;
 }
 
-export function LoopZeroUIProvider({ children, theme, toaster }: LoopZeroUIProviderProps): JSX.Element {
+export function LoopZeroUIProvider({
+  children,
+  theme,
+  toaster,
+}: LoopZeroUIProviderProps): JSX.Element {
   const { themes, ...restTheme } = theme ?? {};
   return (
     <ThemeProvider themes={themes ?? builtinThemes} {...restTheme}>

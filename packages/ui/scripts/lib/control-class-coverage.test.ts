@@ -7,17 +7,17 @@ import {
 
 // The three classes @getloopscale/ui@0.22.0 actually renders, and the CSS we emit for them.
 const PEER_022 = [
-  'x({icon:"h-[var(--loopzero-control-h,2.25rem)] w-[var(--loopzero-control-h,2.25rem)]"})',
+  'x({icon:"h-[var(--loopscale-control-h,2.25rem)] w-[var(--loopscale-control-h,2.25rem)]"})',
 ];
 const CSS_022 =
-  ".h-\\[var\\(--loopzero-control-h\\,2\\.25rem\\)\\]{height:var(--loopzero-control-h,2.25rem)}" +
-  ".w-\\[var\\(--loopzero-control-h\\,2\\.25rem\\)\\]{width:var(--loopzero-control-h,2.25rem)}";
+  ".h-\\[var\\(--loopscale-control-h\\,2\\.25rem\\)\\]{height:var(--loopscale-control-h,2.25rem)}" +
+  ".w-\\[var\\(--loopscale-control-h\\,2\\.25rem\\)\\]{width:var(--loopscale-control-h,2.25rem)}";
 
 describe("extractControlClasses", () => {
   it("finds design-system control classes in compiled sources", () => {
     expect(extractControlClasses(PEER_022)).toEqual([
-      "h-[var(--loopzero-control-h,2.25rem)]",
-      "w-[var(--loopzero-control-h,2.25rem)]",
+      "h-[var(--loopscale-control-h,2.25rem)]",
+      "w-[var(--loopscale-control-h,2.25rem)]",
     ]);
   });
 
@@ -34,45 +34,47 @@ describe("findUncoveredControlClasses", () => {
   it("reports the drift when the peer's default value moved", () => {
     // The measured 0.22.0 -> 0.35.1 change: 2.25rem became 2rem. Our selectors are
     // exact-match on the whole arbitrary value, so both classes lose their rule.
-    const peer035 = ['x({icon:"h-[var(--loopzero-control-h,2rem)] w-[var(--loopzero-control-h,2rem)]"})'];
+    const peer035 = [
+      'x({icon:"h-[var(--loopscale-control-h,2rem)] w-[var(--loopscale-control-h,2rem)]"})',
+    ];
 
     expect(findUncoveredControlClasses(peer035, CSS_022)).toEqual([
-      "h-[var(--loopzero-control-h,2rem)]",
-      "w-[var(--loopzero-control-h,2rem)]",
+      "h-[var(--loopscale-control-h,2rem)]",
+      "w-[var(--loopscale-control-h,2rem)]",
     ]);
   });
 
   it("matches through the selector escaping Tailwind emits", () => {
-    // `.w-\[var\(--loopzero-control-h\,2\.25rem\)\]` must count as covering the plain class.
-    expect(findUncoveredControlClasses(['"w-[var(--loopzero-control-h,2.25rem)]"'], CSS_022)).toEqual(
-      [],
-    );
+    // `.w-\[var\(--loopscale-control-h\,2\.25rem\)\]` must count as covering the plain class.
+    expect(
+      findUncoveredControlClasses(['"w-[var(--loopscale-control-h,2.25rem)]"'], CSS_022),
+    ).toEqual([]);
   });
 });
 
 describe("buildControlClassFallbackLayer", () => {
   it("emits one attribute-substring rule per utility+variable pair", () => {
     const layer = buildControlClassFallbackLayer([
-      "h-[var(--loopzero-control-h,2.25rem)]",
-      "w-[var(--loopzero-control-h,2.25rem)]",
-      "px-[var(--loopzero-control-px,0.875rem)]",
+      "h-[var(--loopscale-control-h,2.25rem)]",
+      "w-[var(--loopscale-control-h,2.25rem)]",
+      "px-[var(--loopscale-control-px,0.875rem)]",
     ]);
 
     expect(layer).toContain(
-      '[class*="h-[var(--loopzero-control-h"] { height: var(--loopzero-control-h, 2.25rem); }',
+      '[class*="h-[var(--loopscale-control-h"] { height: var(--loopscale-control-h, 2.25rem); }',
     );
     expect(layer).toContain(
-      '[class*="w-[var(--loopzero-control-h"] { width: var(--loopzero-control-h, 2.25rem); }',
+      '[class*="w-[var(--loopscale-control-h"] { width: var(--loopscale-control-h, 2.25rem); }',
     );
     expect(layer).toContain(
-      '[class*="px-[var(--loopzero-control-px"] { padding-inline: var(--loopzero-control-px, 0.875rem); }',
+      '[class*="px-[var(--loopscale-control-px"] { padding-inline: var(--loopscale-control-px, 0.875rem); }',
     );
   });
 
   it("declares the canonical layer order first", () => {
     // Opening `utilities` before Tailwind registers its layers would put preflight above
     // every utility — the regression from getloopscale/loopzero-ui#20, by a different route.
-    const layer = buildControlClassFallbackLayer(["h-[var(--loopzero-control-h,2rem)]"]);
+    const layer = buildControlClassFallbackLayer(["h-[var(--loopscale-control-h,2rem)]"]);
     const statement = "@layer theme, base, components, utilities;";
 
     expect(layer).toContain(statement);
@@ -82,8 +84,8 @@ describe("buildControlClassFallbackLayer", () => {
   it("collapses variants of the same utility+variable into one rule", () => {
     // 0.22.0 and 0.35.1 differ only in the fallback; the net keys on what does not vary.
     const layer = buildControlClassFallbackLayer([
-      "w-[var(--loopzero-control-h,2rem)]",
-      "w-[var(--loopzero-control-h,2.25rem)]",
+      "w-[var(--loopscale-control-h,2rem)]",
+      "w-[var(--loopscale-control-h,2.25rem)]",
     ]);
 
     expect(layer.match(/\[class\*="w-/g)?.length).toBe(1);
@@ -91,7 +93,7 @@ describe("buildControlClassFallbackLayer", () => {
 
   it("ignores a utility prefix it has no property mapping for", () => {
     // Guessing a property from an unknown prefix would emit a rule that means nothing.
-    expect(buildControlClassFallbackLayer(["zz-[var(--loopzero-control-h,2rem)]"])).toBe("");
+    expect(buildControlClassFallbackLayer(["zz-[var(--loopscale-control-h,2rem)]"])).toBe("");
   });
 
   it("returns empty when there is nothing to net", () => {

@@ -52,12 +52,12 @@ describe("buildExports", () => {
   });
 
   it("symbols without a folder fall back to barrel (themes, types-only)", () => {
-    // If `src/index.ts` exports something like `violetForge` from themes/
+    // If `src/index.ts` exports something like `loopscale` from themes/
     // (no corresponding `src/components/<layer>/<name>/` folder), the
     // subpath entry stays barrel-mapped because there's no per-component
     // dist file to point at.
-    const exports = buildExports(["violetForge"]);
-    expect(exports["./violetForge"]).toEqual({
+    const exports = buildExports(["loopscale"]);
+    expect(exports["./loopscale"]).toEqual({
       types: "./dist/index.d.ts",
       import: "./dist/index.js",
     });

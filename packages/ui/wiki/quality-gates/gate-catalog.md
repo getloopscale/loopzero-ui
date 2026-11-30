@@ -68,7 +68,7 @@ A component passes only if it implements the LoopZero identity, not a generic sh
 - [ ] Uses `tokens.css` and Tailwind theme tokens — no raw hex except for static assets or
       a documented edge case.
 - [ ] Works in light **and** dark modes.
-- [ ] Respects the Violet Forge palette; no unrelated gradients.
+- [ ] Respects the LoopScale palette; no gradients, shadows or glows.
 - [ ] Uses the normative typography ([`/design-system/typography.md`](/design-system/typography.md)).
 - [ ] Introduces no one-off spacing, radii, or shadows without documenting why.
 - [ ] Keeps text inside controls at every supported width.
@@ -146,7 +146,7 @@ The cloud-ops components (`DeploymentRow`, `RollbackUI`, `DomainConfig`, `Previe
 moved with them — precise status (queued → live → failed), obvious next action,
 confirmation on risky operations, degraded-state handling, copyable operational metadata.
 
-`BuildLogStream` is the one cloud-ops-shaped primitive that stayed in `@getloopscale/loopzero-ui`; it
+`BuildLogStream` is the one cloud-ops-shaped primitive that stayed in `loopzero-ui`; it
 renders agent and build output and is judged by the Gate 7 coworker gates, not a separate
 PaaS gate.
 
@@ -170,7 +170,7 @@ Use this in PR review:
 
 - [ ] Layer is correct: primitive, composite, or screen.
 - [ ] Public API is stable and typed.
-- [ ] Visuals follow Violet Forge tokens and typography.
+- [ ] Visuals follow the LoopScale tokens and typography.
 - [ ] Light and dark modes are covered.
 - [ ] Keyboard and focus behavior are correct.
 - [ ] Empty / loading / error / running states exist where needed.

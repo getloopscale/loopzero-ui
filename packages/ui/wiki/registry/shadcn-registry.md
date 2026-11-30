@@ -20,7 +20,7 @@ status: stable
 
 ```bash
 # 1. Install the package
-pnpm add @getloopscale/loopzero-ui
+pnpm add loopzero-ui
 
 # 2. Copy a single component into your source tree
 npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/<name>.json
@@ -54,7 +54,7 @@ DNS CNAME.
 # Cross-package references
 
 After the [v1 split](/migrations/v1-getloopscale-ui-split.md) there are **two** registries.
-Fifteen `@getloopscale/loopzero-ui` entries declare `registryDependencies` pointing at `@getloopscale/ui` items
+Fifteen `loopzero-ui` entries declare `registryDependencies` pointing at `@getloopscale/ui` items
 hosted at `getloopscale.github.io/getloopscale-ui/r/*.json`. All fifteen resolve `200`, verified at
 release time — the shadcn copy-paste path is end-to-end functional across both packages.
 

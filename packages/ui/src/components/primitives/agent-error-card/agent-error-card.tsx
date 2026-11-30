@@ -40,7 +40,7 @@ const ICON_FOR_KIND: Record<AgentErrorKind, LucideIcon> = {
 /**
  * G5 T2.3 — derive an AgentErrorKind from a LoopZeroErrorEnvelope `code` string.
  *
- * Maps the canonical LoopZeroErrorCode union (loopzero/server + @getloopscale/loopzero-sdk
+ * Maps the canonical LoopZeroErrorCode union (loopzero/server + loopzero-sdk
  * cross-layer envelope) to the AgentErrorKind that drives the icon + visual
  * severity in this primitive. Unknown codes fall back to 'generic'.
  *

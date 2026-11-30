@@ -31,7 +31,7 @@ import type { JSX } from "react";
 import type { ThemeMode } from "./types.js";
 
 interface ThemeScriptProps {
-  /** Theme name to apply when no persisted value exists. Default `"violet-forge"`. */
+  /** Theme name to apply when no persisted value exists. Default `"loopscale"`. */
   defaultTheme?: string;
   /** Mode to apply when no persisted value exists. Default `"dark"`. */
   defaultMode?: ThemeMode;
@@ -105,7 +105,7 @@ function buildScript(
 }
 
 function ThemeScript({
-  defaultTheme = "violet-forge",
+  defaultTheme = "loopscale",
   defaultMode = "dark",
   defaultDensity = "comfortable",
   storageKey = "loopzero-ui:theme",

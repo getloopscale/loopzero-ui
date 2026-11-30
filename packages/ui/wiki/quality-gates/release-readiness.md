@@ -57,7 +57,7 @@ not oversights.
 
 [@arethetypeswrong/cli](https://arethetypeswrong.github.io/) against the packed tarball.
 
-The tool crashes on `@getloopscale/loopzero-ui`'s intentional package shape: ~130 per-component subpath
+The tool crashes on `loopzero-ui`'s intentional package shape: ~130 per-component subpath
 exports share the root `dist/index.d.ts` rather than generating per-component DTS files,
 because per-component DTS generation OOMs the tsup worker pool. See
 [`/architecture/subpath-exports.md`](/architecture/subpath-exports.md) § the DTS trade-off.

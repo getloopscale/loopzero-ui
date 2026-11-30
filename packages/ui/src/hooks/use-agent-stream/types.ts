@@ -1,9 +1,9 @@
 /**
- * Structural mirror of the `@getloopscale/loopzero-sdk` `SDKMessage` stream surface — the
+ * Structural mirror of the `loopzero-sdk` `SDKMessage` stream surface — the
  * fields `useAgentStream` reads. Declared locally so loopzero-ui keeps ZERO runtime
- * coupling to `@getloopscale/loopzero-sdk` (M5 ADR-1): the SDK's real `Run.stream()` /
+ * coupling to `loopzero-sdk` (M5 ADR-1): the SDK's real `Run.stream()` /
  * `subscribe()` output is structurally assignable to this permissive shape, and
- * so is a plain mock or any non-SDK source. `@getloopscale/loopzero-sdk` is not a dependency
+ * so is a plain mock or any non-SDK source. `loopzero-sdk` is not a dependency
  * of this package at all — neither runtime nor dev.
  *
  * Covers both granularities the Harness emits:

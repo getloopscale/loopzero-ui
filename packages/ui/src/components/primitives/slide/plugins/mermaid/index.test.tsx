@@ -113,7 +113,8 @@ describe("mermaidPlugin (T8.1)", () => {
     // `querySelector("[data-state='error']")` to be truthy fails with "expected null to be
     // truthy", which names neither the state that was observed nor the one that was wanted.
     const readState = () =>
-      container.querySelector("[data-loopzero-slide-mermaid]")?.getAttribute("data-state") ?? "absent";
+      container.querySelector("[data-loopzero-slide-mermaid]")?.getAttribute("data-state") ??
+      "absent";
     await waitFor(() => {
       expect(readState(), "MermaidDiagram never left its loading state").toBe("error");
     });

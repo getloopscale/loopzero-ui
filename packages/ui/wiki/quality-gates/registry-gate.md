@@ -63,7 +63,7 @@ It requires the consumer project to satisfy four environmental preconditions:
 | `tsconfig.json#compilerOptions.paths["@/*"]` | `["./src/*"]` | Inlined source contains `import { cn } from "@/lib/cn"` and `@/components/ui/*` imports. Without the alias, TypeScript cannot resolve them. Convention since shadcn-ui 2.0. |
 | Vite/Webpack alias | matching `@/` alias | Build-time resolution for bundlers that do not read tsconfig paths. |
 | React | 18.2+ | Matches `peerDependencies`. Hook and ref-forwarding semantics. |
-| Tailwind CSS | 3.x + `tailwindcss-animate` | Source uses utility classes from the Violet Forge preset. `npx shadcn add tailwind-preset` installs the preset itself. |
+| Tailwind CSS | 3.x + `tailwindcss-animate` | Source uses utility classes from the package preset. `npx shadcn add tailwind-preset` installs the preset itself. |
 
 `registry/index.json` declares this under
 `metadata.requires.tsconfigPathAlias["@/*"]`, and the `validate-registry.ts` gate fails
@@ -76,7 +76,7 @@ configure `@/` in tsconfig or rewrite imports after copy-paste.
 
 # Cross-package references
 
-Fifteen `@getloopscale/loopzero-ui` registry entries declare `registryDependencies` pointing at
+Fifteen `loopzero-ui` registry entries declare `registryDependencies` pointing at
 `@getloopscale/ui` items hosted at `https://getloopscale.github.io/getloopscale-ui/r/*.json`. All
 fifteen resolve `200`. Two registries, cross-referenced — see
 [`/history/ai-exclusive-pivot.md`](/history/ai-exclusive-pivot.md) milestone M-D.

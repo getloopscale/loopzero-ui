@@ -57,7 +57,10 @@ describe("MultiSelectPrompt", () => {
     await user.click(screen.getByRole("checkbox", { name: /Other/ }));
     await user.type(screen.getByRole("textbox", { name: /Other/i }), "burstable");
     await user.click(screen.getByRole("button", { name: /confirm/i }));
-    expect(onConfirm).toHaveBeenCalledWith({ values: ["__loopzero_other__"], otherText: "burstable" });
+    expect(onConfirm).toHaveBeenCalledWith({
+      values: ["__loopzero_other__"],
+      otherText: "burstable",
+    });
   });
 
   it("shows a preview block for each selected option", async () => {

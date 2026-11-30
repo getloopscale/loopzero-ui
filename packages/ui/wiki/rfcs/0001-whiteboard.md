@@ -19,7 +19,7 @@ status: stable
 | Author | paulohenriquevn |
 | Date | 2026-05-18 |
 | Status | **Implemented** (2026-05-18) |
-| Subpath | `@getloopscale/loopzero-ui/whiteboard` |
+| Subpath | `loopzero-ui/whiteboard` |
 
 # Motivation
 

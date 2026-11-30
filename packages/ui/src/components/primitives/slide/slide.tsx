@@ -13,7 +13,7 @@ import { slideMarkdownComponents } from "./markdown-components.js";
 /**
  * `<Slide>` — view-only primitive that renders markdown + YAML frontmatter
  * into a themed, fixed-aspect surface. Lives in the isolated subpath
- * `@getloopscale/loopzero-ui/slide`.
+ * `loopzero-ui/slide`.
  *
  * See RFC 0002 (`wiki/rfcs/0002-slide.md`).
  *

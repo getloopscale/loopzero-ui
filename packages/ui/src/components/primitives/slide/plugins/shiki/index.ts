@@ -17,7 +17,7 @@
  *     as plain `<pre><code>` (defaultSchema allows that).
  *
  * @example
- *   import { shikiPlugin } from "@getloopscale/loopzero-ui/slide/plugins/shiki";
+ *   import { shikiPlugin } from "loopzero-ui/slide/plugins/shiki";
  *   import "shiki";  // installed as peer-dep
  *   <Slide markdown={md} plugins={[shikiPlugin({ langs: ["ts","python"] })]} />
  */

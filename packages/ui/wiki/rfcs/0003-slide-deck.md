@@ -19,7 +19,7 @@ status: stable
 | Author | paulohenriquevn |
 | Date | 2026-05-19 |
 | Status | **Implemented** (2026-05-19) |
-| Subpath | `@getloopscale/loopzero-ui/slide-deck` |
+| Subpath | `loopzero-ui/slide-deck` |
 | Depends on | [RFC 0002](/rfcs/0002-slide.md) |
 
 # Motivation

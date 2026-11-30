@@ -41,7 +41,7 @@ M-E. Major bump `0.19.0 → 1.0.0`: BREAKING Removed (54 components) plus BREAKI
 
 ## End-to-end proof
 
-A fresh `npm install @getloopscale/loopzero-ui@1.0.0` in a clean directory resolves `@getloopscale/loopzero-ui@1.0.0`
+A fresh `npm install loopzero-ui@1.0.0` in a clean directory resolves `loopzero-ui@1.0.0`
 plus its dependency `@getloopscale/ui@0.14.0`, both `dist/index.js` present, zero
 vulnerabilities.
 

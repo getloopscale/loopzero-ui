@@ -7,7 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
  * smoke; matrix expansion deferred until consumer demand warrants it).
  *
  * EC-1 absorbed: spec files explicitly `await page.evaluate(() => document.fonts.ready)`
- * before each toHaveScreenshot — Geist font async load otherwise renders
+ * before each toHaveScreenshot: the brand font loads async and otherwise renders
  * fallback `-apple-system` in the snapshot.
  *
  * EC-2 absorbed: `animations: 'disabled'` pauses CSS animations + transitions

@@ -75,7 +75,7 @@ describe("parseExportsFromIndex", () => {
   it("skips exports that don't come from components/<layer>/", () => {
     const src = [
       `export { cn } from "./lib/cn.js";`,
-      `export { violetForge } from "./themes/index.js";`,
+      `export { loopscale } from "./themes/index.js";`,
       `export { Button } from "./components/primitives/button/index.js";`,
     ].join("\n");
     expect(parseExportsFromIndex(src)).toEqual({

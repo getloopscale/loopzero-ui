@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Dogfood QA for the SlideDeck composite engine. Simulates a real consumer:
- *   1. Imports `@getloopscale/loopzero-ui/slide-deck` from the local dist.
+ *   1. Imports `loopzero-ui/slide-deck` from the local dist.
  *   2. Validates splitDeck behaviour on canonical inputs.
  *   3. Renders deck SSR to verify it doesn't throw + chrome is present.
  *   4. Verifies bundle isolation — barrel does not contain slide-deck markers.
@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   check("last slide content correct", basicSplit[2].markdown.includes("Slide C"));
 
   // Scenario 2 — frontmatter strip (D15 / EC-1).
-  const fmMd = "---\ntheme: violet-forge\n---\n\n# First\n\n---\n\n# Second";
+  const fmMd = "---\ntheme: loopscale\n---\n\n# First\n\n---\n\n# Second";
   const fmSplit = await mod.splitDeck(fmMd);
   check("D15: frontmatter stripped, no phantom empty slide", fmSplit.length === 2);
   check("D15: first slide is 'First' not empty", fmSplit[0].markdown.includes("First"));

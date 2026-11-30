@@ -32,7 +32,7 @@ import { cn } from "../../../lib/cn.js";
  *
  * Imports the sibling `<Progress>` primitive via relative path (per RFC
  * dashboard-paas-primitives D3) — primitives must not depend on the
- * `@getloopscale/loopzero-ui` barrel.
+ * `loopzero-ui` barrel.
  */
 
 export interface UsageMetric {

@@ -13,18 +13,18 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { CONTRAST_PAIRS, WCAG_AA, auditColorScale } from "./contrast.js";
-import { violetForge } from "./violet-forge.js";
+import { loopscale } from "./loopscale.js";
 
 describe("auditColorScale", () => {
   it("passes a built-in theme, in both modes", () => {
     for (const mode of ["light", "dark"] as const) {
-      const failures = auditColorScale(violetForge[mode]).filter((f) => !f.passes);
+      const failures = auditColorScale(loopscale[mode]).filter((f) => !f.passes);
       expect(failures, `${mode} mode should have no failing pair`).toEqual([]);
     }
   });
 
   it("reports every pair, not only the failures — a slider needs to show the approach", () => {
-    const findings = auditColorScale(violetForge.dark);
+    const findings = auditColorScale(loopscale.dark);
 
     expect(findings).toHaveLength(CONTRAST_PAIRS.length);
     for (const finding of findings) {
@@ -35,7 +35,7 @@ describe("auditColorScale", () => {
 
   it("catches the failure that shipped in a real product", () => {
     // accent used as a surface grey, so `text-accent` lands on `bg-accent`: 1.61:1.
-    const scale = { ...violetForge.dark, accent: "#2f3134", "accent-foreground": "#2b2c2e" };
+    const scale = { ...loopscale.dark, accent: "#2f3134", "accent-foreground": "#2b2c2e" };
     const accent = auditColorScale(scale).find((f) => f.background === "accent");
 
     expect(accent?.passes).toBe(false);
@@ -43,7 +43,7 @@ describe("auditColorScale", () => {
   });
 
   it("treats an unreadable colour as failing, never as passing", () => {
-    const scale = { ...violetForge.dark, background: "var(--something)" };
+    const scale = { ...loopscale.dark, background: "var(--something)" };
     const finding = auditColorScale(scale).find((f) => f.background === "background");
 
     expect(finding?.ratio).toBeNull();
@@ -52,7 +52,7 @@ describe("auditColorScale", () => {
   });
 
   it("treats a missing token as failing too", () => {
-    const scale: Record<string, string | undefined> = { ...violetForge.dark, card: undefined };
+    const scale: Record<string, string | undefined> = { ...loopscale.dark, card: undefined };
     const finding = auditColorScale(scale).find((f) => f.background === "card");
 
     expect(finding?.passes).toBe(false);

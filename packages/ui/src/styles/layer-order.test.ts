@@ -7,7 +7,7 @@
  * CSS Cascade 5 fixes a layer's position at its FIRST appearance, statement or block. So a
  * consumer whose entrypoint reads
  *
- *     @import "@getloopscale/loopzero-ui/tokens.css";
+ *     @import "loopzero-ui/tokens.css";
  *     @import "tailwindcss";
  *
  * registers `utilities` first — from the texture-utility block inside tokens.css — and

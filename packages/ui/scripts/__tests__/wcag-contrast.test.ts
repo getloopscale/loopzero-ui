@@ -36,9 +36,9 @@ describe("contrastRatio — W3C canonical pairs", () => {
     expect(ab).toBeCloseTo(ba, 5);
   });
 
-  it("LoopZero violet (#7C3AED) vs white passes WCAG AA large text (3:1)", () => {
-    // #7C3AED ~= 4.6:1 vs white per WebAIM — adequate for AA large text.
-    expect(contrastRatio("262 83% 58%", "0 0% 100%")).toBeGreaterThan(3);
+  it("LoopScale olive (#556B00) vs white passes WCAG AA large text (3:1)", () => {
+    // #556B00 is the light-theme primary, about 5.9:1 against white.
+    expect(contrastRatio("72 100% 21%", "0 0% 100%")).toBeGreaterThan(3);
   });
 
   it("accepts OKLCH input (post-T2.4 themes)", () => {

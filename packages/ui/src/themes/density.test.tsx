@@ -2,8 +2,8 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { injectDensityCss, useDensity } from "./density.js";
+import { loopscale } from "./loopscale.js";
 import { ThemeProvider } from "./theme-provider.js";
-import { violetForge } from "./violet-forge.js";
 
 function Inspector() {
   const { density, setDensity } = useDensity();
@@ -34,7 +34,7 @@ describe("useDensity / ThemeProvider density wiring", () => {
 
   it("defaults to comfortable when no defaultDensity is passed", () => {
     render(
-      <ThemeProvider themes={[violetForge]} storageKey={null}>
+      <ThemeProvider themes={[loopscale]} storageKey={null}>
         <Inspector />
       </ThemeProvider>,
     );
@@ -44,7 +44,7 @@ describe("useDensity / ThemeProvider density wiring", () => {
 
   it("honors defaultDensity prop", () => {
     render(
-      <ThemeProvider themes={[violetForge]} defaultDensity="compact" storageKey={null}>
+      <ThemeProvider themes={[loopscale]} defaultDensity="compact" storageKey={null}>
         <Inspector />
       </ThemeProvider>,
     );
@@ -55,7 +55,7 @@ describe("useDensity / ThemeProvider density wiring", () => {
   it("setDensity updates the data-attribute on <html>", async () => {
     const user = userEvent.setup();
     render(
-      <ThemeProvider themes={[violetForge]} storageKey={null}>
+      <ThemeProvider themes={[loopscale]} storageKey={null}>
         <Inspector />
       </ThemeProvider>,
     );
@@ -74,7 +74,7 @@ describe("useDensity / ThemeProvider density wiring", () => {
   it("persists density to localStorage when storageKey is set", async () => {
     const user = userEvent.setup();
     render(
-      <ThemeProvider themes={[violetForge]} storageKey="loopzero-ui:test">
+      <ThemeProvider themes={[loopscale]} storageKey="loopzero-ui:test">
         <Inspector />
       </ThemeProvider>,
     );
@@ -85,7 +85,7 @@ describe("useDensity / ThemeProvider density wiring", () => {
   it("reads persisted density on mount", () => {
     window.localStorage.setItem("loopzero-ui:test:density", "spacious");
     render(
-      <ThemeProvider themes={[violetForge]} storageKey="loopzero-ui:test">
+      <ThemeProvider themes={[loopscale]} storageKey="loopzero-ui:test">
         <Inspector />
       </ThemeProvider>,
     );
@@ -101,7 +101,7 @@ describe("useDensity / ThemeProvider density wiring", () => {
     });
     const user = userEvent.setup();
     render(
-      <ThemeProvider themes={[violetForge]} storageKey="loopzero-ui:test">
+      <ThemeProvider themes={[loopscale]} storageKey="loopzero-ui:test">
         <Inspector />
       </ThemeProvider>,
     );
@@ -121,11 +121,11 @@ describe("useDensity / ThemeProvider density wiring", () => {
     const style = document.getElementById("loopzero-ui-density-vars");
     expect(style).not.toBeNull();
     expect(style?.textContent).toContain('[data-density="compact"]');
-    expect(style?.textContent).toContain("--loopzero-control-h: 2rem");
+    expect(style?.textContent).toContain("--loopscale-control-h: 2rem");
     expect(style?.textContent).toContain('[data-density="comfortable"]');
-    expect(style?.textContent).toContain("--loopzero-control-h: 2.25rem");
+    expect(style?.textContent).toContain("--loopscale-control-h: 2.25rem");
     expect(style?.textContent).toContain('[data-density="spacious"]');
-    expect(style?.textContent).toContain("--loopzero-control-h: 2.75rem");
+    expect(style?.textContent).toContain("--loopscale-control-h: 2.75rem");
     // Second call is no-op (idempotent).
     expect(injectDensityCss()).toBe(false);
   });

@@ -17,14 +17,7 @@
     "src/components/primitives/whiteboard/render/rough-paths.ts",
     "src/lib/markdown/mermaid.tsx"
   ],
-  "ignoreDependencies": [
-    "katex",
-    "mermaid",
-    "shiki",
-    "geist",
-    "@tailwindcss/cli",
-    "@getloopscale/loopzero-plugin-canvas"
-  ],
+  "ignoreDependencies": ["katex", "mermaid", "shiki", "@tailwindcss/cli", "loopzero-plugin-canvas"],
   "ignoreExportsUsedInFile": true,
   "rules": {
     "files": "warn",

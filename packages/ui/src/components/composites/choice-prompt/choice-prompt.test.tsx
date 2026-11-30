@@ -118,7 +118,10 @@ describe("ChoicePrompt", () => {
     await user.click(screen.getByRole("radio", { name: /Other/ }));
     await user.type(screen.getByRole("textbox", { name: /Other/i }), "spot fleet");
     await user.click(screen.getByRole("button", { name: /confirm/i }));
-    expect(onConfirm).toHaveBeenCalledWith({ value: "__loopzero_other__", otherText: "spot fleet" });
+    expect(onConfirm).toHaveBeenCalledWith({
+      value: "__loopzero_other__",
+      otherText: "spot fleet",
+    });
   });
 
   it("disables Confirm until something is selected", () => {

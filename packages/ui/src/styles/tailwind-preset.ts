@@ -1,9 +1,9 @@
 /**
- * LoopZero UI Tailwind preset — Violet Forge identity.
+ * LoopZero UI Tailwind preset (Tailwind 3).
  *
  * Single source of truth for the design system's utility-level tokens:
  *   - colors mapped to CSS variables (HSL split via `hsl(var(--x) / <alpha>)`)
- *   - Geist-inspired typescale (display / title / body / label / code tiers)
+ *   - typescale (display / title / body / label / code tiers)
  *   - radii, shadows, motion timing & duration, keyframes
  *   - tailwindcss-animate plugin
  *
@@ -120,27 +120,26 @@ export const loopZeroUIPreset: Partial<Config> = {
         sans: "var(--font-body)",
         mono: "var(--font-mono)",
       },
-      /* Geist-inspired Violet Forge typescale.
+      /* Typescale, kept in step with the `@theme` typescale in tokens-v4.css.
        *
        * Three strict weights: 400 (body), 500 (UI), 600 (display/headings).
-       * Letter-spacing scales with size — aggressive negative on display.
-       * Mirrors the Vercel/Geist vocabulary while keeping LoopZero's identity.
+       * Tracking is tuned for Hanken Grotesk: tight on display, open on body.
        */
       fontSize: {
         // Display tier — aggressive compression, content-led headlines
-        "display-2xl": ["64px", { lineHeight: "1", letterSpacing: "-0.0464em", fontWeight: "600" }],
-        "display-xl": ["48px", { lineHeight: "1.05", letterSpacing: "-0.05em", fontWeight: "600" }],
-        "display-lg": ["40px", { lineHeight: "1.1", letterSpacing: "-0.05em", fontWeight: "600" }],
-        "display-md": ["32px", { lineHeight: "1.2", letterSpacing: "-0.04em", fontWeight: "600" }],
-        headline: ["28px", { lineHeight: "1.25", letterSpacing: "-0.035em", fontWeight: "600" }],
+        "display-2xl": ["64px", { lineHeight: "1", letterSpacing: "-0.03em", fontWeight: "600" }],
+        "display-xl": ["48px", { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "600" }],
+        "display-lg": ["40px", { lineHeight: "1.1", letterSpacing: "-0.025em", fontWeight: "600" }],
+        "display-md": ["32px", { lineHeight: "1.2", letterSpacing: "-0.025em", fontWeight: "600" }],
+        headline: ["28px", { lineHeight: "1.25", letterSpacing: "-0.02em", fontWeight: "600" }],
         // Title tier — section / card heads
-        "title-lg": ["24px", { lineHeight: "1.33", letterSpacing: "-0.04em", fontWeight: "600" }],
-        "title-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.03em", fontWeight: "600" }],
+        "title-lg": ["24px", { lineHeight: "1.33", letterSpacing: "-0.02em", fontWeight: "600" }],
+        "title-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.015em", fontWeight: "600" }],
         // Body tier — FAANG-density realignment 2026-05-22: body-md is the
-        // industry-standard 14px (shadcn / Vercel Geist / Linear / Stripe /
+        // industry-standard 14px (shadcn / Vercel / Linear / Stripe /
         // Mantine). The previous 15px was idiosyncratic. body-sm (14px label
         // weight) remains separate via its line-height / weight signature.
-        "body-lg": ["18px", { lineHeight: "1.56", letterSpacing: "-0.01em", fontWeight: "400" }],
+        "body-lg": ["18px", { lineHeight: "1.56", letterSpacing: "0", fontWeight: "400" }],
         "body-md": ["14px", { lineHeight: "1.43", letterSpacing: "0", fontWeight: "400" }],
         "body-sm": ["13px", { lineHeight: "1.46", fontWeight: "400" }],
         // Label tier — used on buttons, nav, secondary actions
@@ -181,8 +180,8 @@ export const loopZeroUIPreset: Partial<Config> = {
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 0 0 hsl(var(--primary) / 0.5)" },
-          "50%": { boxShadow: "0 0 0 8px hsl(var(--primary) / 0)" },
+          "0%, 100%": { boxShadow: "0 0 0 0 color-mix(in oklch, var(--primary) 50%, transparent)" },
+          "50%": { boxShadow: "0 0 0 8px transparent" },
         },
       },
       animation: {

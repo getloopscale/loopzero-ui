@@ -3,7 +3,7 @@
   "name": "slide",
   "type": "registry:ui",
   "title": "Slide",
-  "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in @getloopscale/loopzero-ui.",
+  "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in loopzero-ui.",
   "dependencies": [
     "hast",
     "hast-util-from-html",
@@ -100,9 +100,9 @@
       "target": "components/ui/slide/themes/default.css"
     },
     {
-      "path": "components/primitives/slide/themes/violet-forge.css",
+      "path": "components/primitives/slide/themes/loopscale.css",
       "type": "registry:ui",
-      "target": "components/ui/slide/themes/violet-forge.css"
+      "target": "components/ui/slide/themes/loopscale.css"
     },
     {
       "path": "components/primitives/slide/themes/layouts.css",

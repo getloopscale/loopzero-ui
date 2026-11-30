@@ -4,8 +4,9 @@ import type { Theme } from "./types.js";
  * Anthropic-style — claude.ai-inspired editorial calm.
  *
  * Inspired by, not affiliated with Anthropic. Visually informed by claude.ai's
- * warm cream canvas + burnt sienna primary + ink-on-paper feel. No proprietary
- * assets reproduced (font is Geist, colors are independent measurements).
+ * warm cream canvas + terracotta primary + ink-on-paper feel. No proprietary
+ * assets reproduced (fonts are the bundled Hanken Grotesk and JetBrains Mono,
+ * colors are independent measurements).
  *
  * RFC: wiki/rfcs/0007-seven-themes.md
  */
@@ -13,11 +14,11 @@ export const anthropicStyle: Theme = {
   name: "anthropic-style",
   label: "Anthropic-style",
   description:
-    "Inspired by, not affiliated with Anthropic. Warm cream + burnt sienna editorial feel.",
+    "Inspired by, not affiliated with Anthropic. Warm cream + terracotta editorial feel.",
   fonts: {
-    display: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    body: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
   light: {
     background: "oklch(0.982 0.005 106.5)",

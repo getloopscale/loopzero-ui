@@ -74,22 +74,22 @@ jobs:
           <html lang="en">
           <head>
             <meta charset="utf-8" />
-            <title>@getloopscale/loopzero-ui — registry</title>
+            <title>loopzero-ui — registry</title>
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <style>
-              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 40px auto; max-width: 720px; padding: 0 20px; color: #111; }
-              code { background: #f5f5f5; padding: 2px 6px; border-radius: 4px; }
-              a { color: #7c3aed; }
+              body { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif; margin: 40px auto; max-width: 720px; padding: 0 20px; color: #16191a; background: #f4f3ef; }
+              code { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; background: #fbfaf7; padding: 2px 6px; border-radius: 4px; }
+              a { color: #556b00; }
             </style>
           </head>
           <body>
-            <h1>@getloopscale/loopzero-ui — registry</h1>
-            <p>shadcn-compatible component registry for <a href="https://github.com/getloopscale/loopzero-ui">@getloopscale/loopzero-ui</a>.</p>
+            <h1>loopzero-ui — registry</h1>
+            <p>shadcn-compatible component registry for <a href="https://github.com/getloopscale/loopzero-ui">loopzero-ui</a>.</p>
             <p>Install any component:</p>
             <pre><code>npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/chat-message.json</code></pre>
             <p>See the <a href="index.json">catalog index</a> for all __ITEM_COUNT__ items.</p>
             <hr />
-            <p>npm: <a href="https://www.npmjs.com/package/@getloopscale/loopzero-ui"><code>pnpm add @getloopscale/loopzero-ui</code></a></p>
+            <p>npm: <a href="https://www.npmjs.com/package/loopzero-ui"><code>pnpm add loopzero-ui</code></a></p>
           </body>
           </html>
           HTML

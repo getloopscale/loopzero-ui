@@ -22,7 +22,7 @@ interface ModelSelectorProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 /**
  * ModelSelector — chip dropdown for picking the active LLM.
  *
- * Visual: pill with violet dot + label + chevron. Dropdown uses Radix Menu.
+ * Visual: pill with brand-color dot + label + chevron. Dropdown uses Radix Menu.
  */
 const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
   ({ className, value, options, onChange, ...props }, ref) => {
@@ -78,7 +78,7 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
                 </span>
                 <span className="flex items-center gap-2">
                   {opt.tag ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 font-mono text-accent text-label uppercase">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label uppercase">
                       {opt.tag === "smart" ? <Sparkles className="size-3" /> : null}
                       {opt.tag}
                     </span>
