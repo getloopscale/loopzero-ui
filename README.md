@@ -1,12 +1,36 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/loopzero-ui-header.png" alt="LoopZero UI, React components for agent interfaces. 104 components, 10 themes, React 18.2 or newer." width="100%">
+</p>
 
-<img src="https://raw.githubusercontent.com/getloopscale/loopzero-ui/main/assets/banner.svg" alt="loopzero-ui: React components for AI-agent interfaces" width="840" />
+<h1 align="center">React components for agent interfaces.</h1>
 
-</div>
+<p align="center">
+  Chat threads, streaming messages, tool-call cards, permission dialogs, token and cost meters, and model pickers.<br>
+  The LoopScale brand by default, and ten themes you can swap at runtime.<br>
+  It is the web interface layer of <a href="https://github.com/getloopscale/loopzero">LoopZero</a>, and it also runs alone in any React app.
+</p>
 
-# loopzero-ui
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> ·
+  <a href="#documentation"><strong>Documentation</strong></a> ·
+  <a href="#repository-layout"><strong>Repository layout</strong></a> ·
+  <a href="#develop"><strong>Develop</strong></a>
+</p>
 
-React components for agent interfaces: chat threads, streaming messages, tool-call cards, permission dialogs, token and cost meters, and model pickers. It has 104 components, the LoopScale brand by default and ten themes you can swap at runtime. It is the web interface layer of [LoopZero](https://github.com/getloopscale/loopzero), and it also runs alone in any React app.
+<p align="center">
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-C4E34F?style=flat-square&labelColor=111415"></a>
+  <a href="https://www.npmjs.com/package/loopzero-ui"><img alt="npm" src="https://img.shields.io/npm/v/loopzero-ui?style=flat-square&label=loopzero-ui&color=C4E34F&labelColor=111415"></a>
+  <a href="https://github.com/getloopscale/loopzero#status"><img alt="Status" src="https://img.shields.io/badge/status-beta-C4E34F?style=flat-square&labelColor=111415"></a>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>104</strong><br>components</td>
+    <td align="center"><strong>10</strong><br>themes</td>
+    <td align="center"><strong>React 18.2+</strong><br>and React 19</td>
+    <td align="center"><strong>Apache-2.0</strong><br>copy one component or install all</td>
+  </tr>
+</table>
 
 ## Install
 
