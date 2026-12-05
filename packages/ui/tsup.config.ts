@@ -83,6 +83,9 @@ export default defineConfig({
     // not a component), so it needs a manual entry (the auto-glob only scans
     // src/components/). Imports nothing from loopzero-sdk-tools at runtime.
     "lib/sdk-tools-adapters/index": "src/lib/sdk-tools-adapters/index.ts",
+    // The app-level provider and the theme API without the barrel, whose slide and
+    // whiteboard schemas build zod objects on load (getloopscale/loop-console#474).
+    provider: "src/provider.ts",
     // Per-component entries (auto-discovered) — Brief #4 subpath
     // tree-shaking plan. The map is built from src/components/{primitives,
     // composites}/<name>/index.ts at config-load time so new components
