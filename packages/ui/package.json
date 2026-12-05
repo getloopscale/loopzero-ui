@@ -406,6 +406,10 @@
     "./sdk-tools-adapters": {
       "types": "./dist/lib/sdk-tools-adapters/index.d.ts",
       "import": "./dist/lib/sdk-tools-adapters/index.js"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "import": "./dist/provider.js"
     }
   },
   "files": [

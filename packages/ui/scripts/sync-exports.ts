@@ -131,6 +131,12 @@ const ISOLATED_SUBPATHS: Record<string, ExportEntry> = {
     types: "./dist/lib/sdk-tools-adapters/index.d.ts",
     import: "./dist/lib/sdk-tools-adapters/index.js",
   },
+  // The app-level provider and the theme API without the barrel, whose slide and whiteboard
+  // schemas build zod objects on load (getloopscale/loop-console#474).
+  "./provider": {
+    types: "./dist/provider.d.ts",
+    import: "./dist/provider.js",
+  },
 };
 
 /**
