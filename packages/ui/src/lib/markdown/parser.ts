@@ -16,6 +16,7 @@
 import type { Root as HastRoot } from "hast";
 import type { Root as MdastRoot } from "mdast";
 import { type ReactElement, createElement } from "react";
+import { isDev } from "../env.js";
 import { preprocessStreaming } from "./streaming-preprocess.js";
 
 export interface ParseMarkdownOptions {
@@ -140,6 +141,48 @@ export async function parseMarkdownToReactSafe(
   try {
     return await parseMarkdownToReact(markdown, opts);
   } catch {
+    if (isDev() && !missingPackagesReported) {
+      missingPackagesReported = true;
+      // Awaited so the warning is out before the fallback renders. It runs once, and the
+      // imports it repeats are already settled in the module cache.
+      await reportMissingParserPackages();
+    }
     return createElement("span", { className: "whitespace-pre-wrap" }, markdown);
   }
+}
+
+/**
+ * The packages the pipeline imports, each behind a literal `import()` so bundlers can see it.
+ * All are optional peers of `loopzero-ui`.
+ */
+const PARSER_PACKAGES: ReadonlyArray<readonly [string, () => Promise<unknown>]> = [
+  ["mdast-util-from-markdown", () => import("mdast-util-from-markdown")],
+  ["mdast-util-gfm", () => import("mdast-util-gfm")],
+  ["micromark-extension-gfm", () => import("micromark-extension-gfm")],
+  ["mdast-util-to-hast", () => import("mdast-util-to-hast")],
+  ["hast-util-sanitize", () => import("hast-util-sanitize")],
+  ["hast-util-to-jsx-runtime", () => import("hast-util-to-jsx-runtime")],
+];
+
+let missingPackagesReported = false;
+
+/**
+ * Tell the developer which parser packages failed to load, once per page load.
+ *
+ * The fallback above cannot tell a missing package from a document the parser rejects, and an
+ * app that never installed the optional peers used to show raw Markdown with nothing in the
+ * console. Each package is imported again on its own, so the message names exactly the ones
+ * that do not resolve, whatever error text the bundler produces. When all of them load, the
+ * failure was something else and nothing is reported.
+ */
+async function reportMissingParserPackages(): Promise<void> {
+  const results = await Promise.allSettled(PARSER_PACKAGES.map(([, load]) => load()));
+  const missing = PARSER_PACKAGES.filter((_, i) => results[i]?.status === "rejected").map(
+    ([name]) => name,
+  );
+  if (missing.length === 0) return;
+  // biome-ignore lint/suspicious/noConsole: dev-only diagnostic for missing optional peers (#3)
+  console.warn(
+    `[loopzero-ui] Markdown is shown as plain text because these optional packages could not be loaded: ${missing.join(", ")}. Install them with: npm i ${missing.join(" ")}`,
+  );
 }
