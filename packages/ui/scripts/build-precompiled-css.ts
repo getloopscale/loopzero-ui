@@ -35,6 +35,7 @@ import {
   extractControlClasses,
   findUncoveredControlClasses,
 } from "./lib/control-class-coverage.js";
+import { moveBaseUtilitiesBelowApp } from "./lib/precompiled-layers.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -298,11 +299,30 @@ control-class coverage over an empty scan.`,
   );
 }
 
+/**
+ * Put the library's base utilities below the app's and leave its variants above them.
+ *
+ * `dist/styles.css` chains this sheet after `@import "tailwindcss"`, so all of it lands after
+ * the app's utilities. In one shared `@layer utilities` that made the library's `.inline-flex`
+ * beat an app's `md:hidden`. Runs last so the control-class net, prepended above, moves with
+ * the exact rules it backs and still loses to them on source order.
+ * See scripts/lib/precompiled-layers.ts.
+ */
+async function layerPrecompiledUtilities(): Promise<void> {
+  const cssPath = join(ROOT, "dist/components.css");
+  const css = await readFile(cssPath, "utf-8");
+  await writeFile(cssPath, moveBaseUtilitiesBelowApp(css));
+  process.stdout.write(
+    "[build-precompiled-css] base utilities moved to @layer components, variants kept in @layer utilities\n",
+  );
+}
+
 async function main(): Promise<void> {
   await ensureDistDir();
   await compileUtilities();
   await chainComponentsCssFromStylesCss();
   await assertControlClassCoverage();
+  await layerPrecompiledUtilities();
   process.stdout.write("[build-precompiled-css] done\n");
 }
 
