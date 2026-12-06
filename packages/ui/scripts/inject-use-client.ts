@@ -30,6 +30,9 @@ const DIST = "dist";
 const LAYERS = ["primitives", "composites"] as const;
 // Engine subpaths whose source root carries `"use client"`.
 const ENGINE_ENTRIES = ["whiteboard", "slide", "slide-deck"];
+// App-level entries outside src/components, each with the source file that decides it.
+// `./provider` re-exports the theme provider, whose chunk the barrel shares.
+const APP_ENTRIES = [{ shim: "provider.js", source: "src/loopzero-ui-provider.tsx" }];
 
 const hookRe =
   /\b(useState|useEffect|useRef|useContext|useReducer|useImperativeHandle|useId|useLayoutEffect|useSyncExternalStore|createContext)\b/;
@@ -103,6 +106,12 @@ function main(): void {
       clientEntries.push(shim);
     else if (existsSync(shim) && sourceIsClient(join("src/components", "composites", eng)))
       clientEntries.push(shim);
+  }
+
+  for (const { shim, source } of APP_ENTRIES) {
+    const file = join(DIST, shim);
+    const sourceHead = readFileSync(source, "utf8").split("\n").slice(0, 2).join("\n");
+    if (existsSync(file) && sourceHead.includes("use client")) clientEntries.push(file);
   }
 
   const chunks = new Set<string>();
