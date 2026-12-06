@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CodeBlock } from "./code-block.js";
 
 describe("CodeBlock — shape + a11y", () => {
@@ -79,4 +82,60 @@ describe("CodeBlock — copy interaction", () => {
       Object.defineProperty(navigator, "clipboard", originalDescriptor);
     }
   });
+});
+
+describe("CodeBlock: dark mode token colors", () => {
+  // Shiki is asked for two themes with `defaultColor: "light"`: each token gets the light color
+  // inline and the dark one as `--shiki-dark`, and switching is left to the page's CSS. The
+  // rule lives in tokens.css, which styles.css, styles-v3-legacy.css and preset.css all import.
+  const tokensCss = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "..", "..", "styles", "tokens.css"),
+    "utf-8",
+  );
+
+  afterEach(() => {
+    document.documentElement.classList.remove("dark");
+    for (const el of document.head.querySelectorAll("style[data-test-tokens]")) el.remove();
+  });
+
+  async function renderHighlighted(): Promise<HTMLElement[]> {
+    const style = document.createElement("style");
+    style.setAttribute("data-test-tokens", "");
+    style.textContent = tokensCss;
+    document.head.append(style);
+    const { container } = render(<CodeBlock code={"const answer = 42;"} language="ts" />);
+    await waitFor(() => expect(container.querySelector(".shiki")).not.toBeNull(), {
+      timeout: 15000,
+    });
+    const tokens = [...container.querySelectorAll<HTMLElement>(".shiki span[style]")].filter(
+      (span) => span.style.getPropertyValue("--shiki-dark") !== "",
+    );
+    // Without a token whose dark color differs from its light one, the assertions below
+    // would pass for want of a difference.
+    expect(
+      tokens.some(
+        (span) => span.style.color.toLowerCase() !== span.style.getPropertyValue("--shiki-dark"),
+      ),
+    ).toBe(true);
+    return tokens;
+  }
+
+  it("uses the dark theme's color for every token under .dark", async () => {
+    const tokens = await renderHighlighted();
+    document.documentElement.classList.add("dark");
+
+    for (const span of tokens) {
+      expect(getComputedStyle(span).color.toLowerCase()).toBe(
+        span.style.getPropertyValue("--shiki-dark").toLowerCase(),
+      );
+    }
+  }, 20000);
+
+  it("keeps the light theme's color without .dark", async () => {
+    const tokens = await renderHighlighted();
+
+    for (const span of tokens) {
+      expect(getComputedStyle(span).color.toLowerCase()).toBe(span.style.color.toLowerCase());
+    }
+  }, 20000);
 });
