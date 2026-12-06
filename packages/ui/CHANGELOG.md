@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+### Patch Changes
+
+- 1cd7c1f: An app's responsive variant now applies over a base class the library ships (#1). `<Button className="md:hidden">` hides the button from 768px, and `hidden lg:flex` shows the element from 1024px. `dist/components.css` keeps its base utilities in `@layer components` and its variants in `@layer utilities`, so the app's utilities sit between the two, as they would in a single Tailwind build. The library's own variants, such as `md:flex` on an element that also has `hidden`, still win over the app's base classes.
+- ab70ea4: `CodeBlock` shows the dark theme's token colors when an ancestor has the `.dark` class (#2). Shiki wrote the dark color as `--shiki-dark` and no shipped CSS read it, so code on a dark page kept the light palette. `tokens.css`, which `styles.css`, `styles-v3-legacy.css` and `preset.css` import, now switches `CodeBlock` tokens to `--shiki-dark` under `.dark`. Slides highlighted by the Shiki plugin are not affected.
+- 8d4fb15: `Markdown` and `parseMarkdownToReactSafe` now warn in development when the optional parser packages are missing (#3). The text still renders as plain text, and the console gets one message per page load that names the packages that failed to load and the `npm i` command for them. Before, the raw Markdown appeared with nothing in the console. Production builds stay silent.
+
 ## 0.2.0
 
 ### Minor Changes
