@@ -1,11 +1,11 @@
-import { Sidebar } from "@getloopscale/ui";
-import { TopNav } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
 import { BookOpen, Code2, Palette, Sparkles, User } from "lucide-react";
 import { useState } from "react";
 import { ChatComposer } from "../components/composites/chat-composer/chat-composer.js";
 import { ModelSelector } from "../components/primitives/model-selector/model-selector.js";
 import { QuickActionChips } from "../components/primitives/quick-action-chips/quick-action-chips.js";
+import { Sidebar } from "../components/primitives/sidebar/index.js";
+import { TopNav } from "../components/primitives/topnav/index.js";
 
 /**
  * Chat Home — composição.

@@ -56,7 +56,7 @@ worked precedents:
 | Case | Shape |
 | --- | --- |
 | `Message` → `UIMessage` ([RFC 0009](/rfcs/0009-chat-message-parts-api.md)) | Hard break in a pre-1.0 minor. Justified by: two internal callsites, zero external consumers per `npm view`, and a compile-time TypeScript error that names the replacement. |
-| The 54-component `@getloopscale/ui` split ([v1 migration](/migrations/v1-getloopscale-ui-split.md)) | Breaking major plus a shipped codemod. |
+| The 54-component `@getloopscale/ui` split ([v1 migration](/migrations/v1-getloopscale-ui-split.md)) | Breaking major plus a shipped codemod. Reversed for the generic primitives in 0.3, again with a codemod ([0.3 migration](/migrations/generic-primitives-move-in.md)). |
 
 The pattern: a break is acceptable when the failure is **loud at compile time** and the
 migration is **mechanical**. A break that fails silently at runtime is not, regardless of

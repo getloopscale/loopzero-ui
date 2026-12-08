@@ -108,7 +108,9 @@ for (const rule of REQUIRED_BASE_RULES) {
 const REQUIRED_VARIANT_RULES = [
   // A few hover/focus/active/data-state variants from across the library.
   ".hover\\:bg-secondary",
-  ".hover\\:shadow-md",
+  // A shadow variant this package renders. It used to be `hover:shadow-md`, which only the
+  // kit's ProjectCard used; that component is not part of this package.
+  ".hover\\:shadow-sm",
   ".hover\\:underline",
   ".focus-visible\\:outline",
 ];

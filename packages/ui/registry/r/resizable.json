@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "A group of panes whose sizes the user drags or moves with the arrow keys, with minimum and maximum sizes and a layout kept under an id. Built on react-resizable-panels.",
+  "dependencies": [
+    "react-resizable-panels",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
+  ],
+  "files": [
+    {
+      "path": "components/primitives/resizable/resizable.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/resizable.tsx",
+      "content": "import { GripVertical } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { Group, Panel, Separator, useDefaultLayout } from \"react-resizable-panels\";\nimport { cn } from \"@/lib/cn\";\n\n/**\n * Resizable panes: a group of panels whose sizes the user drags, over `react-resizable-panels`.\n *\n * - `ResizablePanelGroup` lays the panels out in a row (`orientation=\"horizontal\"`, the default)\n *   or a column (`\"vertical\"`).\n * - `ResizablePanel` takes `minSize`, `maxSize` and `defaultSize`: a number is pixels, a string\n *   without a unit is percent (`minSize={200}`, `maxSize=\"40\"`).\n * - `ResizableHandle` is the separator between two panels. It has `role=\"separator\"`, takes\n *   focus, moves with the arrow keys and reports its position in `aria-valuenow`. Give it an\n *   `aria-label` that names what it resizes. `withHandle` draws a grip.\n * - `useDefaultLayout({ id, panelIds?, storage? })` keeps the layout in `localStorage` (or the\n *   storage given) under `id`. With `panelIds`, each set of rendered panels keeps its own\n *   layout, so a pane that is hidden and shown again comes back at its size.\n *\n * The library measures its panels with `ResizeObserver`, so tests need an environment that\n * provides one (happy-dom does).\n */\n\nfunction ResizablePanelGroup({ className, ...props }: ComponentProps<typeof Group>) {\n  return (\n    <Group\n      data-slot=\"resizable-panel-group\"\n      className={cn(\"flex h-full w-full aria-[orientation=vertical]:flex-col\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ResizablePanel(props: ComponentProps<typeof Panel>) {\n  return <Panel data-slot=\"resizable-panel\" {...props} />;\n}\n\ninterface ResizableHandleProps extends ComponentProps<typeof Separator> {\n  /** Draw a grip in the middle of the separator. */\n  withHandle?: boolean;\n}\n\nfunction ResizableHandle({ withHandle, className, ...props }: ResizableHandleProps) {\n  return (\n    <Separator\n      data-slot=\"resizable-handle\"\n      className={cn(\n        \"relative flex w-px shrink-0 items-center justify-center bg-border transition-colors\",\n        \"data-[separator=active]:bg-primary data-[separator=hover]:bg-primary/60\",\n        \"focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1\",\n        // A wider invisible hit area than the 1px line.\n        \"after:-translate-x-1/2 after:absolute after:inset-y-0 after:left-1/2 after:w-1\",\n        \"aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full\",\n        \"aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1\",\n        \"aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0\",\n        \"aria-[orientation=horizontal]:after:-translate-y-1/2\",\n        className,\n      )}\n      {...props}\n    >\n      {withHandle ? (\n        <div\n          data-slot=\"resizable-handle-grip\"\n          className=\"z-10 flex h-4 w-3 items-center justify-center rounded-xs border border-border bg-muted\"\n        >\n          <GripVertical aria-hidden=\"true\" className=\"size-2.5 text-muted-foreground\" />\n        </div>\n      ) : null}\n    </Separator>\n  );\n}\n\nexport { ResizableHandle, ResizablePanel, ResizablePanelGroup, useDefaultLayout };\nexport type { ResizableHandleProps };\n"
+    }
+  ]
+}

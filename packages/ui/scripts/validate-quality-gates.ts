@@ -878,9 +878,8 @@ async function validateAxeCoverage(): Promise<void> {
     "skill-card",
     "token-usage-chart",
   ];
-  // M-C (pivot): the 21 generic interactive primitives (avatar/button/input/…) moved to
-  // @getloopscale/ui, where a11y is tested (664 tests incl. an axe story-sweep). loopzero-ui keeps its
-  // AI interactive primitives; threshold re-calibrated to the post-split surface.
+  // A floor, not a target: it was set when this package held only its agent primitives. The
+  // generic primitives that came back with their axe tests are counted too.
   const MIN_COVERAGE = 12;
   const coveragePattern = /toHaveNoViolations|expectNoA11yViolations|from\s+["']vitest-axe["']/;
   let covered = 0;

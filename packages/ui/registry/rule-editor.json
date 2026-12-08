@@ -4,20 +4,17 @@
   "type": "registry:block",
   "title": "RuleEditor",
   "description": "Form for creating or editing a Rule (behavior instruction",
-  "dependencies": [
-    "@getloopscale/ui"
-  ],
   "registryDependencies": [
-    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
+    "button",
     "cn",
-    "https://getloopscale.github.io/getloopscale-ui/r/form-field.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/input.json",
+    "form-field",
+    "input",
     "mode-types",
     "rule-types",
-    "https://getloopscale.github.io/getloopscale-ui/r/select.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/switch.json",
+    "select",
+    "switch",
     "tailwind-preset",
-    "https://getloopscale.github.io/getloopscale-ui/r/textarea.json"
+    "textarea"
   ],
   "files": [
     {

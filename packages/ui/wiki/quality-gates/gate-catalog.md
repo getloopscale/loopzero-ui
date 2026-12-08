@@ -138,7 +138,7 @@ intentionally disabled with accessible state. `PermissionModal` must show operat
 risk, duration/scope, and choices. `AgentTimeline` must distinguish planned, running,
 succeeded, and failed work.
 
-# Gate 8 — Cloud-ops value (now in `@getloopscale/ui`)
+# Gate 8: Cloud-ops value (not in this package)
 
 The cloud-ops components (`DeploymentRow`, `RollbackUI`, `DomainConfig`, `PreviewEnvCard`,
 `EnvVarEditor`, `MetricsPanel`, `ProjectCard`) moved to `@getloopscale/ui` in the

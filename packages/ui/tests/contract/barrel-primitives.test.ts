@@ -1,28 +1,17 @@
 /**
- * Contract: the barrel root re-exports the generic primitives that `loopzero-*`
- * packages consume.
+ * Contract: the barrel root exports the generic primitives that consumers import.
  *
- * Why this gate exists — measured, not hypothetical:
+ * Why this gate exists, measured: up to 0.19.0 the barrel re-exported the generic primitives,
+ * 1.0.0 stopped, and nothing caught it. `validate-exports.mjs` checks the export map (does the
+ * subpath resolve, does it import) and never which symbols the barrel carries, so five releases
+ * shipped without a Button. `loopzero-plugin-canvas` and `loopzero-plugin-forms` went out with
+ * `typecheck` (10 x TS2305), `build` and 4 suites red (getloopscale/loopzero-plugins#9,
+ * getloopscale/loopzero-ui#40).
  *
- * `@getloopscale/ui` is the non-AI foundation of this package (see both packages'
- * descriptions) and holds the generic primitives; this package holds the
- * agent-specific ones. Consumers inside the `loopzero-*` scope should not have
- * to know that split — they import from `loopzero-ui` and get a button.
- *
- * Up to 0.19.0 the barrel re-exported them. 1.0.0 stopped, and nothing caught
- * it: `validate-exports.mjs` checks the export MAP shape (does the subpath
- * resolve, does it import at runtime) and never which SYMBOLS the barrel
- * carries, so five releases shipped without a Button.
- *
- * The cost landed on the consumer: `loopzero-plugin-canvas` and
- * `loopzero-plugin-forms` import these seven symbols from `loopzero-ui` and had
- * `typecheck` (10 × TS2305), `build` (DTS error) and 4 test suites red, with
- * both packages already published broken.
- * See getloopscale/loopzero-plugins#9 and getloopscale/loopzero-ui#40.
- *
- * The list below is the set those two plugins actually import — the measured
- * consumer contract, not a wishlist. Adding a primitive here is a deliberate
- * widening of the public API; removing one is a breaking change.
+ * The primitives are this package's own now, no longer re-exported from `@getloopscale/ui`. The
+ * list below is what consumers import: the seven the plugins use, the Button of the
+ * `create-loopzero` template, and every component `codemod/primitives-to-loopzero-ui.mjs`
+ * rewrites an app's imports to. Removing one is a breaking change.
  */
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -34,19 +23,32 @@ import { assertDistPresent } from "../support/dist-gate.js";
 const PKG_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DIST_INDEX = join(PKG_ROOT, "dist", "index.js");
 
-/**
- * Generic primitives the `loopzero-*` packages import from this barrel.
- * `DiffViewer` is deliberately absent — it is this package's own primitive and
- * is covered by the ordinary export surface.
- */
+/** Generic primitives consumers import from this barrel. */
 const CONSUMED_PRIMITIVES = [
   "Alert",
+  "Badge",
   "Button",
+  "Card",
+  "Checkbox",
   "CodeBlock",
   "CopyButton",
+  "DataTable",
+  "Dialog",
   "DropdownMenu",
   "FormField",
+  "Input",
+  "Label",
+  "Progress",
+  "RadioGroup",
+  "Select",
+  "Sheet",
+  "Sidebar",
+  "Switch",
+  "TaskHeader",
+  "Textarea",
+  "Toaster",
   "Tooltip",
+  "TopNav",
 ] as const;
 
 // Same guard as the sibling contract suite: this validates the BUILT dist, so it
@@ -81,8 +83,8 @@ describe.skipIf(!distBuilt)(
       mod = (await import(pathToFileURL(DIST_INDEX).href)) as Record<string, unknown>;
     }, 60_000);
 
-    it("exports every primitive the loopzero-* packages import", () => {
-      // Given the plugins import these seven symbols from 'loopzero-ui',
+    it("exports every primitive consumers import", () => {
+      // Given consumers import these symbols from 'loopzero-ui',
       // When we import the built barrel,
       // Then each one must be present — a missing name is a broken consumer.
       const missing = CONSUMED_PRIMITIVES.filter((name) => mod[name] === undefined);

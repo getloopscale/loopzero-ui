@@ -1,7 +1,7 @@
 {
   "name": "loopzero-ui",
   "version": "0.2.1",
-  "description": "LoopZero UI — React component library in the LoopScale brand, built for AI-agent surfaces (coding agents and chat). Generic, auth, and cloud-ops primitives live in @getloopscale/ui.",
+  "description": "LoopZero UI — React component library in the LoopScale brand, built for AI-agent surfaces (coding agents and chat), with the generic primitives they are made of.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -75,6 +75,10 @@
       "types": "./dist/components/composites/agent-tool-renderer/index.d.ts",
       "import": "./dist/composites/agent-tool-renderer/index.js"
     },
+    "./alert": {
+      "types": "./dist/components/primitives/alert/index.d.ts",
+      "import": "./dist/primitives/alert/index.js"
+    },
     "./approval-card": {
       "types": "./dist/components/composites/approval-card/index.d.ts",
       "import": "./dist/composites/approval-card/index.js"
@@ -99,6 +103,10 @@
       "types": "./dist/components/primitives/auto-compact-notice/index.d.ts",
       "import": "./dist/primitives/auto-compact-notice/index.js"
     },
+    "./badge": {
+      "types": "./dist/components/primitives/badge/index.d.ts",
+      "import": "./dist/primitives/badge/index.js"
+    },
     "./branch-indicator": {
       "types": "./dist/components/primitives/branch-indicator/index.d.ts",
       "import": "./dist/primitives/branch-indicator/index.js"
@@ -111,9 +119,17 @@
       "types": "./dist/components/primitives/build-log-stream/index.d.ts",
       "import": "./dist/primitives/build-log-stream/index.js"
     },
+    "./button": {
+      "types": "./dist/components/primitives/button/index.d.ts",
+      "import": "./dist/primitives/button/index.js"
+    },
     "./capability-indicator": {
       "types": "./dist/components/primitives/capability-indicator/index.d.ts",
       "import": "./dist/primitives/capability-indicator/index.js"
+    },
+    "./card": {
+      "types": "./dist/components/primitives/card/index.d.ts",
+      "import": "./dist/primitives/card/index.js"
     },
     "./channel-card": {
       "types": "./dist/components/primitives/channel-card/index.d.ts",
@@ -131,9 +147,17 @@
       "types": "./dist/components/primitives/chat-thread/index.d.ts",
       "import": "./dist/primitives/chat-thread/index.js"
     },
+    "./checkbox": {
+      "types": "./dist/components/primitives/checkbox/index.d.ts",
+      "import": "./dist/primitives/checkbox/index.js"
+    },
     "./choice-prompt": {
       "types": "./dist/components/composites/choice-prompt/index.d.ts",
       "import": "./dist/composites/choice-prompt/index.js"
+    },
+    "./code-block": {
+      "types": "./dist/components/composites/code-block/index.d.ts",
+      "import": "./dist/composites/code-block/index.js"
     },
     "./code-review-panel": {
       "types": "./dist/components/primitives/code-review-panel/index.d.ts",
@@ -151,6 +175,10 @@
       "types": "./dist/components/primitives/context-window-bar/index.d.ts",
       "import": "./dist/primitives/context-window-bar/index.js"
     },
+    "./copy-button": {
+      "types": "./dist/components/primitives/copy-button/index.d.ts",
+      "import": "./dist/primitives/copy-button/index.js"
+    },
     "./cost-meter": {
       "types": "./dist/components/primitives/cost-meter/index.d.ts",
       "import": "./dist/primitives/cost-meter/index.js"
@@ -167,9 +195,21 @@
       "types": "./dist/components/composites/cron-jobs-list/index.d.ts",
       "import": "./dist/composites/cron-jobs-list/index.js"
     },
+    "./data-table": {
+      "types": "./dist/components/composites/data-table/index.d.ts",
+      "import": "./dist/composites/data-table/index.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/primitives/dialog/index.d.ts",
+      "import": "./dist/primitives/dialog/index.js"
+    },
     "./diff-viewer": {
       "types": "./dist/components/primitives/diff-viewer/index.d.ts",
       "import": "./dist/primitives/diff-viewer/index.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/components/primitives/dropdown-menu/index.d.ts",
+      "import": "./dist/primitives/dropdown-menu/index.js"
     },
     "./export-chat-dialog": {
       "types": "./dist/components/primitives/export-chat-dialog/index.d.ts",
@@ -183,6 +223,10 @@
       "types": "./dist/components/primitives/folder-selector/index.d.ts",
       "import": "./dist/primitives/folder-selector/index.js"
     },
+    "./form-field": {
+      "types": "./dist/components/primitives/form-field/index.d.ts",
+      "import": "./dist/primitives/form-field/index.js"
+    },
     "./gateway-status-indicator": {
       "types": "./dist/components/primitives/gateway-status-indicator/index.d.ts",
       "import": "./dist/primitives/gateway-status-indicator/index.js"
@@ -195,9 +239,17 @@
       "types": "./dist/components/primitives/hook-event-log/index.d.ts",
       "import": "./dist/primitives/hook-event-log/index.js"
     },
+    "./input": {
+      "types": "./dist/components/primitives/input/index.d.ts",
+      "import": "./dist/primitives/input/index.js"
+    },
     "./intent-selector": {
       "types": "./dist/components/primitives/intent-selector/index.d.ts",
       "import": "./dist/primitives/intent-selector/index.js"
+    },
+    "./label": {
+      "types": "./dist/components/primitives/label/index.d.ts",
+      "import": "./dist/primitives/label/index.js"
     },
     "./lane-board": {
       "types": "./dist/components/primitives/lane-board/index.d.ts",
@@ -251,6 +303,10 @@
       "types": "./dist/components/composites/preview-panel/index.d.ts",
       "import": "./dist/composites/preview-panel/index.js"
     },
+    "./progress": {
+      "types": "./dist/components/primitives/progress/index.d.ts",
+      "import": "./dist/primitives/progress/index.js"
+    },
     "./progress-checklist": {
       "types": "./dist/components/primitives/progress-checklist/index.d.ts",
       "import": "./dist/primitives/progress-checklist/index.js"
@@ -263,9 +319,17 @@
       "types": "./dist/components/primitives/quick-action-chips/index.d.ts",
       "import": "./dist/primitives/quick-action-chips/index.js"
     },
+    "./radio-group": {
+      "types": "./dist/components/primitives/radio-group/index.d.ts",
+      "import": "./dist/primitives/radio-group/index.js"
+    },
     "./recent-folders-list": {
       "types": "./dist/components/primitives/recent-folders-list/index.d.ts",
       "import": "./dist/primitives/recent-folders-list/index.js"
+    },
+    "./resizable": {
+      "types": "./dist/components/primitives/resizable/index.d.ts",
+      "import": "./dist/primitives/resizable/index.js"
     },
     "./rule-card": {
       "types": "./dist/components/primitives/rule-card/index.d.ts",
@@ -287,6 +351,10 @@
       "types": "./dist/components/primitives/running-tasks-panel/index.d.ts",
       "import": "./dist/primitives/running-tasks-panel/index.js"
     },
+    "./select": {
+      "types": "./dist/components/primitives/select/index.d.ts",
+      "import": "./dist/primitives/select/index.js"
+    },
     "./session-list-item": {
       "types": "./dist/components/primitives/session-list-item/index.d.ts",
       "import": "./dist/primitives/session-list-item/index.js"
@@ -294,6 +362,14 @@
     "./session-timeline": {
       "types": "./dist/components/primitives/session-timeline/index.d.ts",
       "import": "./dist/primitives/session-timeline/index.js"
+    },
+    "./sheet": {
+      "types": "./dist/components/primitives/sheet/index.d.ts",
+      "import": "./dist/primitives/sheet/index.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/primitives/sidebar/index.d.ts",
+      "import": "./dist/primitives/sidebar/index.js"
     },
     "./skill-card": {
       "types": "./dist/components/primitives/skill-card/index.d.ts",
@@ -319,9 +395,17 @@
       "types": "./dist/components/primitives/sub-agent-dispatch/index.d.ts",
       "import": "./dist/primitives/sub-agent-dispatch/index.js"
     },
+    "./switch": {
+      "types": "./dist/components/primitives/switch/index.d.ts",
+      "import": "./dist/primitives/switch/index.js"
+    },
     "./system-prompt-editor": {
       "types": "./dist/components/primitives/system-prompt-editor/index.d.ts",
       "import": "./dist/primitives/system-prompt-editor/index.js"
+    },
+    "./task-header": {
+      "types": "./dist/components/composites/task-header/index.d.ts",
+      "import": "./dist/composites/task-header/index.js"
     },
     "./task-plan": {
       "types": "./dist/components/primitives/task-plan/index.d.ts",
@@ -335,9 +419,17 @@
       "types": "./dist/components/composites/text-prompt/index.d.ts",
       "import": "./dist/composites/text-prompt/index.js"
     },
+    "./textarea": {
+      "types": "./dist/components/primitives/textarea/index.d.ts",
+      "import": "./dist/primitives/textarea/index.js"
+    },
     "./thinking-level-selector": {
       "types": "./dist/components/primitives/thinking-level-selector/index.d.ts",
       "import": "./dist/primitives/thinking-level-selector/index.js"
+    },
+    "./toast": {
+      "types": "./dist/components/primitives/toast/index.d.ts",
+      "import": "./dist/primitives/toast/index.js"
     },
     "./token-usage-chart": {
       "types": "./dist/components/primitives/token-usage-chart/index.d.ts",
@@ -358,6 +450,14 @@
     "./tools-list": {
       "types": "./dist/components/primitives/tools-list/index.d.ts",
       "import": "./dist/primitives/tools-list/index.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/primitives/tooltip/index.d.ts",
+      "import": "./dist/primitives/tooltip/index.js"
+    },
+    "./topnav": {
+      "types": "./dist/components/primitives/topnav/index.d.ts",
+      "import": "./dist/primitives/topnav/index.js"
     },
     "./usage-meter": {
       "types": "./dist/components/composites/usage-meter/index.d.ts",
@@ -479,7 +579,6 @@
   },
   "peerDependencies": {
     "@tailwindcss/vite": "^4.0.0",
-    "@getloopscale/ui": ">=0.37.1 <1",
     "hast-util-from-html": "^2.0.0",
     "hast-util-sanitize": "^5.0.0",
     "hast-util-to-jsx-runtime": "^2.0.0",
@@ -565,10 +664,21 @@
     }
   },
   "dependencies": {
+    "@radix-ui/react-checkbox": "^1.3.3",
+    "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "@radix-ui/react-label": "^2.1.8",
+    "@radix-ui/react-radio-group": "^1.3.8",
+    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-slot": "^1.3.0",
+    "@radix-ui/react-switch": "^1.2.6",
+    "@radix-ui/react-toast": "^1.2.15",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "@tanstack/react-virtual": "^3.14.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.471.0",
+    "react-resizable-panels": "^4.24.3",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "valibot": "^1.4.1",
@@ -585,7 +695,6 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
-    "loopzero-plugin-canvas": "0.1.0",
     "@types/culori": "^4.0.1",
     "@types/hast": "^3.0.4",
     "@types/mdast": "^4.0.4",
@@ -596,11 +705,13 @@
     "@vitest/coverage-v8": "4.1.8",
     "autoprefixer": "^10.4.20",
     "culori": "^4.0.2",
+    "esbuild": "^0.27.7",
     "happy-dom": "^20.9.0",
     "hast-util-from-html": "^2.0.3",
     "hast-util-sanitize": "^5.0.2",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "knip": "^6.14.2",
+    "loopzero-plugin-canvas": "0.1.0",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-hast": "^13.2.1",

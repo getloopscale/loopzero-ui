@@ -1,15 +1,15 @@
 "use client";
 
-import { Button } from "@getloopscale/ui";
-import { FormField } from "@getloopscale/ui";
-import { Input } from "@getloopscale/ui";
-import { Select } from "@getloopscale/ui";
-import { Textarea } from "@getloopscale/ui";
 import { useState } from "react";
 import type { FormEvent, HTMLAttributes } from "react";
 import { cn } from "../../../lib/cn.js";
 import { ALL_MODES, MODE_LABEL, type Mode } from "../../../types/mode.js";
 import type { AgentProfileDescriptor } from "../../primitives/agent-profile/index.js";
+import { Button } from "../../primitives/button/index.js";
+import { FormField } from "../../primitives/form-field/index.js";
+import { Input } from "../../primitives/input/index.js";
+import { Select } from "../../primitives/select/index.js";
+import { Textarea } from "../../primitives/textarea/index.js";
 
 /**
  * AgentEditor — form for creating or editing an Agent persona.

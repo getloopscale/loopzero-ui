@@ -4,7 +4,6 @@
   "type": "registry:lib",
   "title": "LiveRegionContext",
   "description": "React context that coordinates aria-live declarations across nested components to prevent screen-reader double-announcement (T4.1).",
-  "dependencies": [],
   "files": [
     {
       "path": "lib/live-region-context.tsx",

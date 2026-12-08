@@ -20,15 +20,42 @@ importers:
 
   packages/ui:
     dependencies:
-      '@getloopscale/ui':
-        specifier: '>=0.37.1 <1'
-        version: 0.38.0(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(tailwindcss@3.4.19(tsx@4.23.0)(yaml@2.9.0))
+      '@radix-ui/react-checkbox':
+        specifier: ^1.3.3
+        version: 1.3.3(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-dialog':
+        specifier: ^1.1.15
+        version: 1.1.15(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@radix-ui/react-dropdown-menu':
         specifier: ^2.1.6
         version: 2.1.16(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-label':
+        specifier: ^2.1.8
+        version: 2.1.8(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-radio-group':
+        specifier: ^1.3.8
+        version: 1.3.8(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-select':
+        specifier: ^2.2.6
+        version: 2.2.6(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-slot':
+        specifier: ^1.3.0
+        version: 1.3.0(@types/react@18.3.28)(react@18.3.1)
+      '@radix-ui/react-switch':
+        specifier: ^1.2.6
+        version: 1.2.6(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-toast':
+        specifier: ^1.2.15
+        version: 1.2.15(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@radix-ui/react-tooltip':
+        specifier: ^1.2.8
+        version: 1.2.8(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@tailwindcss/vite':
         specifier: ^4.0.0
         version: 4.3.0(vite@7.3.5(@types/node@22.19.19)(jiti@1.21.7)(lightningcss@1.32.0)(tsx@4.23.0)(yaml@2.9.0))
+      '@tanstack/react-virtual':
+        specifier: ^3.14.6
+        version: 3.14.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -50,6 +77,9 @@ importers:
       micromark-extension-math:
         specifier: ^3.0.0
         version: 3.1.0
+      react-resizable-panels:
+        specifier: ^4.24.3
+        version: 4.24.3(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       shiki:
         specifier: ^1.0.0
         version: 1.29.2
@@ -126,6 +156,9 @@ importers:
       culori:
         specifier: ^4.0.2
         version: 4.0.2
+      esbuild:
+        specifier: 0.27.7
+        version: 0.27.7
       happy-dom:
         specifier: ^20.9.0
         version: 20.9.0
@@ -4084,7 +4117,7 @@ packages:
     resolution: {integrity: sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==}
 
   loopzero-agents@0.1.0:
-    resolution: {integrity: sha512-6DVKQHmC3U4gLuQo1ZdMj9NFKvGARg4TtsP65CzzP6nF31NnFsq0/D8POBK4LhTrNyHZObd2n9Ap9+pqKiQ+DQ==}
+    resolution: {integrity: sha512-f6efQ+jnIZ9y9Y+6cpTEFStumNQAT7yXsmniTiUcuHhL+TTzjbfGuzB6bRJ0NLblf13jCaqE+JtDxjupzVwlIw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@jitl/quickjs-wasmfile-release-sync': 0.32.0
@@ -4161,7 +4194,7 @@ packages:
         optional: true
 
   loopzero-sdk-tools@0.1.0:
-    resolution: {integrity: sha512-Cosx4qcCeUPEZk3OfK8HKF1BqxdoQ8sVnjMLcwq0VCDcLBiaNVJMUa547ImhP4FrP7GK4XhYkG/we2q9Svf9/w==}
+    resolution: {integrity: sha512-zZHxaLOfWdcjUCJobrXpun+I+m4+FzQJNKGQ0bKfeWBYnpexw8PWK/VrX/mSmge19ouh/zVOiC+krT2tmOCEjw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       loopzero-sdk: '>=0.1.0 <1.0.0'
@@ -4181,7 +4214,7 @@ packages:
         optional: true
 
   loopzero-sdk@0.1.0:
-    resolution: {integrity: sha512-YxgWvFGmzGckUTiDeZwKgWQXSWqnY68/s5b9qTH+xCHD+uCtMtFjWbArbqfG2VNAv5qcFE7/Vu+UYLC9rz7iSw==}
+    resolution: {integrity: sha512-4edWalUefdGZsWdYVhJ7MshyczULK80c0XmWCPqnzCrnpobGZKB/v5n+uV2WCfWsoe/lXMXK/R/HWpA+2vPh/Q==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@lancedb/lancedb': ^0.30.0
@@ -4301,7 +4334,7 @@ packages:
         optional: true
 
   loopzero@0.1.0:
-    resolution: {integrity: sha512-+glvWUXe8LX9iWCw/wZ9RjYNAr3Ajj5kahVlG2s5BaJamV9vxkMfRQAPFtBz9egB5Raeqm/6CEHsnA5811VxSA==}
+    resolution: {integrity: sha512-jisXs3TRLiQ99kWbEG3TbSyH7oE5uWtPmxRRjNvTxL8tBNoPYBRSNdHbNCHJFTyR9W9McLjHXcy6P/BcbQdsIg==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -4934,6 +4967,16 @@ packages:
     peerDependencies:
       '@types/react': '*'
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  react-resizable-panels@4.24.3:
+    resolution: {integrity: sha512-KagdTE+EJh/BmYqYDgnWGmYP4c9FEo4QKROxaAvI0QiwW3lUClyDvI8saYZLOZl71I0VP8J0e+teRWNUlYRJnA==}
+    peerDependencies:
+      '@types/react': ^18.2.6 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -10628,6 +10671,13 @@ snapshots:
       tslib: 2.8.1
       use-callback-ref: 1.3.3(@types/react@18.3.28)(react@18.3.1)
       use-sidecar: 1.1.3(@types/react@18.3.28)(react@18.3.1)
+    optionalDependencies:
+      '@types/react': 18.3.28
+
+  react-resizable-panels@4.24.3(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
     optionalDependencies:
       '@types/react': 18.3.28
 

@@ -1,8 +1,3 @@
-import { TaskHeader } from "@getloopscale/ui";
-import { Badge } from "@getloopscale/ui";
-import { Button } from "@getloopscale/ui";
-import { Sidebar } from "@getloopscale/ui";
-import { TopNav } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
 import { ExternalLink, FileSpreadsheet, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -11,10 +6,15 @@ import {
   ChatMessageContent,
   ChatMessageRoot,
 } from "../components/composites/chat-message/chat-message.js";
+import { TaskHeader } from "../components/composites/task-header/index.js";
 import { ArtifactPreview } from "../components/primitives/artifact-preview/artifact-preview.js";
+import { Badge } from "../components/primitives/badge/index.js";
+import { Button } from "../components/primitives/button/index.js";
 import { ChatThread } from "../components/primitives/chat-thread/chat-thread.js";
 import { CreatedFilesCard } from "../components/primitives/created-files-card/created-files-card.js";
 import { ProgressChecklist } from "../components/primitives/progress-checklist/progress-checklist.js";
+import { Sidebar } from "../components/primitives/sidebar/index.js";
+import { TopNav } from "../components/primitives/topnav/index.js";
 
 export default { title: "Screens / Task Completed" };
 

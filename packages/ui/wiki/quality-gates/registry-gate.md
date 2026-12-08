@@ -76,7 +76,7 @@ configure `@/` in tsconfig or rewrite imports after copy-paste.
 
 # Cross-package references
 
-Fifteen `loopzero-ui` registry entries declare `registryDependencies` pointing at
-`@getloopscale/ui` items hosted at `https://getloopscale.github.io/getloopscale-ui/r/*.json`. All
-fifteen resolve `200`. Two registries, cross-referenced — see
-[`/history/ai-exclusive-pivot.md`](/history/ai-exclusive-pivot.md) milestone M-D.
+None since 0.3. Registry entries name their `registryDependencies` by bare item name, and every
+one of those items is in this registry. Before 0.3, fifteen entries pointed at `@getloopscale/ui`
+items hosted elsewhere (see [`/history/ai-exclusive-pivot.md`](/history/ai-exclusive-pivot.md)
+milestone M-D).

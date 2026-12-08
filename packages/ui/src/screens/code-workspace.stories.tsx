@@ -1,17 +1,17 @@
-import { Button } from "@getloopscale/ui";
-import { Sidebar } from "@getloopscale/ui";
-import { TopNav } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
 import { GitBranch } from "lucide-react";
 import { useState } from "react";
 import { AgentTimeline } from "../components/composites/agent-timeline/agent-timeline.js";
 import { ChatComposer } from "../components/composites/chat-composer/chat-composer.js";
 import { PreviewPanel } from "../components/composites/preview-panel/preview-panel.js";
+import { Button } from "../components/primitives/button/index.js";
 import { DiffViewer } from "../components/primitives/diff-viewer/diff-viewer.js";
 import { ModelSelector } from "../components/primitives/model-selector/model-selector.js";
 import { RunStats } from "../components/primitives/run-stats/run-stats.js";
 import { RunningTasksPanel } from "../components/primitives/running-tasks-panel/running-tasks-panel.js";
+import { Sidebar } from "../components/primitives/sidebar/index.js";
 import { TerminalPanel } from "../components/primitives/terminal-panel/terminal-panel.js";
+import { TopNav } from "../components/primitives/topnav/index.js";
 import type { AgentEvent } from "../types/agent.js";
 
 export default { title: "Screens / Code Workspace" };

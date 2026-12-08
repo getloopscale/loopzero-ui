@@ -197,7 +197,7 @@ jobs:
       # removed, so the tree resolves from scratch with the overrides already in place.
       #
       # Every cheaper variant was tried and measured, and each left TWO copies of
-      # @types/react — 18.3.28 for `@getloopscale/ui`'s peer alongside 19.2.18 at the root:
+      # @types/react: 18.3.28 for a peer's range alongside 19.2.18 at the root:
       #
       #   pnpm add -D react@^19 ...                        -> 2 copies   (the original)
       #   + pnpm.overrides, install over the lockfile      -> 2 copies
@@ -236,20 +236,6 @@ jobs:
             "pnpm.overrides.react-dom=^19" \
             "pnpm.overrides.@types/react=^19" \
             "pnpm.overrides.@types/react-dom=^19"
-          # Pin every OTHER peer to what the lockfile resolved, so this job changes exactly
-          # one variable. Dropping the lockfile re-resolves the whole graph, which quietly
-          # turned this into a "React 19 + newest everything" probe: CI picked
-          # @getloopscale/ui@0.35.1 where the lockfile pins 0.22.0, and the failure that produced
-          # was a real defect about peer drift (#50) wearing a React 19 label. One job, one
-          # question.
-          LOOPZERO_UI=$(grep -A2 "'@getloopscale/ui':" pnpm-lock.yaml | grep 'version:' | head -1 | sed 's/.*version: //; s/(.*//')
-          if [ -z "$LOOPZERO_UI" ]; then
-            echo "::error::Could not read the locked @getloopscale/ui version from pnpm-lock.yaml. Refusing to resolve it freely — that would make this job test more than React 19."
-            exit 1
-          fi
-          echo "Pinning @getloopscale/ui to the locked $LOOPZERO_UI"
-          pnpm pkg set "pnpm.overrides.@getloopscale/ui=$LOOPZERO_UI"
-
           rm -rf pnpm-lock.yaml node_modules
           pnpm install --no-frozen-lockfile
 

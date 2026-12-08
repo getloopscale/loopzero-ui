@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "PreviewPanel",
   "description": "Browser preview with controls + integrated logs slot.",
-  "dependencies": [],
   "registryDependencies": [
     "browser-controls",
     "cn",

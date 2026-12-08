@@ -1,5 +1,5 @@
-import { Button } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
+import { Button } from "./components/primitives/button/index.js";
 import { LoopZeroUIProvider } from "./loopzero-ui-provider.js";
 
 /**

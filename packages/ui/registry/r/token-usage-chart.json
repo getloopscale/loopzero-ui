@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "TokenUsageChart",
   "description": "Stacked-bar chart of input vs output tokens over time.",
-  "dependencies": [],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/cn.json",
     "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"

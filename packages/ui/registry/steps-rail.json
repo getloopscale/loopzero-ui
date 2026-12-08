@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "StepsRail",
   "description": "Vertical numbered rail with connecting line.",
-  "dependencies": [],
   "registryDependencies": [
     "cn",
     "tailwind-preset"

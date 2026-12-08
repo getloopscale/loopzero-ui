@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "DiffViewer",
   "description": "Unified diff rendering, no external dep.",
-  "dependencies": [],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/cn.json",
     "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"

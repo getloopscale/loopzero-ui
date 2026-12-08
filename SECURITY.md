@@ -67,9 +67,8 @@ report — that changes the timeline and we will treat it accordingly.
 
 Fixes land on the latest minor. We do not backport.
 
-`@getloopscale/ui` is a required peer dependency and holds the generic primitives this
-package re-exports; a finding in one of those belongs to that project's tracker, not
-this one.
+The generic primitives (Button, Dialog, DataTable and the rest) are part of this package,
+so a finding in one of them belongs to this tracker.
 
 ## What is in scope
 

@@ -1,6 +1,6 @@
-import { Button } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
 import { FileSpreadsheet, FileText } from "lucide-react";
+import { Button } from "../button/index.js";
 import { CreatedFilesCard } from "./created-files-card.js";
 
 export default { title: "Primitives / Files / CreatedFilesCard" };

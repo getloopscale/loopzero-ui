@@ -29,7 +29,7 @@ Editing this table requires an RFC.
 
 | Name | Location | Why it is here |
 | --- | --- | --- |
-| `Toaster` | imported from `@getloopscale/ui` | Toast viewport + provider, composed by `LoopZeroUIProvider`. Moved to `@getloopscale/ui` in the [pivot](/history/ai-exclusive-pivot.md); still mounted once at the app root, descendants call `useToast()`. Same pattern as shadcn, Sonner, react-hot-toast. |
+| `Toaster` | `src/components/primitives/toast/` | Toast viewport + provider, composed by `LoopZeroUIProvider`. Mounted once at the app root; descendants call `useToast()`. Same pattern as shadcn, Sonner, react-hot-toast. |
 | `ThemeProvider` | `src/themes/theme-provider.tsx` | Theme registry + runtime switcher + density. Mounted once; descendants call `useTheme()` / `useDensity()`. |
 
 # Rules a global provider primitive must satisfy

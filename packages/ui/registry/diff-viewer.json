@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "DiffViewer",
   "description": "Unified diff rendering, no external dep.",
-  "dependencies": [],
   "registryDependencies": [
     "cn",
     "tailwind-preset"

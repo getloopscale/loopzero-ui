@@ -5,14 +5,13 @@
   "title": "AgentToolRenderer",
   "description": "Overridable tool-renderer registry for agent chat surfaces \u2014 dispatches a UIMessage tool part to a rich renderer (diff, terminal, code, created-files, data-table) by classification kind, falling back to the generic ToolCallPart for anything unmapped.",
   "dependencies": [
-    "lucide-react",
-    "@getloopscale/ui"
+    "lucide-react"
   ],
   "registryDependencies": [
     "chat-types",
     "cn",
-    "https://getloopscale.github.io/getloopscale-ui/r/code-block.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/data-table.json",
+    "code-block",
+    "data-table",
     "created-files-card",
     "diff-viewer",
     "sdk-tools-adapters",

@@ -1,9 +1,9 @@
-import { Badge } from "@getloopscale/ui";
-import { Button } from "@getloopscale/ui";
-import { Card } from "@getloopscale/ui";
-import { Input } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
 import { Rocket } from "lucide-react";
+import { Badge } from "../components/primitives/badge/index.js";
+import { Button } from "../components/primitives/button/index.js";
+import { Card } from "../components/primitives/card/index.js";
+import { Input } from "../components/primitives/input/index.js";
 import { builtinThemes } from "./index.js";
 import { ThemeProvider } from "./theme-provider.js";
 import { ThemeSwitcher } from "./theme-switcher.js";

@@ -7,12 +7,16 @@ sources:
   - id: guide
     resource: "archive:94d9b11:docs/migration/v1-getloopscale-ui-split.md"
   - id: codemod
-    resource: "codemod/split-getloopscale.mjs"
+    resource: "archive:94d9b11:codemod/split-getloopscale.mjs"
 generated:
   by: "claude-code/opus-5"
   at: "2026-08-11"
 status: stable
 ---
+
+> Superseded in part. Since 0.3 the generic primitives are back in `loopzero-ui`; see
+> [the 0.3 guide](/migrations/generic-primitives-move-in.md). The `split-getloopscale` codemod
+> named below is no longer shipped.
 
 # What changed
 

@@ -4,12 +4,9 @@
   "type": "registry:ui",
   "title": "UsageMeter",
   "description": "Multi-metric stacked usage card for PaaS dashboards. Renders N metrics (data transfer, requests, build minutes, seats, \u2026) each with label + value/max + Progress bar. Supports custom per-metric formatter, over-quota warning, and a compact bars-only mode. PaaS-shape sibling of CostMeter.",
-  "dependencies": [
-    "@getloopscale/ui"
-  ],
   "registryDependencies": [
     "cn",
-    "https://getloopscale.github.io/getloopscale-ui/r/progress.json",
+    "progress",
     "tailwind-preset"
   ],
   "files": [
