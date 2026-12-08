@@ -6,11 +6,10 @@
   "description": "Inline pause-and-ask card for an agent stream.",
   "dependencies": [
     "class-variance-authority",
-    "lucide-react",
-    "@getloopscale/ui"
+    "lucide-react"
   ],
   "registryDependencies": [
-    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
+    "button",
     "cn",
     "tailwind-preset",
     "types"

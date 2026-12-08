@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "LaneBoard",
   "description": "Kanban-style task board with 4 lanes matching the claw-code",
-  "dependencies": [],
   "registryDependencies": [
     "cn",
     "tailwind-preset"

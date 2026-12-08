@@ -1,16 +1,16 @@
 "use client";
 
-import { Button } from "@getloopscale/ui";
-import { FormField } from "@getloopscale/ui";
-import { Input } from "@getloopscale/ui";
-import { Select } from "@getloopscale/ui";
-import { Switch } from "@getloopscale/ui";
-import { Textarea } from "@getloopscale/ui";
 import { useState } from "react";
 import type { FormEvent, HTMLAttributes } from "react";
 import { cn } from "../../../lib/cn.js";
 import { ALL_MODES, MODE_LABEL, type Mode } from "../../../types/mode.js";
 import type { Rule, RuleScope, RuleState } from "../../../types/rule.js";
+import { Button } from "../../primitives/button/index.js";
+import { FormField } from "../../primitives/form-field/index.js";
+import { Input } from "../../primitives/input/index.js";
+import { Select } from "../../primitives/select/index.js";
+import { Switch } from "../../primitives/switch/index.js";
+import { Textarea } from "../../primitives/textarea/index.js";
 
 /**
  * RuleEditor — form for creating or editing a Rule (behavior instruction

@@ -8,6 +8,7 @@
     ".ladle/**/*.{ts,tsx}",
     "src/test/**/*.{ts,tsx}",
     "src/**/*.test.{ts,tsx}",
+    "src/**/*.test-d.{ts,tsx}",
     "src/**/*.stories.{ts,tsx}"
   ],
   "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", ".ladle/**/*.{ts,tsx}"],

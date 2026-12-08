@@ -15,6 +15,14 @@ the canonical shape declared in `vercel/ai` `packages/ai/src/ui/ui-messages.ts`
 (also Apache-2.0) so consumers using `useChat()` from `@ai-sdk/react` get
 zero-adapter interop with `<ChatMessage>`.
 
+The generic primitives and composites under `src/components/primitives/` (alert, badge,
+button, card, checkbox, copy-button, dialog, dropdown-menu, empty-state, form-field, input,
+label, pagination, progress, radio-group, select, sheet, sidebar, skeleton, switch, table,
+textarea, toast, tooltip, topnav) and `src/components/composites/` (code-block, data-table,
+task-header), with their tests, stories and registry descriptors, come from LoopScale's
+`@getloopscale/ui` 0.38.0 (commit dd407f7), published on npm as `@getloopscale/ui@0.38.0`
+under the Apache License, Version 2.0, on 2026-11-26.
+
 `loopzero-ui` itself is licensed under the Apache License, Version 2.0, the
 same terms — see LICENSE.
 

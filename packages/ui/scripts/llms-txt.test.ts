@@ -91,10 +91,16 @@ describe("llms.txt stays true to the source", () => {
     }
   });
 
-  it("points at the companion package that holds the generic primitives", () => {
+  it("says the generic primitives are in this package, not in another one", () => {
     // The gap that started #73: a reader looking for Button/Table/Sidebar found no signpost
-    // and rewrote them by hand.
-    expect(LLMS).toContain("@getloopscale/ui");
-    expect(LLMS).toContain("## Which package has what");
+    // and rewrote them by hand. The primitives moved into loopzero-ui, so the signpost now
+    // points here, and an instruction to install the company kit would send readers to a
+    // package the framework no longer needs.
+    expect(LLMS).toContain("## What is in this package");
+    const section = LLMS.slice(LLMS.indexOf("## What is in this package"));
+    expect(section).toMatch(/`Button`/);
+    expect(section).toMatch(/`DataTable`/);
+    expect(LLMS).not.toMatch(/add @getloopscale\/ui/);
+    expect(LLMS).not.toContain("Companion package");
   });
 });

@@ -24,7 +24,7 @@ const validEntry = {
   name: "button",
   layer: "primitive" as const,
   tier: "generic" as const,
-  target: "@getloopscale/ui" as const,
+  target: "loopzero-ui" as const,
   rationale: "shadcn-like primitive",
 };
 
@@ -73,7 +73,7 @@ describe("checkClassification (pure drift + consistency)", () => {
           name: "ghost",
           layer: "primitive",
           tier: "generic",
-          target: "@getloopscale/ui",
+          target: "loopzero-ui",
           rationale: "x",
         },
       ],
@@ -99,6 +99,16 @@ describe("checkClassification (pure drift + consistency)", () => {
     });
     expect(r.ok).toBe(false);
     expect(r.offenders.some((o) => o.includes("target"))).toBe(true);
+  });
+
+  it("fails_when_a_generic_component_targets_the_company_kit", () => {
+    // The generic primitives moved into loopzero-ui; only cloud-ops stays outside the framework.
+    const r = checkClassification([{ ...validEntry, target: "@getloopscale/ui" }], {
+      primitive: ["button"],
+      composite: [],
+    });
+    expect(r.ok).toBe(false);
+    expect(r.offenders.some((o) => o.includes("tier generic expects loopzero-ui"))).toBe(true);
   });
 
   it("fails_when_duplicate_entry", () => {
@@ -142,7 +152,7 @@ describe("checkClassification (pure drift + consistency)", () => {
           name: "x",
           layer: "composite",
           tier: "generic",
-          target: "@getloopscale/ui",
+          target: "loopzero-ui",
           rationale: "y",
         },
       ],
@@ -187,7 +197,7 @@ describe("loadAndCheck (I/O input guards)", () => {
   it("passes_against_the_real_authored_manifest", async () => {
     const r = await loadAndCheck();
     expect(r.ok).toBe(true);
-    expect(r.classifiedCount).toBe(87);
+    expect(r.classifiedCount).toBe(116);
   });
 });
 
@@ -220,25 +230,32 @@ describe("component-classification.json (authored manifest — T1.2)", () => {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf-8")) as ClassificationEntry[];
   const byName = new Map(manifest.map((e) => [e.name, e]));
 
-  it("manifest_has_87_entries_all_ai", () => {
-    // Post-M-C: loopzero-ui is AI-exclusive — the 54 non-AI moved to @getloopscale/ui.
-    // M2 (2026-07-16): +4 code-agent Builder-parity primitives (82 → 86); +1 composite `markdown` (86 → 87).
-    expect(manifest.length).toBe(87);
-    for (const e of manifest) {
-      expect(e.tier).toBe("ai");
-      expect(e.target).toBe("loopzero-ui");
-    }
+  it("manifest_has_87_ai_and_29_generic_entries_all_in_loopzero_ui", () => {
+    // 87 agent components, the 28 generic primitives and composites that came from
+    // `@getloopscale/ui` 0.38.0 so the framework depends on nothing outside it, and the
+    // resizable panes.
+    const tiers = manifest.reduce<Record<string, number>>((n, e) => {
+      n[e.tier] = (n[e.tier] ?? 0) + 1;
+      return n;
+    }, {});
+    expect(tiers).toEqual({ ai: 87, generic: 29 });
+    for (const e of manifest) expect(e.target).toBe("loopzero-ui");
   });
 
-  // Post-M-C, the non-AI components moved to @getloopscale/ui; the boundary components that
-  // STAY in loopzero-ui are all ai. Assert the ones that were near the boundary remain ai.
-  it("boundary_components_that_stay_are_ai", () => {
+  it("generic_primitives_are_here_and_cloud_ops_is_not", () => {
     for (const name of ["terminal-panel", "build-log-stream", "cron-job-card", "cron-jobs-list"]) {
-      expect(byName.get(name)?.target, `${name} should stay in loopzero-ui`).toBe("loopzero-ui");
+      expect(byName.get(name)?.tier, `${name} is an agent component`).toBe("ai");
     }
-    // moved components must be ABSENT from loopzero-ui's manifest
-    for (const name of ["button", "env-var-editor", "deployment-row", "metrics-panel"]) {
-      expect(byName.get(name), `${name} should have moved to @getloopscale/ui`).toBeUndefined();
+    for (const name of ["button", "dialog", "data-table", "sidebar"]) {
+      expect(byName.get(name)?.tier, `${name} is a generic component of loopzero-ui`).toBe(
+        "generic",
+      );
+    }
+    for (const name of ["env-var-editor", "deployment-row", "metrics-panel"]) {
+      expect(
+        byName.get(name),
+        `${name} is cloud-ops and stays out of the framework`,
+      ).toBeUndefined();
     }
   });
 

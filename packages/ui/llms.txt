@@ -1,6 +1,6 @@
 # loopzero-ui — LoopZero UI
 
-> React component library for AI-agent surfaces and cloud (PaaS) dashboards. 103 components (63 primitives + 40 composites) — *primitive* and *composite* are structural terms here, not "generic vs specific": every one of the 103 is an agent/PaaS surface, and the generic chrome (Button, Badge, Select, Table, Sidebar, …) lives in `@getloopscale/ui` — see **Which package has what** below. Framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn — the wedge is the agent/PaaS-specific components built on top.
+> React component library for AI-agent surfaces. 132 components (88 primitives + 44 composites): the agent components and the generic chrome they are built from (Button, Badge, Select, Table, Sidebar, …). *Primitive* and *composite* are structural terms here, not "generic vs specific"; see **What is in this package** below. Framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn; the wedge is the agent/PaaS-specific components built on top.
 
 This file follows the [llms.txt convention](https://llmstxt.org/) and gives an LLM the **factual ground truth** of the project: package name, import paths, component inventory, locked conventions, anti-patterns, and links to the canonical documentation. Treat the bullets below as non-negotiable contracts unless the source files contradict them — in which case the source files win and this file is stale.
 
@@ -10,7 +10,6 @@ This file follows the [llms.txt convention](https://llmstxt.org/) and gives an L
 - **Current version:** `0.2.1` (npm dist-tag `latest`)
 - **License:** Apache-2.0
 - **Repository:** `https://github.com/getloopscale/loopzero-ui`
-- **Companion package (generic primitives):** `@getloopscale/ui` — `https://github.com/getloopscale/ui`
 - **Docs site:** `https://docs.getloopscale.com/loopzeroui`
 - **Registry (shadcn CLI):** `https://getloopscale.github.io/loopzero-ui/r/{slug}.json`
 - **Visual identity:** the LoopScale brand (default theme `loopscale`)
@@ -18,33 +17,26 @@ This file follows the [llms.txt convention](https://llmstxt.org/) and gives an L
 - **React peer range:** `>=18.2.0 <20` (works with 18.x and 19.x)
 - **Distribution:** npm package install OR copy-paste source via shadcn CLI (registry). Both paths are first-class.
 
-## Which package has what
+## What is in this package
 
-Two packages, one design system, one token set. Reaching for the wrong one is the most common
-mistake a consumer makes, and it costs a rewrite of chrome that already exists.
+One package, one token set. The generic chrome and the agent surfaces both ship here, so an app
+does not need a second component library for its buttons and tables.
 
-| You need | Package | Examples |
-|---|---|---|
-| App chrome: shell, navigation, tables, forms, feedback | **`@getloopscale/ui`** | `Sidebar`, `PageShell`, `DataTable`, `Table`, `Select`, `Switch`, `Checkbox`, `FormField`, `Button`, `Badge`, `Dialog`, `Sheet`, `Tabs`, `Tooltip`, `Toast`, `EmptyState`, `Alert`, `Skeleton`, `Pagination`, `CommandPalette` |
-| Agent surfaces: the conversation and what surrounds it | **`loopzero-ui`** | `ChatThread`, `ChatMessage`, `ChatComposer`, `ToolCall`, `ToolsList`, `ApprovalCard`, `ModelCard`, `SkillsList`, `AgentTimeline`, `RunStatusPill`, `CapabilityIndicator`, `ContextWindowBar` |
-| Cloud/PaaS dashboards | **`@getloopscale/ui`** | `ProjectCard`, `DeploymentRow`, `EnvVarEditor`, `MetricsPanel`, `RollbackUI`, `TrendChart` |
+| You need | Examples |
+|---|---|
+| App chrome: shell, navigation, panes, tables, forms, feedback | `Sidebar`, `TopNav`, `ResizablePanelGroup`, `DataTable`, `Select`, `Switch`, `Checkbox`, `RadioGroup`, `FormField`, `Input`, `Textarea`, `Button`, `Badge`, `Card`, `Dialog`, `Sheet`, `Tooltip`, `Toaster`, `Alert`, `Progress`, `CodeBlock`, `CopyButton`, `DropdownMenu` |
+| Agent surfaces: the conversation and what surrounds it | `ChatThread`, `ChatMessage`, `ChatComposer`, `ToolCall`, `ToolsList`, `ApprovalCard`, `ModelCard`, `SkillsList`, `AgentTimeline`, `RunStatusPill`, `CapabilityIndicator`, `ContextWindowBar` |
 
-`loopzero-ui` is built on `@getloopscale/ui` and shares its tokens, so the two compose without a
-visual seam — a `<Sidebar>` beside a `<ChatThread>` reads as one product. Install both when the
-app has chrome; install only `loopzero-ui` when you are embedding an agent surface into a UI that
-already has its own.
-
-**Rule of thumb:** if the component would exist in an app with no agent in it, look in
-`@getloopscale/ui` first.
+The generic chrome came from LoopScale's `@getloopscale/ui` 0.38.0 (see `NOTICE`) with the same
+names and props. An app that imported it from there moves with
+`node node_modules/loopzero-ui/codemod/primitives-to-loopzero-ui.mjs <files>`. Cloud and PaaS
+dashboard components (deployment rows, environment variable editors, rollback flows) are not
+part of this package.
 
 ## Install
 
 ```bash
-# Agent surfaces
-pnpm add loopzero-ui@next
-
-# …plus the generic chrome, if the app has any (shell, tables, forms, dialogs)
-pnpm add @getloopscale/ui
+pnpm add loopzero-ui
 
 # Per-component copy (shadcn-style)
 npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/chat-message.json
@@ -159,10 +151,10 @@ rewrites from the filesystem on every change:
 - `/wiki/registry/component-census.md` — the same census with per-component detail
 - `/package.json#exports` — the authoritative subpath list
 - `/src/index.ts` — the barrel; every public component appears here
-- `/registry/index.json` — the 100 registry-published items
+- `/registry/index.json` — the 131 registry-published items
 
-Current census: **103 components (63 primitives + 40 composites)**, 100 registry
-items, 7 screens.
+Current census: **132 components (88 primitives + 44 composites)**, 131 registry
+items, 5 screens.
 
 ## Recent deliveries (PaaS shape)
 

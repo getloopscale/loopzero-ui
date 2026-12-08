@@ -6,7 +6,8 @@ requires no action at all.
 | Guide | From → to | Shape |
 | --- | --- | --- |
 | [HSL → OKLCH](/migrations/hsl-to-oklch.md) | 0.13.0 → next | Mostly automatic. Pre-built themes need nothing; raw `Theme` authors must add 8 keys. |
-| [v1 `@getloopscale/ui` split](/migrations/v1-getloopscale-ui-split.md) | 0.x → 1.0.0 | **Breaking major.** 54 components moved to a separate package. A codemod ships with the release. |
+| [Generic primitives move in](/migrations/generic-primitives-move-in.md) | 0.2 → 0.3 | The primitives from `@getloopscale/ui` ship here and the peer dependency is gone. A codemod rewrites the imports. |
+| [v1 `@getloopscale/ui` split](/migrations/v1-getloopscale-ui-split.md) | 0.x → 1.0.0 | **Breaking major.** 54 components moved to a separate package. Superseded for the generic primitives by the 0.3 guide above. |
 
 ## The convention
 

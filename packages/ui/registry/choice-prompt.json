@@ -5,13 +5,13 @@
   "title": "ChoicePrompt",
   "description": "Single-select ask-the-user card with number-key shortcuts, an Other free-text option, and a side-by-side preview pane.",
   "registryDependencies": [
-    "https://getloopscale.github.io/getloopscale-ui/r/badge.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
+    "badge",
+    "button",
     "cn",
-    "https://getloopscale.github.io/getloopscale-ui/r/input.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/label.json",
+    "input",
+    "label",
     "prompt",
-    "https://getloopscale.github.io/getloopscale-ui/r/radio-group.json",
+    "radio-group",
     "tailwind-preset"
   ],
   "files": [
@@ -20,8 +20,5 @@
       "type": "registry:block",
       "target": "components/blocks/choice-prompt.tsx"
     }
-  ],
-  "dependencies": [
-    "@getloopscale/ui"
   ]
 }

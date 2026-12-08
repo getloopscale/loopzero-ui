@@ -1,4 +1,3 @@
-import { Button } from "@getloopscale/ui";
 import { Mic, Paperclip, Send, Square } from "lucide-react";
 import { forwardRef } from "react";
 import type {
@@ -10,6 +9,7 @@ import type {
 } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
+import { Button } from "../../primitives/button/index.js";
 
 export type ComposerMode = "chat" | "code" | "infra";
 

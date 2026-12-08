@@ -24,14 +24,13 @@ import { spawnSync } from "node:child_process";
  * uncompressed) — only the utilities the library actually uses. Consumer
  * `@theme` overrides still win via the runtime CSS-var cascade.
  */
-import { existsSync, realpathSync, statSync } from "node:fs";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { existsSync, statSync } from "node:fs";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  buildControlClassFallbackLayer,
   extractControlClasses,
   findUncoveredControlClasses,
 } from "./lib/control-class-coverage.js";
@@ -114,54 +113,10 @@ async function ensureTailwindV4Resolvable(): Promise<void> {
   }
 }
 
-function resolveGetloopscaleUiDist(): string {
-  // The precompiled sheet MUST scan @getloopscale/ui's compiled primitives too:
-  // loopzero-ui re-exports them (e.g. ChatComposer renders @getloopscale/ui's icon
-  // Button), so a utility used ONLY by a @getloopscale/ui primitive — like the icon
-  // Button's `w-[var(--loopscale-control-h,2.25rem)]` — never materializes if we
-  // scan only this repo's `src/`, and consumers get a squished (content-width)
-  // icon button (the `h-[…]` twin ships because this repo's own inputs use it).
-  //
-  // Resolve @getloopscale/ui's OWN entry, then realpath it so the path is REAL (not a
-  // pnpm symlink): Tailwind v4 `@source` refuses to follow symlinks — the same
-  // constraint this whole precompile exists to dodge. `@getloopscale/ui`'s `exports`
-  // map exposes only the ESM `import` condition (no `require`, no
-  // `./package.json`), so CJS `require.resolve` cannot reach it — use the ESM
-  // resolver, which honors `import` and lands on `…/dist/index.js`.
-  const entryPath = fileURLToPath(import.meta.resolve("@getloopscale/ui"));
-  const dist = dirname(realpathSync(entryPath));
-  if (!existsSync(dist) || !dist.endsWith("dist")) {
-    throw new Error(
-      `[build-precompiled-css] @getloopscale/ui dist not resolvable (got ${dist}). Run \`pnpm install\` (and build @getloopscale/ui) and retry.`,
-    );
-  }
-  return dist;
-}
-
-async function writeGeneratedEntry(): Promise<string> {
-  // Build a throwaway entry = the checked-in `components-entry.css` (relative
-  // `@source` globs stay valid because the generated file lives in the SAME
-  // `src/styles/` dir) + an ABSOLUTE `@source` for @getloopscale/ui's real dist.
-  const base = await readFile(join(ROOT, "src/styles/components-entry.css"), "utf-8");
-  const getloopscaleDist = resolveGetloopscaleUiDist();
-  const extra = [
-    "",
-    "/* Scan @getloopscale/ui's compiled primitives so utilities used ONLY there",
-    " * (e.g. the icon Button's width) materialize in the precompiled sheet.",
-    " * Absolute realpath — Tailwind v4 @source does not follow pnpm symlinks. */",
-    `@source "${getloopscaleDist}/**/*.{js,mjs,cjs}";`,
-    `@source not "${getloopscaleDist}/**/*.test.{js,mjs,cjs}";`,
-    "",
-  ].join("\n");
-  const genPath = join(ROOT, "src/styles/components-entry.generated.css");
-  await writeFile(genPath, `${base.trimEnd()}\n${extra}`);
-  return genPath;
-}
-
 async function compileUtilities(): Promise<void> {
   const cli = resolveTailwindCliBinary();
   await ensureTailwindV4Resolvable();
-  const inputPath = await writeGeneratedEntry();
+  const inputPath = join(ROOT, "src/styles/components-entry.css");
   const outputPath = join(ROOT, "dist/components.css");
 
   process.stdout.write(`[build-precompiled-css] running ${cli}\n`);
@@ -179,10 +134,6 @@ async function compileUtilities(): Promise<void> {
       encoding: "utf-8",
     },
   );
-
-  // Remove the generated entry regardless of outcome — it is a build artifact,
-  // never committed (a stale copy would drift from `components-entry.css`).
-  await rm(inputPath, { force: true });
 
   if (result.status !== 0) {
     throw new Error(
@@ -237,65 +188,49 @@ async function chainComponentsCssFromStylesCss(): Promise<void> {
 }
 
 /**
- * Refuse to ship a stylesheet that does not cover the peer it was built against.
+ * Refuse to ship a stylesheet that misses a control class the library's own components render.
  *
- * `@getloopscale/ui` ships no CSS of its own, so the emitted selectors carry the literal class
- * strings of whichever version was resolved at build time — and those strings inline a
- * default value. Between 0.22.0 and 0.35.1 the icon Button went from
- * `w-[var(--loopscale-control-h,2.25rem)]` to `w-[var(--loopscale-control-h,2rem)]`, and an
- * exact-match selector for the first does nothing for the second: the button loses its
- * width and height. Both versions are inside the peer range we publish.
- *
- * This does not resolve that coupling — getloopscale/loopzero-ui#50 holds the options, and
- * choosing between them is a design call. It makes the mismatch a build failure instead of
- * CSS that ships wrong, so it cannot reach a consumer silently.
+ * A class like `w-[var(--loopscale-control-h,2rem)]` inlines a design-system default, and the
+ * rule Tailwind emits matches that exact string. When the generic primitives lived in another
+ * package, a mismatch between the version scanned and the version installed left the icon
+ * Button with no width or height. They are compiled from this package's `src/` now, so the
+ * classes and the rules come from the same build; this check makes sure Tailwind emitted a rule
+ * for every one of them, reading the compiled JS that ships.
  */
 async function assertControlClassCoverage(): Promise<void> {
-  const dist = resolveGetloopscaleUiDist();
+  const dist = join(ROOT, "dist");
   const sources = await Promise.all(
     (await readdir(dist))
       .filter((f) => /\.(js|mjs|cjs)$/.test(f) && !f.includes(".test."))
       .map((f) => readFile(join(dist, f), "utf-8")),
   );
+  const classes = extractControlClasses(sources);
 
-  // Fail on an empty sweep rather than pass it: a resolver landing somewhere without
-  // compiled JS would otherwise report full coverage having compared nothing.
-  if (sources.length === 0) {
+  // Fail on an empty sweep rather than pass it: the icon Button alone renders control classes,
+  // so finding none means the scan read the wrong place.
+  if (classes.length === 0) {
     throw new Error(
-      `[build-precompiled-css] found no compiled JS under ${dist}; refusing to report \
-control-class coverage over an empty scan.`,
+      `[build-precompiled-css] found no control class in the compiled JS under ${dist}; refusing to report coverage over an empty scan.`,
     );
   }
 
-  const cssPath = join(ROOT, "dist/components.css");
-  const css = await readFile(cssPath, "utf-8");
+  const css = await readFile(join(ROOT, "dist/components.css"), "utf-8");
   const uncovered = findUncoveredControlClasses(sources, css);
-
   if (uncovered.length > 0) {
     throw new Error(
       [
-        "[build-precompiled-css] dist/components.css does not cover every control class the",
-        `resolved @getloopscale/ui renders (${uncovered.length} uncovered):`,
+        "[build-precompiled-css] dist/components.css has no rule for these control classes the",
+        `library renders (${uncovered.length}):`,
         ...uncovered.map((c) => `  ${c}`),
         "",
-        "The peer changed a design-system default embedded in its class names, so our",
-        "exact-match selectors no longer apply and the affected controls render unstyled.",
-        "See getloopscale/loopzero-ui#50 — do not silence this by loosening the check.",
+        "The affected controls would render unstyled. Check the @source globs in",
+        "src/styles/components-entry.css; do not silence this by loosening the check.",
       ].join("\n"),
     );
   }
 
-  // Prepend the version-independent net. It is written AFTER the coverage assertion on
-  // purpose: the assertion must judge what Tailwind emitted from the resolved peer, not a
-  // file this step just widened. A gate that grades its own output is the failure mode this
-  // whole module exists to close.
-  const net = buildControlClassFallbackLayer(extractControlClasses(sources));
-  if (net.length > 0 && !css.includes("Version-independent net")) {
-    await writeFile(cssPath, `${net}${css}`);
-  }
-
   process.stdout.write(
-    `[build-precompiled-css] control-class coverage OK (${extractControlClasses(sources).length} class(es) checked, net emitted for unseen peer versions)\n`,
+    `[build-precompiled-css] control-class coverage OK (${classes.length} class(es) checked)\n`,
   );
 }
 
@@ -304,9 +239,7 @@ control-class coverage over an empty scan.`,
  *
  * `dist/styles.css` chains this sheet after `@import "tailwindcss"`, so all of it lands after
  * the app's utilities. In one shared `@layer utilities` that made the library's `.inline-flex`
- * beat an app's `md:hidden`. Runs last so the control-class net, prepended above, moves with
- * the exact rules it backs and still loses to them on source order.
- * See scripts/lib/precompiled-layers.ts.
+ * beat an app's `md:hidden`. See scripts/lib/precompiled-layers.ts.
  */
 async function layerPrecompiledUtilities(): Promise<void> {
   const cssPath = join(ROOT, "dist/components.css");
@@ -326,7 +259,7 @@ async function main(): Promise<void> {
   process.stdout.write("[build-precompiled-css] done\n");
 }
 
-export { resolveTailwindCliBinary, resolveGetloopscaleUiDist };
+export { resolveTailwindCliBinary };
 
 // Only run main when invoked as the entrypoint (CLI). Importers (the regression
 // test) get the pure resolver without side effects.

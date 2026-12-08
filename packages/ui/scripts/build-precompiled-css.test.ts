@@ -9,10 +9,10 @@
  * package-manager-agnostic contract) and runs it via `node`. This test pins
  * that the resolver returns an existing JS entry, never the brittle `.bin` shim.
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { resolveGetloopscaleUiDist, resolveTailwindCliBinary } from "./build-precompiled-css.js";
+import { resolveTailwindCliBinary } from "./build-precompiled-css.js";
 
 describe("resolveTailwindCliBinary", () => {
   it("resolves to an existing file (package-manager-agnostic)", () => {
@@ -29,30 +29,27 @@ describe("resolveTailwindCliBinary", () => {
   });
 });
 
-describe("resolveGetloopscaleUiDist (icon Button width regression)", () => {
+describe("the icon Button width (squished-button regression)", () => {
   /**
-   * Regression for the squished-icon-Button bug: `loopzero-ui/styles.css`
-   * shipped `h-[var(--loopscale-control-h,2.25rem)]` (used by this repo's own
-   * inputs) but NOT the `w-[…]` twin, which lives ONLY in @getloopscale/ui's icon
-   * Button. The precompile now @source-scans @getloopscale/ui's real dist, so the
-   * width utility materializes. This test pins that the scan target exists and
-   * actually contains the class literal — if it does, Tailwind will emit it.
+   * `loopzero-ui/styles.css` once shipped the `h-[var(--loopscale-control-h,…)]` of the icon
+   * Button but not its `w-[…]` twin, because the Button lived in another package that the
+   * precompile did not scan, and the button rendered at content width. The Button is in this
+   * package now. These pin the two halves of the fix: the class is in the Button's source, and
+   * that source is under a glob the precompile entry scans.
    */
-  it("resolves to an existing @getloopscale/ui dist directory", () => {
-    const dist = resolveGetloopscaleUiDist();
-    expect(existsSync(dist)).toBe(true);
-    expect(dist.endsWith("dist")).toBe(true);
+  it("the icon Button renders a design-system width class", () => {
+    const button = readFileSync(
+      join(import.meta.dirname, "../src/components/primitives/button/button.tsx"),
+      "utf-8",
+    );
+    expect(button).toMatch(/w-\[var\(--loopscale-control-h,[^)]+\)\]/);
   });
 
-  it("scan target contains the icon Button width literal Tailwind must emit", () => {
-    const dist = resolveGetloopscaleUiDist();
-    // The compiled dist preserves the CVA class string literal. Scan every
-    // compiled JS entry for the icon Button's width class.
-    const found = readdirSync(dist)
-      .filter((f) => f.endsWith(".js"))
-      .some((f) =>
-        readFileSync(join(dist, f), "utf-8").includes("w-[var(--loopscale-control-h,2rem)]"),
-      );
-    expect(found).toBe(true);
+  it("the precompile entry scans the components directory", () => {
+    const entry = readFileSync(
+      join(import.meta.dirname, "../src/styles/components-entry.css"),
+      "utf-8",
+    );
+    expect(entry).toContain('@source "../components/**/*.{ts,tsx}";');
   });
 });

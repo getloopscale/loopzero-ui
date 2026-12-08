@@ -36,19 +36,19 @@ A component is a primitive or a composite by the
 # Census
 
 <!-- BEGIN:primitives-census -->
-### Primitives (63)
+### Primitives (88)
 <!-- END:primitives-census -->
 
 <!-- BEGIN:primitives-list -->
-`AgentErrorCard`, `AgentEvent`, `AgentHandoff`, `AgentProfile`, `AgentStartingState`, `AgentStreaming`, `ApprovalModeSelector`, `ArtifactPreview`, `AttachmentChip`, `AuditLogEntry`, `AutoCompactNotice`, `BranchIndicator`, `BrowserControls`, `BuildLogStream`, `CapabilityIndicator`, `ChannelCard`, `ChatThread`, `CodeReviewPanel`, `ContextCard`, `ContextWindowBar`, `CostMeter`, `CreatedFilesCard`, `CronJobCard`, `DiffViewer`, `ExportChatDialog`, `FolderContextCard`, `FolderSelector`, `GatewayStatusIndicator`, `HookConfig`, `HookEventLog`, `IntentSelector`, `LaneBoard`, `MCPServerCard`, `MemoryEditor`, `MentionMenu`, `ModelCard`, `ModelEffortPicker`, `ModelSelector`, `PermissionMatrix`, `ProgressChecklist`, `ProjectSwitcher`, `QuickActionChips`, `RecentFoldersList`, `RuleCard`, `RunStats`, `RunStatusPill`, `RunningTasksPanel`, `SessionListItem`, `SessionTimeline`, `SkillCard`, `StepsRail`, `SubAgentDispatch`, `SystemPromptEditor`, `TaskNode`, `TaskPlan`, `TerminalPanel`, `ThinkingLevelSelector`, `TokenUsageChart`, `ToolCall`, `ToolCallCard`, `ToolResult`, `ToolsList`, `WorkLog`
+`AgentErrorCard`, `AgentEvent`, `AgentHandoff`, `AgentProfile`, `AgentStartingState`, `AgentStreaming`, `Alert`, `ApprovalModeSelector`, `ArtifactPreview`, `AttachmentChip`, `AuditLogEntry`, `AutoCompactNotice`, `Badge`, `BranchIndicator`, `BrowserControls`, `BuildLogStream`, `Button`, `CapabilityIndicator`, `Card`, `ChannelCard`, `ChatThread`, `Checkbox`, `CodeReviewPanel`, `ContextCard`, `ContextWindowBar`, `CopyButton`, `CostMeter`, `CreatedFilesCard`, `CronJobCard`, `Dialog`, `DiffViewer`, `DropdownMenu`, `ExportChatDialog`, `FolderContextCard`, `FolderSelector`, `FormField`, `GatewayStatusIndicator`, `HookConfig`, `HookEventLog`, `Input`, `IntentSelector`, `Label`, `LaneBoard`, `MCPServerCard`, `MemoryEditor`, `MentionMenu`, `ModelCard`, `ModelEffortPicker`, `ModelSelector`, `PermissionMatrix`, `Progress`, `ProgressChecklist`, `ProjectSwitcher`, `QuickActionChips`, `RadioGroup`, `RecentFoldersList`, `ResizableHandle`, `ResizablePanel`, `ResizablePanelGroup`, `RuleCard`, `RunStats`, `RunStatusPill`, `RunningTasksPanel`, `Select`, `SessionListItem`, `SessionTimeline`, `Sheet`, `Sidebar`, `SkillCard`, `StepsRail`, `SubAgentDispatch`, `Switch`, `SystemPromptEditor`, `TaskNode`, `TaskPlan`, `TerminalPanel`, `Textarea`, `ThinkingLevelSelector`, `Toast`, `Toaster`, `TokenUsageChart`, `ToolCall`, `ToolCallCard`, `ToolResult`, `ToolsList`, `Tooltip`, `TopNav`, `WorkLog`
 <!-- END:primitives-list -->
 
 <!-- BEGIN:composites-census -->
-### Composites (41)
+### Composites (44)
 <!-- END:composites-census -->
 
 <!-- BEGIN:composites-list -->
-`AgentComposer`, `AgentEditor`, `AgentStream`, `AgentTimeline`, `AgentToolRenderer`, `ApprovalCard`, `ChatComposer`, `ChatMessage`, `ChatMessageAction`, `ChatMessageActions`, `ChatMessageBranch`, `ChatMessageBranchContent`, `ChatMessageBranchNext`, `ChatMessageBranchPage`, `ChatMessageBranchPrevious`, `ChatMessageBranchSelector`, `ChatMessageContent`, `ChatMessageResponse`, `ChatMessageRoot`, `ChatMessageToolbar`, `ChoicePrompt`, `ConfirmPrompt`, `CronJobsList`, `DataPart`, `FilePart`, `MCPServerList`, `Markdown`, `MultiSelectPrompt`, `PermissionModal`, `PreviewPanel`, `ReasoningPart`, `RuleEditor`, `SkillEditor`, `SkillsList`, `SourceDocumentPart`, `SourceUrlPart`, `StabilityBundleViewer`, `TextPart`, `TextPrompt`, `ToolCallPart`, `UsageMeter`
+`AgentComposer`, `AgentEditor`, `AgentStream`, `AgentTimeline`, `AgentToolRenderer`, `ApprovalCard`, `ChatComposer`, `ChatMessage`, `ChatMessageAction`, `ChatMessageActions`, `ChatMessageBranch`, `ChatMessageBranchContent`, `ChatMessageBranchNext`, `ChatMessageBranchPage`, `ChatMessageBranchPrevious`, `ChatMessageBranchSelector`, `ChatMessageContent`, `ChatMessageResponse`, `ChatMessageRoot`, `ChatMessageToolbar`, `ChoicePrompt`, `CodeBlock`, `ConfirmPrompt`, `CronJobsList`, `DataPart`, `DataTable`, `FilePart`, `MCPServerList`, `Markdown`, `MultiSelectPrompt`, `PermissionModal`, `PreviewPanel`, `ReasoningPart`, `RuleEditor`, `SkillEditor`, `SkillsList`, `SourceDocumentPart`, `SourceUrlPart`, `StabilityBundleViewer`, `TaskHeader`, `TextPart`, `TextPrompt`, `ToolCallPart`, `UsageMeter`
 <!-- END:composites-list -->
 
 # Why export counts differ from folder counts
@@ -74,9 +74,9 @@ about maintenance surface. Never present one as the other.
 
 - **Engines** (`whiteboard`, `slide`, `slide-deck` and the four slide plugins) — subpath
   only.
-- **Components that moved to `@getloopscale/ui`** — 54 of them, in the
-  [v1 split](/migrations/v1-getloopscale-ui-split.md). They appear in this repo only as
-  pointers.
+- **Cloud and PaaS dashboard components and auth screens**: not in this package. They left in
+  the [v1 split](/migrations/v1-getloopscale-ui-split.md); the generic primitives that left with
+  them came back in [0.3](/migrations/generic-primitives-move-in.md) and are counted above.
 - **Screens** (`src/screens/`) — Ladle-only, never exported.
 - **Themes and helpers** (`ThemeProvider`, `defineTheme`, `hex`, `rgb`, `useDensity`) —
   exported, but not components.

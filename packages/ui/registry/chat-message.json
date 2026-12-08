@@ -5,14 +5,13 @@
   "title": "ChatMessage",
   "description": "Composable chat-turn surface with Vercel AI SDK UIMessage parts API \u2014 markdown, code blocks, math, tool calls, reasoning, file attachments, source citations, branching navigation.",
   "dependencies": [
-    "lucide-react",
-    "@getloopscale/ui"
+    "lucide-react"
   ],
   "registryDependencies": [
     "chat-types",
     "cn",
     "safe-href",
-    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
+    "button",
     "agent-tool-renderer",
     "markdown",
     "tailwind-preset"

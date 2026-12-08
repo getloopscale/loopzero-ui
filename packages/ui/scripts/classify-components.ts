@@ -42,7 +42,10 @@ export interface OnDisk {
 }
 
 const TIERS: readonly Tier[] = ["ai", "generic", "cloud-ops"];
-const expectedTarget = (tier: Tier): Target => (tier === "ai" ? "loopzero-ui" : "@getloopscale/ui");
+// Agent components and the generic primitives they are built from live here. Cloud-ops
+// components (deploys, domains, environment variables) are LoopScale's and stay out.
+const expectedTarget = (tier: Tier): Target =>
+  tier === "cloud-ops" ? "@getloopscale/ui" : "loopzero-ui";
 
 /**
  * Pure drift + consistency check. No I/O — testable in isolation.

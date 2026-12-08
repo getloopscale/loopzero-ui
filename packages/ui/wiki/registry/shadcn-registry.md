@@ -53,10 +53,10 @@ DNS CNAME.
 
 # Cross-package references
 
-After the [v1 split](/migrations/v1-getloopscale-ui-split.md) there are **two** registries.
-Fifteen `loopzero-ui` entries declare `registryDependencies` pointing at `@getloopscale/ui` items
-hosted at `getloopscale.github.io/getloopscale-ui/r/*.json`. All fifteen resolve `200`, verified at
-release time — the shadcn copy-paste path is end-to-end functional across both packages.
+None since 0.3. The generic primitives the agent components copy in (`button`, `dialog`,
+`tooltip` and the rest) are items of this registry, so `registryDependencies` name them bare.
+From the [v1 split](/migrations/v1-getloopscale-ui-split.md) until 0.3, fifteen entries pointed at
+`@getloopscale/ui` items hosted elsewhere.
 
 # Consumer preconditions
 

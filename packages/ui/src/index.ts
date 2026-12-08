@@ -12,36 +12,54 @@
 export { cn } from "./lib/cn.js";
 export * from "./lib/i18n/index.js";
 
-// Generic primitives re-exported from `@getloopscale/ui`.
-//
-// `@getloopscale/ui` is this package's non-AI foundation and holds the generic
-// primitives; this package holds the agent-specific ones. It is a REQUIRED peer
-// dependency (`>=0.22.0 <1`, not listed in `peerDependenciesMeta` as optional),
-// so every consumer of `loopzero-ui` already has it installed and the re-export
-// resolves at their node_modules — nothing is vendored, and `tsup` keeps the
-// specifier external the same way it already does for the `Toaster` import in
-// `loopzero-ui-provider.tsx`.
-//
-// The barrel carried these until 0.19.0 and stopped at 1.0.0. Nothing caught it:
-// `validate-exports.mjs` checks the export MAP (does the subpath resolve, does it
-// import) and never which SYMBOLS the barrel carries, so five releases shipped
-// without a Button and `loopzero-plugin-canvas` / `loopzero-plugin-forms` went out
-// broken — 10 x TS2305 on typecheck, a DTS error on build, 4 red suites.
-// See getloopscale/loopzero-plugins#9 and getloopscale/loopzero-ui#40.
-//
-// This list is the set those two plugins actually import — the measured consumer
-// contract, not a wishlist. `tests/contract/barrel-primitives.test.ts` is the gate
-// that keeps it from regressing again. Adding a name here widens the public API
-// deliberately; removing one is a breaking change.
+// Generic primitives: buttons, inputs, dialogs, menus, navigation and data display. They came
+// from LoopScale's `@getloopscale/ui` 0.38.0, released under Apache-2.0 (see NOTICE), and live
+// here so the framework depends on no package outside it. The names and props are the ones the
+// kit had, so `import { Button } from "@getloopscale/ui"` becomes `from "loopzero-ui"` unchanged.
+// `tests/contract/barrel-primitives.test.ts` keeps the names consumers import from regressing;
+// removing one is a breaking change.
+export { CodeBlock, type CodeBlockProps } from "./components/composites/code-block/index.js";
 export {
-  Alert,
-  Button,
-  CodeBlock,
-  CopyButton,
-  DropdownMenu,
-  FormField,
-  Tooltip,
-} from "@getloopscale/ui";
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+  type DataTableSort,
+  type DataTableVirtualizedOptions,
+} from "./components/composites/data-table/index.js";
+export { TaskHeader } from "./components/composites/task-header/index.js";
+export { Alert, type AlertIntent, type AlertProps } from "./components/primitives/alert/index.js";
+export { Badge, badgeVariants, type BadgeProps } from "./components/primitives/badge/index.js";
+export { Button, buttonVariants, type ButtonProps } from "./components/primitives/button/index.js";
+export { Card } from "./components/primitives/card/index.js";
+export { Checkbox } from "./components/primitives/checkbox/index.js";
+export { CopyButton, type CopyButtonProps } from "./components/primitives/copy-button/index.js";
+export { Dialog } from "./components/primitives/dialog/index.js";
+export { DropdownMenu } from "./components/primitives/dropdown-menu/index.js";
+export { FormField } from "./components/primitives/form-field/index.js";
+export { Input, type InputProps } from "./components/primitives/input/index.js";
+export { Label } from "./components/primitives/label/index.js";
+export { Progress, type ProgressProps } from "./components/primitives/progress/index.js";
+export {
+  ResizableHandle,
+  type ResizableHandleProps,
+  ResizablePanel,
+  ResizablePanelGroup,
+  useDefaultLayout,
+} from "./components/primitives/resizable/index.js";
+export { RadioGroup } from "./components/primitives/radio-group/index.js";
+export { Select } from "./components/primitives/select/index.js";
+export { Sheet, sheetVariants } from "./components/primitives/sheet/index.js";
+export { Sidebar } from "./components/primitives/sidebar/index.js";
+export { Switch } from "./components/primitives/switch/index.js";
+export { Textarea, type TextareaProps } from "./components/primitives/textarea/index.js";
+export {
+  Toast,
+  Toaster,
+  useToast,
+  type ToastVariant,
+} from "./components/primitives/toast/index.js";
+export { Tooltip } from "./components/primitives/tooltip/index.js";
+export { TopNav } from "./components/primitives/topnav/index.js";
 
 // Theme system
 export {

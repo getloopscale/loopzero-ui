@@ -4,7 +4,6 @@
   "type": "registry:ui",
   "title": "AgentStream",
   "description": "The canonical conversation surface for a code agent.",
-  "dependencies": [],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/agent-error-card.json",
     "https://getloopscale.github.io/loopzero-ui/r/agent-streaming.json",

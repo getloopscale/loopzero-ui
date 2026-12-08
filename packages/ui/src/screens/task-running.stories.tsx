@@ -1,7 +1,3 @@
-import { TaskHeader } from "@getloopscale/ui";
-import { Button } from "@getloopscale/ui";
-import { Sidebar } from "@getloopscale/ui";
-import { TopNav } from "@getloopscale/ui";
 import type { Story } from "@ladle/react";
 import { Folder, Search, Sparkles, X } from "lucide-react";
 import { useState } from "react";
@@ -11,12 +7,16 @@ import {
   ChatMessageContent,
   ChatMessageRoot,
 } from "../components/composites/chat-message/chat-message.js";
+import { TaskHeader } from "../components/composites/task-header/index.js";
+import { Button } from "../components/primitives/button/index.js";
 import { ChatThread } from "../components/primitives/chat-thread/chat-thread.js";
 import { ContextCard } from "../components/primitives/context-card/context-card.js";
 import { FolderContextCard } from "../components/primitives/folder-context-card/folder-context-card.js";
 import { ProgressChecklist } from "../components/primitives/progress-checklist/progress-checklist.js";
+import { Sidebar } from "../components/primitives/sidebar/index.js";
 import { ToolCall } from "../components/primitives/tool-call/tool-call.js";
 import { ToolResult } from "../components/primitives/tool-result/tool-result.js";
+import { TopNav } from "../components/primitives/topnav/index.js";
 
 export default { title: "Screens / Task Running" };
 

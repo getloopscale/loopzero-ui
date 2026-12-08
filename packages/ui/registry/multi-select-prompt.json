@@ -5,12 +5,12 @@
   "title": "MultiSelectPrompt",
   "description": "Multi-select ask-the-user card with number-key toggles, an Other free-text option, and a side-by-side preview pane.",
   "registryDependencies": [
-    "https://getloopscale.github.io/getloopscale-ui/r/badge.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/button.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/checkbox.json",
+    "badge",
+    "button",
+    "checkbox",
     "cn",
-    "https://getloopscale.github.io/getloopscale-ui/r/input.json",
-    "https://getloopscale.github.io/getloopscale-ui/r/label.json",
+    "input",
+    "label",
     "prompt",
     "tailwind-preset"
   ],
@@ -20,8 +20,5 @@
       "type": "registry:block",
       "target": "components/blocks/multi-select-prompt.tsx"
     }
-  ],
-  "dependencies": [
-    "@getloopscale/ui"
   ]
 }
