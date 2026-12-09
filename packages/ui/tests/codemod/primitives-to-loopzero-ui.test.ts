@@ -103,6 +103,23 @@ describe("primitives-to-loopzero-ui codemod", () => {
     expect(readFileSync(file, "utf-8")).toBe('import { ChatComposer } from "@getloopscale/ui";\n');
   });
 
+  it("moves the table, empty state, skeleton and pagination names the kit exported", () => {
+    // These four shipped in 0.3.0 without an export, so the codemod left them on the kit and an
+    // app that used one could not drop it (getloopscale/loopzero-ui#11).
+    const names = [
+      "Table",
+      "TableProps",
+      "TableCellProps",
+      "TableHeaderCellProps",
+      "EmptyState",
+      "Skeleton",
+      "Pagination",
+      "PaginationProps",
+      "computePageRange",
+    ];
+    expect(names.filter((name) => !MOVED.has(name))).toEqual([]);
+  });
+
   it("moves only names the loopzero-ui barrel exports", () => {
     // A name in MOVED that the barrel lacks would turn a working import into a broken one.
     const barrel = readFileSync(join(import.meta.dirname, "../../src/index.ts"), "utf-8");

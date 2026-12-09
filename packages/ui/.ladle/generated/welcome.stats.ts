@@ -19,11 +19,11 @@ export interface WelcomeStats {
 }
 
 export const STATS: WelcomeStats = {
-  primitives: 88,
+  primitives: 92,
   composites: 44,
-  components: 132,
+  components: 136,
   themes: 3,
   screens: 5,
   registryItems: 131,
-  tests: 2274,
+  tests: 2275,
 };

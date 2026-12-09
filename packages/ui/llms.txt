@@ -1,13 +1,13 @@
 # loopzero-ui — LoopZero UI
 
-> React component library for AI-agent surfaces. 132 components (88 primitives + 44 composites): the agent components and the generic chrome they are built from (Button, Badge, Select, Table, Sidebar, …). *Primitive* and *composite* are structural terms here, not "generic vs specific"; see **What is in this package** below. Framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn; the wedge is the agent/PaaS-specific components built on top.
+> React component library for AI-agent surfaces. 136 components (92 primitives + 44 composites): the agent components and the generic chrome they are built from (Button, Badge, Select, Table, Sidebar, …). *Primitive* and *composite* are structural terms here, not "generic vs specific"; see **What is in this package** below. Framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn; the wedge is the agent/PaaS-specific components built on top.
 
 This file follows the [llms.txt convention](https://llmstxt.org/) and gives an LLM the **factual ground truth** of the project: package name, import paths, component inventory, locked conventions, anti-patterns, and links to the canonical documentation. Treat the bullets below as non-negotiable contracts unless the source files contradict them — in which case the source files win and this file is stale.
 
 ## Project metadata
 
 - **npm package:** `loopzero-ui`
-- **Current version:** `0.2.1` (npm dist-tag `latest`)
+- **Current version:** `0.3.0` (npm dist-tag `latest`)
 - **License:** Apache-2.0
 - **Repository:** `https://github.com/getloopscale/loopzero-ui`
 - **Docs site:** `https://docs.getloopscale.com/loopzeroui`
@@ -24,7 +24,7 @@ does not need a second component library for its buttons and tables.
 
 | You need | Examples |
 |---|---|
-| App chrome: shell, navigation, panes, tables, forms, feedback | `Sidebar`, `TopNav`, `ResizablePanelGroup`, `DataTable`, `Select`, `Switch`, `Checkbox`, `RadioGroup`, `FormField`, `Input`, `Textarea`, `Button`, `Badge`, `Card`, `Dialog`, `Sheet`, `Tooltip`, `Toaster`, `Alert`, `Progress`, `CodeBlock`, `CopyButton`, `DropdownMenu` |
+| App chrome: shell, navigation, panes, tables, forms, feedback | `Sidebar`, `TopNav`, `ResizablePanelGroup`, `DataTable`, `Table`, `Pagination`, `EmptyState`, `Skeleton`, `Select`, `Switch`, `Checkbox`, `RadioGroup`, `FormField`, `Input`, `Textarea`, `Button`, `Badge`, `Card`, `Dialog`, `Sheet`, `Tooltip`, `Toaster`, `Alert`, `Progress`, `CodeBlock`, `CopyButton`, `DropdownMenu` |
 | Agent surfaces: the conversation and what surrounds it | `ChatThread`, `ChatMessage`, `ChatComposer`, `ToolCall`, `ToolsList`, `ApprovalCard`, `ModelCard`, `SkillsList`, `AgentTimeline`, `RunStatusPill`, `CapabilityIndicator`, `ContextWindowBar` |
 
 The generic chrome came from LoopScale's `@getloopscale/ui` 0.38.0 (see `NOTICE`) with the same
@@ -153,7 +153,7 @@ rewrites from the filesystem on every change:
 - `/src/index.ts` — the barrel; every public component appears here
 - `/registry/index.json` — the 131 registry-published items
 
-Current census: **132 components (88 primitives + 44 composites)**, 131 registry
+Current census: **136 components (92 primitives + 44 composites)**, 131 registry
 items, 5 screens.
 
 ## Recent deliveries (PaaS shape)

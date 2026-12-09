@@ -13,9 +13,7 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -213,6 +211,10 @@
       "types": "./dist/components/primitives/dropdown-menu/index.d.ts",
       "import": "./dist/primitives/dropdown-menu/index.js"
     },
+    "./empty-state": {
+      "types": "./dist/components/primitives/empty-state/index.d.ts",
+      "import": "./dist/primitives/empty-state/index.js"
+    },
     "./export-chat-dialog": {
       "types": "./dist/components/primitives/export-chat-dialog/index.d.ts",
       "import": "./dist/primitives/export-chat-dialog/index.js"
@@ -292,6 +294,10 @@
     "./multi-select-prompt": {
       "types": "./dist/components/composites/multi-select-prompt/index.d.ts",
       "import": "./dist/composites/multi-select-prompt/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/primitives/pagination/index.d.ts",
+      "import": "./dist/primitives/pagination/index.js"
     },
     "./permission-matrix": {
       "types": "./dist/components/primitives/permission-matrix/index.d.ts",
@@ -373,6 +379,10 @@
       "types": "./dist/components/primitives/sidebar/index.d.ts",
       "import": "./dist/primitives/sidebar/index.js"
     },
+    "./skeleton": {
+      "types": "./dist/components/primitives/skeleton/index.d.ts",
+      "import": "./dist/primitives/skeleton/index.js"
+    },
     "./skill-card": {
       "types": "./dist/components/primitives/skill-card/index.d.ts",
       "import": "./dist/primitives/skill-card/index.js"
@@ -404,6 +414,10 @@
     "./system-prompt-editor": {
       "types": "./dist/components/primitives/system-prompt-editor/index.d.ts",
       "import": "./dist/primitives/system-prompt-editor/index.js"
+    },
+    "./table": {
+      "types": "./dist/components/primitives/table/index.d.ts",
+      "import": "./dist/primitives/table/index.js"
     },
     "./task-header": {
       "types": "./dist/components/composites/task-header/index.d.ts",

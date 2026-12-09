@@ -11,7 +11,8 @@
  * The primitives are this package's own now, no longer re-exported from `@getloopscale/ui`. The
  * list below is what consumers import: the seven the plugins use, the Button of the
  * `create-loopzero` template, and every component `codemod/primitives-to-loopzero-ui.mjs`
- * rewrites an app's imports to. Removing one is a breaking change.
+ * rewrites an app's imports to. `Table`, `EmptyState`, `Skeleton` and `Pagination` shipped in
+ * 0.3.0 without an export (getloopscale/loopzero-ui#11). Removing one is a breaking change.
  */
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -35,15 +36,19 @@ const CONSUMED_PRIMITIVES = [
   "DataTable",
   "Dialog",
   "DropdownMenu",
+  "EmptyState",
   "FormField",
   "Input",
   "Label",
+  "Pagination",
   "Progress",
   "RadioGroup",
   "Select",
   "Sheet",
   "Sidebar",
+  "Skeleton",
   "Switch",
+  "Table",
   "TaskHeader",
   "Textarea",
   "Toaster",

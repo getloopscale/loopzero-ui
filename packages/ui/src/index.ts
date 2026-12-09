@@ -35,9 +35,15 @@ export { Checkbox } from "./components/primitives/checkbox/index.js";
 export { CopyButton, type CopyButtonProps } from "./components/primitives/copy-button/index.js";
 export { Dialog } from "./components/primitives/dialog/index.js";
 export { DropdownMenu } from "./components/primitives/dropdown-menu/index.js";
+export { EmptyState } from "./components/primitives/empty-state/index.js";
 export { FormField } from "./components/primitives/form-field/index.js";
 export { Input, type InputProps } from "./components/primitives/input/index.js";
 export { Label } from "./components/primitives/label/index.js";
+export {
+  Pagination,
+  computePageRange,
+  type PaginationProps,
+} from "./components/primitives/pagination/index.js";
 export { Progress, type ProgressProps } from "./components/primitives/progress/index.js";
 export {
   ResizableHandle,
@@ -50,7 +56,14 @@ export { RadioGroup } from "./components/primitives/radio-group/index.js";
 export { Select } from "./components/primitives/select/index.js";
 export { Sheet, sheetVariants } from "./components/primitives/sheet/index.js";
 export { Sidebar } from "./components/primitives/sidebar/index.js";
+export { Skeleton } from "./components/primitives/skeleton/index.js";
 export { Switch } from "./components/primitives/switch/index.js";
+export {
+  Table,
+  type TableCellProps,
+  type TableHeaderCellProps,
+  type TableProps,
+} from "./components/primitives/table/index.js";
 export { Textarea, type TextareaProps } from "./components/primitives/textarea/index.js";
 export {
   Toast,

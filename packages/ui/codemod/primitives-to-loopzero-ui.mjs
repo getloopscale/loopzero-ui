@@ -21,6 +21,15 @@ import { fileURLToPath } from "node:url";
 
 /** The names `loopzero-ui` exports that `@getloopscale/ui` 0.38.0 exported under the same name. */
 export const MOVED = new Set([
+  "EmptyState",
+  "Pagination",
+  "PaginationProps",
+  "Skeleton",
+  "Table",
+  "TableCellProps",
+  "TableHeaderCellProps",
+  "TableProps",
+  "computePageRange",
   "Alert",
   "AlertIntent",
   "AlertProps",

@@ -8,15 +8,15 @@
 
 # The UI your agent already needs.
 
-A React component library built for AI-agent surfaces, coding agents and chat. **132 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
+A React component library built for AI-agent surfaces, coding agents and chat. **136 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
 
 *The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0.*
 
 <!-- BEGIN:counts -->
 [![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)
 [![react](https://img.shields.io/badge/react-18+-556B00?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![tests](https://img.shields.io/badge/tests-2274%20passing-success?style=flat-square)](#quality-gates)
-[![components](https://img.shields.io/badge/components-132-556B00?style=flat-square)](#component-catalog)
+[![tests](https://img.shields.io/badge/tests-2275%20passing-success?style=flat-square)](#quality-gates)
+[![components](https://img.shields.io/badge/components-136-556B00?style=flat-square)](#component-catalog)
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
@@ -55,7 +55,7 @@ The agent UI gap is real — most teams reach for shadcn for the primitives and 
 | ESM-only, tree-shake via barrel | **Yes** | Yes | Yes | DIY |
 | a11y enforced as a quality gate | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual | Often skipped |
 
-Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 132 components cover what an agent app would otherwise write by hand.
+Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 136 components cover what an agent app would otherwise write by hand.
 
 ## What you'd build
 
@@ -142,13 +142,13 @@ For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) 
 ## Component catalog
 
 <!-- BEGIN:component-catalog-intro -->
-**132 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
+**136 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
 <!-- END:component-catalog-intro -->
 
 <details>
 <summary>
 <!-- BEGIN:primitives-count -->
-**Primitives** (88) — building blocks
+**Primitives** (92) — building blocks
 <!-- END:primitives-count -->
 </summary>
 
@@ -158,16 +158,17 @@ For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) 
 `Badge` · `BranchIndicator` · `BrowserControls` · `BuildLogStream` · `Button` · `CapabilityIndicator`
 `Card` · `ChannelCard` · `ChatThread` · `Checkbox` · `CodeReviewPanel` · `ContextCard`
 `ContextWindowBar` · `CopyButton` · `CostMeter` · `CreatedFilesCard` · `CronJobCard` · `Dialog`
-`DiffViewer` · `DropdownMenu` · `ExportChatDialog` · `FolderContextCard` · `FolderSelector` · `FormField`
-`GatewayStatusIndicator` · `HookConfig` · `HookEventLog` · `Input` · `IntentSelector` · `Label`
-`LaneBoard` · `MCPServerCard` · `MemoryEditor` · `MentionMenu` · `ModelCard` · `ModelEffortPicker`
-`ModelSelector` · `PermissionMatrix` · `Progress` · `ProgressChecklist` · `ProjectSwitcher` · `QuickActionChips`
-`RadioGroup` · `RecentFoldersList` · `ResizableHandle` · `ResizablePanel` · `ResizablePanelGroup` · `RuleCard`
-`RunStats` · `RunStatusPill` · `RunningTasksPanel` · `Select` · `SessionListItem` · `SessionTimeline`
-`Sheet` · `Sidebar` · `SkillCard` · `StepsRail` · `SubAgentDispatch` · `Switch`
-`SystemPromptEditor` · `TaskNode` · `TaskPlan` · `TerminalPanel` · `Textarea` · `ThinkingLevelSelector`
-`Toast` · `Toaster` · `TokenUsageChart` · `ToolCall` · `ToolCallCard` · `ToolResult`
-`ToolsList` · `Tooltip` · `TopNav` · `WorkLog`
+`DiffViewer` · `DropdownMenu` · `EmptyState` · `ExportChatDialog` · `FolderContextCard` · `FolderSelector`
+`FormField` · `GatewayStatusIndicator` · `HookConfig` · `HookEventLog` · `Input` · `IntentSelector`
+`Label` · `LaneBoard` · `MCPServerCard` · `MemoryEditor` · `MentionMenu` · `ModelCard`
+`ModelEffortPicker` · `ModelSelector` · `Pagination` · `PermissionMatrix` · `Progress` · `ProgressChecklist`
+`ProjectSwitcher` · `QuickActionChips` · `RadioGroup` · `RecentFoldersList` · `ResizableHandle` · `ResizablePanel`
+`ResizablePanelGroup` · `RuleCard` · `RunStats` · `RunStatusPill` · `RunningTasksPanel` · `Select`
+`SessionListItem` · `SessionTimeline` · `Sheet` · `Sidebar` · `Skeleton` · `SkillCard`
+`StepsRail` · `SubAgentDispatch` · `Switch` · `SystemPromptEditor` · `Table` · `TaskNode`
+`TaskPlan` · `TerminalPanel` · `Textarea` · `ThinkingLevelSelector` · `Toast` · `Toaster`
+`TokenUsageChart` · `ToolCall` · `ToolCallCard` · `ToolResult` · `ToolsList` · `Tooltip`
+`TopNav` · `WorkLog`
 <!-- END:primitives -->
 
 </details>
@@ -389,7 +390,7 @@ tests/             fixture-shadcn-app/ (registry install integration test)
 Honest claims only.
 
 <!-- BEGIN:production-stats -->
-- **Production.** 132 components, 2274 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
+- **Production.** 136 components, 2275 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
 <!-- END:production-stats -->
 - **Registry distribution.** Served at [`https://getloopscale.github.io/loopzero-ui/r/`](https://getloopscale.github.io/loopzero-ui/r/) (GitHub Pages, auto-deploy on every push to `main`). The branded `https://ui.getloopscale.com/r/` URL is a single DNS CNAME away — point `ui.getloopscale.com` at `getloopscale.github.io` and add it as a custom domain in Pages settings.
 - **ESM-only.** Modern bundlers only. Consumers on CommonJS Node need to transpile or use a bundler.
