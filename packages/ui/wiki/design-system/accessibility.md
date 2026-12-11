@@ -64,8 +64,10 @@ vitest-axe assertions are required on **at least 30 interactive primitives**. Ru
 
 Playwright snapshot diff: 5 surfaces × 10 themes × 2 modes = 100 committed PNGs, plus 4
 tonal-derivation clamp tests and 1 smoke spec. Threshold 0.001 pixel diff, animations
-disabled, font load awaited. CI runs under
-`mcr.microsoft.com/playwright:v1.49.0-jammy` to keep font rendering deterministic.
+disabled, font load awaited. CI runs inside Playwright's container image, pinned by digest
+in `.github/workflows/ci.yml`, to keep font rendering deterministic. Run the suite locally in
+the same image with `pnpm quality:visual:docker`, and update changed baselines with
+`pnpm quality:visual:update`.
 
 # Tap targets
 

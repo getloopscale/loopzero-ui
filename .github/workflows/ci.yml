@@ -107,6 +107,17 @@ jobs:
     needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # The screenshots in tests/visual are only comparable when they come from the same fonts and
+    # the same Chromium build. On the bare runner `system-ui` resolved to other fonts than on the
+    # machine that wrote the baselines, and 80 of the 100 theme-matrix snapshots failed on text
+    # alone (run 48846767016). The job therefore runs in Playwright's image, which carries both,
+    # and `pnpm quality:visual:docker` runs the same image by the same digest on a laptop. The tag
+    # has to match the installed @playwright/test (the image holds only that release's browsers);
+    # scripts/visual-image-pin.test.ts fails when the two copies of the reference drift apart.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe
+      # The runner user, so files the job writes to the mounted workspace stay owned by it.
+      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -118,12 +129,8 @@ jobs:
         with:
           name: ui-dist
           path: packages/ui/dist
-      # Only the browser: the runner image already carries Chromium's system libraries (it ships Google
-      # Chrome). `--with-deps` adds an apt install, and on 2026-11-11 four runs in a row failed there
-      # because the runner could not resolve the Ubuntu mirrors.
-      - name: Install Playwright Chromium
-        working-directory: packages/ui
-        run: pnpm exec playwright install chromium
+      # No `playwright install` step: the container image already holds the browsers and their
+      # system libraries.
       - run: pnpm --filter=loopzero-ui quality:a11y
       - run: pnpm --filter=loopzero-ui quality:visual
       - run: pnpm --filter=loopzero-ui ladle:build

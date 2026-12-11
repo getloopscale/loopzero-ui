@@ -84,7 +84,7 @@ under a dedicated job.
 
 # CI
 
-`.github/workflows/ci.yml` installs Playwright Chromium before running the
-chain. Visual snapshots run under `mcr.microsoft.com/playwright:v1.49.0-jammy` so font
-rendering is deterministic. The gate is made non-bypassable by
+`.github/workflows/ci.yml` runs the browser job inside Playwright's container image,
+pinned by digest, so font rendering is deterministic. `pnpm quality:visual:docker` runs the
+same image locally. The gate is made non-bypassable by
 [branch protection](/quality-gates/branch-protection.md).

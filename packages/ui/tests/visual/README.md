@@ -6,29 +6,34 @@ Phase 0 T0.1 / Phase 5 T5.3 (community-best-practices plan, ADR-0005/0009 cohort
 
 Infrastructure scaffolded:
 
-- `playwright.config.ts` at repo root — Chromium-only, viewport 1280×720,
-  `animations: 'disabled'` (EC-2), 0.001 pixel diff threshold.
+- `playwright.config.ts` at the package root: Chromium only, viewport 1280×720,
+  `animations: 'disabled'` (EC-2), per-pixel threshold 0.2 and `maxDiffPixels: 200`.
 - `@playwright/test` installed as a dev dep.
 - `tests/visual/` directory reserved for snapshot specs.
 
-## Baseline generation (deferred)
+## Where the baselines come from
 
-The OKLCH migration (Phase 2) changed every color token in the 10 built-in
-themes. A reliable visual baseline requires:
+The committed PNGs are rendered inside Playwright's container image, the one the CI
+`browser` job runs in. Both name it by digest (`.github/workflows/ci.yml` and the
+`quality:visual:docker` script in `package.json`), and
+`scripts/visual-image-pin.test.ts` fails when the two copies differ or when the tag
+does not match the installed `@playwright/test`.
 
-1. Docker pinning to `mcr.microsoft.com/playwright:v1.49.0-jammy` (EC-13:
-   font rendering diverges between macOS / Linux / Windows; the baseline
-   must be generated under the same environment that CI runs).
-2. Ladle dev server boot before each spec, then programmatic `data-theme`
-   + `data-mode` injection on `<html>` (5 pages × 10 themes × 2 modes =
-   100 snapshots).
-3. CI workflow tweak to run Playwright under the Docker image and commit
-   `__screenshots__/` updates as a separate PR.
+```bash
+pnpm build                      # the suite reads dist/components.css
+pnpm quality:visual:docker      # run the suite in the pinned image (needs Docker)
+pnpm quality:visual:update      # rewrite only the baselines that changed
+```
 
-This work is **deferred to a follow-up PR**: the contract (config +
-infrastructure) is in place; the 100-snapshot baseline generation is a
-~2-hour Docker setup + ~2MB binary diff in git history. Treating it as a
-separate change keeps the Phase 0-7 PR reviewable.
+A bare `pnpm quality:visual` on a desktop resolves `system-ui` to the host's fonts.
+The text surfaces then fail on font rendering, which says nothing about the
+components. Never commit baselines written that way. On 2026-12-11 the baselines
+turned out to have been written on a desktop (Noto Sans) while CI rendered other
+fonts, and 80 of the 100 theme-matrix snapshots failed in CI run 48846767016.
+
+When `@playwright/test` moves to a new release, move the image tag and digest in
+both places with it, then run `pnpm quality:visual:update` and review every
+rewritten PNG.
 
 Other defenses against visual regression are already wired:
 
@@ -42,10 +47,3 @@ Other defenses against visual regression are already wired:
 - **Dogfood precompiled-utilities** (`scripts/dogfood-precompiled-utilities.ts`)
   asserts that 15 base Tailwind utilities (`.bg-card`, `.text-foreground`,
   etc.) compile correctly under v4 with the OKLCH tokens.
-
-## When to invest in the baseline
-
-If a real consumer reports a theme-switching visual bug that the WCAG
-contrast gate did not catch (e.g., shadow rendering wrong, gradient
-direction inverted), that is the trigger to ship the 100-snapshot
-baseline. The infrastructure here is ready to accept it.

@@ -13,10 +13,12 @@ import { defineConfig, devices } from "@playwright/test";
  * EC-2 absorbed: `animations: 'disabled'` pauses CSS animations + transitions
  * so the snapshot captures a stable frame regardless of timing.
  *
- * EC-13 absorbed: production baseline generation lives in
- * `mcr.microsoft.com/playwright:v1.49.0-jammy` via `pnpm quality:visual:docker`.
- * Local dev runs work but baselines committed to git are Docker-generated to
- * keep cross-OS font rendering consistent.
+ * EC-13: the committed baselines come from Playwright's container image, the one
+ * pinned by digest in the CI `browser` job and in `pnpm quality:visual:docker`.
+ * Run and update them with `pnpm quality:visual:docker` and
+ * `pnpm quality:visual:update`. A bare `pnpm quality:visual` on a desktop uses the
+ * host's fonts for `system-ui`, so its text renders differently and the text
+ * surfaces fail; that is the environment, not the components.
  */
 export default defineConfig({
   testDir: "./tests/visual",

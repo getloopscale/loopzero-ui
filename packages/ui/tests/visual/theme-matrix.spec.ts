@@ -11,8 +11,8 @@ import { expect, test } from "@playwright/test";
  *
  * EC-1: `document.fonts.ready` awaited before each snapshot.
  * EC-2: `animations: 'disabled'` (set globally in playwright.config.ts).
- * EC-13: snapshots committed under a Docker-pinned image — see
- *   `tests/visual/README.md`.
+ * EC-13: snapshots come from the Playwright image pinned in CI; run them with
+ *   `pnpm quality:visual:docker` (see `tests/visual/README.md`).
  */
 
 interface ThemeScale {
