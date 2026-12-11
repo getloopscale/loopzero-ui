@@ -19,7 +19,6 @@
     "quality:gates:fast": "pnpm --filter=loopzero-ui run quality:gates:fast",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm --filter=loopzero-ui run sync:readme && pnpm --filter=loopzero-ui exec biome format --write package.json",
-    "release": "pnpm run build && changeset publish",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "devDependencies": {
