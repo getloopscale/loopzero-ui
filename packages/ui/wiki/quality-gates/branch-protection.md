@@ -49,13 +49,14 @@ flowchart LR
 
   W -->|PR| D
   D -->|PR| M
-  M -->|"Changesets opens<br/>'Version Packages' PR"| R["publish + tag"]
+  M -->|"release.yml stages<br/>on npm"| R["npm stage approve"]
 ```
 
 `develop` **integrates** work, it never originates it: it advances only through the
 promotion PR from `workspace`. `main` receives only release merges from `develop`.
 
-Reaching `main` does not publish. Changesets reads the pending changesets and opens a
-"Version Packages" pull request; merging **that** applies the version bump, publishes over
-OIDC and writes the annotated tag. The tag is an output of the release, not its trigger.
-
+Reaching `main` does not publish. `release.yml` checks that the gate passed on the same
+commit on `develop`, builds, and stages every package version that is not on npm yet. A
+staged version becomes installable only when the owner approves it with `npm stage approve`
+and a security key. Versions are cut on `workspace` before promotion, so no pull request or
+tag is involved.

@@ -266,11 +266,9 @@ workspace ──PR──> develop ──PR + tag semver──> main
 - **`develop`** only ever advances through the `workspace → develop` PR. No
   direct commit, rebase, reset or cherry-pick, and nothing other than
   `workspace` gets merged into it.
-- **`main`** is the release branch. It only receives the `develop → main`
-  promotion PR. Reaching `main` does **not** publish: it makes Changesets open a
-  "Version Packages" PR, and merging that one publishes and writes the tag. The
-  tag is now an OUTPUT of the release rather than its trigger — see "Release
-  process". Pushing a `v*` tag by hand publishes nothing.
+- **`main`** is the release branch. It only moves by fast-forward to a commit
+  `develop` already tested, and a push to `main` stages a release on npm. See
+  "Release process". Pushing a `v*` tag publishes nothing.
 
 ### Keeping the three at the same commit
 
@@ -302,56 +300,34 @@ into `develop`, never a force-push.
 
 ## Release process
 
-Releases are driven by [Changesets](https://github.com/changesets/changesets), the
-same way as the other publishable repositories in the framework (`loopzero-sdk`,
-`-di`, `-plugins`, `-studio`, `-gateways`).
-
-**You never type a version number.** It is derived:
+Versions are cut by hand on `workspace` with [Changesets](https://github.com/changesets/changesets):
 
 ```bash
-pnpm changeset      # pick patch/minor/major, write what changed
+pnpm changeset          # with your change: pick patch/minor/major, write what changed
+pnpm version-packages   # when cutting a release: applies every pending changeset
 ```
 
-That writes a small file under `.changeset/`. Commit it with your work. When the
-change reaches `main`, the Release workflow opens a "Version Packages" pull
-request that applies every pending changeset — bumping `packages/ui/package.json`
-and prepending the entry to `packages/ui/CHANGELOG.md`. Merging **that** pull
-request is what publishes to npm, tags the commit, and creates the GitHub release.
+`pnpm version-packages` bumps `packages/ui/package.json` and prepends the entry to
+`packages/ui/CHANGELOG.md`. Commit that like any other change and promote it.
+
+The gate (`ci.yml`, `dep-check.yml`, `secret-scan.yml`, `workflow-lint.yml`) runs on
+the push to `develop`. When `main` is fast-forwarded to that commit, `release.yml`
+calls `getloopscale/shared-workflows/.github/workflows/stage-release.yml@v1`, which:
+
+1. refuses to go on unless those four workflows passed on the same commit on `develop`;
+2. installs and builds once, without running the suite again;
+3. runs `npm stage publish` with provenance for every public package whose version is
+   not on npm yet.
+
+A staged version is not installable. It goes live when the owner runs
+`npm stage approve <stage-id>` with a security key.
 
 - Semantic versioning, no exceptions. A breaking change is a `major` changeset.
-- Authentication is OIDC trusted publishing — there is no npm token, and the
-  binding names `.github/workflows/release.yml` specifically. Renaming that file
-  breaks publishing.
-- `prepublishOnly` still refuses a version the registry already serves, which is
-  the guard that caught the git↔npm drift in getloopscale/loopzero-ui#46.
-
-### The Version PR and its checks
-
-It opens by itself, with its checks running, and merging it publishes. Nothing to do
-by hand.
-
-That took a GitHub App to achieve, and the reason is worth knowing because it explains
-a failure mode you may still meet elsewhere. GitHub does not start workflow runs from
-events authored by `GITHUB_TOKEN` — otherwise a workflow could trigger itself forever.
-While changesets opened the pull request with that token, it arrived BLOCKED with only
-the external Apps reporting: `TruffleHog`, `actionlint + zizmor` and
-`Verify (quality gates)` never fired, and being required checks they could not be
-satisfied by never reporting. The workaround was to close and reopen the pull request,
-which re-triggers them as a human-authored event.
-
-The release workflow now mints a short-lived token from the **`loopzero-release`** App
-(`actions/create-github-app-token`), used in two places that must agree — the checkout
-and the changesets step. An App-authored event does start workflows.
-
-What this costs, stated plainly: the App's private key is a long-lived secret. It is a
-smaller one than the personal access token this deliberately avoids — attached to no
-person, scoped to three repository permissions, revocable without affecting anyone's
-access — but it is a secret the publishing job did not have before. Publishing to npm
-is untouched and still uses OIDC with no token at all.
-
-If the Version PR ever opens BLOCKED again with no checks, the App token is not
-reaching one of those two places; close and reopen to unblock the release, then fix the
-workflow.
+- Authentication is OIDC trusted publishing. There is no npm token, and the trusted
+  publisher names `.github/workflows/release.yml` and allows staging only.
+  Renaming that file breaks the release.
+- A version already on npm is skipped, and a stable version lower than the one on
+  `latest` fails the release.
 
 ### Why the CHANGELOG has two kinds of section
 
