@@ -20,7 +20,7 @@ A React component library built for AI-agent surfaces, coding agents and chat. *
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
-[Quickstart](#quickstart) · [Components](#component-catalog) · [Themes](#themes) · [Design System](./wiki/design-system/index.md) · [Quality Gates](./wiki/quality-gates/index.md) · [Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md)
+[Quickstart](#quickstart) · [Components](#component-catalog) · [Themes](#themes) · [Design System](./wiki/design-system/index.md) · [Quality Gates](./wiki/quality-gates/index.md) · [Contributing](./CONTRIBUTING.md) · [Security](https://github.com/getloopscale/loopzero-ui/security/policy)
 
 </div>
 

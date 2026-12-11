@@ -6,8 +6,8 @@ strategic context (mission, narrative, four pillars) lives in the package's
 ADRs, RFCs, quality gates) in `packages/ui/wiki/` — see `packages/ui/wiki/index.md`.
 This file is about the day-to-day mechanics of shipping code to `loopzero-ui`.
 
-By taking part you agree to the [Code of Conduct](./CODE_OF_CONDUCT.md). Security
-problems do **not** go in an issue — see [SECURITY.md](./SECURITY.md).
+By taking part you agree to the [Code of Conduct](https://github.com/getloopscale/.github/blob/main/CODE_OF_CONDUCT.md). Security
+problems do **not** go in an issue — see the [security policy](https://github.com/getloopscale/loopzero-ui/security/policy).
 
 ---
 
@@ -400,6 +400,6 @@ them to be siblings.
 
 ## Security
 
-See [`SECURITY.md`](./SECURITY.md) for the disclosure policy. In short:
+See the [security policy](https://github.com/getloopscale/loopzero-ui/security/policy). In short:
 report potential vulnerabilities privately via GitHub Security Advisories;
 do NOT open public issues for security matters.

@@ -58,4 +58,4 @@ promotion PR from `workspace`. `main` receives only release merges from `develop
 Reaching `main` does not publish. Changesets reads the pending changesets and opens a
 "Version Packages" pull request; merging **that** applies the version bump, publishes over
 OIDC and writes the annotated tag. The tag is an output of the release, not its trigger.
-The release record is at [`/history/releases.md`](/history/releases.md).
+

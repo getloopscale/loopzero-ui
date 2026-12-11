@@ -77,6 +77,3 @@ Opt-in decorative utilities. The brand screens do not need them.
 All four decorative utilities opt out of Windows High Contrast Mode via
 `forced-color-adjust: none`, because they are visual flourish, not semantic content. See
 [`/decisions/adr-0008-forced-colors-whcm-support.md`](/decisions/adr-0008-forced-colors-whcm-support.md).
-
-The earlier design directions this package went through are recorded in
-[`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md).

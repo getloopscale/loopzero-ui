@@ -30,5 +30,4 @@ before merge.
 The gates are what let the library make specific promises: that a theme switch propagates,
 that a registry item installs into a clean project, that the barrel bundle has not silently
 grown, that no component ships without a test, that the README does not name a component
-that no longer exists. Each of those was a real defect before it became a gate. The
-history is in [`/history/index.md`](/history/index.md).
+that no longer exists. Each of those was a real defect before it became a gate.

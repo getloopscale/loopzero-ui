@@ -141,8 +141,7 @@ succeeded, and failed work.
 # Gate 8: Cloud-ops value (not in this package)
 
 The cloud-ops components (`DeploymentRow`, `RollbackUI`, `DomainConfig`, `PreviewEnvCard`,
-`EnvVarEditor`, `MetricsPanel`, `ProjectCard`) moved to `@getloopscale/ui` in the
-[AI-exclusive pivot](/history/ai-exclusive-pivot.md), and their operational-value gates
+`EnvVarEditor`, `MetricsPanel`, `ProjectCard`) moved to `@getloopscale/ui` when this package became AI-exclusive, and their operational-value gates
 moved with them — precise status (queued → live → failed), obvious next action,
 confirmation on risky operations, degraded-state handling, copyable operational metadata.
 

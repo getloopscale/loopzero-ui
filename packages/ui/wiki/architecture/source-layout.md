@@ -58,5 +58,4 @@ warning. See [`/quality-gates/structural-validator.md`](/quality-gates/structura
 `src/screens/` holds full-page compositions demonstrating how primitives and composites
 assemble into a real workflow. They are **not exported** from the barrel and never enter
 the registry. Their job is to prove a composition works, using realistic data, long
-labels, and empty/error states. The catalogue of them lives at
-[`/history/example-screens.md`](/history/example-screens.md).
+labels, and empty/error states.

@@ -5,7 +5,7 @@
  * an href to one of our card composites (`ProjectCard.href`, `PreviewEnvCard.url`,
  * etc.), an attacker who controls that data can craft a `javascript:alert(...)`
  * URI that fires in the application's origin on click. This is a standard
- * component-library hardening (mitigation also documented in `SECURITY.md`).
+ * component-library hardening.
  *
  * Returns `undefined` for dangerous protocols so the consuming component
  * can short-circuit to a non-link rendering. Returns the URL unchanged for

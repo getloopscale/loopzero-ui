@@ -26,9 +26,6 @@ AI-exclusive and **depends on** `@getloopscale/ui`.
 
 AI components (`AgentEvent`, `ToolCall`, `ChatMessage`, …) stay in `loopzero-ui`.
 
-The strategic reasoning behind the split is
-[`/history/ai-exclusive-pivot.md`](/history/ai-exclusive-pivot.md).
-
 # Who does what
 
 | You | Action |

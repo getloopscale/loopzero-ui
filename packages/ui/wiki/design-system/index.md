@@ -25,7 +25,3 @@ has no contrast as text. `accent` is lime as a fill with ink text. Surfaces are 
 from two background steps and a 1px border. Hanken Grotesk for text and headings, JetBrains Mono
 for code and labels. Dark is a full peer of light, and
 [`prefers-color-scheme` is respected by default](/decisions/adr-0009-prefers-color-scheme-default.md).
-
-Historical context for the earlier design directions sits in
-[`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md) and
-[`/history/competitor-design-audit-2026-05.md`](/history/competitor-design-audit-2026-05.md).

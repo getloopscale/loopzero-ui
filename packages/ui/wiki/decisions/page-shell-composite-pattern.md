@@ -106,6 +106,6 @@ machine.
 # Note on current location
 
 `PageShell`, `DataTable`, `DropdownMenu`, `ActionBar`, and `PinInput` all moved to
-`@getloopscale/ui` in the [AI-exclusive pivot](/history/ai-exclusive-pivot.md). This record is
+`@getloopscale/ui` when this package became AI-exclusive. This record is
 retained because the **scope reasoning** — what a scaffold composite owns and what belongs
 to the consumer — still governs how composites are designed here.

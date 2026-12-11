@@ -34,8 +34,7 @@ Fallbacks: `ui-sans-serif, system-ui, "Segoe UI", sans-serif` for Hanken Grotesk
 loses its `Hanken Grotesk` or `JetBrains Mono` reference, or if it names a superseded font
 family in the normative section above `## Histórico`. The gate exists because superseded
 families once appeared in stale docs and stale JSDoc for a full release cycle while the code
-already shipped something else. See
-[`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md).
+already shipped something else.
 
 # Schema — the type scale
 
@@ -123,5 +122,3 @@ label-caps:  11px / 1.2  / 0.12em    Switzer 800 uppercase
 code:        14px / 1.6  / 0         JetBrains Mono 500
 code-sm:     12px / 1.6  / 0         JetBrains Mono 500
 ```
-
-Full selection rationale: [`/history/design-directions-2026-05.md`](/history/design-directions-2026-05.md).
