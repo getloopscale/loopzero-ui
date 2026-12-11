@@ -12,7 +12,6 @@ on:
     # (workspace -> develop, develop -> main) and those are covered below, but a push that lands
     # on develop — a back-merge, a direct correction — left no record of what develop passed.
     branches:
-      - main
       - develop
 
 # Deny by default. Without this block the workflow inherits whatever the repository default is,
