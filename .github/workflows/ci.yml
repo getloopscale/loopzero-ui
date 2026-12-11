@@ -13,6 +13,8 @@ on:
     # on develop — a back-merge, a direct correction — left no record of what develop passed.
     branches:
       - develop
+  # Manual runs on any branch, used to measure the job layout before it reaches develop.
+  workflow_dispatch:
 
 # Deny by default. Without this block the workflow inherits whatever the repository default is,
 # which on older repositories is write access to everything -- and the inheritance is silent,
@@ -73,11 +75,21 @@ jobs:
     runs-on: ubuntu-latest
     # Measured from 3m44s to 15m27s on the same content (#160): the ceiling sits above that spread.
     timeout-minutes: 30
+    # The whole suite in one job took 4.4 minutes of a 5 to 6.5 minute run. Four shards split the
+    # test files between them, and every file still runs once. No coverage is collected here, so
+    # there is no report to merge. `fail-fast: false` keeps the other shards running when one
+    # fails, so a red run lists every failing file instead of the first shard's.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-      - run: pnpm --filter=loopzero-ui test
+      - run: pnpm --filter=loopzero-ui test --shard="${SHARD}/4"
+        env:
+          SHARD: ${{ matrix.shard }}
 
   package:
     permissions:
@@ -174,6 +186,13 @@ jobs:
     # Forward-compatibility is signal rather than a merge gate; run it once after integration
     # instead of resolving an unlocked dependency tree for every pull request.
     if: github.event_name != 'pull_request'
+    # Sharded like `unit`, because this job is not in `needs` of `CI` but the run still ends only
+    # when it does: in one job its test step alone took 2.9 minutes. Each shard resolves the
+    # React 19 tree on its own (about 12 seconds), and the typecheck runs in the first shard only.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
 
     steps:
       - name: Checkout
@@ -259,10 +278,13 @@ jobs:
           fi
 
       - name: Typecheck against React 19
+        if: matrix.shard == 1
         run: pnpm --filter=loopzero-ui run typecheck
 
       - name: Test against React 19
-        run: pnpm --filter=loopzero-ui run test
+        run: pnpm --filter=loopzero-ui run test --shard="${SHARD}/4"
+        env:
+          SHARD: ${{ matrix.shard }}
 
   # The one check branch protection should require.
   #
