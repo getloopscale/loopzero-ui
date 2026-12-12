@@ -13,6 +13,8 @@ on:
     # on develop — a back-merge, a direct correction — left no record of what develop passed.
     branches:
       - develop
+      # renovate/** gives Renovate's update branches the checks its branch automerge waits for.
+      - 'renovate/**'
   # Manual runs on any branch, used to measure the job layout before it reaches develop.
   workflow_dispatch:
 
