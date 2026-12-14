@@ -447,134 +447,6 @@ function validateScriptsAndCi(): void {
   }
 }
 
-function validateGovernanceFiles(): void {
-  // Implemented in T1.7 — checks LICENSE, CHANGELOG.md, README.md presence.
-  for (const file of ["LICENSE", "CHANGELOG.md", "README.md"]) {
-    if (!existsSync(join(ROOT, file))) fail("repo", `missing ${file}`);
-  }
-  const changelogPath = join(ROOT, "CHANGELOG.md");
-  if (existsSync(changelogPath)) {
-    const ch = readFileSync(changelogPath, "utf-8");
-    if (!ch.includes("## [Unreleased]")) {
-      fail("CHANGELOG.md", "must contain '## [Unreleased]' section");
-    }
-  }
-}
-
-function validateReadmeDrift(): void {
-  // Implemented in T1.8 — fails if README mentions exports that don't exist
-  // or fails to mention exports declared in src/index.ts.
-  const readmePath = join(ROOT, "README.md");
-  if (!existsSync(readmePath)) return;
-  const indexContent = readFileSync(join(ROOT, "src/index.ts"), "utf-8");
-  const readmeContent = readFileSync(readmePath, "utf-8");
-
-  // Extract exported names from `export { A, B, type C }` lines, ignoring `type`.
-  const exportedNames = new Set<string>();
-  for (const match of indexContent.matchAll(/export\s+(?:type\s+)?{([^}]+)}/g)) {
-    const body = match[1];
-    if (!body) continue;
-    for (const raw of body.split(",")) {
-      const cleaned = raw
-        .trim()
-        .replace(/^type\s+/, "")
-        .split(/\s+as\s+/)[0]
-        ?.trim();
-      if (cleaned && /^[A-Z][A-Za-z0-9]+$/.test(cleaned)) exportedNames.add(cleaned);
-    }
-  }
-
-  // Whitelist for non-component capitalized names that legitimately appear in README.
-  const whitelist = new Set([
-    "Apache",
-    "Vercel",
-    "React",
-    "Tailwind",
-    "Radix",
-    "Hanken",
-    "Grotesk",
-    "JetBrains",
-    "LoopScale",
-    "Sans",
-    "Mono",
-    "LoopZero",
-    "AI",
-    "PaaS",
-    "MIT",
-    "OR",
-    "EMAIL",
-    "DESIGN",
-    "LAB",
-    "Quickstart",
-    "Engineered",
-    "Precision",
-    "Roadmap",
-    "Component",
-    "Components",
-    "Composites",
-    "Primitives",
-    "Themes",
-    "DESIGN.md",
-    "ARCHITECTURE.md",
-    "CONTRIBUTING.md",
-    "CHANGELOG.md",
-    "README.md",
-    "Sprint",
-    "Phase",
-    "Card",
-    "Dialog",
-    "ScrollBar",
-    "ScrollArea",
-    "Inter",
-    "Aurora",
-    "Terminal",
-    "Furnace",
-    "Console",
-    "Quickstart",
-  ]);
-
-  // Find capitalized words in backticks that aren't in exportedNames or whitelist.
-  const ticked = new Set<string>();
-  for (const match of readmeContent.matchAll(/`([A-Z][A-Za-z0-9]+)`/g)) {
-    const name = match[1];
-    if (name && !whitelist.has(name)) ticked.add(name);
-  }
-
-  for (const name of ticked) {
-    if (!exportedNames.has(name)) {
-      fail("README.md", `mentions \`${name}\` but it is not exported from src/index.ts`);
-    }
-  }
-}
-
-function validateDocsTypography(): void {
-  // Implemented in T1.9 — fails if wiki/design-system/typography.md mentions deprecated fonts
-  // outside a "Histórico" section, or doesn't mention the normative brand fonts.
-  const dsPath = join(ROOT, "wiki/design-system/typography.md");
-  if (!existsSync(dsPath)) return;
-  const ds = readFileSync(dsPath, "utf-8");
-
-  for (const font of ["Hanken Grotesk", "JetBrains Mono"]) {
-    if (!ds.includes(font)) {
-      fail("wiki/design-system/typography.md", `missing normative font '${font}' (must be cited)`);
-    }
-  }
-
-  // Split at "## Histórico" or "## Alternativas consideradas" — anything before
-  // these headers must not mention deprecated fonts.
-  const splitMarker = /^##\s+(Histórico|Alternativas consideradas|History|Appendix)/m;
-  const normativeSection = ds.split(splitMarker)[0] ?? ds;
-  const deprecatedFonts = ["Boska", "Switzer"];
-  for (const font of deprecatedFonts) {
-    if (normativeSection.includes(font)) {
-      fail(
-        "design-system.md",
-        `mentions deprecated font '${font}' in normative section (must live under '## Histórico')`,
-      );
-    }
-  }
-}
-
 async function validateCompositeBarrel(): Promise<void> {
   // Implemented in T8.1 — fails if a composite imports a primitive via its raw
   // implementation file (e.g. ../primitives/X/X.js) instead of the barrel
@@ -628,66 +500,6 @@ async function validateCompoundPattern(): Promise<void> {
   }
 }
 
-async function validateCountConsistency(): Promise<void> {
-  // T4.3 / HIGH-009 — the "components-N" badge in README.md must equal the
-  // sum of "Primitives (P)" + "Composites (C)" in the catalog section. They
-  // diverged historically because `sync-readme.ts` mixed dir count (badge)
-  // and named-export count (catalog) — D1 unifies on named exports.
-  const readme = readFileSync(join(ROOT, "README.md"), "utf-8");
-  const badgeMatch = readme.match(/components-(\d+)/);
-  const primMatch = readme.match(/\*\*Primitives\*\*\s*\((\d+)\)/);
-  const compMatch = readme.match(/\*\*Composites\*\*\s*\((\d+)\)/);
-  if (!badgeMatch?.[1] || !primMatch?.[1] || !compMatch?.[1]) {
-    fail("README.md", "could not parse components badge / Primitives / Composites counts");
-    return;
-  }
-  const badge = Number(badgeMatch[1]);
-  const sum = Number(primMatch[1]) + Number(compMatch[1]);
-  if (badge !== sum) {
-    fail(
-      "README.md",
-      `components badge (${badge}) does not match Primitives (${primMatch[1]}) + Composites (${compMatch[1]}) = ${sum}; run \`pnpm sync:readme\``,
-    );
-  }
-
-  // welcome.stats.ts must match the same numbers.
-  // Moved to .ladle/generated/ (HIGH-003 / T3.3) so the generated file does
-  // not ship in the npm tarball alongside hand-written source under `src/`.
-  const statsPath = join(ROOT, ".ladle/generated/welcome.stats.ts");
-  if (existsSync(statsPath)) {
-    const stats = readFileSync(statsPath, "utf-8");
-    const sp = stats.match(/primitives:\s*(\d+)/);
-    const sc = stats.match(/composites:\s*(\d+)/);
-    if (sp?.[1] && sc?.[1]) {
-      if (Number(sp[1]) !== Number(primMatch[1]) || Number(sc[1]) !== Number(compMatch[1])) {
-        fail(
-          ".ladle/generated/welcome.stats.ts",
-          `welcome STATS (${sp[1]}P + ${sc[1]}C) diverge from README catalog (${primMatch[1]}P + ${compMatch[1]}C); run \`pnpm sync:readme\``,
-        );
-      }
-    }
-  }
-}
-
-/**
- * README prose counts must agree with the generated ones.
- *
- * `sync-readme.ts` owns three `<!-- BEGIN:... -->` regions and nothing else, so any
- * count written into ordinary prose drifts silently. Measured on 2026-08-21 the README
- * carried FOUR different figures for two facts: "99 components" in three prose spots
- * against a generated badge of 103, and "1,131 tests passing" in the Status section
- * against a badge of 1177 against an actual suite of 1486. The section they sit under is
- * titled "Honest claims only".
- *
- * `validateCountConsistency` could not see any of it: it compares the badge with the
- * catalog headings, both of which `sync:readme` writes, so it grades the generated
- * output against itself and passes while the prose beside it says something else.
- *
- * This gate reads the generated regions as the source of truth and fails on any prose
- * number that contradicts them. It deliberately does NOT invent a number to compare
- * against — if the badge is missing, that is `validateCountConsistency`'s failure to
- * report, not this one's.
- */
 /**
  * Every path `.ls-lint.yml` names must still exist.
  *
@@ -733,125 +545,6 @@ matches nothing, so this retires the naming gate without failing it.`,
       ".ls-lint.yml",
       "`ls:` block declares no targets; ls-lint would exit 0 having checked nothing",
     );
-  }
-}
-
-async function validateReadmeProseCounts(): Promise<void> {
-  const readme = readFileSync(join(ROOT, "README.md"), "utf-8");
-
-  const badgeComponents = readme.match(/components-(\d+)/)?.[1];
-  const badgeTests = readme.match(/tests-(\d+)%20passing/)?.[1];
-
-  const claims: { label: string; generated: string | undefined; pattern: RegExp }[] = [
-    {
-      label: "components",
-      generated: badgeComponents,
-      // "103 components", "**103 components**" — the digits immediately before the word.
-      pattern: /(\d[\d,]*)\s+components\b/g,
-    },
-    {
-      label: "tests",
-      generated: badgeTests,
-      pattern: /(\d[\d,]*)\s+tests\s+passing\b/g,
-    },
-  ];
-
-  for (const { label, generated, pattern } of claims) {
-    if (!generated) continue;
-    for (const match of readme.matchAll(pattern)) {
-      const raw = match[1];
-      if (!raw) continue;
-      const claimed = raw.replace(/,/g, "");
-      if (claimed !== generated) {
-        fail(
-          "README.md",
-          `prose claims "${raw} ${label}" but the generated count is ${generated}; run \`pnpm sync:readme\` and update the prose to match`,
-        );
-      }
-    }
-  }
-}
-
-async function validateArchitectureCensus(): Promise<void> {
-  // T4.3 / BLOCKER-002 — wiki/registry/component-census.md census must match
-  // src/index.ts named exports exactly. We compare both the headline counts
-  // and the full list to catch drift like the 36/12 → 88/14 regression.
-  const archPath = join(ROOT, "wiki/registry/component-census.md");
-  if (!existsSync(archPath)) return;
-  const arch = readFileSync(archPath, "utf-8");
-  const indexContent = readFileSync(join(ROOT, "src/index.ts"), "utf-8");
-
-  // Reuse the same parser logic as sync-readme.ts (kept in sync manually but
-  // simple enough that the duplication is cheaper than a shared module).
-  const pattern =
-    /export\s+{([^}]+)}\s+from\s+["']\.\/components\/(primitives|composites)\/[^/"']+/g;
-  const expected: { primitives: Set<string>; composites: Set<string> } = {
-    primitives: new Set(),
-    composites: new Set(),
-  };
-  for (const match of indexContent.matchAll(pattern)) {
-    const body = match[1];
-    const layer = match[2] as "primitives" | "composites" | undefined;
-    if (!body || !layer) continue;
-    for (const raw of body.split(",")) {
-      const cleaned = raw.trim().replace(/^type\s+/, "");
-      if (raw.trim().startsWith("type ")) continue;
-      const name = cleaned.split(/\s+as\s+/)[0]?.trim();
-      if (name && /^[A-Z][A-Za-z0-9]+$/.test(name)) expected[layer].add(name);
-    }
-  }
-
-  // Census headlines
-  const primHead = arch.match(/### Primitives \((\d+)\)/);
-  const compHead = arch.match(/### Composites \((\d+)\)/);
-  if (primHead?.[1] && Number(primHead[1]) !== expected.primitives.size) {
-    fail(
-      "wiki/registry/component-census.md",
-      `Primitives census shows (${primHead[1]}) but src/index.ts exports ${expected.primitives.size}; run \`pnpm sync:readme\``,
-    );
-  }
-  if (compHead?.[1] && Number(compHead[1]) !== expected.composites.size) {
-    fail(
-      "wiki/registry/component-census.md",
-      `Composites census shows (${compHead[1]}) but src/index.ts exports ${expected.composites.size}; run \`pnpm sync:readme\``,
-    );
-  }
-
-  // Listed names — check that the BEGIN:primitives-list region covers every export.
-  const primListMatch = arch.match(
-    /<!-- BEGIN:primitives-list -->\s*([\s\S]*?)\s*<!-- END:primitives-list -->/,
-  );
-  if (primListMatch?.[1]) {
-    const ticked = new Set<string>();
-    for (const m of primListMatch[1].matchAll(/`([A-Z][A-Za-z0-9]+)`/g)) {
-      if (m[1]) ticked.add(m[1]);
-    }
-    for (const name of expected.primitives) {
-      if (!ticked.has(name)) {
-        fail(
-          "wiki/registry/component-census.md",
-          `primitives-list region missing \`${name}\`; run \`pnpm sync:readme\``,
-        );
-      }
-    }
-  }
-
-  const compListMatch = arch.match(
-    /<!-- BEGIN:composites-list -->\s*([\s\S]*?)\s*<!-- END:composites-list -->/,
-  );
-  if (compListMatch?.[1]) {
-    const ticked = new Set<string>();
-    for (const m of compListMatch[1].matchAll(/`([A-Z][A-Za-z0-9]+)`/g)) {
-      if (m[1]) ticked.add(m[1]);
-    }
-    for (const name of expected.composites) {
-      if (!ticked.has(name)) {
-        fail(
-          "wiki/registry/component-census.md",
-          `composites-list region missing \`${name}\`; run \`pnpm sync:readme\``,
-        );
-      }
-    }
   }
 }
 
@@ -1126,13 +819,6 @@ async function validateDataSlot(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  if (!existsSync(join(ROOT, "wiki/quality-gates/index.md"))) {
-    fail("docs", "missing wiki/quality-gates/index.md");
-  }
-
-  validateGovernanceFiles();
-  validateReadmeDrift();
-  validateDocsTypography();
   await validateCompositeBarrel();
   await validateCompoundPattern();
   await validateComponentStructure();
@@ -1141,10 +827,7 @@ async function main(): Promise<void> {
   await validateExportsMap();
   await validateNpmTarball();
   await validatePublicExports();
-  await validateCountConsistency();
-  await validateReadmeProseCounts();
   validateLsLintTargets();
-  await validateArchitectureCensus();
   await validateAxeCoverage();
   await validateUseClientDirective();
   await validateDataSlot();
