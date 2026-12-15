@@ -267,7 +267,7 @@ workspace ──PR──> develop ──PR + tag semver──> main
   direct commit, rebase, reset or cherry-pick, and nothing other than
   `workspace` gets merged into it.
 - **`main`** is the release branch. It only moves by fast-forward to a commit
-  `develop` already tested, and a push to `main` stages a release on npm. See
+  `develop` already tested, and a push to `main` publishes a release on npm. See
   "Release process". Pushing a `v*` tag publishes nothing.
 
 ### Keeping the three at the same commit
@@ -316,11 +316,11 @@ calls `getloopscale/shared-workflows/.github/workflows/stage-release.yml@v1`, wh
 
 1. refuses to go on unless those four workflows passed on the same commit on `develop`;
 2. installs and builds once, without running the suite again;
-3. runs `npm stage publish` with provenance for every public package whose version is
+3. runs `npm publish` with provenance for every public package whose version is
    not on npm yet.
 
-A staged version is not installable. It goes live when the owner runs
-`npm stage approve <stage-id>` with a security key.
+No step waits for a person. The trusted publisher accepts `release.yml` only in the
+`npm` environment, which only `main` can deploy to.
 
 - Semantic versioning, no exceptions. A breaking change is a `major` changeset.
 - Authentication is OIDC trusted publishing. There is no npm token, and the trusted
