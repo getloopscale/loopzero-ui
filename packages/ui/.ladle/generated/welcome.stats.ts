@@ -25,5 +25,5 @@ export const STATS: WelcomeStats = {
   themes: 3,
   screens: 5,
   registryItems: 131,
-  tests: 2275,
+  tests: 2250,
 };
