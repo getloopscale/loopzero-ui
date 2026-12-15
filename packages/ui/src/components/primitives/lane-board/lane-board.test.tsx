@@ -41,4 +41,21 @@ describe("LaneBoard", () => {
     render(<LaneBoard title="Sprint board" lanes={lanes} />);
     expect(screen.getByText("Sprint board")).toBeInTheDocument();
   });
+
+  it("renders lanes of the board's own, in the order given", () => {
+    const cards = [{ id: "c1", title: "Login fails" }];
+    render(
+      <LaneBoard
+        lanes={[
+          { id: "triage", label: "To triage", cards },
+          { id: "build", label: "In progress", tone: "primary", cards: [] },
+          { state: "finished", cards: [] },
+        ]}
+      />,
+    );
+    const labels = screen.getAllByRole("banner").map((header) => header.firstChild?.textContent);
+    expect(labels).toEqual(["To triage", "In progress", "Finished"]);
+    expect(screen.getByText("In progress")).toHaveClass("text-primary");
+    expect(screen.getByText("Login fails")).toBeInTheDocument();
+  });
 });

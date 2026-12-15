@@ -69,3 +69,16 @@ const LANES: Lane[] = [
 ];
 
 export const Default: Story = () => <LaneBoard title="Agent activity" lanes={LANES} />;
+
+const PHASES: Lane[] = [
+  { id: "triage", label: "Triage", cards: [{ id: "1", title: "Login fails on iOS" }] },
+  {
+    id: "build",
+    label: "Build",
+    tone: "primary",
+    cards: [{ id: "2", title: "Export as CSV", footer: "running" }],
+  },
+  { id: "review", label: "Review", tone: "warning", cards: [] },
+];
+
+export const OwnLanes: Story = () => <LaneBoard title="Bugs" lanes={PHASES} />;

@@ -310,10 +310,13 @@ export {
   type AuditSeverity,
 } from "./components/primitives/audit-log-entry/index.js";
 export {
+  type CustomLane,
   LaneBoard,
   type Lane,
   type LaneCard,
   type LaneState,
+  type LaneTone,
+  type StateLane,
 } from "./components/primitives/lane-board/index.js";
 export {
   TokenUsageChart,

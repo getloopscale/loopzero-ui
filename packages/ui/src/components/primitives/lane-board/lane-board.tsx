@@ -14,43 +14,54 @@ export interface LaneCard {
   footer?: ReactNode;
 }
 
-export interface Lane {
+export type LaneTone = "neutral" | "primary" | "warning" | "destructive" | "success";
+
+/** A lane of the board's own, such as a phase of its work. */
+export interface CustomLane {
+  id: string;
+  label: ReactNode;
+  /** Color of the label and the cards. Default `neutral`. */
+  tone?: LaneTone;
+  cards: LaneCard[];
+}
+
+/** One of the four states of a task, whose label and color come with it. */
+export interface StateLane {
   state: LaneState;
   cards: LaneCard[];
 }
+
+export type Lane = StateLane | CustomLane;
 
 interface LaneBoardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   lanes: Lane[];
   title?: ReactNode;
 }
 
-const LANE_META: Record<LaneState, { label: string; headerClass: string; cardClass: string }> = {
-  started: {
-    label: "Started",
-    headerClass: "text-primary",
-    cardClass: "border-primary/30 bg-primary/5",
-  },
-  blocked: {
-    label: "Blocked",
-    headerClass: "text-warning",
-    cardClass: "border-warning/40 bg-warning/5",
-  },
-  failed: {
-    label: "Failed",
+const TONES: Record<LaneTone, { headerClass: string; cardClass: string }> = {
+  neutral: { headerClass: "text-foreground", cardClass: "border-border/40 bg-muted/30" },
+  primary: { headerClass: "text-primary", cardClass: "border-primary/30 bg-primary/5" },
+  warning: { headerClass: "text-warning", cardClass: "border-warning/40 bg-warning/5" },
+  destructive: {
     headerClass: "text-destructive",
     cardClass: "border-destructive/40 bg-destructive/5",
   },
-  finished: {
-    label: "Finished",
-    headerClass: "text-success",
-    cardClass: "border-success/40 bg-success/5",
-  },
+  success: { headerClass: "text-success", cardClass: "border-success/40 bg-success/5" },
 };
 
+const STATES: Record<LaneState, { label: string; tone: LaneTone }> = {
+  started: { label: "Started", tone: "primary" },
+  blocked: { label: "Blocked", tone: "warning" },
+  failed: { label: "Failed", tone: "destructive" },
+  finished: { label: "Finished", tone: "success" },
+};
+
+const describeLane = (lane: Lane): { id: string; label: ReactNode; tone?: LaneTone } =>
+  "state" in lane ? { id: lane.state, ...STATES[lane.state] } : lane;
+
 /**
- * LaneBoard — kanban-style task board with 4 lanes matching the claw-code
- * lane event schema (started/blocked/failed/finished). Each card is a
- * machine-readable task snapshot the agent emits.
+ * LaneBoard: a kanban board of the tasks agents work on. A lane is one of the four states of a task
+ * (started, blocked, failed, finished), or one of the board's own with an `id`, a `label` and a `tone`.
  */
 const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
   ({ className, lanes, title, ...props }, ref) => (
@@ -64,10 +75,11 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
       {title ? <h3 className="font-display text-title-md tracking-tight">{title}</h3> : null}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
         {lanes.map((lane) => {
-          const meta = LANE_META[lane.state];
+          const { id, label, tone = "neutral" } = describeLane(lane);
+          const meta = TONES[tone];
           return (
             <div
-              key={lane.state}
+              key={id}
               className="grid auto-rows-max gap-2 rounded-xl border border-border/40 bg-card p-3"
             >
               <header className="flex items-center justify-between px-1">
@@ -77,7 +89,7 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
                     meta.headerClass,
                   )}
                 >
-                  {meta.label}
+                  {label}
                 </span>
                 <span className="font-mono text-label text-muted-foreground tabular-nums">
                   {lane.cards.length}
