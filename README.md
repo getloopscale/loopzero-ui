@@ -60,7 +60,7 @@ export default function App() {
 }
 ```
 
-React 18 or 19 and Node 22.12 or newer are required.
+React 18 or 19 and Node 22.19 or newer are required.
 
 ## Documentation
 

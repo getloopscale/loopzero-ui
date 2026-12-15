@@ -680,6 +680,7 @@
 
 ### Changed
 
+- The oldest supported Node is 22.19. It was 22.12.
 - The packages in this repository are published without an npm scope as `loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - `ContextWindowBar` default `warnAt` is now 0.75 (was 0.7), matching `contextPressure` in `loopzero-agents`
 

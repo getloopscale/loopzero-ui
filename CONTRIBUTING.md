@@ -36,7 +36,7 @@ pnpm dev   # Ladle on http://localhost:61000
 ```
 
 Requirements:
-- Node.js >= 22.12.0
+- Node.js >= 22.19.0
 - pnpm 10.x (we pin via `packageManager`)
 - A terminal that handles UTF-8 (font sample text contains diacritics)
 
