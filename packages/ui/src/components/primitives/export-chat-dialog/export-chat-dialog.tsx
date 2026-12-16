@@ -47,8 +47,13 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
     },
     ref,
   ) => {
-    const [format, setFormat] = useState<ExportFormat>(availableFormats[0] ?? "markdown");
+    const [chosenFormat, setFormat] = useState<ExportFormat>(availableFormats[0] ?? "markdown");
     const [exporting, setExporting] = useState(false);
+    // The choice is kept across renders while `availableFormats` can change, so a choice the
+    // list no longer offers falls back to the first format it does offer.
+    const format = availableFormats.includes(chosenFormat)
+      ? chosenFormat
+      : (availableFormats[0] ?? chosenFormat);
 
     if (!open) return null;
 

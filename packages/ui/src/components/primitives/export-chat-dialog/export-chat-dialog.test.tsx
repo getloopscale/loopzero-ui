@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { ExportChatDialog } from "./export-chat-dialog.js";
@@ -54,5 +54,26 @@ describe("ExportChatDialog", () => {
     fireEvent.click(screen.getByTestId("export-chat-cancel"));
     expect(onExport).not.toHaveBeenCalled();
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});
+
+describe("ExportChatDialog when the offered formats change", () => {
+  it("selects and submits the only format offered when it opens with a narrower list", async () => {
+    const onExport = vi.fn();
+    const { rerender } = render(
+      <ExportChatDialog open={false} onOpenChange={() => {}} onExport={onExport} />,
+    );
+    rerender(
+      <ExportChatDialog
+        open
+        availableFormats={["json"]}
+        onOpenChange={() => {}}
+        onExport={onExport}
+      />,
+    );
+    expect(screen.getByTestId("export-format-json")).toBeChecked();
+    fireEvent.click(screen.getByTestId("export-chat-submit"));
+    await waitFor(() => expect(onExport).toHaveBeenCalledWith("json"));
+    expect(onExport).not.toHaveBeenCalledWith("markdown");
   });
 });
