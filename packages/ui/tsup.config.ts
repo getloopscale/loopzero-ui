@@ -221,6 +221,14 @@ export default defineConfig({
       );
     }
 
+    // SlideDeck transition keyframes. The JS entry does not load CSS, so `styles.css` and
+    // `styles-v3-legacy.css` import this file and it is exported on its own as well.
+    await mkdir("dist/slide-deck", { recursive: true });
+    await copyFile(
+      "src/components/composites/slide-deck/transitions.css",
+      "dist/slide-deck/transitions.css",
+    );
+
     // Slide theme CSS (D7 / T3.2 of the slide plan). Mirror src/themes/ to
     // dist/slide/themes/ so consumers can `import "loopzero-ui/slide/themes/default.css"`.
     await mkdir("dist/slide/themes", { recursive: true });

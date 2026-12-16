@@ -5,6 +5,8 @@
 
 @import "./fonts.css";
 @import "./tokens.css";
+/* SlideDeck fade and slide keyframes, copied next to this file by tsup.config.ts. */
+@import "./slide-deck/transitions.css";
 
 @tailwind base;
 @tailwind components;

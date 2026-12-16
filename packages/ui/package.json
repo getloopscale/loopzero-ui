@@ -30,6 +30,7 @@
     "./fonts-cdn.css": "./dist/fonts-cdn.css",
     "./slide/themes/default.css": "./dist/slide/themes/default.css",
     "./slide/themes/loopscale.css": "./dist/slide/themes/loopscale.css",
+    "./slide-deck/transitions.css": "./dist/slide-deck/transitions.css",
     "./package.json": "./package.json",
     "./agent-composer": {
       "types": "./dist/components/composites/agent-composer/index.d.ts",

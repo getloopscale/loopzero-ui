@@ -60,6 +60,7 @@ const BASE_EXPORTS: Record<string, ExportEntry | string> = {
   // See `wiki/rfcs/0002-slide.md` T3.2.
   "./slide/themes/default.css": "./dist/slide/themes/default.css",
   "./slide/themes/loopscale.css": "./dist/slide/themes/loopscale.css",
+  "./slide-deck/transitions.css": "./dist/slide-deck/transitions.css",
   // Metadata, not an entry point — a plain string, and the only entry here whose target
   // is not under `dist/`. Without it Node answers ERR_PACKAGE_PATH_NOT_EXPORTED to
   // `require('loopzero-ui/package.json')`, which bundlers, test-runner resolvers and

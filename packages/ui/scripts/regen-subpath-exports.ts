@@ -48,6 +48,7 @@ const PRESERVE_KEYS = new Set<string>([
   "./fonts-cdn.css",
   "./slide/themes/default.css",
   "./slide/themes/loopscale.css",
+  "./slide-deck/transitions.css",
   "./whiteboard",
   "./slide",
   "./slide/plugins/shiki",
