@@ -20,7 +20,8 @@ import * as v from "valibot";
 
 import { COLOR_VALUE_PATTERN } from "./color-value-pattern.js";
 
-const THEME_NAME_PATTERN = /^[a-z][a-z0-9-]*$/;
+// Same pattern as `defineTheme`, so every theme it returns passes here.
+const THEME_NAME_PATTERN = /^[a-z][a-z0-9-]*$/i;
 const FONT_FAMILY_PATTERN = /^[\w\s,"'\-.]+$/;
 
 const colorValueSchema = v.pipe(
@@ -35,7 +36,7 @@ const themeNameSchema = v.pipe(
   v.string(),
   v.check(
     (value) => THEME_NAME_PATTERN.test(value),
-    "theme name must match /^[a-z][a-z0-9-]*$/ (lowercase + digits + hyphens, starts with a letter)",
+    "theme name must match /^[a-z][a-z0-9-]*$/i (letters, digits and hyphens, starts with a letter)",
   ),
 );
 

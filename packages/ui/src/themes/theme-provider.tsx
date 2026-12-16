@@ -56,9 +56,9 @@ const STYLE_ELEMENT_ID = "loopzero-ui-theme-vars";
 // parens (blocks `url(...)`) and semicolons (blocks declaration breakouts).
 const FONT_FAMILY_PATTERN = /^[\w\s,"'\-.]+$/;
 
-// Theme name: kebab-case identifier. Excludes anything that could break out
-// of an attribute selector or inject additional rules.
-const THEME_NAME_PATTERN = /^[a-z][a-z0-9-]*$/;
+// Theme name: letters, digits and hyphens, the pattern `defineTheme` accepts. Excludes
+// anything that could break out of an attribute selector or inject additional rules.
+const THEME_NAME_PATTERN = /^[a-z][a-z0-9-]*$/i;
 
 // A CSS length or unitless zero, optionally wrapped in calc()/min()/max()/clamp() over the same.
 // Covers what a radius, a spacing base or a duration can be. Excludes semicolons and braces (which
