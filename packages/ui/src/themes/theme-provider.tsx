@@ -36,7 +36,7 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const STYLE_ELEMENT_ID = "loopzero-ui-theme-vars";
 
-// T3.2 (SEC-001): allowlist validators for theme values. injectThemeCss
+// T3.2 (SEC-001): allowlist validators for theme values. themeCssText
 // interpolates theme name + color values + font families into a <style>
 // textContent. Without validation, a theme object from an untrusted source
 // (e.g., a feature-flag service, a CMS) could inject arbitrary CSS via
@@ -184,14 +184,8 @@ function shapeToCss(theme: Theme): string {
   return `[data-theme="${safeName}"] {\n${decls.join("\n")}\n}`;
 }
 
-function injectThemeCss(themes: Theme[]): void {
-  if (typeof document === "undefined") return;
-  let style = document.getElementById(STYLE_ELEMENT_ID) as HTMLStyleElement | null;
-  if (!style) {
-    style = document.createElement("style");
-    style.id = STYLE_ELEMENT_ID;
-    document.head.appendChild(style);
-  }
+/** The CSS variables of every theme, as the text of the provider's `<style>` element. */
+function themeCssText(themes: Theme[]): string {
   const blocks: string[] = [];
   for (const theme of themes) {
     blocks.push(fontsToCss(theme.name, theme.fonts));
@@ -205,7 +199,7 @@ function injectThemeCss(themes: Theme[]): void {
    * Wrapped in `@layer theme` — the same layer `tokens.css` uses, and the first of the
    * canonical order this package declares.
    *
-   * This block is injected at the end of `<head>`, so unlayered it would outrank anything the
+   * This block comes after the package stylesheets, so unlayered it would outrank anything the
    * consumer writes, at any specificity: applying a theme would silently disable their ability
    * to adjust a single token on top of it. That is the second half of
    * getloopscale/loopzero-ui#72 — the first half being the same problem in `tokens.css`.
@@ -215,7 +209,7 @@ function injectThemeCss(themes: Theme[]): void {
    * element can be the first stylesheet to register `theme` in a page that lazy-loads the CSS,
    * and a layer's position is fixed at its first appearance (see layer-order.test.ts / #20).
    */
-  style.textContent = `@layer theme, base, components, utilities;\n\n@layer theme {\n${blocks.join("\n\n")}\n}`;
+  return `@layer theme, base, components, utilities;\n\n@layer theme {\n${blocks.join("\n\n")}\n}`;
 }
 
 /**
@@ -327,7 +321,7 @@ function warnInvalidTheme(message: string): void {
  * ThemeProvider — central registry + runtime switcher for LoopZero themes.
  *
  * Behavior:
- *   1. On mount, injects a `<style id="loopzero-ui-theme-vars">` element with
+ *   1. Renders a `<style id="loopzero-ui-theme-vars">` element, on the server too, with
  *      one CSS block per theme (`[data-theme="<name>"] { --token: ... }`).
  *   2. Sets `data-theme` and `data-mode` on `<html>` so any element nested
  *      below inherits the right tokens (the Tailwind config consumes them).
@@ -510,10 +504,10 @@ function ThemeProvider({
     };
   }, [respectSystemMode]);
 
-  // Inject CSS vars whenever the themes list changes.
-  useEffect(() => {
-    injectThemeCss(themes);
-  }, [themes]);
+  // The theme CSS is rendered, not injected from an effect, so it is part of the server
+  // HTML. A page whose ThemeScript applies a saved theme before paint then has that theme's
+  // variables at first paint too, instead of after hydration.
+  const themeCss = useMemo(() => themeCssText(themes), [themes]);
 
   // Apply data-theme + data-mode + data-density to <html>, load fonts,
   // inject density CSS vars.
@@ -619,6 +613,10 @@ function ThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
+      {/* Every value in this text passed the allowlist validators above, so none can close the
+          element or open another rule. */}
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: validated CSS, see above. */}
+      <style id={STYLE_ELEMENT_ID} dangerouslySetInnerHTML={{ __html: themeCss }} />
       <DensityContext.Provider value={densityValue}>{children}</DensityContext.Provider>
     </ThemeContext.Provider>
   );
