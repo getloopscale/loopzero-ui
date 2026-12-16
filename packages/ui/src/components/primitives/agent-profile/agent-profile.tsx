@@ -22,7 +22,9 @@ export interface AgentProfileDescriptor {
 
 const TONE_CLASS: Record<NonNullable<AgentProfileDescriptor["tone"]>, string> = {
   primary: "bg-primary text-primary-foreground",
-  accent: "bg-accent text-accent-foreground",
+  // The dark theme gives accent the same lime as primary, so accent is an outlined avatar: a lime
+  // ring around foreground initials reads apart from the filled primary one in both modes.
+  accent: "bg-background text-foreground ring-2 ring-inset ring-accent",
   success: "bg-success text-success-foreground",
   warning: "bg-warning text-warning-foreground",
   info: "bg-info text-info-foreground",

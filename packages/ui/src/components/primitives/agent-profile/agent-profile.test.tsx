@@ -23,3 +23,24 @@ describe("AgentProfile", () => {
     expect(onChange).toHaveBeenCalledWith("reviewer");
   });
 });
+
+describe("AgentProfile tones in the dark theme", () => {
+  it("draws the accent avatar unlike the primary one, since the dark theme paints both lime", () => {
+    // tokens.css gives --primary and --accent the same #c4e34f under .dark, so a fill alone
+    // cannot tell the two tones apart there.
+    const avatar = (tone: "primary" | "accent"): string[] => {
+      const { container, unmount } = render(
+        <AgentProfile agents={[{ id: "a", name: "Agent", initials: "AG", tone }]} activeId="a" />,
+      );
+      const classes = [...(container.querySelector("[aria-hidden='true']")?.classList ?? [])];
+      unmount();
+      return classes;
+    };
+    const primary = avatar("primary");
+    const accent = avatar("accent");
+    expect(primary).toContain("bg-primary");
+    expect(accent).not.toContain("bg-accent");
+    expect(accent).toContain("ring-accent");
+    expect(accent).toContain("text-foreground");
+  });
+});
