@@ -107,3 +107,24 @@ describe("MentionMenu", () => {
     );
   });
 });
+
+describe("MentionMenu outside click", () => {
+  it("calls onClose once when the pointer goes down outside the menu", () => {
+    const onClose = vi.fn();
+    render(
+      <div>
+        <button type="button">Outside</button>
+        <MentionMenu open trigger="/" items={items} onSelect={() => {}} onClose={onClose} />
+      </div>,
+    );
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not call onClose when the pointer goes down inside the menu", () => {
+    const onClose = vi.fn();
+    render(<MentionMenu open trigger="/" items={items} onSelect={() => {}} onClose={onClose} />);
+    fireEvent.pointerDown(screen.getByRole("menu"));
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});

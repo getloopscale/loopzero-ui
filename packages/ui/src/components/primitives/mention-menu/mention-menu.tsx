@@ -73,6 +73,7 @@ export function MentionMenu({
 }: MentionMenuProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const resolvedTitle = title ?? DEFAULT_TITLE[trigger];
   const TriggerIcon = DEFAULT_ICON[trigger];
@@ -112,10 +113,23 @@ export function MentionMenu({
     return () => window.removeEventListener("keydown", onKey, true);
   }, [open, items, activeIndex, onSelect, onClose]);
 
+  // Pointer down anywhere outside the menu dismisses it, as Escape does.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const root = rootRef.current;
+      if (root && e.target instanceof Node && root.contains(e.target)) return;
+      onClose();
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => document.removeEventListener("pointerdown", onPointerDown, true);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
     <div
+      ref={rootRef}
       data-slot="mention-menu"
       role="menu"
       aria-orientation="vertical"
