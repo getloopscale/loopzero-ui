@@ -80,8 +80,19 @@ Below this line, full technical vocabulary is in play. Installation, themes, the
 pnpm add loopzero-ui
 ```
 
+Import the styles once, at the entry point of your app. Without Tailwind, use the precompiled
+stylesheet, which carries the tokens and every class the components use:
+
 ```css
 /* app entrypoint */
+@import "loopzero-ui/fonts.css";
+@import "loopzero-ui/components.css";
+```
+
+If your app already builds with Tailwind CSS 4, import `styles.css` instead. It starts with
+`@import "tailwindcss"`, so `tailwindcss` 4 has to be installed:
+
+```css
 @import "loopzero-ui/tokens.css";
 @import "loopzero-ui/styles.css";
 ```
@@ -374,8 +385,10 @@ tests/             fixture-shadcn-app/ (registry install integration test)
   or `import { AgentEvent } from "loopzero-ui/agent-event"`. Runtimes that don't tree-shake
   (Jest classic, Node REPL, raw browser ESM) will load the full barrel either way
   — accept that cost or pre-bundle with the consumer's tooling.
-- **CSS distribution** — `dist/styles.css` is the recommended single import
-  (combines tokens, fonts self-hosted, Tailwind base/components/utilities).
+- **CSS distribution** — `dist/styles.css` is the single import for apps on Tailwind CSS 4
+  (combines tokens, fonts self-hosted, Tailwind base/components/utilities) and needs
+  `tailwindcss` installed. `dist/components.css` is the precompiled stylesheet for apps
+  without Tailwind; pair it with `loopzero-ui/fonts.css`.
   `loopzero-ui/tokens.css`, `loopzero-ui/fonts.css`, and
   `loopzero-ui/fonts-cdn.css` (opt-in) are available for finer control.
 - **Self-hosted fonts** — Hanken Grotesk + JetBrains Mono ship as variable woff2

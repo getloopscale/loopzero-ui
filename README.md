@@ -38,7 +38,16 @@
 npm install loopzero-ui
 ```
 
-Import the styles once, at the entry point of your app:
+Import the styles once, at the entry point of your app. Without Tailwind, use the precompiled
+stylesheet:
+
+```css
+@import "loopzero-ui/fonts.css";
+@import "loopzero-ui/components.css";
+```
+
+If your app already builds with Tailwind CSS 4, import `styles.css` instead, which needs
+`tailwindcss` 4 installed:
 
 ```css
 @import "loopzero-ui/tokens.css";
