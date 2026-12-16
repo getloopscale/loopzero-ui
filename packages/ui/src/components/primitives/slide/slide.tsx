@@ -55,7 +55,7 @@ export interface SlideProps {
    * `![alt](src)`.
    */
   markdown: string;
-  /** Theme name. Defaults to `"default"`. */
+  /** Theme name. Overrides the frontmatter `theme`; without either, `"default"`. */
   theme?: SlideTheme;
   /**
    * Aspect ratio of the logical canvas. Default `"16:9"` → 1280×720.
@@ -117,7 +117,7 @@ function resolveCanvas(ar: SlideProps["aspectRatio"]): {
 
 export const Slide: FC<SlideProps> = ({
   markdown,
-  theme = "default",
+  theme,
   aspectRatio = "16:9",
   minScale,
   maxScale,
@@ -198,10 +198,10 @@ export const Slide: FC<SlideProps> = ({
   }, [markdown, components, plugins, onValidationError]);
 
   const treeNode: ReactNode = parsed?.tree ?? null;
-  const slideThemeAttr: SlideTheme = theme;
 
   // Tier 1 — frontmatter-driven attributes & overlays.
   const fm = parsed?.frontmatter ?? {};
+  const slideThemeAttr: SlideTheme = theme ?? fm.theme ?? "default";
   const layout = fm.layout;
   // Background precedence: explicit frontmatter > Marpit ![bg](url) (D18 / EC-5).
   const bgUrl = fm.backgroundImage ?? parsed?.extractedBackground?.url;
@@ -244,6 +244,7 @@ export const Slide: FC<SlideProps> = ({
         aria-label={ariaLabel}
         className="loopzero-slide"
         data-loopzero-slide-theme={slideThemeAttr}
+        lang={fm.lang}
         data-loopzero-slide-layout={layout ?? "default"}
         data-loopzero-slide-bg-modifier={bgModifier}
         style={{

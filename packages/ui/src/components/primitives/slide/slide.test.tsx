@@ -21,6 +21,34 @@ afterEach(() => {
 });
 
 describe("<Slide>", () => {
+  describe("frontmatter theme and language", () => {
+    const md = "---\ntheme: loopscale\nlang: pt-BR\n---\n\n# Welcome";
+
+    async function sectionOf(container: HTMLElement): Promise<HTMLElement> {
+      await waitFor(() => expect(container.querySelector("section h1")).toBeTruthy());
+      return container.querySelector("section") as HTMLElement;
+    }
+
+    it("uses the frontmatter theme when no theme prop is given", async () => {
+      const { container } = render(<Slide markdown={md} />);
+      expect((await sectionOf(container)).getAttribute("data-loopzero-slide-theme")).toBe(
+        "loopscale",
+      );
+    });
+
+    it("lets the theme prop override the frontmatter theme", async () => {
+      const { container } = render(<Slide markdown={md} theme="default" />);
+      expect((await sectionOf(container)).getAttribute("data-loopzero-slide-theme")).toBe(
+        "default",
+      );
+    });
+
+    it("sets the frontmatter language on the slide", async () => {
+      const { container } = render(<Slide markdown={md} />);
+      expect((await sectionOf(container)).getAttribute("lang")).toBe("pt-BR");
+    });
+  });
+
   it("renders <section role='region' aria-roledescription='slide'>", () => {
     render(<Slide markdown="# heading" />);
     const section = screen.getByRole("region", { name: "Slide" });
