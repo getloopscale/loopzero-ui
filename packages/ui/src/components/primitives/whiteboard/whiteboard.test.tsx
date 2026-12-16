@@ -122,3 +122,44 @@ describe("Whiteboard", () => {
     expect(() => render(<Whiteboard data={null} />)).not.toThrow();
   });
 });
+
+describe("Whiteboard fitOnLoad with text", () => {
+  function viewBoxOf(container: HTMLElement): { left: number; right: number } {
+    const [x, , w] = (container.querySelector("svg")?.getAttribute("viewBox") ?? "")
+      .split(" ")
+      .map(Number);
+    return { left: x as number, right: (x as number) + (w as number) };
+  }
+
+  // Half an em per character is narrower than any of the text fonts, so a fit that leaves
+  // less room than this cuts the label off.
+  const HELLO_MIN_WIDTH = "Hello".length * 18 * 0.5;
+
+  it("keeps a left-aligned label inside the fitted view", async () => {
+    const data: WhiteboardData = {
+      version: 1,
+      width: 400,
+      height: 200,
+      elements: [
+        { type: "rect", x: 0, y: 0, w: 100, h: 100 },
+        { type: "text", x: 200, y: 40, text: "Hello" },
+      ],
+    };
+    const { container } = render(<Whiteboard data={data} fitOnLoad />);
+    await waitFor(() => expect(viewBoxOf(container).right).toBeGreaterThan(200 + HELLO_MIN_WIDTH));
+  });
+
+  it("keeps a right-aligned label inside the fitted view", async () => {
+    const data: WhiteboardData = {
+      version: 1,
+      width: 400,
+      height: 200,
+      elements: [
+        { type: "rect", x: 100, y: 0, w: 200, h: 40 },
+        { type: "text", x: 100, y: 10, text: "Hello", align: "right" },
+      ],
+    };
+    const { container } = render(<Whiteboard data={data} fitOnLoad />);
+    await waitFor(() => expect(viewBoxOf(container).left).toBeLessThan(100 - HELLO_MIN_WIDTH));
+  });
+});

@@ -35,6 +35,30 @@ export interface WhiteboardProps {
   "aria-label"?: string;
 }
 
+// Width of one character as a share of the font size. Text is not measured (the bounds are
+// also computed on the server), so this errs wide: 0.62em covers the hand font and monospace.
+const TEXT_CHAR_WIDTH_EM = 0.62;
+// Matches the `dy` between lines in render/text.tsx.
+const TEXT_LINE_HEIGHT_EM = 1.2;
+const TEXT_DEFAULT_FONT_SIZE = 18;
+
+/** Estimated box of a text element, honouring its alignment and its hanging baseline. */
+function textBox(el: Extract<WhiteboardScene["elements"][number], { type: "text" }>): {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+} {
+  const fontSize = el.fontSize ?? TEXT_DEFAULT_FONT_SIZE;
+  const lines = el.text.split("\n");
+  const longest = Math.max(...lines.map((line) => line.length));
+  const width = longest * fontSize * TEXT_CHAR_WIDTH_EM;
+  const height = fontSize + (lines.length - 1) * fontSize * TEXT_LINE_HEIGHT_EM;
+  const minX =
+    el.align === "center" ? el.x - width / 2 : el.align === "right" ? el.x - width : el.x;
+  return { minX, minY: el.y, maxX: minX + width, maxY: el.y + height };
+}
+
 function computeBounds(scene: WhiteboardScene): {
   minX: number;
   minY: number;
@@ -57,6 +81,13 @@ function computeBounds(scene: WhiteboardScene): {
     } else if (el.type === "line" || el.type === "arrow") {
       x2 = el.to[0];
       y2 = el.to[1];
+    } else if (el.type === "text") {
+      const box = textBox(el);
+      if (box.minX < minX) minX = box.minX;
+      if (box.minY < minY) minY = box.minY;
+      if (box.maxX > maxX) maxX = box.maxX;
+      if (box.maxY > maxY) maxY = box.maxY;
+      continue;
     } else if (el.type === "freedraw") {
       for (const [px, py] of el.points) {
         const tx = el.x + px;
