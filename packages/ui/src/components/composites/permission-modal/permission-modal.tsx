@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, FolderOpen, ShieldAlert } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import type {
   PermissionDecision,
@@ -89,6 +89,11 @@ function PermissionModal({
   // without one, treat it as denied. decidedRef must reset on every fresh open
   // so a rapid close-then-open doesn't carry state forward.
   const decidedRef = useRef(false);
+  // A parent that closes the modal itself after a decision never goes through
+  // handleOpenChange, so the flag is also cleared whenever the modal opens.
+  useEffect(() => {
+    if (open) decidedRef.current = false;
+  }, [open]);
   function handleDecide(decision: PermissionDecision) {
     decidedRef.current = true;
     onDecide(decision);

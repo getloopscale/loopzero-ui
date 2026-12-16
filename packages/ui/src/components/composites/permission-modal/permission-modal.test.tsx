@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { PermissionRequest } from "../../../types/permission.js";
 import { PermissionModal } from "./permission-modal.js";
@@ -85,5 +86,38 @@ describe("PermissionModal", () => {
     expect(onDecide).toHaveBeenCalledWith("allowed_once");
     expect(onDecide).not.toHaveBeenCalledWith("denied");
     expect(onDecide).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("PermissionModal across openings", () => {
+  it("reports denied for an Escape after the parent closed the previous opening itself", async () => {
+    const user = userEvent.setup();
+    const decisions: string[] = [];
+    let show: () => void = () => undefined;
+    function App() {
+      const [open, setOpen] = useState(false);
+      show = () => setOpen(true);
+      return (
+        <PermissionModal
+          open={open}
+          onOpenChange={setOpen}
+          request={request}
+          onDecide={(decision) => {
+            decisions.push(decision);
+            setOpen(false);
+          }}
+        />
+      );
+    }
+    render(<App />);
+
+    act(() => show());
+    await user.click(screen.getByRole("button", { name: /allow once/i }));
+    expect(decisions).toEqual(["allowed_once"]);
+
+    act(() => show());
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(decisions).toEqual(["allowed_once", "denied"]);
   });
 });
