@@ -209,17 +209,20 @@ describe("parseSlide orchestrator (T2.5)", () => {
     expect(html).toContain("Body");
   });
 
-  it("emits BANNED_TAG when sanitize strips a tag (D13)", async () => {
-    // We have to construct a tree where sanitize will strip something.
-    // The mdast→hast path with allowDangerousHtml:false already drops <script>.
-    // We instead test the orchestrator integration with a payload that
-    // produces a sanitize-strippable element. GFM tables include <th> etc.,
-    // all safe. To force BANNED_TAG, we use an iframe inline via the html
-    // raw path AND set allowDangerousHtml differently... but the schema
-    // covers it deterministically. We use a fenced HTML block: defaultSchema
-    // strips `<iframe>` if it ever appeared in the tree.
-    // For coverage, this is already verified at the sanitizeHast unit level.
-    expect(true).toBe(true);
+  it("reports raw HTML it drops as BANNED_TAG and keeps the rest of the slide", async () => {
+    const result = await parseSlide("# A\n\n<script>alert(1)</script>");
+    expect(renderToStaticMarkup(result.tree)).toBe("<h1>A</h1>");
+    expect(result.errors.filter((e) => e.code === "BANNED_TAG").map((e) => e.got)).toEqual([
+      "script",
+    ]);
+  });
+
+  it("reports each dropped inline HTML tag once", async () => {
+    const result = await parseSlide('Text <img src="x.png"> and <b>bold</b> <b>again</b>');
+    expect(result.errors.filter((e) => e.code === "BANNED_TAG").map((e) => e.got)).toEqual([
+      "img",
+      "b",
+    ]);
   });
 });
 

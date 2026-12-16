@@ -5,6 +5,7 @@ import type { Root as HastRoot } from "hast";
  *   parseSlide(markdown)
  *     ├─ validateSlide(markdown) → { frontmatter, body, errors? }
  *     ├─ parseBody(body)        → mdast Root (micromark + GFM)
+ *     ├─ rawHtmlTags(mdastTree) → tags of raw HTML, reported as BANNED_TAG
  *     ├─ mdastToHast(mdastTree) → hast Root (allowDangerousHtml: false)
  *     ├─ sanitizeHast(hastTree) → hast Root + BANNED_TAG diff (ADR D13)
  *     └─ hastToReact(hastTree)  → React tree (jsx-runtime, no innerHTML)
@@ -70,6 +71,34 @@ export async function mdastToHast(tree: MdastRoot): Promise<HastRoot> {
     return { type: "root", children: hast ? [hast] : [] } as HastRoot;
   }
   return hast as HastRoot;
+}
+
+const RAW_HTML_OPENING_TAG_RE = /<([a-zA-Z][a-zA-Z0-9-]*)/g;
+
+/**
+ * Tag names opened in raw HTML nodes, in order of first appearance. `mdastToHast` drops
+ * raw HTML before `sanitizeHast` sees it, so the sanitizer's before and after counts can
+ * never report these tags; they are read from the Markdown tree instead.
+ */
+function rawHtmlTags(tree: MdastRoot): string[] {
+  const tags: string[] = [];
+  const walk = (node: { type: string; value?: unknown; children?: unknown[] }): void => {
+    if (node.type === "html" && typeof node.value === "string") {
+      for (const match of node.value.matchAll(RAW_HTML_OPENING_TAG_RE)) {
+        const tag = (match[1] as string).toLowerCase();
+        if (!tags.includes(tag)) tags.push(tag);
+      }
+    }
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) {
+        if (child && typeof child === "object" && "type" in child) {
+          walk(child as { type: string; value?: unknown; children?: unknown[] });
+        }
+      }
+    }
+  };
+  walk(tree);
+  return tags;
 }
 
 export async function sanitizeHast(
@@ -169,6 +198,7 @@ export async function parseSlide(
     }
   }
   const transformedMdast = await compose.runMdast(mdastNoBg, errors);
+  const droppedHtmlTags = rawHtmlTags(transformedMdast);
   const rawHast = await mdastToHast(transformedMdast);
   const transformedHast = await compose.runHast(rawHast, errors);
 
@@ -177,7 +207,7 @@ export async function parseSlide(
   // survive the security barrier. Sanitize ALWAYS runs.
   const sanitizeExtensions = compose.mergedSanitizeExtensions();
   const { tree: safeTree, bannedTags } = await sanitizeHast(transformedHast, sanitizeExtensions);
-  for (const tag of bannedTags) {
+  for (const tag of new Set([...droppedHtmlTags, ...bannedTags])) {
     errors.push({
       code: "BANNED_TAG",
       path: ["body"],
