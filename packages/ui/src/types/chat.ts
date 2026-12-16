@@ -33,7 +33,7 @@ export interface Attachment {
 
 export type ProviderMetadata = Record<string, Record<string, unknown>>;
 
-/* ─── Part types — 11 discriminated kinds ────────────────────────────── */
+/* ─── Part types — 12 discriminated kinds ────────────────────────────── */
 
 /**
  * A text part of a message.
@@ -113,6 +113,16 @@ export interface StepStartUIPart {
 }
 
 /**
+ * A message the user sent while the agent was running, to steer it (AI SDK 7). It sits
+ * among the assistant's parts and carries the user's own text and file parts.
+ */
+export interface SteeringMessageUIPart {
+  type: "steering-message";
+  id: string;
+  parts: Array<TextUIPart | FileUIPart>;
+}
+
+/**
  * A provider-specific custom content part.
  */
 export interface CustomContentUIPart {
@@ -181,6 +191,7 @@ export type UIMessagePart =
   | SourceUrlUIPart
   | SourceDocumentUIPart
   | StepStartUIPart
+  | SteeringMessageUIPart
   | CustomContentUIPart
   | ToolUIPart
   | DataUIPart;
@@ -213,6 +224,10 @@ export function isSourceDocumentUIPart(part: UIMessagePart): part is SourceDocum
 
 export function isStepStartUIPart(part: UIMessagePart): part is StepStartUIPart {
   return part.type === "step-start";
+}
+
+export function isSteeringMessageUIPart(part: UIMessagePart): part is SteeringMessageUIPart {
+  return part.type === "steering-message";
 }
 
 export function isCustomContentUIPart(part: UIMessagePart): part is CustomContentUIPart {

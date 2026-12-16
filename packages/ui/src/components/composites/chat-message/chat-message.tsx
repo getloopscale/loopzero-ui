@@ -41,6 +41,7 @@ import {
   type ReasoningUIPart,
   type SourceDocumentUIPart,
   type SourceUrlUIPart,
+  type SteeringMessageUIPart,
   type TextUIPart,
   type ToolUIPart,
   type UIMessage,
@@ -51,6 +52,7 @@ import {
   isReasoningUIPart,
   isSourceDocumentUIPart,
   isSourceUrlUIPart,
+  isSteeringMessageUIPart,
   isStepStartUIPart,
   isTextUIPart,
   isToolUIPart,
@@ -161,6 +163,7 @@ export type PartRendererMap = Partial<{
   tool: (part: ToolUIPart) => ReactNode;
   data: (part: DataUIPart) => ReactNode;
   "step-start": () => ReactNode;
+  "steering-message": (part: SteeringMessageUIPart) => ReactNode;
 }>;
 
 export function renderPart(part: UIMessagePart, opts: RenderPartOptions = {}): ReactNode {
@@ -202,6 +205,16 @@ export function renderPart(part: UIMessagePart, opts: RenderPartOptions = {}): R
       overrides["step-start"]?.() ?? (
         <hr className="my-3 border-border" aria-label="Step boundary" />
       )
+    );
+  }
+  if (isSteeringMessageUIPart(part)) {
+    if (overrides["steering-message"]) return overrides["steering-message"](part);
+    return (
+      <div data-slot="steering-message" className="border-border border-l-2 pl-3">
+        {part.parts.map((inner, idx) => (
+          <div key={`${inner.type}-${idx}`}>{renderPart(inner, opts)}</div>
+        ))}
+      </div>
     );
   }
   // CustomContentUIPart, or any unhandled future kind — render nothing.

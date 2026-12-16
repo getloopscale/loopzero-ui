@@ -144,6 +144,7 @@ export type {
   SourceDocumentUIPart,
   SourceUrlUIPart,
   StepStartUIPart,
+  SteeringMessageUIPart,
   TextUIPart,
   ToolInvocationState,
   ToolUIPart,
@@ -159,6 +160,7 @@ export {
   isSourceDocumentUIPart,
   isSourceUrlUIPart,
   isStepStartUIPart,
+  isSteeringMessageUIPart,
   isTextUIPart,
   isToolUIPart,
 } from "./types/chat.js";
