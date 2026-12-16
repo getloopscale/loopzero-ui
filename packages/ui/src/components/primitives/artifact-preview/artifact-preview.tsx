@@ -12,7 +12,10 @@ interface ArtifactPreviewProps extends Omit<HTMLAttributes<HTMLElement>, "title"
    * Caller controls the active state externally.
    */
   tabs?: ReactNode;
-  /** Top toolbar actions. Defaults to refresh + maximize + close. */
+  /**
+   * Top toolbar actions, in place of the default one. The default shows Refresh, Maximize and
+   * Close, each only when its callback (`onRefresh`, `onMaximize`, `onClose`) is given.
+   */
   toolbar?: ReactNode;
   onMaximize?: () => void;
   onRefresh?: () => void;

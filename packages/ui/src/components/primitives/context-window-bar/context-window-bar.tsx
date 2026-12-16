@@ -7,17 +7,18 @@ interface ContextWindowBarProps extends HTMLAttributes<HTMLDivElement> {
   used: number;
   /** Model's total context capacity (e.g. 200_000, 1_000_000). */
   total: number;
-  /** Optional secondary label rendered on the right (e.g. model name). */
+  /** Optional secondary line rendered below the bar (e.g. model name). */
   trailing?: ReactNode;
-  /** Optional title shown above the bar. */
+  /** Title shown above the bar. Defaults to "Context". */
   label?: ReactNode;
   /** Compact mode hides numbers and label; just the bar. */
   compact?: boolean;
   /**
-   * Override warning thresholds (0..1). Defaults: warn 0.75, danger 0.9
-   * (the same as `contextPressure` in `loopzero-agents`).
+   * Share of the window (0..1) from which the bar shows the warning tone. Defaults to 0.75,
+   * the same as `contextPressure` in `loopzero-agents`.
    */
   warnAt?: number;
+  /** Share of the window (0..1) from which the bar shows the danger tone. Defaults to 0.9. */
   dangerAt?: number;
   /**
    * Pressure computed by the caller (for example with `contextPressure` from

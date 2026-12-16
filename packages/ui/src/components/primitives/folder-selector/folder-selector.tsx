@@ -7,8 +7,9 @@ interface FolderSelectorProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Currently selected absolute path. */
   path: string;
   /**
-   * Render in compact mode (smaller height, no chevron padding).
-   * Default is the full-width composer variant used in the Files panel.
+   * Render in compact mode: a 32px chip with tighter side padding, in place of the default
+   * 40px chip. Both sizes keep the chevron and the gaps, and both are as wide as their
+   * content; pass a width class through `className` to stretch the chip.
    */
   compact?: boolean;
 }

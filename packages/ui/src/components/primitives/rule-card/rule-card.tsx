@@ -29,7 +29,7 @@ interface RuleCardProps
   onEdit?: (id: string) => void;
   /** Click on the trash icon. Renders the icon only when provided. */
   onDelete?: (id: string) => void;
-  /** Toggle enabled/disabled. Renders the switch-like dot only when provided. */
+  /** Toggle enabled/disabled. Renders a pill button labeled "Enabled" or "Disabled" only when provided. */
   onToggle?: (id: string, next: RuleState) => void;
 }
 

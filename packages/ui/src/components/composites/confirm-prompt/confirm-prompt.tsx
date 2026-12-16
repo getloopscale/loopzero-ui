@@ -28,7 +28,7 @@ export interface ConfirmPromptProps extends Omit<HTMLAttributes<HTMLElement>, "o
   variant?: "primary" | "destructive";
   /** Confirm button label. Defaults to "Confirm". */
   confirmLabel?: ReactNode;
-  /** Cancel button label. Defaults to "Cancel". Omit `onCancel` to hide it. */
+  /** Cancel button label. Defaults to "Cancel". The button always renders, and does nothing without `onCancel`. */
   cancelLabel?: ReactNode;
   /** Pressing Confirm. */
   onConfirm?: () => void;

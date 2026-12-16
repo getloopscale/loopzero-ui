@@ -216,7 +216,11 @@ export const defaultToolRegistry: ToolRendererRegistry = {
 
 export interface AgentToolRendererProps {
   part: ToolUIPart;
-  /** Override the default registry (shallow-merge over `defaultToolRegistry`). */
+  /**
+   * Registry to dispatch with, in place of `defaultToolRegistry`. It replaces the default
+   * and is not merged with it: spread `defaultToolRegistry` into it to keep the built-in
+   * renderers.
+   */
   toolRenderers?: ToolRendererRegistry;
   /** Override the default classifier. */
   classifyTool?: ClassifyTool;
