@@ -37,6 +37,7 @@ interface HookConfigProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" |
   onAdd?: (hook: Omit<HookEntry, "id">) => void;
   onRemove?: (id: string) => void;
   onToggle?: (id: string, enabled: boolean) => void;
+  /** Heading of the panel. @default "Hooks" */
   title?: ReactNode;
 }
 

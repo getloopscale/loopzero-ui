@@ -56,7 +56,8 @@ interface AgentEventProps extends HTMLAttributes<HTMLDivElement> {
    */
   collapsible?: boolean;
   /**
-   * Force the collapsible state (for controlled scenarios).
+   * Whether the event starts expanded. Only the initial state: the component keeps its own open
+   * state after that, and has no controlled mode. Defaults to collapsed.
    */
   defaultOpen?: boolean;
 }

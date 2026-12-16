@@ -21,9 +21,10 @@ interface TokenUsageChartProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
   /** Show legend below the chart. Default true. */
   showLegend?: boolean;
   /**
-   * Maximum number of bars to render. When `points.length` exceeds this, the
+   * Maximum number of periods to render. When `points.length` exceeds this, the
    * series is binned (summed in equal-width windows) so the chart stays
-   * legible and SVG node count stays bounded. Default 60.
+   * legible and SVG node count stays bounded. With `splitSeries` each period draws two bars, so
+   * the chart can show twice this many bars. Default 60.
    */
   maxBars?: number;
   /**

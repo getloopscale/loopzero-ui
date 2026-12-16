@@ -51,7 +51,8 @@ export interface SlideProps {
    * first slide is rendered.
    *
    * Note: `<figure>`/`<figcaption>` tags are stripped by the default
-   * sanitize schema (D8). Use `<img>` directly for captionless images.
+   * sanitize schema (D8), and so is a raw `<img>` tag, with no error. Write images in Markdown:
+   * `![alt](src)`.
    */
   markdown: string;
   /** Theme name. Defaults to `"default"`. */

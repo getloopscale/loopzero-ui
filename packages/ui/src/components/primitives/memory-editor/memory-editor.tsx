@@ -22,6 +22,7 @@ interface MemoryEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   activeScope: MemoryScope;
   onScopeChange: (scope: MemoryScope) => void;
   onContentChange: (scope: MemoryScope, next: string) => void;
+  /** Heading of the editor. @default "Memory" */
   title?: ReactNode;
 }
 

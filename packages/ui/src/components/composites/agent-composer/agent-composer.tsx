@@ -38,7 +38,8 @@ interface AgentComposerProps extends ComponentProps<typeof ChatComposer> {
   memories?: MentionItem[] | ItemsProvider;
   /**
    * What text gets inserted when an item is picked. Defaults to
-   * `${trigger}${item.label}` (assumes `label` is a string). Override to
+   * `${trigger}${item.label}`, or to the label alone when it already starts with the trigger, so
+   * a label `/clear` inserts `/clear` (assumes `label` is a string). Override to
    * insert a token different from the visible label (e.g. include path,
    * id, …).
    */

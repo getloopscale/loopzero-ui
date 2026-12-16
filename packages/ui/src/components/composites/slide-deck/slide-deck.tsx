@@ -62,7 +62,7 @@ export interface SlideDeckProps {
   enableTouch?: boolean;
   /** Enable hash routing (#/N). Default true. */
   enableHashRouting?: boolean;
-  /** Optional unique deck id (auto-generated UUID if absent). */
+  /** Optional unique deck id. Without one the deck uses React's `useId()`, which is not a UUID. */
   deckId?: string;
   /** Called after each navigation. */
   onIndexChange?: (index: number, slide: SlideDeckSlide | undefined) => void;
