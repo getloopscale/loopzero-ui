@@ -6,9 +6,11 @@
   "description": "Sanitized GFM markdown renderer for untrusted text, with an allowedProtocols list for href and src.",
   "dependencies": [
     "lucide-react",
-    "hast",
-    "mdast",
     "shiki"
+  ],
+  "devDependencies": [
+    "@types/hast",
+    "@types/mdast"
   ],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/cn.json",

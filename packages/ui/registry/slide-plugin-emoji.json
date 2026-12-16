@@ -4,8 +4,8 @@
   "type": "registry:ui",
   "title": "Slide plugin · Emoji",
   "description": "Tier 2 Slide plugin that replaces :shortcode: with Unicode emoji. Ancestor-aware: skips replacement inside <code> / <pre> to preserve type hints and YAML keys. Zero peer-deps.",
-  "dependencies": [
-    "hast"
+  "devDependencies": [
+    "@types/hast"
   ],
   "registryDependencies": [
     "slide",

@@ -5,8 +5,10 @@
   "title": "Slide plugin · Mermaid",
   "description": "Tier 2 Slide plugin that converts <code class=\"language-mermaid\"> blocks into Mermaid SVG diagrams (lazy-loaded). Peer-dep mermaid is opt-in.",
   "dependencies": [
-    "hast",
     "mermaid"
+  ],
+  "devDependencies": [
+    "@types/hast"
   ],
   "registryDependencies": [
     "slide",

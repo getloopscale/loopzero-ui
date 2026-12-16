@@ -5,9 +5,11 @@
   "title": "Slide plugin · Math",
   "description": "Tier 2 Slide plugin that renders $inline$ and $$block$$ math via KaTeX. Peer-deps katex + hast-util-from-html are opt-in.",
   "dependencies": [
-    "hast",
     "hast-util-from-html",
     "katex"
+  ],
+  "devDependencies": [
+    "@types/hast"
   ],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/slide.json",

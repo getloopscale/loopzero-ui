@@ -5,11 +5,9 @@
   "title": "Slide",
   "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in loopzero-ui.",
   "dependencies": [
-    "hast",
     "hast-util-from-html",
     "hast-util-sanitize",
     "hast-util-to-jsx-runtime",
-    "mdast",
     "mdast-util-from-markdown",
     "mdast-util-gfm",
     "mdast-util-to-hast",
@@ -18,6 +16,10 @@
     "unist-util-visit-parents",
     "yaml",
     "zod"
+  ],
+  "devDependencies": [
+    "@types/hast",
+    "@types/mdast"
   ],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json",

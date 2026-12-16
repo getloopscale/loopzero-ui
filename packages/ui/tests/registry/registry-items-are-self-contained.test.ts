@@ -139,7 +139,8 @@ function problemsOf(name: string): string[] {
         const pkg = packageName(specifier);
         if (AMBIENT_PACKAGES.has(pkg) || specifier.startsWith("node:")) continue;
         if (builtinModules.includes(pkg)) continue;
-        if (!packages.has(pkg)) {
+        // A type-only package such as hast arrives as its `@types/<name>` package.
+        if (!packages.has(pkg) && !packages.has(`@types/${pkg}`)) {
           problems.push(`${file.target} imports ${specifier}, which no installed item declares`);
         }
       }

@@ -58,6 +58,9 @@ const readJson = async <T>(path: string): Promise<T> =>
 
 const stripExtension = (value: string): string => value.replace(/\.(tsx|ts|jsx|js|css)$/, "");
 
+/** Packages whose imports here are type-only and whose types come from `@types/<name>`. */
+const TYPES_ONLY_PACKAGES = new Set(["hast", "mdast"]);
+
 const importSpecifiers = (content: string): string[] => {
   // Strip block + line comments before scanning for imports. Without this,
   // CSS `/* ... @import "loopzero-ui/fonts-cdn.css" ... */` narrative
@@ -320,7 +323,22 @@ async function main(): Promise<void> {
       }
     }
 
+    const declaredDevPackages = new Set(descriptor.devDependencies ?? []);
     for (const pkg of usedPackages) {
+      // A package this library uses only through its `@types/*` package (hast, mdast) is installed as
+      // those types: the bare npm names are unrelated runtime packages.
+      if (TYPES_ONLY_PACKAGES.has(pkg)) {
+        if (declaredPackages.has(pkg)) {
+          addFailure(`${name}.json`, `lists "${pkg}" as a dependency; it is used only for types`);
+        }
+        if (!declaredDevPackages.has(`@types/${pkg}`)) {
+          addFailure(
+            `${name}.json`,
+            `imports "${pkg}" but devDependencies is missing "@types/${pkg}"`,
+          );
+        }
+        continue;
+      }
       if (!declaredPackages.has(pkg)) {
         addFailure(`${name}.json`, `imports "${pkg}" but dependencies array is missing it`);
       }

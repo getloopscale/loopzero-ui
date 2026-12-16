@@ -5,8 +5,10 @@
   "title": "Slide plugin · Shiki",
   "description": "Tier 2 Slide plugin that pre-renders fenced code blocks with Shiki's dual-theme highlighter. Peer-dep shiki is opt-in.",
   "dependencies": [
-    "hast",
     "shiki"
+  ],
+  "devDependencies": [
+    "@types/hast"
   ],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/slide.json",
