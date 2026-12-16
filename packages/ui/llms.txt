@@ -271,7 +271,7 @@ Run dev server: `pnpm dev` (Ladle on `http://localhost:61000`). Build static: `p
 
 - **Site:** `https://docs.getloopscale.com/loopzero/ui`
 - **Getting started:** `https://docs.getloopscale.com/loopzero/ui/getting-started`
-- **Per-component pages:** `https://docs.getloopscale.com/loopzero/ui/{slug}`, one flat path per component. Examples:
+- **Per-component pages:** `https://docs.getloopscale.com/loopzero/ui/{slug}`, one flat path per component and per Slide plugin (`slide-plugin-shiki`, `slide-plugin-math`, `slide-plugin-mermaid`, `slide-plugin-emoji`). Registry support items have no page; see the list below. Examples:
   - `https://docs.getloopscale.com/loopzero/ui/agent-stream`
   - `https://docs.getloopscale.com/loopzero/ui/confirm-prompt`
   - `https://docs.getloopscale.com/loopzero/ui/usage-meter`
@@ -279,6 +279,13 @@ Run dev server: `pnpm dev` (Ladle on `http://localhost:61000`). Build static: `p
 - **Engines:** `https://docs.getloopscale.com/loopzero/ui/{whiteboard,slide,slide-deck}`
 - **Hosted llms.txt:** `https://docs.getloopscale.com/loopzero/ui/llms.txt`, written for the site, so its component count differs from this file's
 - **CHANGELOG:** `https://github.com/getloopscale/loopzero-ui/blob/main/CHANGELOG.md`
+
+### Registry support items
+
+These registry items exist so a `shadcn add` install is self-contained. They are not components and have no documentation page; the components that use them pull them in through `registryDependencies`.
+
+- Theme and setup, documented in the Getting started and Theming guides: `theme-provider`, `loopzero-ui-provider`, `theme-script`, `tokens`, `tailwind-preset`, `cn`, `sdk-tools-adapters`
+- Internal types and helpers: `agent-types`, `chat-types`, `mode-types`, `permission-types`, `rule-types`, `task-types`, `types`, `env`, `live-region-context`, `prompt`, `safe-href`
 
 ## Source-of-truth files (read these before claiming anything)
 
