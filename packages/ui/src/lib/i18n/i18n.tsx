@@ -1,4 +1,5 @@
 import {
+  type Context,
   type ReactNode,
   createContext,
   createElement,
@@ -65,7 +66,14 @@ export interface I18n {
   formatDate: (value: Date | number, options?: Intl.DateTimeFormatOptions) => string;
 }
 
-const I18nContext = createContext<I18n | null>(null);
+// Created on first use, not when the module loads: the package root inlines this file,
+// and React's server build has no createContext, so a module-level call would break
+// every server component that imports anything from `loopzero-ui`.
+let i18nContext: Context<I18n | null> | undefined;
+function getI18nContext(): Context<I18n | null> {
+  i18nContext ??= createContext<I18n | null>(null);
+  return i18nContext;
+}
 
 export interface I18nProviderProps {
   /** Initial locale. Default "en". */
@@ -98,12 +106,12 @@ export function I18nProvider({ locale: initial = "en", catalogues, children }: I
     }),
     [locale, t],
   );
-  return createElement(I18nContext.Provider, { value }, children);
+  return createElement(getI18nContext().Provider, { value }, children);
 }
 
 /** Without a provider, returns an English-only instance whose setLocale is a no-op. */
 export function useI18n(): I18n {
-  const ctx = useContext(I18nContext);
+  const ctx = useContext(getI18nContext());
   if (ctx) return ctx;
   return {
     locale: "en",

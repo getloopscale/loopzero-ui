@@ -30,12 +30,33 @@ const DIST = "dist";
 const LAYERS = ["primitives", "composites"] as const;
 // Engine subpaths whose source root carries `"use client"`.
 const ENGINE_ENTRIES = ["whiteboard", "slide", "slide-deck"];
-// App-level entries outside src/components, each with the source file that decides it.
+// Entries outside the component layers, each with the source file that decides it.
 // `./provider` re-exports the theme provider, whose chunk the barrel shares.
-const APP_ENTRIES = [{ shim: "provider.js", source: "src/loopzero-ui-provider.tsx" }];
+const APP_ENTRIES = [
+  { shim: "provider.js", source: "src/loopzero-ui-provider.tsx" },
+  {
+    shim: "slide/plugins/mermaid/index.js",
+    source: "src/components/primitives/slide/plugins/mermaid/index.tsx",
+  },
+];
 
+// A React hook by name, or any call to a custom `useX(...)` hook. A component that only
+// calls a hook from a shared module (`useInLiveRegion` from src/lib) is as client as one
+// that calls `useState` itself.
 const hookRe =
-  /\b(useState|useEffect|useRef|useContext|useReducer|useImperativeHandle|useId|useLayoutEffect|useSyncExternalStore|createContext)\b/;
+  /\b(useState|useEffect|useRef|useContext|useReducer|useImperativeHandle|useId|useLayoutEffect|useSyncExternalStore|createContext)\b|\buse[A-Z][A-Za-z0-9]*\s*\(/;
+
+// A chunk that creates a context when it loads is client-only: React's server build has no
+// `createContext`, so a server component that imports the chunk, even for side effects
+// through the barrel, fails before it renders.
+const createsContextRe = /\bcreateContext\s*\(/;
+
+/** Every chunk at the dist root. */
+function allChunks(): string[] {
+  return readdirSync(DIST)
+    .filter((name) => /^chunk-[A-Z0-9]+\.js$/.test(name))
+    .map((name) => join(DIST, name));
+}
 
 /** A component dir is "client" if any of its source .ts/.tsx files declares the directive OR uses a hook. */
 function sourceIsClient(srcDir: string): boolean {
@@ -119,6 +140,10 @@ function main(): void {
   for (const shim of clientEntries) {
     if (prepend(shim)) entriesMarked++;
     for (const c of reexportedChunks(shim)) chunks.add(c);
+  }
+
+  for (const c of allChunks()) {
+    if (createsContextRe.test(readFileSync(c, "utf8"))) chunks.add(c);
   }
 
   let chunksMarked = 0;
