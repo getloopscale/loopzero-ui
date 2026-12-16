@@ -33,7 +33,7 @@ import { Slide, type SlidePlugin, type SlideProps } from "../../primitives/slide
 import { DeckContext, type DeckContextValue, useDeckContext } from "./context.js";
 import { Controls } from "./controls.js";
 import { DeckSlide } from "./deck-slide.js";
-import { countFragmentsInMarkdown } from "./fragments.js";
+import { applyFragmentVisibility, fragmentItemPositions } from "./fragments.js";
 import { PresenterView } from "./presenter-view.js";
 import { printDeck } from "./print-styles.js";
 import { ProgressBar } from "./progress-bar.js";
@@ -168,7 +168,7 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
   // Update totalFragmentsInCurrent when slide content changes.
   useEffect(() => {
     const current = parsedSlides[state.currentIndex];
-    const count = current ? countFragmentsInMarkdown(current.markdown) : 0;
+    const count = current ? fragmentItemPositions(current.markdown).length : 0;
     dispatch({ type: "UPDATE_TOTAL_FRAGMENTS", total: count });
   }, [parsedSlides, state.currentIndex, dispatch]);
 
@@ -283,8 +283,29 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
 const SlidesView: FC<{ className?: string }> = ({ className }) => {
   const { state, slides, transition } = useDeckContext();
   const current = slides[state.currentIndex];
+  const frameRef = useRef<HTMLDivElement>(null);
+  const fragmentPositions = useMemo(
+    () => (current ? fragmentItemPositions(current.markdown) : []),
+    [current],
+  );
+
+  // The slide renders its Markdown after a parse, so the list items appear later than this
+  // effect. The observer applies the visibility again whenever they do.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || fragmentPositions.length === 0) return;
+    const apply = (): void =>
+      applyFragmentVisibility(frame, fragmentPositions, state.currentFragment);
+    apply();
+    if (typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(apply);
+    observer.observe(frame, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [fragmentPositions, state.currentFragment]);
+
   return (
     <div
+      ref={frameRef}
       data-slot="slides-view"
       className={["loopzero-slide-deck-slide-frame", className].filter(Boolean).join(" ")}
       data-loopzero-slide-deck-transition={transition}
