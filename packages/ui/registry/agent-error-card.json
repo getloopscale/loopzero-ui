@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "cn",
+    "live-region-context",
     "tailwind-preset"
   ],
   "files": [

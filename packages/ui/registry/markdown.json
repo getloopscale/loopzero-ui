@@ -7,10 +7,12 @@
   "dependencies": [
     "lucide-react",
     "hast",
-    "mdast"
+    "mdast",
+    "shiki"
   ],
   "registryDependencies": [
     "cn",
+    "env",
     "slide",
     "tailwind-preset"
   ],
@@ -44,16 +46,6 @@
       "path": "lib/markdown/inline-code.tsx",
       "type": "registry:lib",
       "target": "lib/markdown/inline-code.tsx"
-    },
-    {
-      "path": "lib/markdown/math.tsx",
-      "type": "registry:lib",
-      "target": "lib/markdown/math.tsx"
-    },
-    {
-      "path": "lib/markdown/mermaid.tsx",
-      "type": "registry:lib",
-      "target": "lib/markdown/mermaid.tsx"
     }
   ]
 }

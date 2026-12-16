@@ -15,7 +15,7 @@
  * Reference: https://ui.shadcn.com/docs/registry
  */
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -118,16 +118,84 @@ function buildSourceImportMap(descriptors: RegistryDescriptor[]): Map<string, st
       map.set(sourceKey, consumerImport);
       // Also register the barrel index path so composites that import via the
       // primitive's index.ts (e.g. `../../primitives/button/index.js`) rewrite
-      // correctly. The barrel and the implementation file collapse to the
-      // same consumer import path.
-      if (/components\/(?:primitives|composites)\/[^/]+\/[^/]+$/.test(sourceKey)) {
-        const dir = sourceKey.replace(/\/[^/]+$/, "");
-        map.set(`${dir}/index`, consumerImport);
+      // correctly. The barrel collapses onto the directory's main file, the one
+      // named after the directory (`data-table/data-table.tsx`), and never onto
+      // a helper that happens to be listed later in the same descriptor.
+      const barrel = sourceKey.match(/^(components\/(?:primitives|composites)\/([^/]+))\/([^/]+)$/);
+      if (barrel && barrel[2] === barrel[3]) {
+        map.set(`${barrel[1]}/index`, consumerImport);
       }
     }
   }
 
   return map;
+}
+
+/** Source key (path under src/, no extension) of each name a barrel `index.ts` re-exports. */
+function barrelExports(barrelKey: string): Map<string, string> {
+  const exportsByName = new Map<string, string>();
+  const file = [".ts", ".tsx"].map((ext) => join(SRC_DIR, `${barrelKey}${ext}`)).find(existsSync);
+  if (!file) return exportsByName;
+  const source = readFileSync(file, "utf-8");
+  const barrelDir = dirname(barrelKey);
+  const re = /export\s+(?:type\s+)?\{([^}]*)\}\s+from\s+["']([^"']+)["']/g;
+  for (const match of source.matchAll(re)) {
+    const target = stripExtension(toPosix(join(barrelDir, match[2] as string)));
+    for (const part of (match[1] as string).split(",")) {
+      const name = part
+        .trim()
+        .replace(/^type\s+/, "")
+        .split(/\s+as\s+/)
+        .pop()
+        ?.trim();
+      if (name) exportsByName.set(name, target);
+    }
+  }
+  return exportsByName;
+}
+
+function resolveFromSrc(sourceDir: string, specifier: string): string {
+  return stripExtension(
+    toPosix(relative(SRC_DIR, resolve(SRC_DIR, sourceDir, specifier)).replace(/^\.\//, "")),
+  );
+}
+
+/**
+ * A named import from a component barrel points at the file that defines each name. The
+ * install copies the files, not the barrel, so `import { Toaster } from "../toast/index.js"`
+ * must become an import from the copied `toaster` file, not from `toast`.
+ */
+function splitBarrelImports(
+  content: string,
+  sourceDir: string,
+  sourceImportMap: Map<string, string>,
+): string {
+  const re = /import\s+(type\s+)?\{([^}]*)\}\s+from\s+["'](\.[^"']*)["'];?/g;
+  return content.replace(re, (statement, typeOnly: string | undefined, clause: string, spec) => {
+    const key = resolveFromSrc(sourceDir, spec as string);
+    if (!key.endsWith("/index") || !sourceImportMap.has(key)) return statement;
+    const byName = barrelExports(key);
+    const groups = new Map<string, string[]>();
+    for (const part of clause
+      .split(",")
+      .map((p) => p.trim())
+      .filter(Boolean)) {
+      const name =
+        part
+          .replace(/^type\s+/, "")
+          .split(/\s+as\s+/)[0]
+          ?.trim() ?? "";
+      const definedIn = byName.get(name);
+      const target = (definedIn && sourceImportMap.get(definedIn)) ?? sourceImportMap.get(key);
+      if (!target) return statement;
+      groups.set(target, [...(groups.get(target) ?? []), part]);
+    }
+    // Every name lives where the barrel already maps: leave the statement as written.
+    if (groups.size === 1 && groups.has(sourceImportMap.get(key) as string)) return statement;
+    return [...groups]
+      .map(([target, parts]) => `import ${typeOnly ?? ""}{ ${parts.join(", ")} } from "${target}";`)
+      .join("\n");
+  });
 }
 
 function rewriteRegistryImports(
@@ -137,28 +205,28 @@ function rewriteRegistryImports(
 ): string {
   const sourceDir = dirname(sourcePathFromSrc);
 
-  return content.replace(/from\s+["']([^"']+)["']/g, (match, specifier: string) => {
-    if (!specifier.startsWith(".")) {
-      // External package import (e.g. "roughjs/bin/generator.js"). Strip the
-      // source-ESM extension so the shipped registry item matches the
-      // shadcn convention of bare specifiers. The validator rejects any
-      // `.js` survivors as consumer-unsafe. Limited to known source
-      // extensions so we never trim file basenames that happen to end in
-      // ".js" (e.g. a hypothetical `foo.js` token in a URL).
-      if (/\.(?:js|jsx|ts|tsx)$/.test(specifier)) {
-        return match.replace(specifier, stripExtension(specifier));
+  return splitBarrelImports(content, sourceDir, sourceImportMap).replace(
+    /from\s+["']([^"']+)["']/g,
+    (match, specifier: string) => {
+      if (!specifier.startsWith(".")) {
+        // External package import (e.g. "roughjs/bin/generator.js"). Strip the
+        // source-ESM extension so the shipped registry item matches the
+        // shadcn convention of bare specifiers. The validator rejects any
+        // `.js` survivors as consumer-unsafe. Limited to known source
+        // extensions so we never trim file basenames that happen to end in
+        // ".js" (e.g. a hypothetical `foo.js` token in a URL).
+        if (/\.(?:js|jsx|ts|tsx)$/.test(specifier)) {
+          return match.replace(specifier, stripExtension(specifier));
+        }
+        return match;
       }
-      return match;
-    }
 
-    const resolvedFromSrc = stripExtension(
-      toPosix(relative(SRC_DIR, resolve(SRC_DIR, sourceDir, specifier)).replace(/^\.\//, "")),
-    );
-    const mapped = sourceImportMap.get(resolvedFromSrc);
-    if (mapped) return match.replace(specifier, mapped);
+      const mapped = sourceImportMap.get(resolveFromSrc(sourceDir, specifier));
+      if (mapped) return match.replace(specifier, mapped);
 
-    return match.replace(specifier, stripExtension(specifier));
-  });
+      return match.replace(specifier, stripExtension(specifier));
+    },
+  );
 }
 
 async function main(): Promise<void> {

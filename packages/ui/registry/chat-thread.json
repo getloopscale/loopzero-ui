@@ -6,6 +6,7 @@
   "description": "Simple vertical container that applies spacing + scroll.",
   "registryDependencies": [
     "cn",
+    "live-region-context",
     "tailwind-preset"
   ],
   "files": [
