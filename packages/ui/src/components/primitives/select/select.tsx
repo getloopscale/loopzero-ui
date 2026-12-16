@@ -70,9 +70,10 @@ const SelectTrigger = forwardRef<ElementRef<typeof SelectPrimitive.Trigger>, Sel
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-      </SelectPrimitive.Icon>
+      {/* The chevron itself, not wrapped in `SelectPrimitive.Icon asChild`: the shadcn CLI turns
+          `asChild` into Base UI's `render` prop for Base UI styles, which Radix's Icon rejects.
+          `Icon` adds only `aria-hidden`, which the svg sets itself, so the DOM is the same. */}
+      <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
     </SelectPrimitive.Trigger>
   ),
 );
