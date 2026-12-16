@@ -1,6 +1,6 @@
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SlidePlugin } from "../../primitives/slide/index.js";
 import type { SlideDeckSlide } from "./schema.js";
 import { SlideDeck } from "./slide-deck.js";
@@ -26,6 +26,12 @@ const MarkH1 = ({ children }: { children?: ReactNode }) => <h1 data-mark="x">{ch
  * replaces the whole map and therefore loses it.
  */
 const imageMd = "![](x.png)";
+
+// A deck with hash routing leaves `#/N` in the shared URL, and the next deck would open there.
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("<SlideDeck>", () => {
   it("renders the deck region with aria-roledescription", () => {

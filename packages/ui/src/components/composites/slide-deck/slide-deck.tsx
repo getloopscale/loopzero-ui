@@ -25,8 +25,9 @@ import {
  *   - HEADLESS: children provided → consumer composes own layout from
  *     `<SlideDeck.X>` sub-components and a shared DeckContext.
  *
- * SSR-safe: parses markdown only inside `useEffect`. Hash routing uses lazy
- * `initFromHash` (D17) to avoid hydration mismatch. Reducer clamps
+ * SSR-safe: parses markdown only inside `useEffect`. The first render uses
+ * `initialIndex` on the server and the client alike; the hash is read after mount,
+ * once the slides exist, so hydration matches (D17). Reducer clamps
  * `currentIndex` whenever `slides.length` changes (EC-4 reconciliation).
  */
 import { Slide, type SlidePlugin, type SlideProps } from "../../primitives/slide/index.js";
@@ -139,18 +140,23 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
     };
   }, [slidesInput]);
 
+  // No hash here: the server cannot read it, so reading it during the first render would
+  // make the client's first render differ from the server HTML.
   const [state, dispatch] = useDeckState({
     initialIndex,
     totalSlides: parsedSlides.length,
-    initFromHash: enableHashRouting ? readInitialHash : undefined,
   });
+
+  // Whether the starting slide (hash or `initialIndex`) has been applied. Until it is, the
+  // deck must not write its index to the hash, or it would replace the slide the URL asked for.
+  const [positioned, setPositioned] = useState(false);
 
   // EC-4: reconcile when slides.length changes.
   const previousLengthRef = useRef(0);
   useEffect(() => {
     const length = parsedSlides.length;
     dispatch({ type: "UPDATE_TOTAL_SLIDES", total: length });
-    // First non-empty parse → honour `initialIndex` (or hash) which was clamped
+    // First non-empty parse → honour the hash, else `initialIndex`, which was clamped
     // to 0 during initial mount when totalSlides was still 0.
     if (previousLengthRef.current === 0 && length > 0) {
       let target = initialIndex;
@@ -158,9 +164,8 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
         const hashIdx = readInitialHash();
         if (typeof hashIdx === "number") target = hashIdx;
       }
-      if (target > 0) {
-        dispatch({ type: "JUMP_TO", index: target });
-      }
+      dispatch({ type: "JUMP_TO", index: target });
+      setPositioned(true);
     }
     previousLengthRef.current = length;
   }, [parsedSlides.length, dispatch, initialIndex, enableHashRouting]);
@@ -200,7 +205,7 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
   useDeckSwipe(rootRef, dispatch, { enabled: enableTouch });
 
   useDeckHashRouting(dispatch, {
-    enabled: enableHashRouting,
+    enabled: enableHashRouting && positioned,
     totalSlides: parsedSlides.length,
     currentIndex: state.currentIndex,
   });
