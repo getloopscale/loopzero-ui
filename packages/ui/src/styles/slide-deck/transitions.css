@@ -1,0 +1,7 @@
+/*
+ * Lets `global.css` and `global-v4.css` import the SlideDeck keyframes by the path they have
+ * in dist (`./slide-deck/transitions.css`) when a tool such as Ladle reads them from src/.
+ * The build does not ship this file: tsup.config.ts copies the real one, next to the deck
+ * component, to dist/slide-deck/transitions.css.
+ */
+@import "../../components/composites/slide-deck/transitions.css";
