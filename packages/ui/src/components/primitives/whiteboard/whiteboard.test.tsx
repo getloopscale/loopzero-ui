@@ -163,3 +163,33 @@ describe("Whiteboard fitOnLoad with text", () => {
     await waitFor(() => expect(viewBoxOf(container).left).toBeLessThan(100 - HELLO_MIN_WIDTH));
   });
 });
+
+describe("Whiteboard onValidationError", () => {
+  it("reports one failure once even when the parent passes a new callback", () => {
+    const calls: unknown[] = [];
+    const data = { bad: true } as unknown as WhiteboardData;
+    const { rerender } = render(
+      <Whiteboard data={data} onValidationError={(errors) => calls.push(errors)} />,
+    );
+    rerender(<Whiteboard data={data} onValidationError={(errors) => calls.push(errors)} />);
+    rerender(<Whiteboard data={data} onValidationError={(errors) => calls.push(errors)} />);
+    expect(calls).toHaveLength(1);
+  });
+
+  it("reports again when the data changes to another invalid scene", () => {
+    const onValidationError = vi.fn();
+    const { rerender } = render(
+      <Whiteboard
+        data={{ bad: 1 } as unknown as WhiteboardData}
+        onValidationError={onValidationError}
+      />,
+    );
+    rerender(
+      <Whiteboard
+        data={{ bad: 2 } as unknown as WhiteboardData}
+        onValidationError={onValidationError}
+      />,
+    );
+    expect(onValidationError).toHaveBeenCalledTimes(2);
+  });
+});

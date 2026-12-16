@@ -125,11 +125,13 @@ export function Whiteboard({
   const scene = validation.ok ? validation.scene : null;
 
   // EC-6: side effects only inside useEffect — never call user callbacks in render.
+  // The latest callback is read from a ref, so a parent passing a new function on each
+  // render does not report the same failure again; only a new validation result does.
+  const onValidationErrorRef = useRef(onValidationError);
+  onValidationErrorRef.current = onValidationError;
   useEffect(() => {
-    if (!validation.ok && onValidationError) {
-      onValidationError(validation.errors);
-    }
-  }, [validation, onValidationError]);
+    if (!validation.ok) onValidationErrorRef.current?.(validation.errors);
+  }, [validation]);
 
   // Stable rough.js generator across renders.
   const generator: RoughGenerator | null = useMemo(() => {
