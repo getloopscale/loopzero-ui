@@ -133,6 +133,12 @@
       "description": "Small status / tag indicator with semantic variants (default, primary, success, warning, destructive, info)."
     },
     {
+      "name": "branch-indicator",
+      "type": "registry:ui",
+      "title": "BranchIndicator",
+      "description": "Small \"xN\" pill that shows when a run was retried or branched."
+    },
+    {
       "name": "browser-controls",
       "type": "registry:ui",
       "title": "BrowserControls",
@@ -161,6 +167,12 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Surface container for grouping related content."
+    },
+    {
+      "name": "channel-card",
+      "type": "registry:ui",
+      "title": "ChannelCard",
+      "description": "Card for one inbound gateway connection (Telegram, Discord, Slack and others) showing its connection status, platform and inline controls."
     },
     {
       "name": "chat-composer",
@@ -301,6 +313,12 @@
       "description": "Typed environment helpers (isDev / isProd) reading NODE_ENV through a single accessor that works in browser bundlers, Node/SSR, and unbundled browsers."
     },
     {
+      "name": "export-chat-dialog",
+      "type": "registry:ui",
+      "title": "ExportChatDialog",
+      "description": "Modal letting users export a chat session in selectable formats."
+    },
+    {
       "name": "folder-context-card",
       "type": "registry:ui",
       "title": "FolderContextCard",
@@ -317,6 +335,12 @@
       "type": "registry:ui",
       "title": "FormField",
       "description": "Composition wrapper for accessible form rows."
+    },
+    {
+      "name": "gateway-status-indicator",
+      "type": "registry:ui",
+      "title": "GatewayStatusIndicator",
+      "description": "Live connection-status dot for a gateway or server."
     },
     {
       "name": "hook-config",
@@ -529,6 +553,12 @@
       "description": "Inline metric row shown after an agent run."
     },
     {
+      "name": "run-status-pill",
+      "type": "registry:ui",
+      "title": "RunStatusPill",
+      "description": "Compact status indicator for Run and Task lifecycle states."
+    },
+    {
       "name": "running-tasks-panel",
       "type": "registry:ui",
       "title": "RunningTasksPanel",
@@ -637,6 +667,12 @@
       "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in loopzero-ui."
     },
     {
+      "name": "stability-bundle-viewer",
+      "type": "registry:ui",
+      "title": "StabilityBundleViewer",
+      "description": "Inspector for a stability-bundle JSON produced by a server crash, with sections that collapse independently."
+    },
+    {
       "name": "steps-rail",
       "type": "registry:ui",
       "title": "StepsRail",
@@ -719,6 +755,12 @@
       "type": "registry:lib",
       "title": "ThemeScript",
       "description": "Inline script for SSR-safe theme initialization in Next.js / Astro / Remix. Place in <head> to read persisted theme + mode from localStorage BEFORE React hydrates, eliminating FOUC and hydration mismatch."
+    },
+    {
+      "name": "thinking-level-selector",
+      "type": "registry:ui",
+      "title": "ThinkingLevelSelector",
+      "description": "Multi-state combobox for the LLM reasoning budget."
     },
     {
       "name": "toast",

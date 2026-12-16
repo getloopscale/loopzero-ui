@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "channel-card",
+  "type": "registry:ui",
+  "title": "ChannelCard",
+  "description": "Card for one inbound gateway connection (Telegram, Discord, Slack and others) showing its connection status, platform and inline controls.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cn",
+    "tailwind-preset"
+  ],
+  "files": [
+    {
+      "path": "components/primitives/channel-card/channel-card.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/channel-card.tsx"
+    }
+  ]
+}

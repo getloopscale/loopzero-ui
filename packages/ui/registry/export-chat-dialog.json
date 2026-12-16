@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "export-chat-dialog",
+  "type": "registry:ui",
+  "title": "ExportChatDialog",
+  "description": "Modal letting users export a chat session in selectable formats.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cn",
+    "tailwind-preset"
+  ],
+  "files": [
+    {
+      "path": "components/primitives/export-chat-dialog/export-chat-dialog.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/export-chat-dialog.tsx"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gateway-status-indicator",
+  "type": "registry:ui",
+  "title": "GatewayStatusIndicator",
+  "description": "Live connection-status dot for a gateway or server.",
+  "registryDependencies": [
+    "cn",
+    "tailwind-preset"
+  ],
+  "files": [
+    {
+      "path": "components/primitives/gateway-status-indicator/gateway-status-indicator.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gateway-status-indicator.tsx"
+    }
+  ]
+}
