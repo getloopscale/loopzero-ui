@@ -1,1 +1,6 @@
-export { ChatComposer, type ComposerMode } from "./chat-composer.js";
+export {
+  ChatComposer,
+  type ChatComposerVariant,
+  type ComposerMode,
+  composerMaxHeight,
+} from "./chat-composer.js";

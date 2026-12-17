@@ -417,6 +417,7 @@ export { AttachmentChip } from "./components/primitives/attachment-chip/index.js
 export {
   QuickActionChips,
   type QuickAction,
+  type QuickActionChipsVariant,
 } from "./components/primitives/quick-action-chips/index.js";
 
 // Agent atoms
@@ -589,7 +590,9 @@ export {
 // Chat composites
 export {
   ChatComposer,
+  type ChatComposerVariant,
   type ComposerMode,
+  composerMaxHeight,
 } from "./components/composites/chat-composer/index.js";
 export { AgentComposer } from "./components/composites/agent-composer/index.js";
 export {

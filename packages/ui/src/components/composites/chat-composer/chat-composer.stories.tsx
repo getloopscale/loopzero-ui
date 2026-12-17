@@ -1,7 +1,10 @@
 import type { Story } from "@ladle/react";
+import { MessageSquare, Plus } from "lucide-react";
 import { useState } from "react";
+import { Button } from "../../primitives/button/index.js";
 import { FolderSelector } from "../../primitives/folder-selector/index.js";
 import { ModelSelector } from "../../primitives/model-selector/index.js";
+import { QuickActionChips } from "../../primitives/quick-action-chips/index.js";
 import { ChatComposer } from "./chat-composer.js";
 
 export default { title: "Composites / Chat / ChatComposer" };
@@ -63,5 +66,47 @@ export const Running: Story = () => {
       running
       onStop={() => undefined}
     />
+  );
+};
+
+export const Compact: Story = () => {
+  const [v, setV] = useState("");
+  const [running, setRunning] = useState(false);
+  return (
+    <div className="mx-auto flex w-full max-w-[770px] flex-col gap-6">
+      <h1 className="text-center font-normal text-[26px] tracking-tight">Ready when you are.</h1>
+      <ChatComposer
+        variant="compact"
+        value={v}
+        onValueChange={setV}
+        placeholder="Ask anything"
+        running={running}
+        onSubmit={() => setRunning(true)}
+        onStop={() => setRunning(false)}
+        leadingActions={
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="More actions"
+            className="size-7"
+          >
+            <Plus className="size-4" />
+          </Button>
+        }
+        trailingActions={
+          <span className="font-mono text-muted-foreground text-xs">sonnet-4-6</span>
+        }
+      />
+      <QuickActionChips
+        variant="list"
+        onSelect={(id) => setV(id)}
+        actions={[
+          { id: "Plan my week", label: "Plan my week", icon: MessageSquare },
+          { id: "Summarize a text", label: "Summarize a text", icon: MessageSquare },
+          { id: "Write a message", label: "Write a message", icon: MessageSquare },
+        ]}
+      />
+    </div>
   );
 };

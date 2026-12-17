@@ -1,5 +1,5 @@
 import type { Story } from "@ladle/react";
-import { BookOpen, Code2, Palette, Sparkles, User } from "lucide-react";
+import { BookOpen, Code2, MessageSquare, Palette, Sparkles, User } from "lucide-react";
 import { QuickActionChips } from "./quick-action-chips.js";
 
 export default { title: "Primitives / Chat / QuickActionChips" };
@@ -13,6 +13,18 @@ export const Default: Story = () => (
       { id: "design", label: "Design", icon: Palette },
       { id: "personal", label: "Assuntos pessoais", icon: User },
       { id: "auto", label: "Escolha do LoopZero", icon: Sparkles, primary: true },
+    ]}
+  />
+);
+
+export const List: Story = () => (
+  <QuickActionChips
+    variant="list"
+    className="max-w-[770px]"
+    actions={[
+      { id: "reply", label: "Answer a customer", icon: MessageSquare },
+      { id: "plan", label: "Plan my week", icon: MessageSquare },
+      { id: "summarize", label: "Summarize a text", icon: MessageSquare },
     ]}
   />
 );
