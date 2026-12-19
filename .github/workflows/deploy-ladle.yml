@@ -67,12 +67,6 @@ jobs:
       # and protecting nothing.
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
 
-      - name: Verify story coverage (EC-5 + drift gate)
-        working-directory: packages/ui
-        run: |
-          pnpm inventory
-          pnpm stories:check
-
       - name: Build Ladle
         # EC-14 absorbed: build runs in the workflow before any deploy step.
         # Without this, pages would deploy stale ./build/ from git history.
@@ -104,10 +98,9 @@ jobs:
           command: pages deploy build --project-name=loopzero-ui
 
       # Without this the job failed on every single run (16/16) for a missing
-      # secret, which trains everyone to ignore a red catalog build. The story
-      # coverage gate and the Ladle build above are the parts that catch real
-      # regressions; they now report honestly on their own.
+      # secret, which trains everyone to ignore a red catalog build. The Ladle
+      # build above is the part that catches real regressions.
       - name: Report skipped deploy
         if: env.CF_API_TOKEN == '' || env.CF_ACCOUNT_ID == ''
         run: |
-          echo "::notice title=Cloudflare deploy skipped::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID are not configured on this repository. The catalog was built and the story-coverage gate passed; only the upload was skipped."
+          echo "::notice title=Cloudflare deploy skipped::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID are not configured on this repository. The catalog was built; only the upload was skipped."

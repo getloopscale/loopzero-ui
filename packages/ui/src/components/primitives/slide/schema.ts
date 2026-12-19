@@ -2,8 +2,7 @@
  * Zod schema for the Slide YAML frontmatter (`SlideFrontmatter`) and the
  * composed `SlideInput` (frontmatter + body).
  *
- * Design (see RFC 0002 and the plan in
- * `wiki/rfcs/0002-slide.md`, ADRs D4 / D14):
+ * Design:
  *
  * - **`.strict()`** on frontmatter — unknown keys produce `INVALID_FRONTMATTER`
  *   with a precise path, so an LLM can self-correct.

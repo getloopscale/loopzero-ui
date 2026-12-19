@@ -6,8 +6,6 @@ import type { Theme } from "./types.js";
  * Based on the canonical Primer Primitives tokens
  * (https://github.com/primer/primitives, MIT). Light fallback uses GitHub's
  * "light-default" Primer scale.
- *
- * RFC: wiki/rfcs/0007-seven-themes.md
  */
 export const githubDark: Theme = {
   name: "github-dark",

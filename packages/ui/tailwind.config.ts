@@ -12,8 +12,7 @@
  * preset can declare the v4-shape it actually produces; this file would
  * resolve v3 `Config` via the root symlink. Pinning either side to the
  * other's type breaks the build of consumers that read the published
- * preset under their own v4 install. The shape is enforced at runtime
- * via the dogfood gate `pnpm dogfood:v4-zero-config`.
+ * preset under their own v4 install.
  */
 import { loopZeroUIPreset } from "./src/styles/tailwind-preset";
 

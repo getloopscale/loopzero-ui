@@ -6,8 +6,6 @@ import type { Theme } from "./types.js";
  * Inspired by, not affiliated with Vercel. Based on Vercel's published design
  * tokens. Light = pure white + black ink + blue
  * accent (#0070F3); dark = near-black canvas + white text + same blue.
- *
- * RFC: wiki/rfcs/0007-seven-themes.md
  */
 export const vercelMono: Theme = {
   name: "vercel-mono",

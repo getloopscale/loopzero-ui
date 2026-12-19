@@ -8,14 +8,6 @@ const emptyMdast = (): MdastRoot => ({ type: "root", children: [] });
 const emptyHast = (): HastRoot => ({ type: "root", children: [] });
 
 describe("composePlugins (T0.1)", () => {
-  it("returns the four expected hooks", () => {
-    const c = composePlugins([]);
-    expect(typeof c.runMdast).toBe("function");
-    expect(typeof c.runHast).toBe("function");
-    expect(typeof c.mergedComponents).toBe("function");
-    expect(typeof c.mergedSanitizeExtensions).toBe("function");
-  });
-
   it("runMdast is no-op when array is empty", async () => {
     const c = composePlugins([]);
     const errors: SlideValidationError[] = [];

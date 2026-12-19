@@ -19,8 +19,6 @@
  *       `md: "h-[var(--loopscale-control-h,2.25rem)] px-[var(--loopscale-control-px,0.875rem)] text-body-sm"`
  *   - `sm` and `lg` variants stay hardcoded → explicit `size` prop always
  *     wins over density.
- *
- * RFC: `wiki/rfcs/0006-density-faang.md`.
  */
 import { createContext, useContext } from "react";
 

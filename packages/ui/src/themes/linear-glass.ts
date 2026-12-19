@@ -6,8 +6,6 @@ import type { Theme } from "./types.js";
  * Inspired by, not affiliated with Linear. Refined indigo primary
  * (#5E6AD2) on near-black canvas in dark, pure white in light. Subtle
  * glassmorphic surface temperature.
- *
- * RFC: wiki/rfcs/0007-seven-themes.md
  */
 export const linearGlass: Theme = {
   name: "linear-glass",

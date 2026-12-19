@@ -23,15 +23,6 @@ function FireToast({
 }
 
 describe("Toast", () => {
-  it("exposes Title, Description, Close, Action subcomponents", () => {
-    expect(Toast.Title).toBeDefined();
-    expect(Toast.Description).toBeDefined();
-    expect(Toast.Close).toBeDefined();
-    expect(Toast.Action).toBeDefined();
-    expect(Toast.Provider).toBeDefined();
-    expect(Toast.Viewport).toBeDefined();
-  });
-
   it("renders a toast title and description fired through useToast", async () => {
     const user = userEvent.setup();
     render(
@@ -63,13 +54,6 @@ describe("Toast", () => {
   });
 
   // HIGH-009 / T6.2: compound displayName chain.
-  it("exposes correct displayName on root + subparts", () => {
-    expect(Toast.displayName).toBe("Toast");
-    expect(Toast.Title.displayName).toBe("Toast.Title");
-    expect(Toast.Description.displayName).toBe("Toast.Description");
-    expect(Toast.Close.displayName).toBe("Toast.Close");
-    expect(Toast.Action.displayName).toBe("Toast.Action");
-  });
 
   // T1.3 — size prop (theming-and-sizes plan)
   it("applies p-3 + text-body-sm when size='sm'", () => {

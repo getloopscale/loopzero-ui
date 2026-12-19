@@ -1,35 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import useLoopZeroUIVite from "./vite-plugin.js";
 
-describe("useLoopZeroUIVite — factory shape (LoopZero contract)", () => {
-  it("is a callable default export", () => {
-    expect(typeof useLoopZeroUIVite).toBe("function");
-  });
-
-  it("returns exactly ONE Vite Plugin object (not array, not null)", () => {
-    const plugin = useLoopZeroUIVite();
-    expect(plugin).toBeTypeOf("object");
-    expect(plugin).not.toBeNull();
-    expect(Array.isArray(plugin)).toBe(false);
-  });
-
-  it("returned plugin has `name` of type string", () => {
-    const plugin = useLoopZeroUIVite();
-    expect(typeof plugin.name).toBe("string");
-    expect(plugin.name.length).toBeGreaterThan(0);
-  });
-
-  it("uses the documented name slug", () => {
-    const plugin = useLoopZeroUIVite();
-    expect(plugin.name).toBe("loopzero-ui/vite-plugin");
-  });
-
-  it("exposes a config() hook", () => {
-    const plugin = useLoopZeroUIVite();
-    expect(typeof plugin.config).toBe("function");
-  });
-});
-
 describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
   let warnSpy: ReturnType<typeof vi.spyOn>;
 

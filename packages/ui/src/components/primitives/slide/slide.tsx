@@ -15,8 +15,6 @@ import { slideMarkdownComponents } from "./markdown-components.js";
  * into a themed, fixed-aspect surface. Lives in the isolated subpath
  * `loopzero-ui/slide`.
  *
- * See RFC 0002 (`wiki/rfcs/0002-slide.md`).
- *
  * SSR note: initial render returns the section wrapper; the parsed React tree
  * fills in client-side via the useEffect → `parseSlide` chain. Consumers
  * wrapping in Suspense / skeleton can mitigate visible jump.
@@ -236,8 +234,7 @@ export const Slide: FC<SlideProps> = ({
         Section is taken out of normal flow with position:absolute so its
         1280×720 layout box doesn't inflate the host. `translate(-50%, -50%)`
         anchors the section's center to the host's center; the scale applies
-        relative to that same origin. Mirrors Reveal.js transformSlides()
-        (see `wiki/engines/slide-authoring-guide.md`).
+        relative to that same origin. Mirrors Reveal.js transformSlides().
       */}
       <section
         aria-roledescription="slide"

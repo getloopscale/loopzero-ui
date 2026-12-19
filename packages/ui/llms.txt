@@ -86,12 +86,12 @@ There are **105 subpath exports** in `package.json#exports` — one per componen
 
 **Already bundled (do NOT install separately):** `@radix-ui/*`, `class-variance-authority`, `clsx`, `cmdk`, `lucide-react`, `tailwind-merge`. These are `dependencies`, not peer.
 
-## Taxonomy (mechanical rule, gate-enforced)
+## Taxonomy (mechanical rule)
 
 - **Primitive** = a component that imports **zero** other `loopzero-ui` components. Lives in `src/components/primitives/`.
 - **Composite** = a component that imports **one or more** primitives via their barrel `index.js`. Lives in `src/components/composites/`.
-- The gate `scripts/validate-quality-gates.ts` is **hard-fail** if either rule is violated. A primitive that grows to need a sibling primitive must be **promoted to composite** by moving the folder + renaming via PR with rationale.
-- Composites import siblings via barrel: `import { Button } from "../../primitives/button/index.js"` — NOT via the raw `.tsx` file (also gate-enforced).
+- A primitive that grows to need a sibling primitive must be **promoted to composite** by moving the folder + renaming via PR with rationale.
+- Composites import siblings via barrel: `import { Button } from "../../primitives/button/index.js"` — NOT via the raw `.tsx` file.
 - Sub-component pattern (e.g., `Table.Header`, `Sidebar.Item`, `DangerZone.Action`) is implemented via `Object.assign(Root, { SubA, SubB })` — Sidebar-style. Single import surface, attached as static properties on the root.
 
 ## Theme system
@@ -144,11 +144,9 @@ Primitives live in `src/components/primitives/{slug}/`, composites in
 `registry/r/{slug}.json` descriptor.
 
 The component list is **not duplicated here** — it drifts the moment a component
-lands. Read it from the generated census instead, which `pnpm sync:readme`
-rewrites from the filesystem on every change:
+lands. Read it from:
 
 - `/README.md` — catalog section, grouped by primitive/composite
-- `/wiki/registry/component-census.md` — the same census with per-component detail
 - `/package.json#exports` — the authoritative subpath list
 - `/src/index.ts` — the barrel; every public component appears here
 - `/registry/index.json` — the 131 registry-published items
@@ -178,14 +176,14 @@ Every component file MUST:
 7. Pass `aria-label` for icon-only triggers. Use `<span className="sr-only" aria-live="polite">` for state announcements (CopyButton pattern).
 8. Tests use `vitest` + `@testing-library/react` + `vitest-axe`. Every interactive primitive ships `expect(await axe(container)).toHaveNoViolations()`. Async assertions use `findBy*` with `{ timeout: 5000 }` headroom for parallel vitest pool.
 9. Stories ship in Ladle (`.stories.tsx`). Title pattern: `"Primitives / {Category} / {Name}"` or `"Composites / {Category} / {Name}"`.
-10. Registry descriptor in `registry/{slug}.json` with shadcn schema. Each entry declares `dependencies` (npm) + `registryDependencies` (other registry items in this project).
+10. Registry item in `registry/r/{slug}.json` with shadcn schema. Each entry declares `dependencies` (npm) + `registryDependencies` (other registry items in this project).
 
 ## Anti-patterns (do NOT)
 
-- **Do NOT** add raw hex/rgb. Always use tokens. The design-audit gate fails the build if it finds them.
+- **Do NOT** add raw hex/rgb. Always use tokens.
 - **Do NOT** install Radix / CVA / lucide-react separately — they're bundled `dependencies`.
-- **Do NOT** import a sibling primitive into another primitive (taxonomy gate hard-fails). Either inline the dep or promote to composite.
-- **Do NOT** import via `../../primitives/foo/foo.js` from a composite — use `../../primitives/foo/index.js` (gate hard-fails).
+- **Do NOT** import a sibling primitive into another primitive. Either inline the dep or promote to composite.
+- **Do NOT** import via `../../primitives/foo/foo.js` from a composite — use `../../primitives/foo/index.js`.
 - **Do NOT** wrap dropdown/dialog/select in your own Portal. Radix manages portals correctly.
 - **Do NOT** disable a quality gate or add `eslint-disable`/`biome-ignore` to silence one — fix the root cause. Acceptable biome-ignore comments must include a `WAI-ARIA …` or equivalent justification.
 - **Do NOT** roll your own clipboard, focus-trap, accessible dialog, color parser, markdown renderer, syntax highlighter, or relative-time formatter — use `<CopyButton>`, Radix Dialog, `Intl.RelativeTimeFormat`, etc.
@@ -204,7 +202,6 @@ Every component file MUST:
 | ThemeProvider component | `<ThemeProvider />` |
 | Registry endpoint (planned canonical) | `ui.getloopscale.com/r/*.json` |
 | Module format | ESM only |
-| Quality-gate command | `pnpm quality:gates` |
 | Test framework | Vitest |
 | Stories framework | Ladle |
 | Linter / formatter | Biome (`biome check`, `biome format`) |
@@ -226,23 +223,7 @@ These ship under their own subpath because they require heavy peer-deps. **Do NO
 | Slide plugin — Emoji | `loopzero-ui/slide/plugins/emoji` | `hast-util-from-html` |
 | Vite plugin | `loopzero-ui/vite-plugin` | `vite ^6 || ^7`, `@tailwindcss/vite` |
 
-All engines documented under RFC 0001 / 0002 / 0003 / 0004 in `wiki/rfcs/`. View-only (no editing) by design.
-
-## Quality gates (run via `pnpm quality:gates`)
-
-The full chain runs in CI and must be 100% green for any PR to merge:
-
-1. `format:check` — Biome formatter
-2. `lint:ci` — Biome linter (strict)
-3. `typecheck` — `tsc --noEmit` (strict TS)
-4. `test` — Vitest run (1532+ tests including `vitest-axe` a11y)
-5. `build` — tsup (ESM + d.ts + CSS)
-6. `registry:build` + `registry:validate` — shadcn descriptors
-7. `quality:structure` — taxonomy + readme drift + design-audit + test/story coverage
-8. `quality:bundle` — `dist/index.js` size delta within ±5% baseline (rebaseline explicit via `--update`)
-9. `quality:a11y` — every interactive Ladle story axe-validated (~226 tests)
-10. `ladle:build` — verify Ladle compiles
-11. `dogfood:*` — end-to-end smoke against each engine
+All engines are view-only (no editing) by design.
 
 ## Test conventions
 
@@ -289,16 +270,11 @@ These registry items exist so a `shadcn add` install is self-contained. They are
 
 ## Source-of-truth files (read these before claiming anything)
 
-1. `/CONTRIBUTING.md` — operational handbook (taxonomy gate, quality gates, PR flow, inviolable rules)
-2. `/README.md` — public catalog + quality gates + dev scripts (auto-synced from filesystem by `pnpm sync:readme`)
+1. `/CONTRIBUTING.md` — operational handbook (taxonomy, PR flow, inviolable rules)
+2. `/README.md` — public catalog + dev scripts
 3. `/CHANGELOG.md` — every release entry, including [Unreleased] section
-4. `/package.json#exports` — the authoritative list of subpath imports (auto-synced by `pnpm sync:exports`)
+4. `/package.json#exports` — the authoritative list of subpath imports
 5. `/src/index.ts` — the barrel; every public component appears here
-6. `/wiki/architecture/index.md` — folder layout + module boundaries
-7. `/wiki/design-system/index.md` — tokens, fonts, type scale (Hanken Grotesk + JetBrains Mono, locked)
-8. `/wiki/rfcs/*.md` — engine RFCs (whiteboard 0001, slide 0002, slide-deck 0003, slide-rich-content 0004, themes 0007, integration 0008, chat-message 0009)
-9. `/scripts/validate-quality-gates.ts` — the taxonomy + structure gate
-10. `/wiki/index.md` — the OKF knowledge bundle root: architecture, design system, quality gates, decisions, RFCs, engines, migrations, registry and history
 
 ## How to add a new component (the rote checklist)
 
@@ -308,11 +284,11 @@ These registry items exist so a `shadcn add` install is self-contained. They are
 4. Implement with `forwardRef` + `displayName` + `cn()` + lucide icons + design tokens + typography scale
 5. Tests: ≥6 unit tests including 1 `vitest-axe` assertion
 6. Stories: ≥3 Ladle stories (variants/sizes/states)
-7. Add registry descriptor: `registry/{slug}.json` with `$schema`, `name`, `type: "registry:ui"`, `title`, `description`, `dependencies`, `registryDependencies`, `files`
+7. Add registry item: `registry/r/{slug}.json` with `$schema`, `name`, `type: "registry:ui"`, `title`, `description`, `dependencies`, `registryDependencies`, `files`, and list it in `registry/index.json`
 8. Add export to `src/index.ts` (the barrel)
-9. Run `pnpm sync:exports && pnpm sync:readme` to regenerate `package.json#exports` + README + architecture catalog + Ladle stats
+9. Add the subpath to `package.json#exports` (`types` and `import`, pointing at `dist/`)
 10. Add CHANGELOG entry under `## [Unreleased]` → `### Added` with one bullet per component
-11. Run `pnpm quality:gates` — must be 100% green
+11. Run `pnpm build && pnpm test && pnpm typecheck && pnpm lint` — must be green
 12. If shipping to consumers, also write a curated MDX page in `loopzero-opendocs` (NEVER use auto-gen `/components/` dir — that's broken legacy)
 
 ## Cross-project positioning
@@ -329,4 +305,4 @@ These registry items exist so a `shadcn add` install is self-contained. They are
 
 The code, the README, and the `package.json#exports` map are **authoritative**. If `llms.txt` disagrees with them, the code wins — update this file via PR with a one-line rationale. Locked names (Section "Locked names") and voice/narrative rules require a strategic review at the monorepo level before being weakened or repealed.
 
-— Generated 2026-05-23 (last updated 2026-08-17 for the tooling and docs consolidation) from filesystem inventory + `README.md` + `wiki/`. Regenerate by inspecting `src/components/{primitives,composites}/*/` directories and updating the catalog sections above.
+— Generated 2026-05-23 (last updated 2026-08-17 for the tooling and docs consolidation) from filesystem inventory + `README.md`. Regenerate by inspecting `src/components/{primitives,composites}/*/` directories and updating the catalog sections above.

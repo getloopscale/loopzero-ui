@@ -1,6 +1,5 @@
 /**
- * Shared guard for the three suites that assert against the BUILT `dist/`:
- * `tests/contract`, `tests/rsc-smoke` and `tests/types`.
+ * Guard for the suites that assert against the BUILT `dist/` (`tests/contract`).
  *
  * Those suites cannot run before a build exists, so they skip when `dist/` is
  * absent — otherwise the pre-build `pnpm test` sweep would be red for a reason

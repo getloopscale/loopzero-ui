@@ -80,7 +80,7 @@ desktop.ini
 referencia/
 .gstack/
 
-# npm pack artifacts (publint creates these during quality:gates)
+# npm pack artifacts
 *.tgz
 packages/ui/src/styles/node_modules/
 test-results/
@@ -95,7 +95,7 @@ __pycache__/
 ds-bundle/
 .design-sync/
 
-# Generated at CSS precompile time (build-precompiled-css.ts) — never committed
+# Generated at CSS precompile time (tsup.config.ts), never committed
 packages/ui/src/styles/components-entry.generated.css
 
 # The write root: per-run output from the maintenance kit, never this package's source.

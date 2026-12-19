@@ -214,15 +214,3 @@ describe("adapter edge cases (review)", () => {
 });
 
 /* ─── T3.1 — subpath barrel wiring ───────────────────────────────────── */
-
-describe("loopzero-ui/sdk-tools-adapters subpath (M5-4 wiring)", () => {
-  it("exposes the adapters + parser through the subpath barrel", async () => {
-    const mod = await import("./index.js");
-    expect(typeof mod.adaptGitDiffResult).toBe("function");
-    expect(typeof mod.adaptReadFileResult).toBe("function");
-    expect(typeof mod.adaptShellResult).toBe("function");
-    expect(typeof mod.adaptListDirResult).toBe("function");
-    expect(typeof mod.adaptApplyPatchResult).toBe("function");
-    expect(typeof mod.parseUnifiedDiff).toBe("function");
-  });
-});

@@ -11,9 +11,7 @@
       "dist",
       "node_modules",
       ".ladle/dist",
-      "tests/fixture-shadcn-app/src",
       "registry",
-      "component-inventory.json",
       "src/styles/components-entry.css",
       "src/styles/components-entry.generated.css"
     ]
@@ -76,14 +74,7 @@
   },
   "overrides": [
     {
-      "include": [
-        "**/*.stories.tsx",
-        "**/*.test.tsx",
-        "**/*.test.ts",
-        "scripts/**/*.ts",
-        "scripts/**/*.mjs",
-        "codemod/**/*.mjs"
-      ],
+      "include": ["**/*.stories.tsx", "**/*.test.tsx", "**/*.test.ts", "codemod/**/*.mjs"],
       "linter": {
         "rules": {
           "suspicious": {

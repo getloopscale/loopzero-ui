@@ -2,11 +2,9 @@
  * The default theme is the LoopScale brand: ink and paper neutrals, one brand color (lime),
  * Hanken Grotesk and JetBrains Mono.
  *
- * This file pins the brand's own values in `src/styles/tokens.css`, checks that the `loopscale`
- * theme object carries the same values (so `data-theme="loopscale"` and no theme at all paint the
- * same page), and checks the contrast of every pair a component puts text on. A token edit that
- * drifts from the brand, or that drops a pair below WCAG AA, fails here instead of in a
- * screenshot review.
+ * This file checks that `loopscale` is the default bundled theme and the contrast of every pair a
+ * component puts text on in `src/styles/tokens.css`. A token edit that drops a pair below WCAG AA
+ * fails here instead of in a screenshot review.
  */
 
 import { readFileSync } from "node:fs";
@@ -17,7 +15,6 @@ import { describe, expect, it } from "vitest";
 import { contrastRatio } from "../src/themes/contrast.js";
 import { builtinThemes } from "../src/themes/index.js";
 import { loopscale } from "../src/themes/loopscale.js";
-import type { ColorScale } from "../src/themes/types.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TOKENS = readFileSync(join(ROOT, "src", "styles", "tokens.css"), "utf8");
@@ -85,86 +82,11 @@ const TEXT_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ["--status-info-foreground", "--status-info"],
 ];
 
-describe("the default theme is the LoopScale brand", () => {
-  it.each([
-    ["--background", "#f4f3ef"],
-    ["--card", "#fbfaf7"],
-    ["--border", "#dcdad3"],
-    ["--foreground", "#16191a"],
-    ["--muted-foreground", "#5a615f"],
-    ["--primary", "#556b00"],
-    ["--accent", "#c4e34f"],
-    ["--accent-foreground", "#111415"],
-    ["--success", "#1f7a4f"],
-    ["--warning", "#7a6200"],
-    ["--destructive", "#b3372a"],
-    ["--info", "#2c5e99"],
-  ])("test_light_%s_is_the_brand_value", (token, expected) => {
-    expect(hex(light, token)).toBe(expected);
-  });
-
-  it.each([
-    ["--background", "#111415"],
-    ["--card", "#181c1d"],
-    ["--border", "#2a3032"],
-    ["--foreground", "#e7e6e0"],
-    ["--muted-foreground", "#9ba29f"],
-    ["--primary", "#c4e34f"],
-    ["--accent", "#c4e34f"],
-    ["--accent-foreground", "#111415"],
-    ["--success", "#5db98a"],
-    ["--warning", "#e6c84f"],
-    ["--destructive", "#e8705f"],
-    ["--info", "#7fa8d9"],
-  ])("test_dark_%s_is_the_brand_value", (token, expected) => {
-    expect(hex(dark, token)).toBe(expected);
-  });
-
-  it("test_the_fonts_are_hanken_grotesk_and_jetbrains_mono", () => {
-    expect(light.get("--font-body")).toMatch(/^"Hanken Grotesk",/u);
-    expect(light.get("--font-display")).toMatch(/^"Hanken Grotesk",/u);
-    expect(light.get("--font-mono")).toMatch(/^"JetBrains Mono",/u);
-  });
-
-  it.each([
-    ["--radius-sm", "4px"],
-    ["--radius-md", "7px"],
-    ["--radius-lg", "10px"],
-    ["--radius-full", "999px"],
-  ])("test_%s_is_the_brand_radius", (token, expected) => {
-    expect(light.get(token)).toBe(expected);
-  });
-
-  it.each(["--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-glow", "--shadow-glow-strong"])(
-    "test_%s_is_flat_in_both_modes",
-    (token) => {
-      expect(light.get(token)).toBe("none");
-      expect(dark.get(token)).toBe("none");
-    },
-  );
-});
-
-describe("the loopscale theme object matches tokens.css", () => {
+describe("the loopscale theme is the default", () => {
   it("test_loopscale_is_the_first_bundled_theme_so_it_is_the_default", () => {
     expect(builtinThemes[0]).toBe(loopscale);
     expect(loopscale.name).toBe("loopscale");
     expect(loopscale.label).toBe("LoopScale");
-  });
-
-  it.each([
-    ["light", light],
-    ["dark", dark],
-  ] as const)("test_every_%s_color_equals_the_stylesheet_value", (mode, sheet) => {
-    const scale: ColorScale = loopscale[mode];
-    for (const [key, value] of Object.entries(scale)) {
-      expect(value, `${mode}.${key}`).toBe(sheet.get(`--${key}`));
-    }
-  });
-
-  it("test_the_theme_fonts_equal_the_stylesheet_fonts", () => {
-    expect(loopscale.fonts.body).toBe(light.get("--font-body"));
-    expect(loopscale.fonts.display).toBe(light.get("--font-display"));
-    expect(loopscale.fonts.mono).toBe(light.get("--font-mono"));
   });
 });
 

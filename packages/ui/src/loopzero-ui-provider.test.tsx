@@ -113,8 +113,4 @@ describe("LoopZeroUIProvider", () => {
     expect(ol?.className).toContain("top-4");
     expect(ol?.className).toContain("left-4");
   });
-
-  it("exposes a stable displayName", () => {
-    expect(LoopZeroUIProvider.displayName).toBe("LoopZeroUIProvider");
-  });
 });

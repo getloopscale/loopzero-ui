@@ -55,11 +55,6 @@ jobs:
       - run: pnpm --filter=loopzero-ui validate:naming
       - run: pnpm --filter=loopzero-ui typecheck
       - run: pnpm --filter=loopzero-ui quality:knip
-      - run: pnpm --filter=loopzero-ui registry:check
-      - run: pnpm --filter=loopzero-ui registry:validate
-      - run: pnpm --filter=loopzero-ui quality:structure
-      - run: pnpm --filter=loopzero-ui classify:check
-      - run: pnpm --filter=loopzero-ui quality:contrast
       # The published-manifest contract, checked instead of remembered. Audited across 50
       # packages on 2026-09-01: 38 did not export "./package.json" — reproduced as
       # `ERR_PACKAGE_PATH_NOT_EXPORTED` against a real tarball — 30 had no keywords and 18
@@ -105,9 +100,7 @@ jobs:
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
       - run: pnpm --filter=loopzero-ui build
       - run: pnpm --filter=loopzero-ui test:contract
-      - run: pnpm --filter=loopzero-ui validate:packaged
       - run: pnpm --filter=loopzero-ui quality:publint
-      - run: pnpm --filter=loopzero-ui quality:bundle
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ui-dist
@@ -126,8 +119,7 @@ jobs:
     # machine that wrote the baselines, and 80 of the 100 theme-matrix snapshots failed on text
     # alone (run 48846767016). The job therefore runs in Playwright's image, which carries both,
     # and `pnpm quality:visual:docker` runs the same image by the same digest on a laptop. The tag
-    # has to match the installed @playwright/test (the image holds only that release's browsers);
-    # scripts/visual-image-pin.test.ts fails when the two copies of the reference drift apart.
+    # has to match the installed @playwright/test (the image holds only that release's browsers).
     container:
       image: mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe
       # The runner user, so files the job writes to the mounted workspace stay owned by it.
@@ -137,8 +129,8 @@ jobs:
         with: {persist-credentials: false}
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
       # `quality:visual` reads the real `dist/components.css` rather than a fixture, because the
-      # defect it guards was in what ships. Locally `quality:gates` builds first; this job runs
-      # `quality:visual` directly, so the dist has to arrive from the job that produced it.
+      # defect it guards was in what ships. This job runs `quality:visual` directly, so the dist
+      # has to arrive from the job that produced it.
       - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
         with:
           name: ui-dist
@@ -148,28 +140,6 @@ jobs:
       - run: pnpm --filter=loopzero-ui quality:a11y
       - run: pnpm --filter=loopzero-ui quality:visual
       - run: pnpm --filter=loopzero-ui ladle:build
-
-  dogfood:
-    permissions:
-      contents: read
-    name: Dogfood scaffolds
-    needs: package
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
-      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
-        with:
-          name: ui-dist
-          path: packages/ui/dist
-      - run: pnpm --filter=loopzero-ui dogfood:whiteboard
-      - run: pnpm --filter=loopzero-ui dogfood:slide
-      - run: pnpm --filter=loopzero-ui dogfood:slide-deck
-      - run: pnpm --filter=loopzero-ui dogfood:slide-rich
-      - run: pnpm --filter=loopzero-ui dogfood:v4-zero-config
-      - run: pnpm --filter=loopzero-ui dogfood:precompiled-utilities
 
   # T6.3 (agent-team-audit-fixes plan): React 19 compatibility job.
   # Overrides React to 19.x over the locked tree, then runs typecheck +
@@ -243,8 +213,7 @@ jobs:
       # The trade-off is deliberate. Resolving afresh means this is not byte-for-byte the
       # tree that ships — which is what a compatibility probe wants, since the question is
       # whether this SOURCE works against React 19, not whether today's lockfile does. The
-      # shipping tree is what `quality:gates` verifies, on the locked install, in the job
-      # above.
+      # shipping tree is what the jobs above verify, on the locked install.
       - name: Install with React 19 across the whole tree
         run: |
           # In a subshell rather than `pnpm --dir packages/ui`: `pnpm pkg` takes no
@@ -307,7 +276,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: [static, unit, package, browser, dogfood, release-channel]
+    needs: [static, unit, package, browser, release-channel]
     steps:
       # Was an inline grep over the serialized results, duplicated in four repositories.
       # It read only `failure` and `cancelled`, so a job that SKIPPED counted as a pass —

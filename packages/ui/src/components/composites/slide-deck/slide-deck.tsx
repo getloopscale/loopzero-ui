@@ -16,9 +16,6 @@ import {
  * Subpath-isolated at `loopzero-ui/slide-deck` (ADR D1). Imports `<Slide>` via
  * the public package path so consumer's installed peer-deps are reused.
  *
- * See RFC 0003 and the plan in
- * `wiki/rfcs/0003-slide-deck.md`.
- *
  * Two render modes:
  *   - DEFAULT layout: no children → renders canonical chrome (Slides + Controls
  *     + ProgressBar + SlideNumber + PresenterView + buttons).

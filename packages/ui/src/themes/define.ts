@@ -30,8 +30,6 @@
  *     light: { primary: hex("#0EA5E9") },
  *     dark: { primary: hex("#38BDF8") },
  *   });
- *
- * RFC: `wiki/rfcs/0005-theming-and-sizes.md`.
  */
 import { isDev } from "../lib/env.js";
 import { loopscale } from "./loopscale.js";

@@ -7,8 +7,6 @@ import type { Theme } from "./types.js";
  * warm cream canvas + terracotta primary + ink-on-paper feel. No proprietary
  * assets reproduced (fonts are the bundled Hanken Grotesk and JetBrains Mono,
  * colors are independent measurements).
- *
- * RFC: wiki/rfcs/0007-seven-themes.md
  */
 export const anthropicStyle: Theme = {
   name: "anthropic-style",

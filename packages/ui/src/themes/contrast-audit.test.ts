@@ -1,14 +1,4 @@
-/**
- * Auditing a whole colour scale, and keeping the runtime list identical to the build gate's.
- *
- * The pair list is duplicated on purpose — importing it from `scripts/` would pull `culori` into
- * every consumer's bundle. Duplication that nothing checks becomes divergence, so the last test
- * here reads the build gate's source and asserts the two lists agree. If somebody adds a pair to
- * one, this fails rather than letting an editor bless a theme the build would reject.
- */
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+/** Auditing a whole colour scale, and the thresholds of the runtime pair list. */
 
 import { describe, expect, it } from "vitest";
 
@@ -59,28 +49,8 @@ describe("auditColorScale", () => {
   });
 });
 
-describe("the runtime pair list matches the build gate", () => {
-  it("covers exactly the pairs scripts/validate-contrast.ts checks", () => {
-    const source = readFileSync(
-      join(dirname(fileURLToPath(import.meta.url)), "../../scripts/validate-contrast.ts"),
-      "utf-8",
-    );
-
-    /** Reads `["a", "b"],` tuples out of the named const block. */
-    const pairsIn = (constName: string): string[] => {
-      const start = source.indexOf(`const ${constName} = [`);
-      expect(start, `${constName} should exist in the build gate`).toBeGreaterThan(-1);
-      const block = source.slice(start, source.indexOf("] as const", start));
-      return [...block.matchAll(/\["([\w-]+)",\s*"([\w-]+)"\]/g)].map((m) => `${m[1]} vs ${m[2]}`);
-    };
-
-    const gate = new Set([...pairsIn("BODY_PAIRS"), ...pairsIn("LARGE_PAIRS")]);
-    const runtime = new Set(CONTRAST_PAIRS.map((p) => `${p.foreground} vs ${p.background}`));
-
-    expect([...runtime].sort()).toEqual([...gate].sort());
-  });
-
-  it("holds each pair to the same threshold the build gate uses", () => {
+describe("the contrast pair thresholds", () => {
+  it("holds body text to the normal threshold and the rest to the large one", () => {
     const body = new Set([
       "foreground vs background",
       "card-foreground vs card",

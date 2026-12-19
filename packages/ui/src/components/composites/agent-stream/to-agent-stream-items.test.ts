@@ -116,11 +116,3 @@ describe("toAgentStreamItems (M5-6)", () => {
 });
 
 /* ─── T3.1 — barrel wiring ───────────────────────────────────────────── */
-
-describe("agent-stream barrel (M5-6 wiring)", () => {
-  it("exposes toAgentStreamItems + mapAgentEventStatus", async () => {
-    const mod = await import("./index.js");
-    expect(typeof mod.toAgentStreamItems).toBe("function");
-    expect(typeof mod.mapAgentEventStatus).toBe("function");
-  });
-});

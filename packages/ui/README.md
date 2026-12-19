@@ -15,12 +15,12 @@ A React component library built for AI-agent surfaces, coding agents and chat. *
 <!-- BEGIN:counts -->
 [![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)
 [![react](https://img.shields.io/badge/react-18+-556B00?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![tests](https://img.shields.io/badge/tests-2297%20passing-success?style=flat-square)](#quality-gates)
+[![tests](https://img.shields.io/badge/tests-2279%20passing-success?style=flat-square)](#development)
 [![components](https://img.shields.io/badge/components-136-556B00?style=flat-square)](#component-catalog)
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
-[Quickstart](#quickstart) · [Components](#component-catalog) · [Themes](#themes) · [Design System](./wiki/design-system/index.md) · [Quality Gates](./wiki/quality-gates/index.md) · [Contributing](./CONTRIBUTING.md) · [Security](https://github.com/getloopscale/loopzero-ui/security/policy)
+[Quickstart](#quickstart) · [Components](#component-catalog) · [Themes](#themes) · [Contributing](./CONTRIBUTING.md) · [Security](https://github.com/getloopscale/loopzero-ui/security/policy)
 
 </div>
 
@@ -146,7 +146,7 @@ import { ThemeProvider, ThemeScript, builtinThemes } from "loopzero-ui";
 
 ### Option C — point your AI assistant at `llms.txt`
 
-For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) is the factual ground truth of the library — package name, import paths, component inventory, the taxonomy rule, locked conventions and anti-patterns. It ships inside the npm tarball, so an assistant working in a consumer project can read it from `node_modules/loopzero-ui/llms.txt`. Deeper normative knowledge (design system, ADRs, RFCs, quality gates) lives in [`wiki/`](./wiki/index.md).
+For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) is the factual ground truth of the library — package name, import paths, component inventory, the taxonomy rule, locked conventions and anti-patterns. It ships inside the npm tarball, so an assistant working in a consumer project can read it from `node_modules/loopzero-ui/llms.txt`.
 
 ---
 
@@ -260,7 +260,6 @@ so both unlayered CSS and `@layer base` in your app win over it. (Before the fix
 outranked anything a consumer wrote — a full `defineTheme` was the only way through.) Use
 `defineTheme` for a palette, a CSS override for one value in one place.
 
-Full spec: [`wiki/design-system/index.md`](./wiki/design-system/index.md).
 
 ---
 
@@ -286,11 +285,10 @@ be read, and lime appears there only as a fill with ink text. Status colors (`su
 `warning`, `destructive`, `info`) carry state and nothing else. Surfaces are flat: the shadow and
 glow tokens are `none`, and depth comes from the two background steps and a 1px border. Radii are
 4px (chips), 7px (buttons, inputs), 10px (panels) and full (pills). Every text pair clears WCAG AA
-(4.5:1) in both modes; `tests/brand-tokens.test.ts` holds the values and the ratios in place.
+(4.5:1) in both modes.
 
 **Type scale:** `64 / 48 / 40 / 32 / 28 / 24 / 20 / 18 / 14 / 13 / 12` px.
 
-Full spec: [`wiki/design-system/index.md`](./wiki/design-system/index.md).
 
 ### Fonts
 
@@ -302,20 +300,6 @@ rather than `styles.css`.
 
 The CSS variables (`--font-body`, `--font-display`, `--font-mono`) already name both families, so
 no component changes when you switch.
-
----
-
-## Quality Gates
-
-Every change is validated through a strict chain — no PR ships otherwise.
-
-```bash
-pnpm quality:gates
-```
-
-Runs in order: `format:check` → `lint:ci` → `typecheck` → `test` → `build` → `registry:build` → `registry:validate` → `quality:structure` → `quality:bundle` → `quality:a11y` → `ladle:build`.
-
-The structural validator ([`scripts/validate-quality-gates.ts`](./scripts/validate-quality-gates.ts)) enforces taxonomy (primitive vs composite by import graph), registry/test/story presence per item (test gate is **hard-fail**), public-export surface, design-system fidelity (brand fonts + type scale), governance files (LICENSE + CHANGELOG), README ↔ exports drift, docs typography drift, composite-via-barrel imports, compound-pattern uniformity (`Object.assign /*#__PURE__*/`), README/architecture census consistency, vitest-axe coverage on ≥30 interactive primitives, and zero stray `*.bak` / `*.json.tmp` artifacts in the working tree. Full spec: [`wiki/quality-gates/index.md`](./wiki/quality-gates/index.md).
 
 ---
 
@@ -332,10 +316,6 @@ pnpm typecheck         # tsc --noEmit
 pnpm lint              # Biome check
 pnpm lint:fix          # Biome check --write
 pnpm build             # tsup → dist/
-pnpm registry:build    # registry/*.json → registry/r/*.json
-pnpm sync:readme       # Regenerate README counts + catalog from source
-pnpm test:registry     # Fixture install test (registry copy-paste check)
-pnpm quality:gates     # full chain
 ```
 
 ---
@@ -353,12 +333,7 @@ src/
   lib/             cn, types
   test/            Vitest setup (with happy-dom polyfills)
 .ladle/            Ladle config
-registry/          shadcn-compatible registry descriptors (input)
-  r/               built registry items (output of registry:build)
-scripts/           build-registry, validate-registry, sync-readme, validate-quality-gates
-wiki/              OKF knowledge bundle: architecture, design-system, quality-gates,
-                   decisions, rfcs, engines, migrations, registry, history
-tests/             fixture-shadcn-app/ (registry install integration test)
+registry/          index.json and r/, the shadcn-compatible registry items
 ```
 
 ---
@@ -493,12 +468,12 @@ Use ← / → / Space, swipe on mobile, or click thumbnails.
 <SlideDeck slides={deck} transition="fade" />
 ```
 
-| Engine | Subpath | Status | RFC |
-|---|---|---|---|
-| Whiteboard (view-only, JSON → SVG, Excalidraw aesthetic) | `loopzero-ui/whiteboard` | Available | [RFC 0001](./wiki/rfcs/0001-whiteboard.md) |
-| Slide (view-only, markdown → themed surface, Marp-inspired) | `loopzero-ui/slide` | Available | [RFC 0002](./wiki/rfcs/0002-slide.md) |
-| SlideDeck (multi-slide deck w/ navigation + presenter + fullscreen + PDF) | `loopzero-ui/slide-deck` | Available | [RFC 0003](./wiki/rfcs/0003-slide-deck.md) |
-| Diagram | TBD | Roadmap | TBD |
+| Engine | Subpath | Status |
+|---|---|---|
+| Whiteboard (view-only, JSON → SVG, Excalidraw aesthetic) | `loopzero-ui/whiteboard` | Available |
+| Slide (view-only, markdown → themed surface, Marp-inspired) | `loopzero-ui/slide` | Available |
+| SlideDeck (multi-slide deck w/ navigation + presenter + fullscreen + PDF) | `loopzero-ui/slide-deck` | Available |
+| Diagram | TBD | Roadmap |
 
 Each engine ships behind the same gate chain (test + story + a11y + registry + bundle isolation). No version commitment for the Roadmap items — these are not on the 0.1 / 1.0 line.
 

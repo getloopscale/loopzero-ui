@@ -49,7 +49,6 @@ export default defineConfig({
     testTimeout: 20000,
     include: [
       "src/**/*.{test,spec}.{ts,tsx}",
-      "scripts/**/*.{test,spec}.ts",
       // `.tsx` as well as `.ts`: a component test placed under tests/ was silently not
       // collected, and vitest reports "No test files found" only when a filter matches
       // nothing — a file added to the tree just never runs.

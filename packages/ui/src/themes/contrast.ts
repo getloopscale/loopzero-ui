@@ -1,8 +1,7 @@
 /**
  * WCAG contrast, for colours a theme is made of — at runtime, in the browser, with no dependency.
  *
- * The build already gates the built-in themes (`scripts/validate-contrast.ts`, which uses `culori`
- * off a devDependency). That cannot help someone building a theme in a UI: by the time a colour is
+ * A build-time check cannot help someone building a theme in a UI: by the time a colour is
  * picked, the build ran months ago. A theme editor needs the same arithmetic while the person is
  * still moving the slider, which means it has to ship.
  *
@@ -165,14 +164,11 @@ export function contrastLevel(ratio: number): ContrastLevel {
 /**
  * The token pairs a theme has to get right, and the threshold each is held to.
  *
- * Same set the build gate uses (`scripts/validate-contrast.ts`), deliberately: a theme built in an
- * editor and a theme committed to the repo should pass or fail for the same reasons. Duplicating
- * the list is a real risk of drift, but the alternative — importing from `scripts/` — would pull
- * `culori` into everyone's bundle, which is the whole reason this file exists.
+ * A theme built in an editor and a theme committed to the repo should pass or fail for the same
+ * reasons, so this list is the single source for both.
  *
  * `muted-foreground` over `muted` sits at the large-text threshold because it is auxiliary text in
- * practice: badges, hints, timestamps. That is the build gate's judgement, kept here rather than
- * revisited, so the two cannot disagree.
+ * practice: badges, hints, timestamps.
  */
 export const CONTRAST_PAIRS = [
   { foreground: "foreground", background: "background", minimum: WCAG_AA.normalText },

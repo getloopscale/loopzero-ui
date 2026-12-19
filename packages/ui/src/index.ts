@@ -1,6 +1,6 @@
 // loopzero-ui — barrel entry.
 //
-// Architecture (see wiki/architecture/taxonomy-rule.md):
+// Architecture:
 //   - lib/         pure utilities (cn) — no React state
 //   - themes/      theme registry + ThemeProvider + ThemeSwitcher
 //   - components/
@@ -97,8 +97,7 @@ export {
   anthropicStyle,
   openaiStyle,
   linearGlass,
-  // Runtime contrast, for anything building a theme in a UI. Shipped rather than kept in
-  // `scripts/` so an editor can run the same check the build gate runs.
+  // Runtime contrast, for anything building a theme in a UI.
   CONTRAST_PAIRS,
   WCAG_AA,
   auditColorScale,

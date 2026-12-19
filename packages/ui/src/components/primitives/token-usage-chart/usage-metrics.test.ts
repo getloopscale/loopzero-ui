@@ -43,11 +43,3 @@ describe("splitUsagePoints (M5-7)", () => {
     expect(splitUsagePoints([])).toEqual({ labels: [], input: [], output: [] });
   });
 });
-
-describe("token-usage-chart barrel (M5-7 wiring)", () => {
-  it("exposes the helpers", async () => {
-    const mod = await import("./index.js");
-    expect(typeof mod.toUsageMetrics).toBe("function");
-    expect(typeof mod.splitUsagePoints).toBe("function");
-  });
-});

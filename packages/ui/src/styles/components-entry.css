@@ -1,6 +1,6 @@
 /* LoopZero UI — pre-compile entry for shipped utility CSS.
  *
- * Consumed at LIBRARY BUILD TIME by `scripts/build-precompiled-css.ts`,
+ * Consumed at LIBRARY BUILD TIME by `tsup.config.ts` (`buildPrecompiledCss`),
  * NOT by consumers. Tailwind v4 reads this file, scans the `@source`
  * globs against this repo's `src/` tree, and emits a static CSS file
  * with the materialized utility rules for every class the library's
@@ -22,10 +22,7 @@
  * Pre-compiling at the library side removes the filesystem dependency
  * entirely — the rules ship as static CSS bytes that work everywhere.
  *
- * RFC 0008 follow-up #2 (0.6.1-next.0). See:
- *   - scripts/build-precompiled-css.ts
- *   - tsup.config.ts (calls the script in onSuccess)
- *   - CHANGELOG [0.6.1-next.0]
+ * See `buildPrecompiledCss` in tsup.config.ts and CHANGELOG [0.6.1-next.0].
  *
  * NOTE: This entry does NOT @import "./fonts.css" or @layer base — those
  * already ship inside `dist/styles.css`. We only need utilities here.

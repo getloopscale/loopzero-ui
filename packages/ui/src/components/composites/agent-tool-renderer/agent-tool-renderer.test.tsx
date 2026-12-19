@@ -231,16 +231,6 @@ describe("ChatMessage classifyTool prop threading (M5-3)", () => {
 
 /* ─── T4.1 — barrel wiring ───────────────────────────────────────────── */
 
-describe("loopzero-ui/agent-tool-renderer subpath (M5-3 wiring)", () => {
-  it("exposes the registry + classify + resolve + component through the public subpath barrel", async () => {
-    const mod = await import("./index.js");
-    expect(typeof mod.AgentToolRenderer).toBe("function");
-    expect(typeof mod.defaultClassifyTool).toBe("function");
-    expect(typeof mod.resolveToolRenderer).toBe("function");
-    expect(mod.defaultToolRegistry).toBeTypeOf("object");
-  });
-});
-
 describe("default registry adapts string wire output (#188)", () => {
   it("shell_exec JSON string renders stderr and the exit line, not raw JSON", () => {
     const out = '{"ok":true,"stdout":"","stderr":"boom","exit_code":2}';

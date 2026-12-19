@@ -4,14 +4,13 @@
     "src/components/primitives/*/index.ts",
     "src/components/composites/*/index.ts",
     "src/components/primitives/slide/plugins/*/index.ts",
-    "scripts/**/*.ts",
     ".ladle/**/*.{ts,tsx}",
     "src/test/**/*.{ts,tsx}",
     "src/**/*.test.{ts,tsx}",
     "src/**/*.test-d.{ts,tsx}",
     "src/**/*.stories.{ts,tsx}"
   ],
-  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", ".ladle/**/*.{ts,tsx}"],
+  "project": ["src/**/*.{ts,tsx}", ".ladle/**/*.{ts,tsx}"],
   "ignore": [
     "src/components/primitives/whiteboard/schema.ts",
     "src/components/primitives/slide/schema.ts",

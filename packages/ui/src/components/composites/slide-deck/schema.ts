@@ -5,8 +5,6 @@
  *   - `string` — full markdown, split internally by `splitDeck` (top-level
  *     `thematicBreak`, see ADR D3 / D12 of Slide).
  *   - `SlideDeckSlide[]` — pre-parsed array (CMS/DB consumers).
- *
- * See `wiki/rfcs/0003-slide-deck.md`.
  */
 import { z } from "zod";
 

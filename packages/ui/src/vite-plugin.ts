@@ -13,7 +13,7 @@
  *      CSS-only mode via the pre-built `loopzero-ui/styles.css` subpath.
  *
  * This is the cross-repo contract LoopZero's `integrateUseLoopZeroUI()` probes
- * for. See `wiki/rfcs/0008-vite-plugin-and-preset.md`.
+ * for.
  */
 import type { Plugin, UserConfig } from "vite";
 
@@ -40,7 +40,7 @@ function buildLibrarySourcesCss(extra: string[] = []): string {
   //
   // The fix lives entirely on the library side: `dist/styles.css` now
   // chains `@import "./components.css"`, a pre-compiled CSS file built
-  // by `scripts/build-precompiled-css.ts` containing the materialized
+  // by `tsup.config.ts` containing the materialized
   // utility rules for every class the library uses. Consumers get every
   // variant for free with a single `@import "loopzero-ui/styles.css"` —
   // no filesystem scanning, no symlink dependency.

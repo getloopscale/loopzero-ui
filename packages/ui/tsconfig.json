@@ -30,7 +30,6 @@
   },
   "include": [
     "src/**/*",
-    "scripts/**/*",
     ".ladle/**/*",
     "vitest.config.ts",
     "tsup.config.ts",

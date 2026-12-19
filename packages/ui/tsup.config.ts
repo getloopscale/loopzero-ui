@@ -1,7 +1,252 @@
-import { readdirSync, statSync } from "node:fs";
-import { copyFile, mkdir, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import postcss, { type AtRule, type ChildNode, type Rule } from "postcss";
 import { defineConfig } from "tsup";
+
+const requireFromPackage = createRequire(join(process.cwd(), "package.json"));
+
+/**
+ * Build `dist/components.css`: the utility rules for every class the library's own components
+ * use, compiled at library build time from `src/styles/components-entry.css`, so consumers do
+ * not depend on Tailwind v4 `@source` scanning `node_modules` (it does not follow pnpm's
+ * symlinks). `dist/styles.css` then imports it.
+ */
+async function buildPrecompiledCss(): Promise<void> {
+  // The v4 CLI is resolved through the `bin` field of `@tailwindcss/cli/package.json`. The
+  // nested `@tailwindcss/cli/node_modules/.bin/tailwindcss` shim only exists in some pnpm hoist
+  // layouts: it was absent under CI's `--frozen-lockfile` install and broke the 0.17.0 release.
+  // The root `.bin/tailwindcss` is the v3 CLI that `tailwindcss-animate` pulls in.
+  const cliPkgPath = requireFromPackage.resolve("@tailwindcss/cli/package.json");
+  const cliPkg = requireFromPackage(cliPkgPath) as { bin?: string | Record<string, string> };
+  const cliBin = typeof cliPkg.bin === "string" ? cliPkg.bin : cliPkg.bin?.tailwindcss;
+  if (cliBin === undefined) {
+    throw new Error("@tailwindcss/cli package.json declares no `tailwindcss` bin entry.");
+  }
+
+  // `@import "tailwindcss"` in the entry resolves upward from `src/styles/` and would find the
+  // hoisted v3 copy first. A `src/styles/node_modules/tailwindcss` link to the v4 copy beside
+  // the CLI wins that race. Resolved from the CLI, never from here, for the same reason.
+  const v4Dir = dirname(createRequire(cliPkgPath).resolve("tailwindcss/package.json"));
+  const { version } = requireFromPackage(join(v4Dir, "package.json")) as { version: string };
+  if (!version.startsWith("4.")) {
+    throw new Error(`Expected tailwindcss@4 beside @tailwindcss/cli, found ${version}.`);
+  }
+  await mkdir("src/styles/node_modules", { recursive: true });
+  if (!existsSync("src/styles/node_modules/tailwindcss")) {
+    symlinkSync(v4Dir, "src/styles/node_modules/tailwindcss", "dir");
+  }
+
+  const cli = spawnSync(
+    process.execPath,
+    [
+      resolve(dirname(cliPkgPath), cliBin),
+      "--input",
+      "src/styles/components-entry.css",
+      "--output",
+      "dist/components.css",
+      "--minify",
+    ],
+    { stdio: "inherit" },
+  );
+  if (cli.status !== 0) {
+    throw new Error(`@tailwindcss/cli failed building dist/components.css (exit ${cli.status}).`);
+  }
+
+  // `dist/components.css` is a second Tailwind build chained after the app's. Concatenated in
+  // one `@layer utilities`, every library rule lands after every app rule, and the library's
+  // `.inline-flex` beats an app's `md:hidden` at every width. Base utilities (no variant) move
+  // to `@layer components`, below anything the app emits; variants stay in `@layer utilities`.
+  // That restores Tailwind's base-before-variant order across the two builds.
+  const css = await readFile("dist/components.css", "utf-8");
+  await writeFile("dist/components.css", moveBaseUtilitiesBelowApp(css));
+
+  // The import goes among the leading `@import`s: CSS forbids `@import` after any other
+  // statement, and a spec-correct PostCSS pipeline rejects an end-appended one.
+  const anchor = '@import "tailwindcss";';
+  const styles = await readFile("dist/styles.css", "utf-8");
+  if (!styles.includes(anchor)) {
+    throw new Error(`dist/styles.css has no '${anchor}' line to place the components.css import.`);
+  }
+  if (!styles.includes('@import "./components.css";')) {
+    await writeFile(
+      "dist/styles.css",
+      styles.replace(anchor, `${anchor}\n@import "./components.css";`),
+    );
+  }
+}
+
+/** True when a Tailwind candidate has a variant: a `:` outside brackets and parentheses. */
+function candidateHasVariant(candidate: string): boolean {
+  let depth = 0;
+  for (const ch of candidate) {
+    if (ch === "[" || ch === "(") depth += 1;
+    else if (ch === "]" || ch === ")") depth -= 1;
+    else if (ch === ":" && depth === 0) return true;
+  }
+  return false;
+}
+
+function selectorIsVariant(selector: string): boolean {
+  for (const match of selector.matchAll(/\.((?:\\[0-9a-fA-F]{1,6}\s?|\\.|[\w-])+)/g)) {
+    const escaped = match[1] as string;
+    const unescaped = escaped
+      .replace(/\\([0-9a-fA-F]{1,6})\s?/g, (_, hex: string) =>
+        String.fromCodePoint(Number.parseInt(hex, 16)),
+      )
+      .replace(/\\(.)/g, "$1");
+    if (candidateHasVariant(unescaped)) return true;
+  }
+  return false;
+}
+
+/** Split a node into its base part and its variant part; merged selector lists are cloned. */
+function splitNode(node: ChildNode): { base?: ChildNode; variant?: ChildNode } {
+  if (node.type === "rule") {
+    const rule = node as Rule;
+    const base = rule.selectors.filter((s) => !selectorIsVariant(s));
+    const variant = rule.selectors.filter((s) => selectorIsVariant(s));
+    if (variant.length === 0) return { base: rule };
+    if (base.length === 0) return { variant: rule };
+    return { base: rule.clone({ selectors: base }), variant: rule.clone({ selectors: variant }) };
+  }
+  if (node.type === "atrule" && (node as AtRule).nodes) {
+    const at = node as AtRule;
+    const baseChildren: ChildNode[] = [];
+    const variantChildren: ChildNode[] = [];
+    for (const child of at.nodes ?? []) {
+      const part = splitNode(child);
+      if (part.base) baseChildren.push(part.base);
+      if (part.variant) variantChildren.push(part.variant);
+    }
+    const wrap = (children: ChildNode[]): AtRule | undefined => {
+      if (children.length === 0) return undefined;
+      const copy = at.clone({ nodes: [] });
+      copy.append(children.map((c) => c.clone()));
+      return copy;
+    };
+    return { base: wrap(baseChildren), variant: wrap(variantChildren) };
+  }
+  return { variant: node };
+}
+
+function moveBaseUtilitiesBelowApp(css: string): string {
+  const root = postcss.parse(css);
+  for (const node of [...root.nodes]) {
+    if (node.type !== "atrule" || node.name !== "layer" || node.params.trim() !== "utilities") {
+      continue;
+    }
+    if (!node.nodes) continue;
+    const base: ChildNode[] = [];
+    const variant: ChildNode[] = [];
+    for (const child of node.nodes) {
+      const part = splitNode(child);
+      if (part.base) base.push(part.base.clone());
+      if (part.variant) variant.push(part.variant.clone());
+    }
+    if (base.length > 0) {
+      const components = postcss.atRule({ name: "layer", params: "components" });
+      components.append(base);
+      node.before(components);
+    }
+    if (variant.length > 0) {
+      node.removeAll();
+      node.append(variant);
+    } else {
+      node.remove();
+    }
+  }
+  return root.toString();
+}
+
+/**
+ * Put `"use client"` back on the client modules of the output.
+ *
+ * esbuild drops module-level directives when `splitting: true` ("Module level directives cause
+ * errors when bundled"), and `esbuild-plugin-preserve-directives` cannot help because the drop
+ * happens in esbuild's own bundle pass. A tsup `banner` would mark every file, including the
+ * barrel and the shared chunks that server components import. So the directive goes on
+ * (a) the entry shim of every component whose source is client (declares the directive or calls
+ * a hook), (b) the chunks those shims re-export, and (c) any chunk that calls `createContext`,
+ * which React's server build does not have. Shared utility chunks stay unmarked.
+ */
+function markClientModules(): void {
+  const hookRe =
+    /\b(useState|useEffect|useRef|useContext|useReducer|useImperativeHandle|useId|useLayoutEffect|useSyncExternalStore|createContext)\b|\buse[A-Z][A-Za-z0-9]*\s*\(/;
+  const headIsClient = (file: string) =>
+    readFileSync(file, "utf8").split("\n").slice(0, 2).join("\n").includes("use client");
+  const sourceIsClient = (dir: string): boolean => {
+    if (!existsSync(dir)) return false;
+    for (const dirent of readdirSync(dir, { withFileTypes: true, recursive: true })) {
+      if (!dirent.isFile() || !/\.tsx?$/.test(dirent.name)) continue;
+      if (dirent.name.includes(".test.") || dirent.name.includes(".stories.")) continue;
+      const file = join(dirent.parentPath, dirent.name);
+      if (headIsClient(file) || hookRe.test(readFileSync(file, "utf8"))) return true;
+    }
+    return false;
+  };
+
+  const shims: string[] = [];
+  for (const layer of ["primitives", "composites"]) {
+    if (!existsSync(join("dist", layer))) continue;
+    for (const dirent of readdirSync(join("dist", layer), { withFileTypes: true })) {
+      const shim = join("dist", layer, dirent.name, "index.js");
+      if (
+        dirent.isDirectory() &&
+        existsSync(shim) &&
+        sourceIsClient(join("src/components", layer, dirent.name))
+      ) {
+        shims.push(shim);
+      }
+    }
+  }
+  for (const engine of ["whiteboard", "slide", "slide-deck"]) {
+    const shim = join("dist", engine, "index.js");
+    const isClient =
+      sourceIsClient(join("src/components/primitives", engine)) ||
+      sourceIsClient(join("src/components/composites", engine));
+    if (existsSync(shim) && isClient) shims.push(shim);
+  }
+  for (const [shim, source] of [
+    ["dist/provider.js", "src/loopzero-ui-provider.tsx"],
+    [
+      "dist/slide/plugins/mermaid/index.js",
+      "src/components/primitives/slide/plugins/mermaid/index.tsx",
+    ],
+  ] as const) {
+    if (existsSync(shim) && headIsClient(source)) shims.push(shim);
+  }
+
+  const targets = new Set<string>(shims);
+  const reexport = /export\s+(?:\*|\{[^}]*\})\s+from\s+['"][^'"]*?(chunk-[A-Z0-9]+\.js)['"]/g;
+  for (const shim of shims) {
+    for (const match of readFileSync(shim, "utf8").matchAll(reexport)) {
+      targets.add(join("dist", match[1] as string));
+    }
+  }
+  for (const name of readdirSync("dist")) {
+    const chunk = join("dist", name);
+    if (
+      /^chunk-[A-Z0-9]+\.js$/.test(name) &&
+      /\bcreateContext\s*\(/.test(readFileSync(chunk, "utf8"))
+    ) {
+      targets.add(chunk);
+    }
+  }
+  for (const file of targets) {
+    const text = readFileSync(file, "utf8");
+    if (!text.startsWith('"use client"')) writeFileSync(file, `"use client";\n${text}`);
+  }
+}
 
 /**
  * Auto-discover primitive + composite folders that ship `index.ts`
@@ -55,10 +300,10 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     // Engine bundle: must NOT vendor roughjs / perfect-freehand into the main
-    // barrel. See ADR D3 in `wiki/rfcs/0001-whiteboard.md`.
+    // barrel.
     "whiteboard/index": "src/components/primitives/whiteboard/index.ts",
     // Slide engine: must NOT vendor markdown/mdast/hast stack into the main
-    // barrel. See ADR D3 in `wiki/rfcs/0002-slide.md`.
+    // barrel.
     "slide/index": "src/components/primitives/slide/index.ts",
     // Slide rich-content plugins (Tier 2): each plugin owns its own bundle.
     // peer-deps for each plugin stay external — see external[] below.
@@ -67,8 +312,7 @@ export default defineConfig({
     "slide/plugins/mermaid/index": "src/components/primitives/slide/plugins/mermaid/index.tsx",
     "slide/plugins/emoji/index": "src/components/primitives/slide/plugins/emoji/index.ts",
     // SlideDeck composite engine: orchestrates Slide primitives with deck-level
-    // chrome. Subpath isolated per ADR D1 in
-    // `wiki/rfcs/0003-slide-deck.md`.
+    // chrome. Subpath isolated.
     "slide-deck/index": "src/components/composites/slide-deck/index.ts",
     // RFC 0008 — LoopZero zero-config integration. Both entries must keep
     // `vite`, `@tailwindcss/vite`, `tailwindcss`, and `tailwindcss-animate`
@@ -94,20 +338,8 @@ export default defineConfig({
     ...compositeEntries,
   },
   format: ["esm"],
-  // D5 escalation — restrict `dts` to the barrel + isolated engines.
-  // Generating .d.ts for all 114 per-component entries via tsup's worker
-  // pool OOMs (ERR_WORKER_OUT_OF_MEMORY) because rollup-plugin-dts
-  // aggregates the full type graph in memory and worker --max-old-space
-  // does not propagate. Per-component types resolve via `index.d.ts`
-  // (the barrel) — TypeScript still finds `Alert`/`AlertProps` from
-  // `import { Alert } from "loopzero-ui/alert"` because regen-subpath-
-  // exports.ts points the `types` field at the barrel for entries
-  // lacking a sibling .d.ts. Trade-off: slightly larger types resolved
-  // per subpath import, but build completes and the JS dist (where
-  // tree-shaking actually happens) is correct.
-  // Per-subpath `.d.ts` (community-standard-componentization T3.1) is emitted
-  // SEPARATELY by `tsc --emitDeclarationOnly` (see `scripts/emit-dts.ts`,
-  // wired into `package.json#build`). tsup's rollup-plugin-dts OOMs at 130+
+  // Per-subpath `.d.ts` is emitted SEPARATELY by `tsc -p tsconfig.dts.json`
+  // (wired into `package.json#build`). tsup's rollup-plugin-dts OOMs at 130+
   // entries (ERR_WORKER_OUT_OF_MEMORY — the worker pool does not inherit
   // --max-old-space; confirmed with `resolve:false` + 8 GB heap), so the
   // declaration build is delegated to tsc which scales fine. tsup itself
@@ -120,22 +352,10 @@ export default defineConfig({
   // of inlining into every per-component bundle.
   splitting: true,
   treeshake: true,
-  // RSC: `"use client"` preservation is handled POST-build by
-  // `scripts/inject-use-client.ts` (wired into onSuccess below). esbuild strips
-  // module-level directives during its own bundle pass when `splitting: true`
-  // ("Module level directives cause errors when bundled ... was ignored"), so a
-  // load-time plugin cannot win — the directive must be re-injected into the
-  // output shims + component chunks after esbuild finishes. See plan ADR D2.
-  // EC-1 fix (revised) — keep esbuild's default chunk naming (`chunk-
-  // <hash>.js`). The first attempt at `_chunks/[name]` collided because
-  // esbuild assigns the same auto-name "chunk" to many shared chunks
-  // (two outputs share the same path → build error). The correct
-  // mitigation for the bundle-size gate is to exclude `dist/_chunks/`
-  // and any tsup-emitted shared chunks (`chunk-*.js`, `plugin-*.d.ts`)
-  // from the baseline JSON entirely — they're internal implementation
-  // artifacts, not consumer-facing files. Per-component dist files
-  // (`dist/primitives/<name>/index.js`) are the consumer-facing
-  // surfaces and DO go into the baseline.
+  // RSC: `"use client"` is re-added after the build by `markClientModules`
+  // (called from onSuccess below).
+  // Keep esbuild's default chunk naming (`chunk-<hash>.js`): `_chunks/[name]`
+  // collided because esbuild gives many shared chunks the same auto-name.
   // `roughjs` exposes submodule imports (`roughjs/bin/svg`, `roughjs/bin/generator`)
   // that must also stay external for the isolated bundle to remain small.
   external: [
@@ -202,24 +422,7 @@ export default defineConfig({
     for (const entry of await readdir("src/styles/fonts")) {
       await copyFile(join("src/styles/fonts", entry), join("dist/fonts", entry));
     }
-    // RFC 0008 follow-up #2 (0.6.1-next.0) — pre-compile utility CSS at
-    // library build time so consumers never depend on Tailwind v4
-    // `@source` scanning the library's `node_modules` tree (which breaks
-    // under pnpm symlinks). The script runs `@tailwindcss/cli` against
-    // `src/styles/components-entry.css`, emits `dist/components.css` with
-    // the materialized utility rules (hover/focus/active/data-state
-    // variants included), and appends `@import "./components.css"` to
-    // `dist/styles.css`. Idempotent — re-running is safe.
-    const { spawnSync } = await import("node:child_process");
-    const precompile = spawnSync("pnpm", ["tsx", "scripts/build-precompiled-css.ts"], {
-      stdio: "inherit",
-      encoding: "utf-8",
-    });
-    if (precompile.status !== 0) {
-      throw new Error(
-        `[tsup onSuccess] pre-compile utility CSS failed (exit ${precompile.status})`,
-      );
-    }
+    await buildPrecompiledCss();
 
     // SlideDeck transition keyframes. The JS entry does not load CSS, so `styles.css` and
     // `styles-v3-legacy.css` import this file and it is exported on its own as well.
@@ -240,5 +443,7 @@ export default defineConfig({
         );
       }
     }
+
+    markClientModules();
   },
 });

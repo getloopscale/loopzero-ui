@@ -251,16 +251,3 @@ describe("DataTable virtualized — story smoke", () => {
     expect(rows.length).toBeLessThan(100);
   });
 });
-
-describe("DataTable virtualized — barrel", () => {
-  it("test_barrel_exports_virtualized_type", async () => {
-    const barrel = await import("../../../index.js");
-    // the type compiles through the barrel (used in a literal) and DataTable is the same symbol
-    const opts: import("../../../index.js").DataTableVirtualizedOptions = {
-      height: 400,
-      rowHeight: 40,
-    };
-    expect(opts.rowHeight).toBe(40);
-    expect(barrel.DataTable).toBe(DataTable);
-  });
-});

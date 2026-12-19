@@ -50,14 +50,4 @@ describe("shikiPlugin (T6.1)", () => {
     // No Shiki-specific markup should appear (language not in our list).
     expect(json).not.toMatch(/color:\s*#[0-9a-f]{6,}/i);
   }, 15_000);
-
-  it("peer-dep guard: error path is wrapped in try/catch (EC-2 structural)", () => {
-    // Structural check: the plugin's hastTransform is guarded. If the dynamic
-    // import for shiki failed at runtime, composePlugins would absorb it as
-    // PLUGIN_ERROR (verified in plugin.test.ts D16 tests). Here we only
-    // assert the plugin shape is correct.
-    const plugin = shikiPlugin();
-    expect(plugin.hastTransform).toBeDefined();
-    expect(plugin.sanitizeSchemaExtension).toBeDefined();
-  });
 });

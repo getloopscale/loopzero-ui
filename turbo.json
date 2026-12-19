@@ -7,7 +7,6 @@
       ],
       "inputs": [
         "src/**",
-        "scripts/**",
         "tsup.config.ts",
         "tsconfig.json",
         "tsconfig.dts.json",
@@ -25,7 +24,6 @@
       "inputs": [
         "src/**",
         "tests/**",
-        "scripts/**",
         ".ladle/**",
         "tsconfig.json",
         "package.json"
@@ -39,7 +37,6 @@
       "inputs": [
         "src/**",
         "tests/**",
-        "scripts/**",
         "vitest.config.ts",
         "package.json"
       ],
@@ -49,7 +46,6 @@
       "inputs": [
         "src/**",
         "tests/**",
-        "scripts/**",
         "biome.json",
         "package.json"
       ],

@@ -2,9 +2,7 @@
 
 Welcome — this document is the operational handbook for the library. The
 strategic context (mission, narrative, four pillars) lives in the package's
-`packages/ui/README.md`, and the normative knowledge (architecture, design system,
-ADRs, RFCs, quality gates) in `packages/ui/wiki/` — see `packages/ui/wiki/index.md`.
-This file is about the day-to-day mechanics of shipping code to `loopzero-ui`.
+`packages/ui/README.md`. This file is about the day-to-day mechanics of shipping code to `loopzero-ui`.
 
 By taking part you agree to the [Code of Conduct](https://github.com/getloopscale/.github/blob/main/CODE_OF_CONDUCT.md). Security
 problems do **not** go in an issue — see the [security policy](https://github.com/getloopscale/loopzero-ui/security/policy).
@@ -17,7 +15,7 @@ problems do **not** go in an issue — see the [security policy](https://github.
    create feature branches. See "Branch topology" below.
 2. Add or modify components under `packages/ui/src/components/primitives/` or
    `packages/ui/src/components/composites/`.
-3. Run `pnpm quality:gates` locally — it has to be green before you open a PR.
+3. Run the checks under "Checks" locally — they have to be green before you open a PR.
 4. Update `packages/ui/CHANGELOG.md` under `## [Unreleased]` for every visible change.
 5. Run `pnpm changeset` if the change should ship — it is what decides the next
    version number. See "Releases" below.
@@ -44,14 +42,14 @@ Requirements:
 
 This repository is a pnpm workspace and the published package is `packages/ui`. The
 root carries CI, the git hooks and the workspace manifests; everything else — `src/`,
-`tests/`, `scripts/`, `registry/`, `wiki/`, the Ladle config — is inside the package.
+`tests/`, `registry/`, the Ladle config — is inside the package.
 
 **Every relative path in this document is relative to `packages/ui/`**, and so is every
 command that is not one of the root-level ones below. `cd packages/ui` first, or reach
 them from the root with `pnpm --filter=loopzero-ui run <script>`.
 
 Root-level commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm typecheck`,
-`pnpm lint`, `pnpm dev`, `pnpm quality:gates`, `pnpm changeset`.
+`pnpm lint`, `pnpm dev`, `pnpm changeset`.
 
 ---
 
@@ -60,8 +58,7 @@ Root-level commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm typecheck`
 A component goes under `primitives/` **if and only if** it does not value-import
 another `loopzero-ui` component. Otherwise it goes under `composites/`.
 
-This is enforced mechanically by `pnpm quality:structure` — there's no
-discretionary call. The full spec lives in [`wiki/architecture/index.md`](./packages/ui/wiki/architecture/index.md).
+There's no discretionary call.
 
 **Allowed imports for primitives:**
 - React (`react`, hooks)
@@ -79,20 +76,14 @@ discretionary call. The full spec lives in [`wiki/architecture/index.md`](./pack
 - **Literal Tailwind color classes** (`bg-emerald-500`, `text-amber-600/40`,
   `border-blue-500`, etc.). Components MUST consume semantic tokens
   (`bg-primary`, `bg-success`, `bg-status-online`, `text-destructive`, ...)
-  so theme switching propagates. The build-gate scanner
-  (`scripts/lib/literal-color-scanner.ts`) fires on `pnpm quality:structure`
-  and prints suggested replacements. See
-  [`wiki/decisions/adr-0004-no-literal-tailwind-colors.md`](./packages/ui/wiki/decisions/adr-0004-no-literal-tailwind-colors.md).
-- Whitelisted paths: `*.test.tsx`, `*.stories.tsx`, `tests/fixture-*/` (allowed
-  to demonstrate raw colors).
+  so theme switching propagates.
+- Whitelisted paths: `*.test.tsx`, `*.stories.tsx` (allowed to demonstrate raw
+  colors).
 
 **Allowed exceptions ("Global Provider Primitives"):**
 - `Toaster` and `ThemeProvider` are app-wide context providers, traditionally
   classified as primitives across shadcn-aligned design systems. They live in
-  `src/components/primitives/toast/` and `src/themes/`. The taxonomy gate has
-  an explicit allowlist for these names. Adding a new global provider
-  primitive requires an RFC. See `wiki/architecture/index.md` §"Global Provider
-  Primitives".
+  `src/components/primitives/toast/` and `src/themes/`.
 
 ---
 
@@ -104,7 +95,7 @@ discretionary call. The full spec lives in [`wiki/architecture/index.md`](./pack
 2. **Pick the folder:**
    - `src/components/primitives/<kebab-name>/` for atoms.
    - `src/components/composites/<kebab-name>/` for assemblies.
-3. **Required files** (gate-enforced):
+3. **Required files:**
    ```
    <name>.tsx           // implementation, exports the named component
    <name>.test.tsx      // smoke + behavior + a11y (vitest-axe for interactive)
@@ -112,81 +103,30 @@ discretionary call. The full spec lives in [`wiki/architecture/index.md`](./pack
    index.ts             // re-export only; one line: export { Component } from "./<name>.js";
    ```
 4. **Export from the barrel.** Add a named export to `src/index.ts` in the
-   appropriate section (Primitives vs Composites). The `validateArchitectureCensus`
-   and `validateCountConsistency` gates enforce that README, architecture
-   docs, and welcome stats stay in sync — run `pnpm sync:readme` after the
-   export.
-5. **Add a registry descriptor.** Create `registry/<name>.json` with the
-   shadcn schema. Every `registry:ui` / `registry:block` MUST list
-   `tailwind-preset` in `registryDependencies` so the consumer's
-   `npx shadcn add <name>` resolves the typescale tokens. Run
-   `pnpm tsx scripts/add-tailwind-preset-dep.ts` if you forget.
-6. **Run `pnpm quality:gates`** locally before the PR. It's not optional.
+   appropriate section (Primitives vs Composites), and add the subpath to
+   `package.json#exports`.
+5. **Add a registry item.** Create `registry/r/<name>.json` with the
+   shadcn schema and list it in `registry/index.json`. Every `registry:ui` /
+   `registry:block` MUST list `tailwind-preset` in `registryDependencies` so the
+   consumer's `npx shadcn add <name>` resolves the typescale tokens.
+6. **Run the checks** locally before the PR. It's not optional.
 
 ---
 
-## Quality gates
-
-`pnpm quality:gates` is the single command that has to be green:
+## Checks
 
 ```bash
 pnpm format:check        # Biome formatting
 pnpm lint:ci             # Biome lint (strict, organize-imports)
+pnpm validate:naming     # ls-lint file naming
 pnpm typecheck           # tsc --noEmit
-pnpm test                # Vitest run (target ≥453 tests)
+pnpm quality:knip        # unused files, exports and dependencies
+pnpm test                # Vitest run
 pnpm build               # tsup → dist/
-pnpm registry:build      # registry/*.json → registry/r/*.json (inlines source)
-pnpm registry:validate   # validates the built registry
-pnpm quality:structure   # all custom structural gates
-pnpm ladle:build         # Ladle SSR build (story smoke)
+pnpm test:contract       # tests that read the built dist/
+pnpm quality:a11y        # axe over every Ladle story
+pnpm ladle:build         # Ladle build (story smoke)
 ```
-
-`quality:structure` runs the custom gates:
-
-| Gate | Purpose |
-|---|---|
-| `validateGovernanceFiles` | LICENSE, CHANGELOG, README presence |
-| `validateReadmeDrift` | every backticked capitalized word in README is exported |
-| `validateDocsTypography` | Hanken Grotesk and JetBrains Mono normative; `fonts.css` self-hosted; `fonts-cdn.css` exists |
-| `validateCompositeBarrel` | composites import primitives via `/index.js`, not raw |
-| `validateCompoundPattern` | compounds use `Object.assign /*#__PURE__*/`, not mutation |
-| `validateComponentStructure` | path-resolved taxonomy rule (BLOCKER-001 fix) |
-| `validateRegistryStoriesAndTests` | every `registry:ui`/`registry:block` has `.test.tsx` + `.stories.tsx` |
-| `validateRegistryPresetDep` | every `registry:ui`/`registry:block` depends on `tailwind-preset` |
-| `validateExportsMap` | `package.json#exports` matches `pnpm sync:exports` canonical set |
-| `validateNpmTarball` | `npm pack --dry-run` excludes tests/stories/screens, ≤5 MB |
-| `validatePublicExports` | every component exported from `src/index.ts` exists on disk |
-| `validateCountConsistency` | README badge ↔ catalog ↔ welcome.stats counts agree |
-| `validateArchitectureCensus` | `wiki/architecture/index.md` lists every exported component |
-| `validateAxeCoverage` | ≥30 interactive primitives run vitest-axe |
-| `validateNoStrayArtifacts` | no `.bak`, `.tmp`, `.orig`, `.rej` files in the tree |
-| `validateDesignSystemFidelity` | brand fonts (Hanken Grotesk, JetBrains Mono) in tokens.css and the default theme; type scale |
-| `validateNoLiteralTailwindColors` | components MUST consume semantic tokens (ADR-0004) — `bg-emerald-500` etc. blocked |
-| `validateThemeContrast` | 10 themes × 2 modes × 8 pairs against WCAG 2.x AA (4.5:1 body / 3:1 large) |
-| `validateScriptsAndCi` | required npm scripts + `.github/workflows/ci.yml` |
-
-Additional gates wired into `quality:gates` post-T5.3 / T5.4:
-
-| Gate | Command | Purpose |
-|---|---|---|
-| Visual snapshot | `pnpm quality:visual` | Playwright snapshot diff (chromium baseline, ADR-0005/0009 cohort) |
-| WCAG contrast standalone | `pnpm quality:contrast` | rerun the AA matrix and assert no regression vs `tests/contrast/contrast-baseline.json` |
-
-Relevant ADRs to read before changing visual/theme behavior:
-
-- [ADR-0004 — No literal Tailwind colors in source](./packages/ui/wiki/decisions/adr-0004-no-literal-tailwind-colors.md)
-- [ADR-0005 — OKLCH as the canonical color format](./packages/ui/wiki/decisions/adr-0005-oklch-as-canonical-color-format.md)
-- [ADR-0006 — Algorithmic tonal derivations via `oklch(from ...)`](./packages/ui/wiki/decisions/adr-0006-algorithmic-tonal-derivations.md)
-- [ADR-0007 — Status semantic tokens (operational state group)](./packages/ui/wiki/decisions/adr-0007-status-semantic-tokens.md)
-- [ADR-0008 — Forced colors (Windows High Contrast Mode) support](./packages/ui/wiki/decisions/adr-0008-forced-colors-whcm-support.md)
-- [ADR-0009 — `prefers-color-scheme` respected by default](./packages/ui/wiki/decisions/adr-0009-prefers-color-scheme-default.md)
-- [Migration guide HSL → OKLCH](./packages/ui/wiki/migrations/hsl-to-oklch.md)
-
-A failing gate ≠ broken code — it usually means a doc / count / registry
-file is out of sync. The error message tells you exactly how to fix it
-(usually one of `pnpm sync:readme`, `pnpm sync:exports`,
-`pnpm tsx scripts/add-tailwind-preset-dep.ts`, or
-`pnpm registry:build && pnpm registry:validate`).
 
 ---
 
@@ -201,19 +141,13 @@ Every component is shipped two ways:
    `components/ui/<name>.tsx` (primitives) or `components/blocks/<name>.tsx`
    (composites).
 
-Both paths must work. The fixture install test (`pnpm test:registry`)
-exercises a stratified sample of 14 items end-to-end, including a real
-Tailwind CSS build that asserts the typescale utility classes
-(`text-body-md`, `text-display-2xl`, `text-label-caps`, …) emerge in the
-compiled output. Failures here mean the shadcn path is broken before any
-consumer hits it.
+Both paths must work.
 
 When you add a component:
-- Always add it to `registry/<name>.json`.
+- Always add it to `registry/r/<name>.json` and `registry/index.json`.
 - Always include `tailwind-preset` in `registryDependencies` — without it,
   consumers receive markup using utility classes that vanilla Tailwind
   doesn't ship.
-- Run `pnpm registry:build && pnpm registry:validate`.
 
 ---
 
@@ -228,8 +162,6 @@ When you add a component:
   `Breaking`. Reference issue or PR number when applicable.
 - A PR that touches a component must update that component's `.test.tsx`
   (regression test for bug fixes, behavior test for new features).
-- A PR that touches design tokens or the type scale must update
-  `wiki/design-system/index.md` and run `pnpm sync:readme`.
 - Visual diffs: paste before/after screenshots from Ladle if the visual
   output changes.
 
@@ -336,9 +268,6 @@ change is described for a reader. Changesets prepends its generated `## X.Y.Z`
 entries above it at version time. Both are written by people — a changeset is
 prose an author wrote, not a git-log dump — and the versioned sections of an
 already-released version are never edited.
-
-See `packages/ui/wiki/quality-gates/index.md` Gate 9 for the full Release
-Readiness checklist.
 
 ---
 

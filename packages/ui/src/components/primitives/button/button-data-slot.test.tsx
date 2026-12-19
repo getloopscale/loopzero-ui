@@ -1,8 +1,7 @@
 /**
  * data-slot regression test (shadcn v4 convention) — a representative pilot
- * batch. The full coverage is enforced structurally by
- * `scripts/validate-quality-gates.ts § validateDataSlot`; this test proves the
- * attribute actually reaches the rendered DOM for a few primitives.
+ * batch. This test proves the attribute actually reaches the rendered DOM for
+ * a few primitives.
  * (community-standard-componentization T2.1)
  */
 import { render } from "@testing-library/react";

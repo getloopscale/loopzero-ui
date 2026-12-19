@@ -6,8 +6,6 @@ import type { Theme } from "./types.js";
  * Sources:
  *   - atom/one-dark-syntax (MIT) — dark mode canonical
  *   - atom/one-light-syntax (MIT) — light mode canonical
- *
- * RFC: wiki/rfcs/0007-seven-themes.md
  */
 export const oneDark: Theme = {
   name: "one-dark",

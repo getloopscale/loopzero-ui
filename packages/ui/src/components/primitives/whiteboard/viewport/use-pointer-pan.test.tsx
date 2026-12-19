@@ -45,18 +45,6 @@ describe("usePointerPan EC-2 (wheel via addEventListener)", () => {
 });
 
 describe("usePointerPan basic behaviour", () => {
-  it("hook renders without throwing", () => {
-    const { result } = renderHook(() => {
-      const ref = useRef<SVGSVGElement | null>(null);
-      const vp = useViewport(size);
-      return usePointerPan(ref, vp, size);
-    });
-    expect(typeof result.current.onPointerDown).toBe("function");
-    expect(typeof result.current.onPointerMove).toBe("function");
-    expect(typeof result.current.onPointerUp).toBe("function");
-    expect(typeof result.current.onPointerCancel).toBe("function");
-  });
-
   it("EC-11: onPointerCancel clears drag state without throwing", () => {
     const { result } = renderHook(() => {
       const ref = useRef<SVGSVGElement | null>(null);

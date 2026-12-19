@@ -73,13 +73,13 @@ React 18 or 19 and Node 22.19 or newer are required.
 
 ## Documentation
 
-The package README has the rest: the component catalog, themes, server rendering, copying single components in the shadcn style, and the quality gates. Read it at [`packages/ui/README.md`](packages/ui/README.md). It is also the page npm shows.
+The package README has the rest: the component catalog, themes, server rendering, and copying single components in the shadcn style. Read it at [`packages/ui/README.md`](packages/ui/README.md). It is also the page npm shows.
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| [`packages/ui`](packages/ui) | The published package `loopzero-ui`: source, tests, registry, the Ladle catalog and the product documentation |
+| [`packages/ui`](packages/ui) | The published package `loopzero-ui`: source, tests, registry and the Ladle catalog |
 | `assets/` | Artwork used by the READMEs. The banner URL points at `main/assets/`, so it lives at the root |
 | `.github/`, `.githooks/` | CI and local gates for the whole repository |
 
@@ -96,7 +96,6 @@ pnpm test
 pnpm typecheck
 pnpm lint
 pnpm dev             # the Ladle component catalog
-pnpm quality:gates   # every gate of the package
 ```
 
 A script that exists only in the package runs with `pnpm --filter=loopzero-ui run <script>`.

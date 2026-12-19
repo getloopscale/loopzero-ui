@@ -9,8 +9,6 @@ import type { Theme } from "./types.js";
  * Note: "light" mode is a LoopZero-original adaptation — Dracula upstream
  * spec is dark-only. We darken the signature pink/purple to pass WCAG AA
  * against light backgrounds, sacrificing palette purity for accessibility.
- *
- * RFC: wiki/rfcs/0007-seven-themes.md
  */
 export const dracula: Theme = {
   name: "dracula",
