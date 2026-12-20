@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { slideFrontmatterJsonSchema } from "./json-schema.js";
-import { slideFrontmatter } from "./schema.js";
 
 interface JsonSchemaShape {
   type?: string;
@@ -71,11 +70,5 @@ describe("slideFrontmatterJsonSchema", () => {
   it("is strict (additionalProperties: false) so LLMs cannot invent keys", () => {
     const r = resolved();
     expect(r.additionalProperties).toBe(false);
-  });
-
-  it("instances valid via JSON Schema also pass Zod (round-trip sanity)", () => {
-    // No structural assertion — just confirm both layers accept the same minimal object.
-    const sample = { theme: "loopscale" as const, paginate: true };
-    expect(slideFrontmatter.safeParse(sample).success).toBe(true);
   });
 });

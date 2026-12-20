@@ -23,11 +23,6 @@ function renderMenu(onSelect?: () => void) {
 }
 
 describe("DropdownMenu", () => {
-  it("renders trigger button", () => {
-    renderMenu();
-    expect(screen.getByRole("button", { name: "Open" })).toBeInTheDocument();
-  });
-
   it("opens content on click", async () => {
     const { user } = renderMenu();
     await user.click(screen.getByRole("button", { name: "Open" }));

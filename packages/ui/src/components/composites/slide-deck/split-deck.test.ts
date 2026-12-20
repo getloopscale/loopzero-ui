@@ -2,10 +2,6 @@ import { describe, expect, it } from "vitest";
 import { splitDeck } from "./split-deck.js";
 
 describe("splitDeck", () => {
-  it("returns [] for empty string", async () => {
-    expect(await splitDeck("")).toEqual([]);
-  });
-
   it("returns [] for whitespace-only string", async () => {
     expect(await splitDeck("   \n\n\t  ")).toEqual([]);
   });

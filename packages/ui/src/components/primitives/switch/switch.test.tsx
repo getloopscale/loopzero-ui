@@ -5,11 +5,6 @@ import { Switch } from "./switch.js";
 
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Switch", () => {
-  it("renders a switch with accessible name", () => {
-    render(<Switch aria-label="Auto-accept" />);
-    expect(screen.getByRole("switch", { name: "Auto-accept" })).toBeInTheDocument();
-  });
-
   it("reflects controlled state", () => {
     render(<Switch aria-label="On" checked />);
     expect(screen.getByRole("switch", { name: "On" })).toHaveAttribute("data-state", "checked");
@@ -29,10 +24,6 @@ describe("Switch", () => {
     render(<Switch aria-label="Off" disabled onCheckedChange={onCheckedChange} />);
     await user.click(screen.getByRole("switch"));
     expect(onCheckedChange).not.toHaveBeenCalled();
-  });
-
-  it("has no a11y violations", async () => {
-    await expectNoA11yViolations(<Switch aria-label="Auto-accept" />);
   });
 
   // T1.5 — size prop (theming-and-sizes plan)

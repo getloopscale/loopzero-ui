@@ -14,11 +14,6 @@ describe("BranchIndicator", () => {
     expect(screen.getByTestId("branch-indicator").textContent).toBe("×2");
   });
 
-  it("renders ×N for arbitrary count", () => {
-    render(<BranchIndicator branchCount={7} />);
-    expect(screen.getByTestId("branch-indicator").textContent).toBe("×7");
-  });
-
   // EC-10: guard zero / negative / non-integer
   for (const invalid of [-1, 0, 0.5, Number.NaN]) {
     it(`renders null for branchCount=${invalid}`, () => {

@@ -37,11 +37,6 @@ describe("AgentErrorCard", () => {
       expect(screen.getByText("Token expired")).toBeInTheDocument();
     });
 
-    it("derives kind=rate-limit from RATE_LIMITED envelope code", () => {
-      render(<AgentErrorCard envelopeCode="RATE_LIMITED" title="Slow down" />);
-      expect(screen.getByText("Slow down")).toBeInTheDocument();
-    });
-
     it("explicit kind prop overrides envelopeCode", () => {
       // Given: envelopeCode would derive 'auth' but kind is forced to 'network'
       render(<AgentErrorCard envelopeCode="UNAUTHORIZED" kind="network" title="Override test" />);

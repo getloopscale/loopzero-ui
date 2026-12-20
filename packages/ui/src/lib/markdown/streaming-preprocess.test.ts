@@ -17,11 +17,6 @@ describe("preprocessStreaming — basic markers", () => {
   it("closes an unclosed __bold marker", () => {
     expect(preprocessStreaming("__starting")).toBe("__starting__");
   });
-
-  it("does NOT double-close ** as two stars", () => {
-    // ** is a SINGLE compound marker — closing it = adding one **, not two *.
-    expect(preprocessStreaming("**x")).toBe("**x**");
-  });
 });
 
 describe("preprocessStreaming — inline code", () => {

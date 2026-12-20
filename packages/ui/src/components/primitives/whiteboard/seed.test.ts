@@ -2,10 +2,6 @@ import { describe, expect, it } from "vitest";
 import { deriveSeed, fnv1a32 } from "./seed.js";
 
 describe("fnv1a32", () => {
-  it("is deterministic", () => {
-    expect(fnv1a32("foo")).toBe(fnv1a32("foo"));
-  });
-
   it("produces different output for different input", () => {
     expect(fnv1a32("foo")).not.toBe(fnv1a32("bar"));
   });

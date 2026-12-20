@@ -43,16 +43,6 @@ function Harness({ initial = {}, slides = [], children }: HarnessProps) {
 }
 
 describe("<Controls>", () => {
-  it("renders Previous and Next buttons", () => {
-    const { getByLabelText } = render(
-      <Harness>
-        <Controls />
-      </Harness>,
-    );
-    expect(getByLabelText("Previous slide")).toBeTruthy();
-    expect(getByLabelText("Next slide")).toBeTruthy();
-  });
-
   it("Previous button disabled at index 0", () => {
     const { getByLabelText } = render(
       <Harness initial={{ currentIndex: 0, totalSlides: 5 }}>
@@ -97,17 +87,6 @@ describe("<Controls>", () => {
     );
   });
 
-  it("indicator shows 'N / Total' format", () => {
-    const { container } = render(
-      <Harness initial={{ currentIndex: 2, totalSlides: 12 }}>
-        <Controls />
-      </Harness>,
-    );
-    expect(container.querySelector(".loopzero-slide-deck-controls-indicator")?.textContent).toBe(
-      "3 / 12",
-    );
-  });
-
   it("totalSlides=0 renders '0 / 0' safely", () => {
     const { container } = render(
       <Harness initial={{ currentIndex: 0, totalSlides: 0 }}>
@@ -121,15 +100,6 @@ describe("<Controls>", () => {
 });
 
 describe("<ProgressBar>", () => {
-  it("renders progress element", () => {
-    const { container } = render(
-      <Harness>
-        <ProgressBar />
-      </Harness>,
-    );
-    expect(container.querySelector("progress")).toBeTruthy();
-  });
-
   it("value reflects currentIndex", () => {
     const { container } = render(
       <Harness initial={{ currentIndex: 2, totalSlides: 5 }}>

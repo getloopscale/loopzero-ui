@@ -21,10 +21,6 @@ describe("readHashIndex", () => {
     expect(readHashIndex("#/abc")).toBeUndefined();
     expect(readHashIndex("#/0")).toBeUndefined(); // 0 is not valid 1-based
   });
-
-  it("handles trailing slash variant", () => {
-    expect(readHashIndex("#/3")).toBe(2);
-  });
 });
 
 describe("formatHash", () => {

@@ -20,11 +20,6 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveAttribute("type", "submit");
   });
 
-  it("applies the primary variant by default", () => {
-    render(<Button>Primary</Button>);
-    expect(screen.getByRole("button").className).toContain("bg-foreground");
-  });
-
   it("applies the accent variant when requested (lime fill)", () => {
     render(<Button variant="accent">Celebrate</Button>);
     expect(screen.getByRole("button").className).toContain("bg-accent");

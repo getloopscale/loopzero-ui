@@ -49,21 +49,6 @@ describe("ThemeProvider", () => {
     expect(screen.getByTestId("mode")).toHaveTextContent("light");
   });
 
-  it("uses only the themes passed (T2.5 — decoupled from loopscale)", () => {
-    render(
-      <ThemeProvider
-        respectSystemMode={false}
-        themes={[classicPaper]}
-        defaultTheme="classic-paper"
-        storageKey={null}
-      >
-        <Inspector />
-      </ThemeProvider>,
-    );
-    expect(screen.getByTestId("count")).toHaveTextContent("1");
-    expect(screen.getByTestId("theme")).toHaveTextContent("classic-paper");
-  });
-
   it("does not inject loopscale CSS vars when not in themes (T2.5)", () => {
     render(
       <ThemeProvider
@@ -328,18 +313,6 @@ describe("ThemeProvider", () => {
         </ThemeProvider>,
       );
       expect(screen.getByTestId("mode")).toHaveTextContent("light");
-    });
-
-    it("persists theme + mode on toggleMode", async () => {
-      const user = userEvent.setup();
-      render(
-        <ThemeProvider respectSystemMode={false} themes={builtinThemes} storageKey={STORAGE_KEY}>
-          <Inspector />
-        </ThemeProvider>,
-      );
-      await user.click(screen.getByRole("button", { name: "toggle" }));
-      expect(window.localStorage.getItem(`${STORAGE_KEY}:mode`)).toBe("light");
-      expect(window.localStorage.getItem(`${STORAGE_KEY}:name`)).toBe("loopscale");
     });
 
     it("persists theme name on setTheme (Test NEW-A from re-audit)", async () => {

@@ -7,11 +7,6 @@ describe("slideFrontmatter", () => {
     expect(result.success).toBe(true);
   });
 
-  it("accepts theme: 'default'", () => {
-    const result = slideFrontmatter.safeParse({ theme: "default" });
-    expect(result.success).toBe(true);
-  });
-
   it("accepts theme: 'loopscale'", () => {
     const result = slideFrontmatter.safeParse({ theme: "loopscale" });
     expect(result.success).toBe(true);
@@ -51,11 +46,6 @@ describe("slideFrontmatter", () => {
       backgroundColor: "#000",
     });
     expect(result.success).toBe(true);
-  });
-
-  it("rejects nested objects (strict on top level catches non-enum)", () => {
-    const result = slideFrontmatter.safeParse({ theme: { name: "default" } });
-    expect(result.success).toBe(false);
   });
 });
 

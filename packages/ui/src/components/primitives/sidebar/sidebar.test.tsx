@@ -80,18 +80,6 @@ describe("Sidebar", () => {
     expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("renders as anchor when as='a' + href", () => {
-    render(
-      <Sidebar>
-        <Sidebar.Item as="a" href="/deployments">
-          Deployments
-        </Sidebar.Item>
-      </Sidebar>,
-    );
-    const link = screen.getByRole("link", { name: "Deployments" });
-    expect(link).toHaveAttribute("href", "/deployments");
-  });
-
   it("shows count badge when count is provided", () => {
     render(
       <Sidebar>

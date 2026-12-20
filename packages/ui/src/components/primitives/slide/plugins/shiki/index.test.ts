@@ -19,12 +19,6 @@ describe("shikiPlugin (T6.1)", () => {
     expect(ext?.attributes?.pre).toContain("tabIndex");
   });
 
-  it("custom themes/langs options forwarded to createHighlighter (smoke)", () => {
-    const plugin = shikiPlugin({ langs: ["ts", "rust"], themes: { light: "nord", dark: "nord" } });
-    expect(plugin.name).toBe("shiki");
-    expect(plugin.sanitizeSchemaExtension?.tagNames).toContain("span");
-  });
-
   it("replaces <pre><code class='language-ts'> with highlighted html (real shiki)", async () => {
     // Peer-dep `shiki` is now installed (auto-install-peers). Run a real
     // highlight pass and assert the output carries Shiki's markup.

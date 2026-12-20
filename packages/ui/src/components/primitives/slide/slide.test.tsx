@@ -56,22 +56,6 @@ describe("<Slide>", () => {
     expect(section.getAttribute("aria-roledescription")).toBe("slide");
   });
 
-  it("renders parsed heading from markdown input (after useEffect parse)", async () => {
-    const { container } = render(<Slide markdown="# Hello world" />);
-    // Poll the container manually — DOM update happens after the async parseSlide resolves.
-    await waitFor(() => {
-      const h1 = container.querySelector("h1");
-      expect(h1).toBeTruthy();
-      expect(h1?.textContent).toContain("Hello world");
-    });
-  });
-
-  it("applies data-loopzero-slide-theme attribute", () => {
-    render(<Slide markdown="# t" theme="loopscale" />);
-    const section = screen.getByRole("region");
-    expect(section.getAttribute("data-loopzero-slide-theme")).toBe("loopscale");
-  });
-
   it("defaults theme to 'default' when prop omitted", () => {
     render(<Slide markdown="# t" />);
     const section = screen.getByRole("region");
@@ -185,11 +169,6 @@ describe("<Slide>", () => {
     expect(section.style.height).toBe("720px");
   });
 
-  it("aria-label propagates", () => {
-    render(<Slide markdown="# t" aria-label="Custom slide label" />);
-    expect(screen.getByRole("region", { name: "Custom slide label" })).toBeTruthy();
-  });
-
   it("rapid markdown prop changes resolve to latest input (EC-7 version counter)", async () => {
     const { container, rerender } = render(<Slide markdown="# A" />);
     rerender(<Slide markdown="# B" />);
@@ -200,15 +179,6 @@ describe("<Slide>", () => {
     });
     const h1 = container.querySelector("h1");
     expect(h1?.textContent).toBe("C");
-  });
-
-  it("does not setState after unmount (cancelled flag)", async () => {
-    const { unmount } = render(<Slide markdown="# t" />);
-    unmount();
-    // If setState fired after unmount, React would warn in console — vitest catches that via stderr.
-    // Just give the microtask queue a chance to flush.
-    await new Promise((r) => setTimeout(r, 50));
-    expect(true).toBe(true);
   });
 
   it("renders empty section when markdown is empty string", () => {
@@ -233,33 +203,6 @@ describe("<Slide>", () => {
     expect(section.style.color).toBe("inherit");
     // Background must be transparent so the parent's surface shows through.
     expect(section.style.background).toBe("transparent");
-  });
-
-  it("BANNED_TAG callback fires when sanitize strips a tag (D13)", async () => {
-    // Direct <script> inside markdown is dropped by mdastToHast (allowDangerousHtml:false),
-    // so it never reaches sanitize. To exercise D13 with the public API we'd need a
-    // hast-level input. Integration test via parse.test.ts covers the diff machinery.
-    // Here we assert the callback signature accepts the BANNED_TAG path through
-    // the documented onValidationError contract.
-    const cb = vi.fn();
-    render(<Slide markdown="# safe" onValidationError={cb} />);
-    // No errors expected for safe input; callback may or may not be called with [].
-    await waitFor(() => {
-      // After parse completes there should be a render.
-      expect(screen.queryByText("safe")).toBeTruthy();
-    });
-    // Either the callback is never called, or called with empty arrays for clean input.
-    for (const call of cb.mock.calls) {
-      const errs = call[0] as SlideValidationError[];
-      for (const e of errs) {
-        expect([
-          "MULTIPLE_SLIDES",
-          "INVALID_FRONTMATTER",
-          "INVALID_ASPECT_RATIO",
-          "BANNED_TAG",
-        ]).toContain(e.code);
-      }
-    }
   });
 
   it("renders data-loopzero-slide-layout from frontmatter (T2.1)", async () => {

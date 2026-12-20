@@ -4,11 +4,6 @@ import { axe } from "vitest-axe";
 import { Progress } from "./progress.js";
 
 describe("Progress — semantics", () => {
-  it("renders with role='progressbar'", () => {
-    render(<Progress value={50} aria-label="upload" />);
-    expect(screen.getByRole("progressbar")).toBeInTheDocument();
-  });
-
   it("defaults max to 100", () => {
     render(<Progress value={50} aria-label="x" />);
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "100");

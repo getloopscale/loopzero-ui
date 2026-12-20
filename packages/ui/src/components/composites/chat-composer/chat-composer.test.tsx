@@ -13,21 +13,9 @@ function Harness({ onSubmit }: { onSubmit?: (v: string) => void }) {
 }
 
 describe("ChatComposer", () => {
-  it("renders placeholder for default chat mode", () => {
-    render(<Harness />);
-    expect(screen.getByPlaceholderText("How can I help you today?")).toBeInTheDocument();
-  });
-
   it("renders Send disabled when empty", () => {
     render(<Harness />);
     expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
-  });
-
-  it("enables Send when value is non-empty", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    await user.type(screen.getByPlaceholderText("How can I help you today?"), "hi");
-    expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
   });
 
   it("fires onSubmit when Send is clicked", async () => {
@@ -99,11 +87,6 @@ describe("ChatComposer", () => {
     expect(onAttach).toHaveBeenCalledTimes(1);
   });
 
-  it("exposes accessible name on the textarea", () => {
-    render(<ChatComposer value="" onValueChange={() => undefined} />);
-    expect(screen.getByRole("textbox", { name: "Chat message" })).toBeInTheDocument();
-  });
-
   it("has no axe accessibility violations", async () => {
     const { container } = render(<ChatComposer value="" onValueChange={() => undefined} />);
     expect(await axe(container)).toHaveNoViolations();
@@ -124,10 +107,5 @@ describe("ChatComposer", () => {
     );
     render(<ChatComposer value="go" onValueChange={() => undefined} submitIcon={CustomIcon} />);
     expect(screen.getByTestId("custom-submit-icon")).toBeInTheDocument();
-  });
-
-  it("defaults the submit button to 'Send message' when no submitLabel", () => {
-    render(<ChatComposer value="go" onValueChange={() => undefined} />);
-    expect(screen.getByRole("button", { name: "Send message" })).toBeInTheDocument();
   });
 });

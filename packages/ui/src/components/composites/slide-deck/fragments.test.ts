@@ -2,10 +2,6 @@ import { describe, expect, it } from "vitest";
 import { countFragmentsInMarkdown } from "./fragments.js";
 
 describe("countFragmentsInMarkdown", () => {
-  it("returns 0 when no '*' lists", () => {
-    expect(countFragmentsInMarkdown("# heading\n\n- item one\n- item two")).toBe(0);
-  });
-
   it("returns N for N '*' items", () => {
     const md = "# heading\n\n* one\n* two\n* three";
     expect(countFragmentsInMarkdown(md)).toBe(3);

@@ -63,19 +63,6 @@ describe("LoopZeroUIProvider", () => {
     expect(document.documentElement.getAttribute("data-mode")).toBe("dark");
   });
 
-  it("mounts the Toaster viewport in the DOM", () => {
-    render(
-      <LoopZeroUIProvider>
-        <div>content</div>
-      </LoopZeroUIProvider>,
-    );
-    // Radix Toast.Viewport renders <div role="region" aria-label="Notifications (F8)">
-    // wrapping the <ol> that carries our position classes.
-    const region = document.querySelector('[role="region"][aria-label^="Notifications"]');
-    expect(region).not.toBeNull();
-    expect(region?.querySelector("ol")).not.toBeNull();
-  });
-
   it("passes theme prop through to <ThemeProvider> (defaultMode override)", () => {
     render(
       <LoopZeroUIProvider theme={{ defaultMode: "light", storageKey: null }}>

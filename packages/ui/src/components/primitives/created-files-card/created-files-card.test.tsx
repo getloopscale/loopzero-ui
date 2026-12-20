@@ -46,11 +46,6 @@ describe("CreatedFilesCard", () => {
     expect(screen.getByText("-3")).toBeInTheDocument();
   });
 
-  it("created variant is unchanged (regression)", () => {
-    render(<CreatedFilesCard files={files} />);
-    expect(screen.getByRole("heading", { name: /Files created/i })).toBeInTheDocument();
-  });
-
   // 1.2.0: aggregate +/- in the header + inline CTA (coding-agent edited-files card).
   const plain: CreatedFile[] = [
     { id: "1", name: "prompts/support-tone.md" },

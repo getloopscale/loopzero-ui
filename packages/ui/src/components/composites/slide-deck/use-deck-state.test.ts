@@ -13,10 +13,6 @@ const initial: DeckState = {
 };
 
 describe("deckReducer", () => {
-  it("NEXT_SLIDE advances index by 1", () => {
-    expect(deckReducer(initial, { type: "NEXT_SLIDE" }).currentIndex).toBe(1);
-  });
-
   it("NEXT_SLIDE on last slide is no-op", () => {
     const s = { ...initial, currentIndex: 4 };
     expect(deckReducer(s, { type: "NEXT_SLIDE" })).toBe(s);

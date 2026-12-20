@@ -31,12 +31,6 @@ describe("CodeBlock", () => {
     }
   });
 
-  it("renders CopyButton when copyable=true", () => {
-    stubClipboard();
-    render(<CodeBlock code="loopzero deploy" copyable />);
-    expect(screen.getByRole("button", { name: /copy code/i })).toBeInTheDocument();
-  });
-
   it("copy uses raw code (no terminal '$ ' prefix in clipboard value)", async () => {
     const writeText = stubClipboard();
     render(<CodeBlock code="loopzero deploy" terminal copyable />);

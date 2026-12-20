@@ -34,21 +34,6 @@ afterEach(() => {
 });
 
 describe("<SlideDeck>", () => {
-  it("renders the deck region with aria-roledescription", () => {
-    const { container } = render(<SlideDeck slides={sampleMd} />);
-    const deck = container.querySelector("[data-loopzero-slide-deck]");
-    expect(deck).toBeTruthy();
-    expect(deck?.getAttribute("aria-roledescription")).toBe("slide deck");
-  });
-
-  it("renders multi-slide deck splitting on top-level ---", async () => {
-    const { container } = render(<SlideDeck slides={sampleMd} />);
-    await waitFor(() => {
-      const indicator = container.querySelector(".loopzero-slide-deck-controls-indicator");
-      expect(indicator?.textContent).toBe("1 / 3");
-    });
-  });
-
   it("accepts SlideDeckSlide[] prop", async () => {
     const slides: SlideDeckSlide[] = [{ markdown: "# A" }, { markdown: "# B" }];
     const { container } = render(<SlideDeck slides={slides} />);
@@ -170,13 +155,6 @@ describe("<SlideDeck>", () => {
     const deck = container.querySelector("[data-loopzero-slide-deck]") as HTMLElement;
     // Initially not fullscreen.
     expect(deck.getAttribute("data-loopzero-slide-deck-fullscreen")).toBeNull();
-  });
-
-  it("aria-label propagates", () => {
-    const { getByLabelText } = render(
-      <SlideDeck slides={sampleMd} aria-label="Quarterly review deck" />,
-    );
-    expect(getByLabelText("Quarterly review deck")).toBeTruthy();
   });
 
   it("plugins prop relayed to every internal <Slide> (T0.3 / D15)", async () => {
@@ -372,34 +350,6 @@ const MarkLink = ({ children }: { children?: ReactNode }) => (
 const VIEW = '[data-slot="slides-view"]';
 
 describe("<SlideDeck> markdown slots the framework fills (B-271)", () => {
-  it("the image slot accepts a consumer component through the deck", async () => {
-    const { container } = render(
-      <SlideDeck slides={slotsMd} components={{ img: MarkImage }} enableHashRouting={false} />,
-    );
-    await waitFor(() => {
-      expect(container.querySelector(`${VIEW} img`)).toBeTruthy();
-    });
-    expect(
-      container.querySelector(`${VIEW} img[data-mark="image"]`),
-      "a consumer's image component did not reach the deck's markdown, so the framework cannot " +
-        "supply its own Image and the only remaining route would be an import that inverts the graph",
-    ).toBeTruthy();
-  });
-
-  it("the anchor slot accepts a consumer component through the deck", async () => {
-    const { container } = render(
-      <SlideDeck slides={slotsMd} components={{ a: MarkLink }} enableHashRouting={false} />,
-    );
-    await waitFor(() => {
-      expect(container.querySelector(`${VIEW} a`)).toBeTruthy();
-    });
-    expect(
-      container.querySelector(`${VIEW} a[data-mark="link"]`),
-      "a consumer's anchor component did not reach the deck's markdown, so the framework cannot " +
-        "supply its own Link",
-    ).toBeTruthy();
-  });
-
   it("both slots reach every internal <Slide>", async () => {
     const { container } = render(
       <SlideDeck

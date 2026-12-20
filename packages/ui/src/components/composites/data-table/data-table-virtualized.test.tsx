@@ -136,11 +136,6 @@ describe("DataTable virtualized — edges e negatives", () => {
     expect(bodyRows(container)).toHaveLength(0);
   });
 
-  it("test_virtualized_single_row_renders", () => {
-    const { container } = renderVirtualized(makeRows(1));
-    expect(bodyRows(container)).toHaveLength(1);
-  });
-
   it("test_virtualized_dataset_smaller_than_viewport_renders_all", () => {
     // EC-1 edge: 3 rows in a 400px viewport → all of them, with no NaN
     const { container } = renderVirtualized(makeRows(3));

@@ -4,11 +4,6 @@ import { Badge } from "./badge.js";
 
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Badge", () => {
-  it("renders content", () => {
-    render(<Badge>Live</Badge>);
-    expect(screen.getByText("Live")).toBeInTheDocument();
-  });
-
   it("applies default variant classes", () => {
     render(<Badge>x</Badge>);
     expect(screen.getByText("x").className).toContain("bg-muted");

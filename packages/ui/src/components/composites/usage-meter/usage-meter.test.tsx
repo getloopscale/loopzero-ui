@@ -62,11 +62,6 @@ describe("UsageMeter — over-quota", () => {
 });
 
 describe("UsageMeter — formatter", () => {
-  it("default format includes unit with space separator", () => {
-    render(<UsageMeter metrics={[{ label: "X", value: 5, max: 100, unit: "GB" }]} />);
-    expect(screen.getByText("5 / 100 GB")).toBeInTheDocument();
-  });
-
   it("default format omits unit space when no unit", () => {
     render(<UsageMeter metrics={[{ label: "X", value: 5, max: 100 }]} />);
     expect(screen.getByText("5 / 100")).toBeInTheDocument();

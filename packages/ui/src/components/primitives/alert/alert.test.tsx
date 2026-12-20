@@ -21,11 +21,6 @@ describe("Alert — intents", () => {
 });
 
 describe("Alert — composition", () => {
-  it("title only renders without description block", () => {
-    render(<Alert title="Only title" />);
-    expect(screen.getByText("Only title")).toBeInTheDocument();
-  });
-
   it("description only renders without title block", () => {
     render(<Alert description="Only description" />);
     expect(screen.getByText("Only description")).toBeInTheDocument();

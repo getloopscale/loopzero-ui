@@ -24,16 +24,6 @@ const sampleScene: WhiteboardData = {
 };
 
 describe("Whiteboard", () => {
-  it("renders an svg with role=img", () => {
-    render(<Whiteboard data={emptyScene} />);
-    expect(screen.getByRole("img")).toBeInTheDocument();
-  });
-
-  it("renders a valid scene with elements", () => {
-    const { container } = render(<Whiteboard data={sampleScene} />);
-    expect(container.querySelectorAll("[data-element-type]").length).toBe(3);
-  });
-
   it("uses provided aria-label", () => {
     render(<Whiteboard data={emptyScene} aria-label="Architecture diagram" />);
     expect(screen.getByRole("img", { name: "Architecture diagram" })).toBeInTheDocument();

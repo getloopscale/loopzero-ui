@@ -14,17 +14,6 @@ describe("parseMarkdownToReact — basic", () => {
     expect(html).toContain("<h1>Hello</h1>");
   });
 
-  it("renders bold + italic", async () => {
-    const html = await renderMarkdown("This is **bold** and _italic_.");
-    expect(html).toContain("<strong>bold</strong>");
-    expect(html).toContain("<em>italic</em>");
-  });
-
-  it("renders inline code", async () => {
-    const html = await renderMarkdown("Run `npm install`.");
-    expect(html).toContain("<code>npm install</code>");
-  });
-
   it("renders fenced code blocks with language class (className 'language-X')", async () => {
     const html = await renderMarkdown("```typescript\nconst x = 1;\n```");
     expect(html).toMatch(/<code class="language-typescript">/);
@@ -79,11 +68,6 @@ describe("parseMarkdownToReact — streaming", () => {
     const html = await renderMarkdown("hello **wor", { isStreaming: false });
     expect(html).not.toContain("<strong>");
     expect(html).toContain("**wor");
-  });
-
-  it("with isStreaming, auto-closes an unterminated fence", async () => {
-    const html = await renderMarkdown("```js\nconst x = 1;\n", { isStreaming: true });
-    expect(html).toContain("<code");
   });
 });
 

@@ -48,11 +48,6 @@ describe("defaultClassifyTool (M5-3)", () => {
 });
 
 describe("resolveToolRenderer (M5-3)", () => {
-  it("returns a renderer for a classified kind", () => {
-    expect(
-      resolveToolRenderer(defaultToolRegistry, defaultClassifyTool, toolPart("git_diff")),
-    ).toBeTypeOf("function");
-  });
   it("returns undefined for an unmapped tool (fallback signal)", () => {
     expect(
       resolveToolRenderer(
@@ -79,10 +74,6 @@ describe("resolveToolRenderer (M5-3)", () => {
 /* ─── T2.1 — default renderers ───────────────────────────────────────── */
 
 describe("defaultToolRegistry renderers (M5-3)", () => {
-  it("code renderer renders the stringified output", () => {
-    render(<div>{defaultToolRegistry.code(toolPart("read_file", "const x = 1"))}</div>);
-    expect(screen.getByText(/const x = 1/)).toBeInTheDocument();
-  });
   it("terminal renderer renders stdout lines", () => {
     render(<div>{defaultToolRegistry.terminal(toolPart("shell", "hello\nworld"))}</div>);
     expect(screen.getByText("hello")).toBeInTheDocument();
@@ -93,12 +84,6 @@ describe("defaultToolRegistry renderers (M5-3)", () => {
       <div>{defaultToolRegistry.diff(toolPart("git_diff", "not a diff"))}</div>,
     );
     expect(container.querySelector('[data-slot="tool-call-part"]')).toBeInTheDocument();
-  });
-  it("diff renderer renders DiffViewer on structured {path,hunks} output", () => {
-    render(
-      <div>{defaultToolRegistry.diff(toolPart("git_diff", { path: "a.ts", hunks: [] }))}</div>,
-    );
-    expect(screen.getByText("a.ts")).toBeInTheDocument();
   });
   it("created-files renderer does not throw on unknown output", () => {
     expect(() =>

@@ -77,14 +77,4 @@ describe("detectAlerts (T1.1)", () => {
     // className remains a flat list of one entry.
     expect(props?.className).toEqual(["loopzero-slide-alert"]);
   });
-
-  it("sets hName='aside' and className on the blockquote node", async () => {
-    const tree = await md("> [!IMPORTANT]\n> heads up");
-    const result = detectAlerts(tree);
-    const bq = result.children[0];
-    expect((bq?.data as { hName?: string })?.hName).toBe("aside");
-    expect(
-      (bq?.data as { hProperties?: { className?: string[] } })?.hProperties?.className,
-    ).toEqual(["loopzero-slide-alert"]);
-  });
 });

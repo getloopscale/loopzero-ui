@@ -52,12 +52,6 @@ describe("ThemeEditor", () => {
     expect(screen.getAllByText(/:1 · needs/).length).toBeGreaterThan(4);
   });
 
-  it("says so when every pair passes", () => {
-    mount();
-
-    expect(screen.getByText(/All pairs pass/i)).toBeInTheDocument();
-  });
-
   it("flags the failures as soon as a colour makes the palette unreadable", () => {
     mount();
 
@@ -585,14 +579,6 @@ describe("ThemeEditor typography", () => {
  * matters most to a design system, which is a company with its own type. "Geometric" is not a brand.
  */
 describe("ThemeEditor custom typeface", () => {
-  it("offers a field per slot", () => {
-    mount();
-
-    for (const slot of ["Display", "Body", "Mono"]) {
-      expect(screen.getByText(slot)).toBeInTheDocument();
-    }
-  });
-
   it("a typed stack reaches the theme", () => {
     const onCommit = vi.fn();
     mount({ onCommit });

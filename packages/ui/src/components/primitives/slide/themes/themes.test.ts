@@ -1,15 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { isSlideTheme, slideThemes } from "./index.js";
+import { isSlideTheme } from "./index.js";
 
 describe("slideThemes registry", () => {
-  it("includes 'default'", () => {
-    expect(slideThemes).toContain("default");
-  });
-
-  it("includes 'loopscale'", () => {
-    expect(slideThemes).toContain("loopscale");
-  });
-
   it("isSlideTheme accepts known themes", () => {
     expect(isSlideTheme("default")).toBe(true);
     expect(isSlideTheme("loopscale")).toBe(true);

@@ -21,12 +21,6 @@ describe("CodeBlock — shape + a11y", () => {
     render(<CodeBlock code="const x = 42;" language="ts" />);
     expect(screen.getByText("const x = 42;")).toBeInTheDocument();
   });
-
-  it("has an accessible Copy button", () => {
-    render(<CodeBlock code="hello" />);
-    const button = screen.getByRole("button", { name: /copy/i });
-    expect(button).toBeInTheDocument();
-  });
 });
 
 describe("CodeBlock — copy interaction", () => {

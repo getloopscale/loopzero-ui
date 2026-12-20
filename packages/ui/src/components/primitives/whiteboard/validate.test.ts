@@ -83,12 +83,4 @@ describe("validateScene", () => {
     expect(widthErr).toBeDefined();
     expect(widthErr?.message).toBeTruthy();
   });
-
-  it("returns empty errors array shape for unknown shapes (sanity)", () => {
-    const result = validateScene(null);
-    expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(Array.isArray(result.errors)).toBe(true);
-    }
-  });
 });

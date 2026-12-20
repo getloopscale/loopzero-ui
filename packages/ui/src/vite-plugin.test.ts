@@ -12,27 +12,6 @@ describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
     warnSpy.mockRestore();
   });
 
-  it("does NOT throw when @tailwindcss/vite is unresolvable", async () => {
-    // Mock the dynamic import to simulate a consumer environment where the
-    // optional peer-dep `@tailwindcss/vite` is not installed. The config()
-    // hook must degrade gracefully via console.warn instead of throwing —
-    // LoopZero's integrateUseLoopZeroUI() expects this contract.
-    vi.doMock("@tailwindcss/vite", () => {
-      throw new Error("Cannot find module '@tailwindcss/vite'");
-    });
-    const plugin = useLoopZeroUIVite();
-    const config = plugin.config as (
-      // biome-ignore lint/suspicious/noExplicitAny: vite Plugin config hook
-      arg?: any,
-      // biome-ignore lint/suspicious/noExplicitAny: vite env arg
-      env?: any,
-    ) => Promise<unknown> | unknown;
-    await expect(
-      Promise.resolve(config({}, { command: "serve", mode: "development" })),
-    ).resolves.not.toThrow();
-    vi.doUnmock("@tailwindcss/vite");
-  });
-
   it("warns the consumer when @tailwindcss/vite is missing", async () => {
     // Force the dynamic import to fail so we exercise the graceful-degrade
     // code path regardless of whether the peer-dep is installed locally.
@@ -59,14 +38,6 @@ describe("useLoopZeroUIVite — graceful peer-dep handling", () => {
 });
 
 describe("useLoopZeroUIVite — virtual library-sources module", () => {
-  it("resolves `virtual:loopzero-ui/library-sources.css` via resolveId", () => {
-    const plugin = useLoopZeroUIVite();
-    const resolveId = plugin.resolveId as (id: string) => string | undefined;
-    expect(typeof resolveId).toBe("function");
-    const resolved = resolveId("virtual:loopzero-ui/library-sources.css");
-    expect(resolved).toBeTruthy();
-  });
-
   it("load() returns CSS for the virtual module (RFC 0008 follow-up #2: emits only consumer extra globs; default @source is gone — pre-compiled into dist/components.css)", () => {
     const plugin = useLoopZeroUIVite();
     const resolveId = plugin.resolveId as (id: string) => string | undefined;

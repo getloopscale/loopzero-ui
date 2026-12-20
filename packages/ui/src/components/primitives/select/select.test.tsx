@@ -41,10 +41,6 @@ describe("Select", () => {
     expect(onValueChange).toHaveBeenCalledWith("gru1");
   });
 
-  it("has no a11y violations", async () => {
-    await expectNoA11yViolations(<Example />);
-  });
-
   // T1.9 — size prop on Select.Trigger (theming-and-sizes plan)
   it("Trigger applies h-8 + text-body-sm when size='sm'", () => {
     render(

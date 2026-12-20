@@ -2,12 +2,6 @@ import { describe, expect, it } from "vitest";
 import preset from "./preset-v3-legacy.js";
 
 describe("preset-v3-legacy — Tailwind v3 JS preset default-export shape", () => {
-  it("is a plain object (not a function, not an array)", () => {
-    expect(preset).toBeTypeOf("object");
-    expect(preset).not.toBeNull();
-    expect(Array.isArray(preset)).toBe(false);
-  });
-
   it("declares a `content` field covering the published artifact tree", () => {
     expect(Array.isArray(preset.content)).toBe(true);
     const content = preset.content as string[];

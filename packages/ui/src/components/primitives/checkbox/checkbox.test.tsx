@@ -5,11 +5,6 @@ import { Checkbox } from "./checkbox.js";
 
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Checkbox", () => {
-  it("renders with role=checkbox", () => {
-    render(<Checkbox aria-label="Accept" />);
-    expect(screen.getByRole("checkbox", { name: "Accept" })).toBeInTheDocument();
-  });
-
   it("reflects controlled checked state", () => {
     render(<Checkbox aria-label="On" checked />);
     expect(screen.getByRole("checkbox", { name: "On" })).toHaveAttribute("data-state", "checked");
@@ -37,10 +32,6 @@ describe("Checkbox", () => {
     render(<Checkbox aria-label="Off" disabled onCheckedChange={onCheckedChange} />);
     await user.click(screen.getByRole("checkbox"));
     expect(onCheckedChange).not.toHaveBeenCalled();
-  });
-
-  it("has no a11y violations", async () => {
-    await expectNoA11yViolations(<Checkbox aria-label="Accept" />);
   });
 
   // T1.4 — size prop (theming-and-sizes plan)

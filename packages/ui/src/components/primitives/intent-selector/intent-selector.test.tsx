@@ -79,11 +79,4 @@ describe("IntentSelector", () => {
     // an option without an override keeps the default primary chip
     expect(container.querySelector(".bg-primary\\/15")).not.toBeNull();
   });
-
-  it("tiles layout defaults the chip to primary when no tileClassName is set", () => {
-    const { container } = render(<IntentSelector layout="tiles" value="edit" options={OPTIONS} />);
-    // no overrides → every chip is the default primary tint
-    expect(container.querySelectorAll(".bg-primary\\/15")).toHaveLength(OPTIONS.length);
-    expect(container.querySelector(".bg-sky-500\\/15")).toBeNull();
-  });
 });

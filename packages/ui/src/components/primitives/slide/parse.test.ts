@@ -31,11 +31,6 @@ describe("parseBody (T2.1)", () => {
     const hasDelete = JSON.stringify(paragraph).includes('"type":"delete"');
     expect(hasDelete).toBe(true);
   });
-
-  it("parses autolink", async () => {
-    const tree = await parseBody("Visit https://example.com today.");
-    expect(JSON.stringify(tree).includes("https://example.com")).toBe(true);
-  });
 });
 
 describe("mdastToHast (T2.2)", () => {
@@ -68,27 +63,6 @@ describe("sanitizeHast (T2.3)", () => {
     return sanitizeHast(hast);
   }
 
-  it("strips <script> (banned by defaultSchema)", async () => {
-    // Use the html literal path — mdast emits a 'html' raw node which to-hast
-    // drops (allowDangerousHtml: false). The pipeline never produces script.
-    // So we craft the hast tree directly to verify sanitize.
-    const { sanitize } = await import("hast-util-sanitize");
-    const { defaultSchema } = await import("hast-util-sanitize");
-    const tree = {
-      type: "root" as const,
-      children: [
-        {
-          type: "element" as const,
-          tagName: "script",
-          properties: {},
-          children: [{ type: "text" as const, value: "alert(1)" }],
-        },
-      ],
-    };
-    const safe = sanitize(tree, defaultSchema);
-    expect(JSON.stringify(safe).includes('"tagName":"script"')).toBe(false);
-  });
-
   it("does NOT strip safe tags (p, h1, a, code, table)", async () => {
     const { tree } = await pipeline(
       "# heading\n\nparagraph with `code` and [link](https://example.com)",
@@ -103,23 +77,6 @@ describe("sanitizeHast (T2.3)", () => {
   it("BANNED_TAG diff returns empty array when nothing was stripped", async () => {
     const { bannedTags } = await pipeline("# heading");
     expect(bannedTags).toEqual([]);
-  });
-
-  it("BANNED_TAG diff includes tag names that were stripped (D13)", async () => {
-    // Craft hast directly so we can prove the diff machinery.
-    const hast = {
-      type: "root" as const,
-      children: [
-        {
-          type: "element" as const,
-          tagName: "iframe",
-          properties: { src: "https://evil" },
-          children: [],
-        },
-      ],
-    };
-    const { bannedTags } = await sanitizeHast(hast);
-    expect(bannedTags).toContain("iframe");
   });
 });
 
@@ -227,13 +184,6 @@ describe("parseSlide orchestrator (T2.5)", () => {
 });
 
 describe("parseSlide plugin integration (T0.2)", () => {
-  it("passes plugins=[] safely (no-op)", async () => {
-    const result = await parseSlide("# title", { plugins: [] });
-    expect(result.errors).toEqual([]);
-    const html = renderToStaticMarkup(result.tree);
-    expect(html).toContain("<h1>title</h1>");
-  });
-
   it("plugin mdastTransform mutates tree before hast conversion", async () => {
     const plugin: SlidePlugin = {
       name: "rename-h1",

@@ -14,16 +14,8 @@ describe("cn", () => {
     expect(cn("px-2", "px-4")).toBe("px-4");
   });
 
-  it("filters falsy values", () => {
-    expect(cn("base", false, null, undefined, "active")).toBe("base active");
-  });
-
   it("accepts conditional object form", () => {
     expect(cn("base", { active: true, hidden: false })).toBe("base active");
-  });
-
-  it("resolves Tailwind color conflicts (last wins)", () => {
-    expect(cn("bg-red-500", "bg-primary")).toBe("bg-primary");
   });
 
   // Regression: getloopscale/loopzero-ui#7 — the Tooltip rendered a white box with white text

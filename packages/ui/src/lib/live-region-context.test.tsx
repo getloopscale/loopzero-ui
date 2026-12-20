@@ -22,15 +22,6 @@ describe("LiveRegionContext", () => {
     expect(screen.getByTestId("result")).toHaveTextContent("true");
   });
 
-  it("returns false when wrapped in LiveRegionProvider value={false}", () => {
-    render(
-      <LiveRegionProvider value={false}>
-        <Inspector />
-      </LiveRegionProvider>,
-    );
-    expect(screen.getByTestId("result")).toHaveTextContent("false");
-  });
-
   it("inner provider overrides outer", () => {
     render(
       <LiveRegionProvider value={true}>

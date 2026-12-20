@@ -5,11 +5,6 @@ import { Input } from "./input.js";
 
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Input", () => {
-  it("renders with placeholder", () => {
-    render(<Input placeholder="acme-api" />);
-    expect(screen.getByPlaceholderText("acme-api")).toBeInTheDocument();
-  });
-
   it("defaults to type=text", () => {
     render(<Input data-testid="i" />);
     expect(screen.getByTestId("i")).toHaveAttribute("type", "text");

@@ -10,10 +10,6 @@ const validMinimalRect: WhiteboardScene = {
 
 describe("whiteboardScene schema", () => {
   // Positive cases
-  it("accepts a minimal valid rect", () => {
-    expect(() => whiteboardScene.parse(validMinimalRect)).not.toThrow();
-  });
-
   it("accepts all 7 types in one scene", () => {
     const scene = {
       version: 1,

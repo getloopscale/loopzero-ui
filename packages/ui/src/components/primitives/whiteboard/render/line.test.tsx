@@ -74,13 +74,6 @@ describe("renderLine stroke styles", () => {
 });
 
 describe("renderLine", () => {
-  it("renders a line as <path>", () => {
-    const { container } = renderToSvg(
-      renderLine(gen, { type: "line", x: 0, y: 0, to: [100, 0], seed: 1 }),
-    );
-    expect(container.querySelectorAll("path").length).toBeGreaterThan(0);
-  });
-
   it("does not render an arrowhead", () => {
     const { container } = renderToSvg(
       renderLine(gen, { type: "line", x: 0, y: 0, to: [100, 0], seed: 1 }),

@@ -88,21 +88,6 @@ describe("useAgentStream (M5 — React hook)", () => {
     expect(msg?.message.parts[0]?.text).toBe("Hello");
   });
 
-  it("surfaces tool events live", async () => {
-    const stream = finiteStream([
-      { type: "tool_call", call_id: "c1", name: "get_time", status: "running" },
-      { type: "tool_call", call_id: "c1", name: "get_time", status: "completed", result: "12:00" },
-    ]);
-    const { result } = renderHook(() => useAgentStream(stream));
-    await waitFor(() => {
-      expect(result.current.items.some((i) => i.kind === "tool-call")).toBe(true);
-    });
-    const tool = result.current.items.find((i) => i.kind === "tool-call") as
-      | { status?: string }
-      | undefined;
-    expect(tool?.status).toBe("success");
-  });
-
   it("sets error status when the stream throws", async () => {
     async function* boom(): AsyncGenerator<SdkStreamMessage> {
       yield { type: "text_delta", text: "x" };

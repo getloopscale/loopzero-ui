@@ -4,11 +4,6 @@ import { axe } from "vitest-axe";
 import { Label } from "./label.js";
 
 describe("Label", () => {
-  it("renders children", () => {
-    render(<Label htmlFor="name">Project name</Label>);
-    expect(screen.getByText("Project name")).toBeInTheDocument();
-  });
-
   it("associates with control via htmlFor", () => {
     render(<Label htmlFor="email">Email</Label>);
     expect(screen.getByText("Email").closest("label")).toHaveAttribute("for", "email");

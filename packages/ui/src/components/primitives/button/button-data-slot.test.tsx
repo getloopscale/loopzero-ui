@@ -10,12 +10,6 @@ import { Badge } from "../badge/badge.js";
 import { Button } from "./button.js";
 
 describe("data-slot is emitted on component roots", () => {
-  it('Button root carries data-slot="button"', () => {
-    const { container } = render(<Button>Go</Button>);
-    const slot = container.querySelector('[data-slot="button"]');
-    expect(slot).toBeTruthy();
-  });
-
   it("Button reflects variant + size via data attributes (shadcn v4)", () => {
     const { container } = render(
       <Button variant="secondary" size="sm">

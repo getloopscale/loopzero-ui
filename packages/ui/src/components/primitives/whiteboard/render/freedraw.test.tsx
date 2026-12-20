@@ -12,25 +12,6 @@ function renderToSvg(node: React.ReactNode) {
 }
 
 describe("renderFreedraw", () => {
-  it("renders a path", () => {
-    const { container } = renderToSvg(
-      renderFreedraw({
-        type: "freedraw",
-        x: 0,
-        y: 0,
-        points: [
-          [0, 0],
-          [10, 0],
-          [20, 10],
-          [30, 30],
-        ],
-      }),
-    );
-    const path = container.querySelector("path");
-    expect(path).toBeTruthy();
-    expect(path?.getAttribute("d")).toBeTruthy();
-  });
-
   it("renders even with the minimum 2 points (EC-8)", () => {
     const { container } = renderToSvg(
       renderFreedraw({

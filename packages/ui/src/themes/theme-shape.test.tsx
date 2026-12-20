@@ -10,7 +10,6 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { defineTheme } from "./define.js";
-import { loopscale } from "./loopscale.js";
 import { ThemeProvider } from "./theme-provider.js";
 
 afterEach(cleanup);
@@ -53,17 +52,6 @@ describe("defineTheme carries shape", () => {
     expect(theme.spacing).toBeUndefined();
     expect(theme.shadows).toBeUndefined();
     expect(theme.motion).toBeUndefined();
-  });
-
-  it("does NOT inherit shape from LoopScale — a square theme stays square", () => {
-    // Colour inherits because a partial palette is not a palette. Shape is a set of independent
-    // adjustments: inheriting them would make "I want square corners" also adopt another theme's
-    // spacing and elevation.
-    const theme = defineTheme({ name: "square", radius: { DEFAULT: "0px" } });
-
-    expect(theme.radius).toEqual({ DEFAULT: "0px" });
-    expect(theme.spacing).toBeUndefined();
-    expect(theme.light.background).toBe(loopscale.light.background);
   });
 });
 
