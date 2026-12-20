@@ -117,26 +117,6 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
     return Array.isArray(slidesInput) ? slidesInput : [];
   });
 
-  // Async parse when string markdown is passed. Re-run when prop changes.
-  useEffect(() => {
-    if (Array.isArray(slidesInput)) {
-      setParsedSlides(slidesInput);
-      return;
-    }
-    let cancelled = false;
-    splitDeck(slidesInput).then(
-      (result) => {
-        if (!cancelled) setParsedSlides(result);
-      },
-      () => {
-        if (!cancelled) setParsedSlides([]);
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [slidesInput]);
-
   // No hash here: the server cannot read it, so reading it during the first render would
   // make the client's first render differ from the server HTML.
   const [state, dispatch] = useDeckState({
@@ -148,24 +128,54 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
   // deck must not write its index to the hash, or it would replace the slide the URL asked for.
   const [positioned, setPositioned] = useState(false);
 
-  // EC-4: reconcile when slides.length changes.
+  // Read by `applySlides` when slides arrive, without making a new prop re-run the parse.
+  const startRef = useRef({ initialIndex, enableHashRouting });
+  startRef.current = { initialIndex, enableHashRouting };
   const previousLengthRef = useRef(0);
-  useEffect(() => {
-    const length = parsedSlides.length;
-    dispatch({ type: "UPDATE_TOTAL_SLIDES", total: length });
-    // First non-empty parse → honour the hash, else `initialIndex`, which was clamped
-    // to 0 during initial mount when totalSlides was still 0.
-    if (previousLengthRef.current === 0 && length > 0) {
-      let target = initialIndex;
-      if (enableHashRouting) {
+
+  // The slides, the reducer's count (EC-4) and the starting slide change in ONE update. The
+  // count and the start used to follow in an effect, so a key pressed after the slides rendered
+  // and before that effect ran either navigated a deck of zero slides or was undone by the
+  // jump to the start (#44).
+  const applySlides = useCallback(
+    (next: SlideDeckSlide[]) => {
+      setParsedSlides(next);
+      dispatch({ type: "UPDATE_TOTAL_SLIDES", total: next.length });
+      // First non-empty slides: honour the hash, else `initialIndex`, which was clamped to 0
+      // during the initial mount when the deck had no slides yet.
+      const firstSlides = previousLengthRef.current === 0 && next.length > 0;
+      previousLengthRef.current = next.length;
+      if (!firstSlides) return;
+      let target = startRef.current.initialIndex;
+      if (startRef.current.enableHashRouting) {
         const hashIdx = readInitialHash();
         if (typeof hashIdx === "number") target = hashIdx;
       }
       dispatch({ type: "JUMP_TO", index: target });
       setPositioned(true);
+    },
+    [dispatch],
+  );
+
+  // Async parse when string markdown is passed. Re-run when prop changes.
+  useEffect(() => {
+    if (Array.isArray(slidesInput)) {
+      applySlides(slidesInput);
+      return;
     }
-    previousLengthRef.current = length;
-  }, [parsedSlides.length, dispatch, initialIndex, enableHashRouting]);
+    let cancelled = false;
+    splitDeck(slidesInput).then(
+      (result) => {
+        if (!cancelled) applySlides(result);
+      },
+      () => {
+        if (!cancelled) applySlides([]);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [slidesInput, applySlides]);
 
   // Update totalFragmentsInCurrent when slide content changes.
   useEffect(() => {
