@@ -101,7 +101,26 @@ jobs:
       - run: pnpm --filter=loopzero-ui build
       - run: pnpm --filter=loopzero-ui test:contract
       - run: pnpm --filter=loopzero-ui quality:publint
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - run: pnpm --filter=loopzero-ui quality:attw
+      # attw resolves the package's own imports and nothing behind them, so types that name a
+      # package the consumer does not have pass it. An empty project that checks libraries sees
+      # those too (#45, #46, #47).
+      - name: An app with React 19 type checks against the packed package
+        run: |
+          pnpm --dir packages/ui pack --pack-destination "$RUNNER_TEMP/pack"
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          npm init --yes > /dev/null
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz react@19 react-dom@19 \
+            @types/react@19 @types/react-dom@19 typescript-5@npm:typescript@5.9 typescript-7@npm:typescript@7
+          printf '%s\n' 'import * as ui from "loopzero-ui";' \
+            'import { SlideDeck } from "loopzero-ui/slide-deck";' \
+            'export const used = [ui, SlideDeck];' > consumer.ts
+          for compiler in typescript-5 typescript-7; do
+            node "node_modules/$compiler/bin/tsc" --noEmit --strict --target es2022 \
+              --lib es2023,dom,dom.iterable --module nodenext --moduleResolution nodenext \
+              --skipLibCheck false --noUncheckedSideEffectImports consumer.ts
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-dist
           path: packages/ui/dist
@@ -121,7 +140,7 @@ jobs:
     # and `pnpm quality:visual:docker` runs the same image by the same digest on a laptop. The tag
     # has to match the installed @playwright/test (the image holds only that release's browsers).
     container:
-      image: mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       # The runner user, so files the job writes to the mounted workspace stay owned by it.
       options: --user 1001
     steps:
@@ -131,7 +150,7 @@ jobs:
       # `quality:visual` reads the real `dist/components.css` rather than a fixture, because the
       # defect it guards was in what ships. This job runs `quality:visual` directly, so the dist
       # has to arrive from the job that produced it.
-      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ui-dist
           path: packages/ui/dist
@@ -141,17 +160,13 @@ jobs:
       - run: pnpm --filter=loopzero-ui quality:visual
       - run: pnpm --filter=loopzero-ui ladle:build
 
-  # T6.3 (agent-team-audit-fixes plan): React 19 compatibility job.
-  # Overrides React to 19.x over the locked tree, then runs typecheck +
-  # test to surface incompatibilities. `continue-on-error: true` means
-  # failures here do NOT block the PR — we gather evidence first, then
-  # decide whether to promote it to a required check. The peer range
-  # `"react": ">=18.2.0"` already permits 19 numerically; this proves
-  # the library actually compiles and tests against it.
-  react-19-compat:
+  # The locked tree is React 18. The peer range also promises React 18.2, so this job resolves the
+  # tree with React 18 and runs typecheck and tests on it. A failure here does not block a pull
+  # request, and the job stays out of `needs` below.
+  react-18-compat:
     permissions:
       contents: read
-    name: react@19 compat (allow-failure)
+    name: react@18 compat (allow-failure)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
@@ -160,7 +175,7 @@ jobs:
     if: github.event_name != 'pull_request'
     # Sharded like `unit`, because this job is not in `needs` of `CI` but the run still ends only
     # when it does: in one job its test step alone took 2.9 minutes. Each shard resolves the
-    # React 19 tree on its own (about 12 seconds), and the typecheck runs in the first shard only.
+    # React 18 tree on its own (about 12 seconds), and the typecheck runs in the first shard only.
     strategy:
       fail-fast: false
       matrix:
@@ -190,48 +205,27 @@ jobs:
         with:
           install: 'false'
 
-      # React 19 is pinned into package.json and BOTH the lockfile and node_modules are
-      # removed, so the tree resolves from scratch with the overrides already in place.
-      #
-      # Every cheaper variant was tried and measured, and each left TWO copies of
-      # @types/react: 18.3.28 for a peer's range alongside 19.2.18 at the root:
-      #
-      #   pnpm add -D react@^19 ...                        -> 2 copies   (the original)
-      #   + pnpm.overrides, install over the lockfile      -> 2 copies
-      #   + delete pnpm-lock.yaml, keep node_modules       -> 2 copies
-      #   + delete node_modules as well                    -> 1 copy     OK
-      #
-      # pnpm does not prune a store entry that an existing node_modules still points at, so
-      # the stale resolution survives everything short of removing it. Two copies means two
-      # `ReactNode` unions, and every value crossing between them fails to assign — which is
-      # what produced five phantom `bigint` errors here for months, while hiding 21 real
-      # ones. See getloopscale/loopzero-ui#45.
-      #
-      # There is no separate baseline install: this job never uses the locked tree, and
-      # installing one only to delete it wasted a minute per run.
-      #
-      # The trade-off is deliberate. Resolving afresh means this is not byte-for-byte the
-      # tree that ships — which is what a compatibility probe wants, since the question is
-      # whether this SOURCE works against React 19, not whether today's lockfile does. The
-      # shipping tree is what the jobs above verify, on the locked install.
-      - name: Install with React 19 across the whole tree
+      # The lockfile and node_modules are both removed: pnpm keeps a store entry an existing
+      # node_modules still points at, and two copies of @types/react give two `ReactNode` unions
+      # that do not assign to each other. Resolving afresh is the point of a compatibility check.
+      - name: Install with React 18 across the whole tree
         run: |
           # In a subshell rather than `pnpm --dir packages/ui`: `pnpm pkg` takes no
           # directory flag and swallows the value as a command name, failing with
           # `Command "packages/ui" not found` (measured, run 32776375180).
           ( cd packages/ui && pnpm pkg set \
-            "devDependencies.react=^19" \
-            "devDependencies.react-dom=^19" \
-            "devDependencies.@types/react=^19" \
-            "devDependencies.@types/react-dom=^19" )
+            "devDependencies.react=^18" \
+            "devDependencies.react-dom=^18" \
+            "devDependencies.@types/react=^18" \
+            "devDependencies.@types/react-dom=^18" )
           # `pnpm.overrides` is only honoured in the workspace-root manifest. Setting it
           # on the package would be accepted and then ignored — the job would go green
-          # over a tree that never saw React 19.
+          # over a tree that never saw React 18.
           pnpm pkg set \
-            "pnpm.overrides.react=^19" \
-            "pnpm.overrides.react-dom=^19" \
-            "pnpm.overrides.@types/react=^19" \
-            "pnpm.overrides.@types/react-dom=^19"
+            "pnpm.overrides.react=^18" \
+            "pnpm.overrides.react-dom=^18" \
+            "pnpm.overrides.@types/react=^18" \
+            "pnpm.overrides.@types/react-dom=^18"
           rm -rf pnpm-lock.yaml node_modules
           pnpm install --no-frozen-lockfile
 
@@ -244,15 +238,15 @@ jobs:
           echo "@types/react copies in the tree: $copies"
           find node_modules/.pnpm -maxdepth 1 -name '@types+react@*' || true
           if [ "$copies" -ne 1 ]; then
-            echo "::error::Expected exactly 1 copy of @types/react; found $copies. Any type error below would be an artifact of the install, not a React 19 finding."
+            echo "::error::Expected exactly 1 copy of @types/react; found $copies. Any type error below would be an artifact of the install, not a React 18 finding."
             exit 1
           fi
 
-      - name: Typecheck against React 19
+      - name: Typecheck against React 18
         if: matrix.shard == 1
         run: pnpm --filter=loopzero-ui run typecheck
 
-      - name: Test against React 19
+      - name: Test against React 18
         run: pnpm --filter=loopzero-ui run test --shard="${SHARD}/4"
         env:
           SHARD: ${{ matrix.shard }}
@@ -268,8 +262,8 @@ jobs:
   # A SKIPPED dependency counts as a pass; a failed or cancelled one does not. `cancelled` is
   # checked too, or the concurrency group's own cancellations would report green.
   #
-  # `react-19-compat` is deliberately NOT in `needs`: it is an allow-failure lane, and gating on
-  # it would turn a forward-compatibility signal into a merge blocker.
+  # `react-18-compat` is deliberately NOT in `needs`: it is an allow-failure lane, and gating on
+  # it would turn a compatibility signal into a merge blocker.
   ci-ok:
     permissions: {}
     name: CI

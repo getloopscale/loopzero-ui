@@ -45,8 +45,6 @@ import { useDeckState } from "./use-deck-state.js";
 import { useDeckSwipe } from "./use-deck-swipe.js";
 import { useFullscreen } from "./use-fullscreen.js";
 
-import "./transitions.css";
-
 export interface SlideDeckProps {
   /** Markdown string (auto-split) or pre-parsed slide array. */
   slides: SlideDeckInput;
@@ -253,8 +251,10 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
 
   return (
     <DeckContext.Provider data-slot="slide-deck-base" value={contextValue}>
+      {/* biome-ignore lint/a11y/useSemanticElements: a <fieldset> groups form controls, and a deck is not a form */}
       <div
         ref={rootRef}
+        role="group"
         aria-roledescription="slide deck"
         aria-label={ariaLabel}
         data-loopzero-slide-deck
@@ -263,7 +263,6 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
         style={{ position: "relative", width: "100%", height: "100%" }}
       >
         {/* Live region for screen readers announcing slide changes. */}
-        {/* biome-ignore lint/a11y/useSemanticElements: ARIA live region needs explicit role for screen reader announcement; no native HTML equivalent for status updates from non-form, non-output content. */}
         <div
           role="status"
           aria-live="polite"

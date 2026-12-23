@@ -22,7 +22,22 @@
 import type { Element, Root } from "hast";
 import type { MergedSanitizeExtensions } from "./plugin.js";
 
-let cachedBuiltSchema: import("hast-util-sanitize").Schema | undefined;
+/**
+ * The parts of `hast-util-sanitize`'s schema this module reads. Declared here because that
+ * package is an optional peer: naming its types in the published declarations breaks every
+ * consumer that checks libraries and never installed it.
+ */
+export interface SlideSanitizeSchema {
+  tagNames?: Array<string> | null;
+  attributes?: Record<
+    string,
+    Array<string | [string, ...Array<RegExp | boolean | number | string | null | undefined>]>
+  > | null;
+  protocols?: Record<string, Array<string> | null | undefined> | null;
+  clobberPrefix?: string | null;
+}
+
+let cachedBuiltSchema: SlideSanitizeSchema | undefined;
 
 /**
  * Tier 1 built-in extensions to the default sanitize schema. These cover the
@@ -54,7 +69,7 @@ const TIER_1_ATTRIBUTES: Record<string, string[]> = {
  */
 export async function getSlideSanitizeSchema(
   extensions?: MergedSanitizeExtensions,
-): Promise<import("hast-util-sanitize").Schema> {
+): Promise<SlideSanitizeSchema> {
   const baseline = await getBaselineSchema();
   if (
     !extensions ||
@@ -65,7 +80,7 @@ export async function getSlideSanitizeSchema(
   return mergeSchema(baseline, extensions);
 }
 
-async function getBaselineSchema(): Promise<import("hast-util-sanitize").Schema> {
+async function getBaselineSchema(): Promise<SlideSanitizeSchema> {
   if (cachedBuiltSchema) return cachedBuiltSchema;
   const { defaultSchema } = await import("hast-util-sanitize");
   cachedBuiltSchema = mergeSchema(defaultSchema, {
@@ -76,9 +91,9 @@ async function getBaselineSchema(): Promise<import("hast-util-sanitize").Schema>
 }
 
 function mergeSchema(
-  base: import("hast-util-sanitize").Schema,
+  base: SlideSanitizeSchema,
   extensions: MergedSanitizeExtensions,
-): import("hast-util-sanitize").Schema {
+): SlideSanitizeSchema {
   // Merge tag names (deduplicated set).
   const baseTagNames = (base.tagNames ?? []) as string[];
   const tagSet = new Set<string>(baseTagNames);
@@ -109,7 +124,7 @@ function mergeSchema(
     ...base,
     tagNames: Array.from(tagSet),
     attributes: mergedAttrs,
-  } as import("hast-util-sanitize").Schema;
+  } as SlideSanitizeSchema;
 }
 
 /** Count elements by tagName in a hast tree. Used for BANNED_TAG detection (ADR D13). */

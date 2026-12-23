@@ -1,0 +1,18 @@
+{
+  "profile": "esm-only",
+  "excludeEntrypoints": [
+    "./styles.css",
+    "./styles-v3-legacy.css",
+    "./components.css",
+    "./tokens.css",
+    "./tokens-v4.css",
+    "./preset.css",
+    "./preset",
+    "./fonts.css",
+    "./fonts-cdn.css",
+    "./slide/themes/default.css",
+    "./slide/themes/loopscale.css",
+    "./slide-deck/transitions.css",
+    "./bot-face/animations.css"
+  ]
+}
