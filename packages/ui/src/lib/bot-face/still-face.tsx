@@ -31,10 +31,10 @@ interface StillFaceProps extends SVGProps<SVGSVGElement> {
 
 /** A face without motion, beside a name that already says whose it is. */
 export function StillFace({ look, size, mood, ...props }: StillFaceProps) {
-  const { box, head, hair, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
+  const { box, head, hair, headwear, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
   return (
     <svg viewBox={viewBoxOf(box)} width={size} height={size} aria-hidden="true" {...props}>
-      <FacePaths paths={[...head, ...hair, ...eyewear, ...eyes, ...mouth, ...item]} />
+      <FacePaths paths={[...head, ...hair, ...headwear, ...eyewear, ...eyes, ...mouth, ...item]} />
     </svg>
   );
 }

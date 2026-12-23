@@ -667,6 +667,9 @@
 
 ### Added
 
+- `botFaceForDepartment(department, handleOrFace)` dresses a bot in the uniform of its department: engineering, marketing, sales, design, finance, support, operations, research, people or legal. `BOT_DEPARTMENTS` lists them
+- `headwear` on `BotFaceLook`: headphones, cap, fedora, beret, eyeshade, headset, hard hat, goggles, flowers and wig, for any shape. `BotFacePicker` sets it under "More options"
+- A megaphone, a chat bubble and scales among the things a bot can hold
 - Eight more `BotFace` shapes: heart, flower, star, cloud, egg, capsule, pebble and cat. `botFaceFor` keeps dealing the first seven, so a bot with no picked face keeps the one it has
 - `hair` and `hairColor` on `BotFaceLook`: eight big hair styles that fit every shape, sway while the bot is idle and are cut short on small faces. `botFaceFor` gives no hair
 - `eyes`, `item` and `finish` on `BotFaceLook`: six eye styles, eight things a bot can hold to tell its job, and a shaded, outline or sticker finish. `BotFacePicker` sets them all

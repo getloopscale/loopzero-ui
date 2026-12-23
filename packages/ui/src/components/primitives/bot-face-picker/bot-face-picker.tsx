@@ -19,6 +19,11 @@ import {
   botFaceFill,
   botFaceHairColor,
 } from "../../../lib/bot-face/drawing.js";
+import {
+  BOT_FACE_HEADWEAR,
+  type BotFaceHeadwear,
+  coversHair,
+} from "../../../lib/bot-face/headwear.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
 
@@ -28,7 +33,9 @@ export interface BotFacePickerLabels {
   hair: string;
   noHair: string;
   hairColor: string;
-  /** Opens the eyes, the item and the finish. */
+  headwear: string;
+  noHeadwear: string;
+  /** Opens the headwear, the eyes, the item and the finish. */
   more: string;
   eyes: string;
   item: string;
@@ -38,6 +45,7 @@ export interface BotFacePickerLabels {
   shapes: Partial<Record<BotFaceShape, string>>;
   colors: Partial<Record<BotFaceColor, string>>;
   hairs: Partial<Record<BotFaceHair, string>>;
+  headwears: Partial<Record<BotFaceHeadwear, string>>;
   eyeStyles: Partial<Record<BotFaceEyes, string>>;
   items: Partial<Record<BotFaceItem, string>>;
   finishes: Partial<Record<BotFaceFinish, string>>;
@@ -54,6 +62,8 @@ const DEFAULT_LABELS = {
   hair: "Hair",
   noHair: "None",
   hairColor: "Hair color",
+  headwear: "Wearing",
+  noHeadwear: "Nothing on the head",
   more: "More options",
   eyes: "Eyes",
   item: "Holding",
@@ -62,6 +72,7 @@ const DEFAULT_LABELS = {
   shapes: capitalized(BOT_FACE_SHAPES),
   colors: capitalized(BOT_FACE_COLORS),
   hairs: capitalized(BOT_FACE_HAIRS),
+  headwears: { ...capitalized(BOT_FACE_HEADWEAR), hardhat: "Hard hat" },
   eyeStyles: capitalized(BOT_FACE_EYES),
   items: capitalized(BOT_FACE_ITEMS),
   finishes: capitalized(BOT_FACE_FINISHES),
@@ -195,9 +206,13 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
     const items = { ...DEFAULT_LABELS.items, ...labels?.items };
     const finishes = { ...DEFAULT_LABELS.finishes, ...labels?.finishes };
     const hairs = { ...DEFAULT_LABELS.hairs, ...labels?.hairs };
+    const headwears = { ...DEFAULT_LABELS.headwears, ...labels?.headwears };
     const { item: _held, ...emptyHanded } = value;
     const { hair: _hair, hairColor: _hairColor, ...bald } = value;
-    const { item: _item, ...plain } = bald;
+    const { item: _item, headwear: _headwear, ...plain } = bald;
+    const { headwear: _worn, ...bareheaded } = value;
+    // Hair picked under a hat that hides it would seem to do nothing, so the hat comes off.
+    const withHair = coversHair(value.headwear) ? bareheaded : value;
     return (
       <div
         data-slot="bot-face-picker"
@@ -235,8 +250,8 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
               ...BOT_FACE_HAIRS.map((hair) => ({
                 id: hair,
                 label: hairs[hair],
-                look: { ...value, hair },
-                preview: { ...emptyHanded, hair },
+                look: { ...withHair, hair },
+                preview: { ...plain, hairColor: value.hairColor, hair },
               })),
             ]}
           />
@@ -254,6 +269,21 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
               {text.more}
             </summary>
             <div className="mt-3 grid gap-4">
+              <FaceOptions
+                legend={text.headwear}
+                name={`${name}-headwear`}
+                selected={value.headwear ?? "none"}
+                onChange={onChange}
+                options={[
+                  { id: "none", label: text.noHeadwear, look: bareheaded, preview: plain },
+                  ...BOT_FACE_HEADWEAR.map((headwear) => ({
+                    id: headwear,
+                    label: headwears[headwear],
+                    look: { ...value, headwear },
+                    preview: { ...plain, headwear },
+                  })),
+                ]}
+              />
               <FaceOptions
                 legend={text.eyes}
                 name={`${name}-eyes`}

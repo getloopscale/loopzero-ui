@@ -16,7 +16,7 @@ import { cn } from "../../../lib/cn.js";
 const GAZE_REACH = 2.6;
 
 export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "children"> {
-  /** Shape, color, hair, eyes, finish and what it holds. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
+  /** Shape, color, hair, headwear, eyes, finish and what it holds. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
   look: BotFaceLook;
   /** What the bot is doing. Default `idle`. */
   mood?: BotFaceMood;
@@ -86,11 +86,8 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       };
     }, [tracking]);
 
-    const { box, head, hair, eyewear, eyes, mouth, item, clearance, fill, line } = drawFace(
-      look,
-      mood,
-      size,
-    );
+    const { box, head, hair, headwear, eyewear, eyes, mouth, item, clearance, fill, line } =
+      drawFace(look, mood, size);
     const drawn = [
       look.shape,
       fill,
@@ -99,6 +96,7 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       look.finish,
       look.hair,
       look.hairColor,
+      look.headwear,
     ].join();
     const rhythm = hashText(seed ?? `${look.shape}-${look.color}`);
     return (
@@ -130,6 +128,7 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
                 <FacePaths paths={hair} />
               </g>
             ) : null}
+            <FacePaths paths={headwear} />
             <g ref={gaze} data-part="gaze">
               <g data-part="look">
                 <FacePaths paths={eyewear} />

@@ -3,6 +3,8 @@
  * chat app shows is the face the screen draws. Paths sit on a 64 by 64 box.
  */
 
+import { type BotFaceHeadwear, coversHair, headwearPaths } from "./headwear.js";
+
 /**
  * `eyeY` is the height of the eyes and `light` the corner a shaded face is lit from. `clearEyeY` is
  * the height for large eyes, hair or a held item, on a shape whose eyes sit too low for them.
@@ -21,6 +23,8 @@ const SHAPES = {
   },
   square: {
     body: "M24 14h16a14 14 0 0 1 14 14v16a14 14 0 0 1 -14 14h-16a14 14 0 0 1 -14 -14v-16a14 14 0 0 1 14 -14Z",
+    underHat:
+      "M10 34C10 22 20 18 32 18C44 18 54 22 54 34v10a14 14 0 0 1 -14 14h-16a14 14 0 0 1 -14 -14Z",
     crest: "",
     accent: "M15 27c11 -6 23 -6 34 0",
     eyeY: 39,
@@ -39,6 +43,7 @@ const SHAPES = {
   },
   drop: {
     body: "M32 7C42 20 54 29 54 40A22 22 0 0 1 10 40C10 29 22 20 32 7Z",
+    underHat: "M10 40a22 22 0 0 1 44 0a22 22 0 0 1 -44 0Z",
     crest: "",
     accent: "M32 7c3 -3 8 -4 12 -2",
     eyeY: 40,
@@ -48,6 +53,7 @@ const SHAPES = {
   },
   pixel: {
     body: "M18 14h28v6h6v32h-6v6h-28v-6h-6v-32h6Z",
+    underHat: "M12 34C12 22 20 18 32 18C44 18 52 22 52 34v18h-6v6h-28v-6h-6Z",
     crest: "M51 4h5v5h-5Z M57 11h3v3h-3Z",
     accent: "",
     eyeY: 37,
@@ -76,6 +82,7 @@ const SHAPES = {
   },
   heart: {
     body: "M32 58C16 47 8 38 8 27A12.5 12.5 0 0 1 32 21A12.5 12.5 0 0 1 56 27C56 38 48 47 32 58Z",
+    underHat: "M32 58C16 47 8 39 8 29C9 21 20 17 32 17C44 17 55 21 56 29C56 39 48 47 32 58Z",
     crest: "",
     accent: "",
     eyeY: 33,
@@ -139,6 +146,7 @@ const SHAPES = {
   },
   cat: {
     body: "M12 12L25 21H39L52 12V42A20 17 0 0 1 12 42Z",
+    underHat: "M12 34C12 22 20 18 32 18C44 18 52 22 52 34V42A20 17 0 0 1 12 42Z",
     crest: "",
     accent: "M17 20v6 M47 20v6",
     eyeY: 38,
@@ -229,6 +237,12 @@ const ITEMS = {
   pen: { card: "M43 62l2 -7l12 -12l5 5l-12 12Z", detail: "M54 46l5 5" },
   receipt: { card: "M45 45h16v18l-4 -3l-4 3l-4 -3l-4 3Z", detail: "M49 50h8 M49 54.5h8" },
   clock: { card: "M44 54a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z", detail: "M53 49v5h4" },
+  megaphone: { card: "M43 52l15 -7v17l-15 -6Z", detail: "M46.5 58.5l1.5 4.5h3l-1 -3.2 M62 51v5" },
+  chat: { card: "M42 46h21v12h-11l-5 5v-5h-5Z", detail: "M47.5 52h.1 M52.5 52h.1 M57.5 52h.1" },
+  scales: {
+    card: "M41 45h23v18h-23Z",
+    detail: "M52.5 48.5v11 M49.5 59.5h6 M46 50h13 M46 50l-1.8 5h3.6Z M59 50l-1.8 5h3.6Z",
+  },
   phone: { card: "M47 43h13v20h-13Z", detail: "M52 59h3" },
 } as const;
 
@@ -280,6 +294,11 @@ export interface BotFaceLook {
   hair?: BotFaceHair;
   /** Default: a color that stands out from the head. */
   hairColor?: BotFaceColor;
+  /**
+   * What the bot wears, in place of the accessory. A cap, fedora, beret, hard hat or wig hides the
+   * hair.
+   */
+  headwear?: BotFaceHeadwear;
   /** What the bot holds, to tell its job. Not drawn below 36 pixels, the faces that repeat beside messages. */
   item?: BotFaceItem;
   /** Default `flat`. */
@@ -341,6 +360,51 @@ export function botFaceFor(handle: string): BotFaceLook {
   };
 }
 
+/** The uniform of each department: a glance at the list tells who does what. */
+const UNIFORMS = {
+  engineering: { headwear: "headphones", item: "code" },
+  marketing: { headwear: "cap", item: "megaphone" },
+  sales: { headwear: "fedora", item: "phone" },
+  design: { headwear: "beret", item: "pen" },
+  finance: { headwear: "eyeshade", item: "receipt" },
+  support: { headwear: "headset", item: "chat" },
+  operations: { headwear: "hardhat", item: "clock" },
+  research: { headwear: "goggles", item: "chart" },
+  people: { headwear: "flowers", item: "mail" },
+  legal: { headwear: "wig", item: "scales" },
+} as const satisfies Record<string, { headwear: BotFaceHeadwear; item: BotFaceItem }>;
+
+export type BotDepartment = keyof typeof UNIFORMS;
+/** The departments with a uniform, in the order a picker shows them. */
+export const BOT_DEPARTMENTS = Object.keys(UNIFORMS) as readonly BotDepartment[];
+
+/** Closed like `DEALT_SHAPES`, and for the same reason. */
+const DEALT_HAIR = [
+  "sweep",
+  "flame",
+  "spikes",
+  "puff",
+  "swirl",
+  "mohawk",
+  "wave",
+  "bunches",
+] as const satisfies readonly BotFaceHair[];
+
+/**
+ * A face in the uniform of a department. Pass the bot's handle for a new face, always the same one
+ * for that handle, or a face to keep it and change only what it wears and holds.
+ */
+export function botFaceForDepartment(
+  department: BotDepartment,
+  bot: string | BotFaceLook,
+): BotFaceLook {
+  const uniform = UNIFORMS[department];
+  if (typeof bot !== "string") return { ...bot, ...uniform };
+  const look = { ...botFaceFor(bot), ...uniform };
+  if (coversHair(uniform.headwear)) return look;
+  return { ...look, hair: DEALT_HAIR[(hashText(bot) >>> 4) % DEALT_HAIR.length] as BotFaceHair };
+}
+
 export interface FacePath {
   d: string;
   fill?: string;
@@ -356,6 +420,7 @@ export interface FaceDrawing {
   /** Head, crest and accent. */
   head: FacePath[];
   hair: FacePath[];
+  headwear: FacePath[];
   /** Visor or glasses: behind the eyes, and still while they blink. */
   eyewear: FacePath[];
   /** The part that blinks. */
@@ -491,16 +556,41 @@ const STICKER_EDGE = [
   { stroke: WHITE, strokeWidth: 11 },
 ] as const;
 
+/** A color without its hue, for what a sleeping bot wears. */
+function grayOf(hex: string): string {
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+  const level = Math.round(0.3 * r + 0.59 * g + 0.11 * b)
+    .toString(16)
+    .padStart(2, "0");
+  return `#${level}${level}${level}`;
+}
+
+function headwearFor(look: BotFaceLook, eyeY: number, asleep: boolean): FacePath[] {
+  if (!look.headwear) return [];
+  const transform = `translate(32 ${eyeY - 37}) scale(${SHAPES[look.shape].hairWidth} 1) translate(-32 0)`;
+  const paint = (color?: string) => (color && asleep ? grayOf(color) : color);
+  return headwearPaths(look.headwear).map((path) => ({
+    ...path,
+    fill: paint(path.fill),
+    stroke: paint(path.stroke),
+    transform,
+  }));
+}
+
 function headFor(
   look: BotFaceLook,
   fill: string,
   line: string,
   eyeY: number,
   hairAt: string,
+  headwear: FacePath[],
 ): FacePath[] {
-  const { body, crest, accent, light, ears } = SHAPES[look.shape];
+  const shape = SHAPES[look.shape];
+  const { crest, accent, light, ears } = shape;
+  // Ears, lobes and corners would stick out around a hat, so it sits on a lower crown.
+  const body = coversHair(look.headwear) && "underHat" in shape ? shape.underHat : shape.body;
   const finish = look.finish ?? "flat";
-  const accessory = look.accessory !== false && !look.hair;
+  const accessory = look.accessory !== false && !look.hair && !look.headwear;
   const sides =
     look.hair && ears ? `${disc(32 - ears, eyeY + 1, 5)} ${disc(32 + ears, eyeY + 1, 5)}` : "";
   const paper = finish === "outline" ? WHITE : fill;
@@ -512,6 +602,9 @@ function headFor(
     for (const paint of STICKER_EDGE) {
       if (look.hair) head.push({ d: HAIR[look.hair].body, transform: hairAt, ...paint });
       head.push({ d: edge, ...paint });
+      for (const { d, transform, strokeWidth = 0 } of headwear) {
+        head.push({ d, transform, ...paint, strokeWidth: strokeWidth + paint.strokeWidth - 4 });
+      }
     }
   }
   if (sides) head.push({ d: sides, fill: paper, stroke: fill, strokeWidth: 4 });
@@ -569,23 +662,26 @@ function boxFor(look: BotFaceLook, short: boolean): FaceDrawing["box"] {
 }
 
 export function drawFace(
-  look: BotFaceLook,
+  chosen: BotFaceLook,
   mood: BotFaceMood = "idle",
   size = SMALLEST_WITH_LONG_HAIR,
 ): FaceDrawing {
+  const look = coversHair(chosen.headwear) ? { ...chosen, hair: undefined } : chosen;
   const shape = SHAPES[look.shape];
   const { fill, line } = mood === "asleep" ? ASLEEP : COLORS[look.color];
   const eyes = look.eyes ?? "oval";
   const eyeY =
-    "clearEyeY" in shape && (look.item || look.hair || eyes !== "oval")
+    "clearEyeY" in shape && (look.item || look.hair || look.headwear || eyes !== "oval")
       ? shape.clearEyeY
       : shape.eyeY;
+  const headwear = headwearFor(look, eyeY, mood === "asleep");
   const short = size < SMALLEST_WITH_LONG_HAIR;
   const hairAt = hairTransform(look, eyeY, short);
   return {
     box: boxFor(look, short),
-    head: headFor(look, fill, line, eyeY, hairAt),
+    head: headFor(look, fill, line, eyeY, hairAt, headwear),
     hair: hairFor(look, mood === "asleep", hairAt),
+    headwear,
     eyewear: eyewearFor(eyes, eyeY),
     eyes: eyesFor(mood, eyes, eyeY),
     mouth: look.hair
@@ -622,8 +718,8 @@ export function botFaceSvg(
   look: BotFaceLook,
   { mood = "idle", size = 256, background }: BotFaceSvgOptions = {},
 ): string {
-  const { box, head, hair, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
-  const paths = [...head, ...hair, ...eyewear, ...eyes, ...mouth, ...item].map(
+  const { box, head, hair, headwear, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
+  const paths = [...head, ...hair, ...headwear, ...eyewear, ...eyes, ...mouth, ...item].map(
     ({ d, fill = "none", stroke, strokeWidth, opacity, transform }) =>
       `<path d="${d}" fill="${fill}"${
         stroke

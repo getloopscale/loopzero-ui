@@ -2,14 +2,17 @@ import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
+  BOT_DEPARTMENTS,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
   BOT_FACE_HAIRS,
+  BOT_FACE_HEADWEAR,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
   BotFace,
   botFaceFor,
+  botFaceForDepartment,
   botFaceSvg,
 } from "./index.js";
 
@@ -43,6 +46,7 @@ describe("BotFace", () => {
       ...BOT_FACE_SHAPES.map((shape) => botFaceSvg({ ...LOOK, shape })),
       ...BOT_FACE_EYES.slice(1).map((eyes) => botFaceSvg({ ...LOOK, eyes })),
       ...BOT_FACE_HAIRS.map((hair) => botFaceSvg({ ...LOOK, hair })),
+      ...BOT_FACE_HEADWEAR.map((headwear) => botFaceSvg({ ...LOOK, headwear })),
       ...BOT_FACE_ITEMS.map((item) => botFaceSvg({ ...LOOK, item })),
       ...BOT_FACE_FINISHES.slice(1).map((finish) => botFaceSvg({ ...LOOK, finish })),
     ];
@@ -63,6 +67,16 @@ describe("BotFace", () => {
       const own = botFaceSvg({ shape: "round", color, hair: "puff" });
       expect(own).not.toBe(botFaceSvg({ shape: "round", color, hair: "puff", hairColor: color }));
     }
+  });
+
+  it("hides hair under a hat and keeps it with headphones", () => {
+    const hair = { ...LOOK, hair: "puff" } as const;
+    expect(botFaceSvg({ ...hair, headwear: "hardhat" })).toBe(
+      botFaceSvg({ ...LOOK, headwear: "hardhat" }),
+    );
+    expect(botFaceSvg({ ...hair, headwear: "headphones" })).not.toBe(
+      botFaceSvg({ ...LOOK, headwear: "headphones" }),
+    );
   });
 
   it("cuts long hair short on a small face, so the face keeps the room", () => {
@@ -141,5 +155,31 @@ describe("botFaceSvg", () => {
     const holder = document.createElement("div");
     holder.innerHTML = svg;
     expect(holder.querySelector("script")).toBeNull();
+  });
+});
+
+describe("botFaceForDepartment", () => {
+  it("gives each department a uniform of its own", () => {
+    const uniforms = BOT_DEPARTMENTS.map((department) => {
+      const { headwear, item } = botFaceForDepartment(department, "scout");
+      return `${headwear} ${item}`;
+    });
+    expect(new Set(uniforms).size).toBe(BOT_DEPARTMENTS.length);
+  });
+
+  it("always gives the same handle the same face, and different bots different faces", () => {
+    const face = (handle: string) => botFaceForDepartment("engineering", handle);
+    expect(face("scout")).toEqual(face("scout"));
+    const team = Array.from({ length: 12 }, (_, at) => JSON.stringify(face(`bot-${at}`)));
+    expect(new Set(team).size).toBeGreaterThan(8);
+  });
+
+  it("keeps the shape and color the handle has without a department", () => {
+    expect(botFaceForDepartment("legal", "scout")).toMatchObject(botFaceFor("scout"));
+  });
+
+  it("dresses a face that was already picked and leaves the rest of it alone", () => {
+    const own = { shape: "cat", color: "pink", hair: "wave", eyes: "bar", item: "mail" } as const;
+    expect(botFaceForDepartment("design", own)).toEqual({ ...own, headwear: "beret", item: "pen" });
   });
 });

@@ -638,22 +638,27 @@ export { PreviewPanel } from "./components/composites/preview-panel/index.js";
 // Bot team: the face, the roster, the conversation and the settings of a team of bots.
 export { BotFace, type BotFaceProps } from "./components/primitives/bot-face/index.js";
 export {
+  BOT_DEPARTMENTS,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
   BOT_FACE_HAIRS,
+  BOT_FACE_HEADWEAR,
   BOT_FACE_ITEMS,
   type BotFaceEyes,
   type BotFaceFinish,
   type BotFaceHair,
+  type BotFaceHeadwear,
   type BotFaceItem,
   BOT_FACE_SHAPES,
+  type BotDepartment,
   type BotFaceColor,
   type BotFaceLook,
   type BotFaceMood,
   type BotFaceShape,
   type BotFaceSvgOptions,
   botFaceFor,
+  botFaceForDepartment,
   botFaceSvg,
 } from "./components/primitives/bot-face/index.js";
 export {

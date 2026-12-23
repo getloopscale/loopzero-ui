@@ -1,14 +1,17 @@
 import type { Story } from "@ladle/react";
 import {
+  BOT_DEPARTMENTS,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
   BOT_FACE_HAIRS,
+  BOT_FACE_HEADWEAR,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
   BotFace,
   type BotFaceLook,
   type BotFaceMood,
+  botFaceForDepartment,
   botFaceSvg,
 } from "./index.js";
 
@@ -194,6 +197,56 @@ export const HairOnEveryShape: Story = () => (
         ))}
         {BOT_FACE_HAIRS.map((hair) => (
           <BotFace key={hair} still size={32} look={{ shape, hair, color: COLOR_OF(row) }} />
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+/** The uniform tells the department; color, shape and hair stay the bot's own. */
+export const Departments: Story = () => (
+  <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2">
+    {BOT_DEPARTMENTS.map((department) => (
+      <div key={department} className="flex flex-wrap items-center gap-4">
+        <span className="w-24 text-body-sm text-foreground capitalize">{department}</span>
+        {["scout", "quill", "ringer"].map((handle) => (
+          <BotFace
+            key={handle}
+            size={88}
+            seed={handle}
+            look={botFaceForDepartment(department, `${department}-${handle}`)}
+          />
+        ))}
+        {["scout", "quill"].map((handle) => (
+          <BotFace
+            key={handle}
+            size={40}
+            still
+            look={botFaceForDepartment(department, `${department}-${handle}`)}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+export const HeadwearOnEveryShape: Story = () => (
+  <div className="grid gap-3">
+    {BOT_FACE_SHAPES.map((shape, row) => (
+      <div key={shape} className="flex flex-wrap items-end gap-4">
+        {BOT_FACE_HEADWEAR.map((headwear, column) => (
+          <BotFace
+            key={headwear}
+            still
+            size={64}
+            look={{
+              shape,
+              headwear,
+              color: COLOR_OF(row),
+              eyes: BOT_FACE_EYES[column % BOT_FACE_EYES.length] ?? "oval",
+              finish: BOT_FACE_FINISHES[row % BOT_FACE_FINISHES.length] ?? "flat",
+            }}
+          />
         ))}
       </div>
     ))}

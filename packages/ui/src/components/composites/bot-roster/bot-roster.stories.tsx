@@ -1,5 +1,6 @@
 import type { Story } from "@ladle/react";
 import { useState } from "react";
+import { BOT_DEPARTMENTS, botFaceForDepartment } from "../../primitives/bot-face/index.js";
 import { Button } from "../../primitives/button/index.js";
 import { BotRoster } from "./bot-roster.js";
 import type { BotSummary } from "./index.js";
@@ -54,6 +55,19 @@ const TEAM: BotSummary[] = (
 /** A full team: two bots have something going on, and only they move. */
 export const FullTeam: Story = () => (
   <BotRoster bots={TEAM} activeHandle="quill" className="max-w-xs" />
+);
+
+/** One bot of each department, told apart by what it wears. */
+export const Departments: Story = () => (
+  <BotRoster
+    bots={BOT_DEPARTMENTS.map((department) => ({
+      handle: department,
+      name: department.replace(/^./, (letter) => letter.toUpperCase()),
+      role: "Ready to work",
+      face: botFaceForDepartment(department, department),
+    }))}
+    className="max-w-xs"
+  />
 );
 
 export const Loading: Story = () => <BotRoster bots={[]} loading className="max-w-xs" />;

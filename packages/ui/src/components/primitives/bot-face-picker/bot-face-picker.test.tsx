@@ -50,6 +50,29 @@ describe("BotFacePicker", () => {
     expect(onChange).toHaveBeenLastCalledWith(LOOK);
   });
 
+  it("puts something on the head and takes it off", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<BotFacePicker value={LOOK} onChange={onChange} />);
+    await userEvent.click(screen.getByText("More options"));
+    await userEvent.click(screen.getByRole("radio", { name: "Hard hat" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, headwear: "hardhat" });
+    rerender(<BotFacePicker value={{ ...LOOK, headwear: "hardhat" }} onChange={onChange} />);
+    await userEvent.click(screen.getByRole("radio", { name: "Nothing on the head" }));
+    expect(onChange).toHaveBeenLastCalledWith(LOOK);
+  });
+
+  it("takes off a hat that would hide the hair just picked, and keeps headphones", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <BotFacePicker value={{ ...LOOK, headwear: "cap" }} onChange={onChange} />,
+    );
+    await userEvent.click(screen.getByRole("radio", { name: "Sweep" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, hair: "sweep" });
+    rerender(<BotFacePicker value={{ ...LOOK, headwear: "headphones" }} onChange={onChange} />);
+    await userEvent.click(screen.getByRole("radio", { name: "Sweep" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, headwear: "headphones", hair: "sweep" });
+  });
+
   it("draws the shapes without hair, which would make them look alike", () => {
     const tile = (name: string) =>
       screen.getByRole("radio", { name }).parentElement?.querySelector("svg")?.innerHTML;

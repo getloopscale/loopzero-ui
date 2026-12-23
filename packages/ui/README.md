@@ -168,6 +168,9 @@ A look is plain data: one of 15 shapes and 10 colors, and optionally `hair`, `ey
 an `item` that tells the job, as in `{ shape: "egg", color: "blue", hair: "flame", item: "mail" }`.
 `BotFacePicker` edits all of it.
 
+`botFaceForDepartment("engineering", "scout")` puts the bot in the uniform of its department, with
+headphones and code in hand, and keeps the shape and color `botFaceFor` gives that handle.
+
 `botFaceSvg(look)` returns the same drawing as SVG text, for the picture a chat app shows beside each
 message. The motion ships in `styles.css`; an app that imports only part of the CSS adds
 `loopzero-ui/bot-face/animations.css`. **Screens / Bot Team** in Ladle shows them all working together.

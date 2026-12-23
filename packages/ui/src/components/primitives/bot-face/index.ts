@@ -1,5 +1,6 @@
 export { BotFace, type BotFaceProps } from "./bot-face.js";
 export {
+  BOT_DEPARTMENTS,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
@@ -10,11 +11,14 @@ export {
   type BotFaceHair,
   type BotFaceItem,
   BOT_FACE_SHAPES,
+  type BotDepartment,
   type BotFaceColor,
   type BotFaceLook,
   type BotFaceMood,
   type BotFaceShape,
   type BotFaceSvgOptions,
   botFaceFor,
+  botFaceForDepartment,
   botFaceSvg,
 } from "../../../lib/bot-face/drawing.js";
+export { BOT_FACE_HEADWEAR, type BotFaceHeadwear } from "../../../lib/bot-face/headwear.js";
