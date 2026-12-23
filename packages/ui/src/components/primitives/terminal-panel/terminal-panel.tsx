@@ -69,7 +69,7 @@ const TerminalPanel = forwardRef<HTMLDivElement, TerminalPanelProps>(
           {lines.map((line) => {
             const kind = line.kind ?? "stdout";
             return (
-              <li key={line.id} className={cn("whitespace-pre-wrap", kindColor[kind])}>
+              <li key={line.id} className={cn("whitespace-pre-wrap break-words", kindColor[kind])}>
                 {kind === "command" ? (
                   <>
                     <span className="select-none text-primary">{promptPrefix} </span>

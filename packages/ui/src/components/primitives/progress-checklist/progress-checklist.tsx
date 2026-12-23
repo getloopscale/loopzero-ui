@@ -13,8 +13,8 @@ const statusIcon = {
 
 const statusToneText: Record<TaskStepStatus, string> = {
   pending: "text-muted-foreground",
-  running: "text-primary",
-  done: "text-success line-through",
+  running: "font-medium text-foreground",
+  done: "text-muted-foreground",
   skipped: "text-muted-foreground line-through",
 };
 
@@ -25,6 +25,13 @@ const statusBg: Record<TaskStepStatus, string> = {
   skipped: "bg-muted text-muted-foreground",
 };
 
+const defaultStatusLabels: Record<TaskStepStatus, string> = {
+  pending: "Pending",
+  running: "In progress",
+  done: "Done",
+  skipped: "Skipped",
+};
+
 interface ProgressChecklistProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title?: ReactNode;
   steps: TaskStep[];
@@ -32,16 +39,19 @@ interface ProgressChecklistProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
    * If true, shows percentage bar for running steps with `progress`.
    */
   showProgressBars?: boolean;
+  /** Status words read by screen readers before each step. English by default. */
+  statusLabels?: Partial<Record<TaskStepStatus, string>>;
 }
 
 /**
  * ProgressChecklist — right-inspector checklist.
  *
  * Visual: vertical list of steps with status dot, label, optional progress bar.
- * Matches WIREMOCKS §3 / §4 ("Progresso") with checkmarks and pulse on running.
+ * Matches WIREMOCKS §3 / §4 ("Progresso") with checkmarks and pulse on running. The icon carries
+ * the status on screen and `statusLabels` carries it for screen readers.
  */
 const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
-  ({ className, title, steps, showProgressBars = true, ...props }, ref) => (
+  ({ className, title, steps, showProgressBars = true, statusLabels, ...props }, ref) => (
     <section
       data-slot="progress-checklist"
       ref={ref}
@@ -57,20 +67,34 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
         {steps.map((step) => {
           const Icon = statusIcon[step.status];
           return (
-            <li key={step.id} className="grid grid-cols-[auto_1fr] items-start gap-3">
+            <li
+              key={step.id}
+              className="grid grid-cols-[auto_1fr] items-start gap-3"
+              aria-current={step.status === "running" ? "step" : undefined}
+            >
               <span
-                className={cn(
-                  "mt-0.5 grid size-5 place-items-center rounded-full",
-                  statusBg[step.status],
-                )}
+                className={cn("grid size-5 place-items-center rounded-full", statusBg[step.status])}
                 aria-hidden="true"
               >
                 <Icon className={cn("size-3", step.status === "running" && "animate-spin")} />
               </span>
               <div className="min-w-0">
-                <p className={cn("text-body-sm", statusToneText[step.status])}>{step.label}</p>
+                <p className={cn("break-words text-body-sm", statusToneText[step.status])}>
+                  <span className="sr-only">
+                    {statusLabels?.[step.status] ?? defaultStatusLabels[step.status]}:{" "}
+                  </span>
+                  {step.label}
+                </p>
                 {showProgressBars && step.status === "running" && step.progress !== undefined ? (
-                  <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted">
+                  // biome-ignore lint/a11y/useFocusableInteractive: a progressbar only reports a value, there is nothing to operate
+                  <div
+                    className="mt-2 h-1 w-full overflow-hidden rounded-full bg-muted"
+                    role="progressbar"
+                    aria-label={step.label}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(step.progress * 100)}
+                  >
                     <div
                       className="h-full bg-primary transition-[width] duration-base ease-out-soft"
                       style={{ width: `${Math.round(step.progress * 100)}%` }}

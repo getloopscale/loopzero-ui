@@ -51,7 +51,8 @@ interface TaskHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
 /**
  * TaskHeader — title bar for a task pane.
  *
- * Visual: display-md title with chevron + optional status badge with pulse + actions slot.
+ * Visual: title with chevron + optional status badge with pulse + actions slot. A long title wraps,
+ * so the task can always be read in full.
  */
 const TaskHeader = forwardRef<HTMLElement, TaskHeaderProps>(
   ({ className, title, status, onToggle, actions, ...props }, ref) => (
@@ -65,19 +66,19 @@ const TaskHeader = forwardRef<HTMLElement, TaskHeaderProps>(
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <h2 className="truncate font-display text-title-lg tracking-tight">{title}</h2>
+        <h2 className="min-w-0 break-words font-display text-title-md tracking-tight">{title}</h2>
         {onToggle ? (
           <button
             type="button"
             onClick={onToggle}
             aria-label="Toggle task details"
-            className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ChevronDown className="size-4" />
           </button>
         ) : null}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
         {status ? (
           <Badge variant={statusVariant[status]}>
             <Badge.Dot

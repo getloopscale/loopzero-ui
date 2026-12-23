@@ -168,14 +168,19 @@ describe("ChatComposer variant='compact'", () => {
 });
 
 describe("ChatComposer default variant", () => {
-  it("keeps its two-row box, divider and sizing untouched", () => {
-    const { container } = render(<ChatComposer value="" onValueChange={() => undefined} />);
-    const form = container.querySelector('[data-slot="chat-composer"]');
+  it("starts at two rows and otherwise looks like the compact one", () => {
+    const { container, rerender } = render(<ChatComposer value="hi" onValueChange={() => {}} />);
+    const form = container.querySelector("form");
+    const look = () => [
+      form?.className,
+      screen.getByRole("textbox").className,
+      screen.getByRole("button", { name: "Send message" }).className,
+    ];
     expect(form).toHaveAttribute("data-variant", "default");
-    expect(form).toHaveClass("rounded-2xl");
-    const box = screen.getByRole("textbox", { name: "Chat message" });
-    expect(box).toHaveAttribute("rows", "2");
-    expect(box.style.height).toBe("");
-    expect(container.querySelector(".border-t")).not.toBeNull();
+    expect(screen.getByRole("textbox")).toHaveAttribute("rows", "2");
+    const defaultLook = look();
+    rerender(<ChatComposer variant="compact" value="hi" onValueChange={() => {}} />);
+    expect(screen.getByRole("textbox")).toHaveAttribute("rows", "1");
+    expect(look()).toEqual(defaultLook);
   });
 });

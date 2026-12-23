@@ -1,4 +1,4 @@
-import { Bot, CheckCircle2, Loader2, Terminal } from "lucide-react";
+import { Bot, CheckCircle2, Loader2, Terminal, XCircle } from "lucide-react";
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -42,7 +42,10 @@ const RunningTasksPanel = forwardRef<HTMLElement, RunningTasksPanelProps>(
       <section
         data-slot="running-tasks-panel"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card p-4", className)}
+        className={cn(
+          "rounded-xl border border-border bg-card p-4 text-card-foreground",
+          className,
+        )}
         {...props}
       >
         <Group title="Running" empty="Nothing running" items={running} />
@@ -74,7 +77,7 @@ function Group({
       {items.length === 0 ? (
         <p className="text-body-sm text-muted-foreground">{empty}</p>
       ) : (
-        <ul className="grid gap-1">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-1">
           {items.map((task) => {
             const SourceIcon = sourceIcon[task.source];
             return (
@@ -83,17 +86,20 @@ function Group({
                 className="flex items-center gap-2 rounded-md px-2 py-1.5 text-body-sm"
               >
                 {task.status === "running" ? (
-                  <Loader2 className="size-3.5 animate-spin text-primary" aria-label="running" />
+                  <Loader2
+                    className="size-3.5 shrink-0 animate-spin text-primary"
+                    aria-label="running"
+                  />
                 ) : task.status === "completed" ? (
-                  <CheckCircle2 className="size-3.5 text-success" aria-label="completed" />
+                  <CheckCircle2 className="size-3.5 shrink-0 text-success" aria-label="completed" />
                 ) : (
-                  <span className="size-2 rounded-full bg-destructive" aria-label="failed" />
+                  <XCircle className="size-3.5 shrink-0 text-destructive" aria-label="failed" />
                 )}
                 <SourceIcon
                   className="size-3.5 shrink-0 text-muted-foreground"
                   aria-hidden="true"
                 />
-                <span className="flex-1 truncate">{task.label}</span>
+                <span className="min-w-0 flex-1 break-words">{task.label}</span>
                 <span className="font-mono text-label text-muted-foreground uppercase">
                   {sourceLabel[task.source]}
                 </span>

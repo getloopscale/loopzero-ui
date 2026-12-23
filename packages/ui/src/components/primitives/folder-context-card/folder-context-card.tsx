@@ -80,6 +80,7 @@ function Tree({
             <button
               type="button"
               onClick={() => onEntryClick?.(entry.id)}
+              aria-expanded={hasChildren ? !!entry.open : undefined}
               className={cn(
                 "flex w-full items-center gap-2 rounded-md px-2 py-1.5",
                 "font-sans text-body-sm text-foreground",

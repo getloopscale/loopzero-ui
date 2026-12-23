@@ -47,7 +47,7 @@ const BrowserControls = forwardRef<HTMLDivElement, BrowserControlsProps>(
         readOnly={readOnlyUrl ?? !onUrlChange}
         aria-label="Address"
         className={cn(
-          "ml-2 h-7 flex-1 rounded-md border border-border/40 bg-muted/40 px-2",
+          "ml-2 h-7 min-w-0 flex-1 rounded-md border border-border/40 bg-muted/40 px-2",
           "font-mono text-code-sm text-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         )}

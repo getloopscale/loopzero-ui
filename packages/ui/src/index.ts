@@ -401,7 +401,11 @@ export {
   type ToolCallPartProps,
 } from "./components/composites/chat-message/index.js";
 export { ChatThread } from "./components/primitives/chat-thread/index.js";
-export { ModelSelector, type ModelOption } from "./components/primitives/model-selector/index.js";
+export {
+  ModelSelector,
+  type ModelOption,
+  type ModelSelectorVariant,
+} from "./components/primitives/model-selector/index.js";
 export {
   IntentSelector,
   type IntentOption,

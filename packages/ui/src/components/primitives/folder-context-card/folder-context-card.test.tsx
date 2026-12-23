@@ -33,4 +33,12 @@ describe("FolderContextCard", () => {
     await user.click(screen.getByText("README.md"));
     expect(onEntryClick).toHaveBeenCalledWith("readme");
   });
+
+  it("tells whether a folder with children is open", () => {
+    const { rerender } = render(<FolderContextCard entries={entries} />);
+    expect(screen.getByRole("button", { name: "src" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "README.md" })).not.toHaveAttribute("aria-expanded");
+    rerender(<FolderContextCard entries={entries.map((entry) => ({ ...entry, open: false }))} />);
+    expect(screen.getByRole("button", { name: "src" })).toHaveAttribute("aria-expanded", "false");
+  });
 });

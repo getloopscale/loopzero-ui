@@ -8,19 +8,22 @@ import { cn } from "../../../lib/cn.js";
  *
  * Variants:
  *   - default     muted surface, hairline border
- *   - primary     brand-colored outline and a soft wash of it
+ *   - primary     brand-colored outline and text
  *   - accent      lime fill with ink text (pro / beta / new)
  *   - success     deploy succeeded
  *   - warning     attention needed
  *   - destructive failed
  *   - outline     transparent, just border
  *
+ * State variants sit on the card surface and carry the state in the border and the text. A tint of
+ * the state color behind the text took the light success label below 4.5:1.
+ *
  * Status dots are inlined via `<Badge.Dot />` for things like "Building…",
  * "Running", "Failed" rows in deployment lists.
  */
 const badgeVariants = cva(
   [
-    "inline-flex items-center gap-1.5 rounded-full border",
+    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border",
     "font-sans uppercase tracking-wider",
     "transition-colors",
   ],
@@ -28,11 +31,11 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "border-border/40 bg-muted text-muted-foreground",
-        primary: "border-primary/30 bg-primary/10 text-primary",
+        primary: "border-primary/40 bg-card text-primary",
         accent: "border-accent bg-accent text-accent-foreground",
-        success: "border-success/40 bg-success/15 text-success",
-        warning: "border-warning/40 bg-warning/15 text-warning",
-        destructive: "border-destructive/40 bg-destructive/15 text-destructive",
+        success: "border-success/40 bg-card text-success",
+        warning: "border-warning/40 bg-card text-warning",
+        destructive: "border-destructive/40 bg-card text-destructive",
         outline: "border-border bg-transparent text-foreground",
       },
       size: {

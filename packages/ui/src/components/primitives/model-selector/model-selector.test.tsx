@@ -24,6 +24,17 @@ describe("ModelSelector", () => {
     expect(onChange).toHaveBeenCalledWith("sonnet");
   });
 
+  it("picks a model from the quiet variant too", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<ModelSelector variant="quiet" value="opus" options={options} onChange={onChange} />);
+    const trigger = screen.getByRole("button", { name: "Opus 4.7" });
+    expect(trigger).toHaveAttribute("data-variant", "quiet");
+    await user.click(trigger);
+    await user.click(await screen.findByText("Sonnet 4.6"));
+    expect(onChange).toHaveBeenCalledWith("sonnet");
+  });
+
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<ModelSelector value="opus" options={options} />);
   });

@@ -1,20 +1,26 @@
 import type { Story } from "@ladle/react";
-import { GitBranch } from "lucide-react";
+import { GitBranch, SquarePen } from "lucide-react";
 import { useState } from "react";
 import { AgentTimeline } from "../components/composites/agent-timeline/agent-timeline.js";
-import { ChatComposer } from "../components/composites/chat-composer/chat-composer.js";
 import { PreviewPanel } from "../components/composites/preview-panel/preview-panel.js";
 import { Button } from "../components/primitives/button/index.js";
+import { ChatThread } from "../components/primitives/chat-thread/chat-thread.js";
 import { DiffViewer } from "../components/primitives/diff-viewer/diff-viewer.js";
-import { ModelSelector } from "../components/primitives/model-selector/model-selector.js";
 import { RunStats } from "../components/primitives/run-stats/run-stats.js";
 import { RunningTasksPanel } from "../components/primitives/running-tasks-panel/running-tasks-panel.js";
-import { Sidebar } from "../components/primitives/sidebar/index.js";
 import { TerminalPanel } from "../components/primitives/terminal-panel/terminal-panel.js";
 import { TopNav } from "../components/primitives/topnav/index.js";
 import type { AgentEvent } from "../types/agent.js";
+import { FollowUps, ScreenComposer, UserMessage, useFollowUps } from "./screen-composer.js";
+import { ScreenShell, type ScreenView } from "./screen-shell.js";
 
+/**
+ * Code workspace. A developer decides whether the change is ready for a pull request, so what the
+ * agent did reads on one side and its proof (preview, diff, terminal) on the other.
+ */
 export default { title: "Screens / Code Workspace" };
+
+const SESSION = "Build the alignment grid demo";
 
 const events: AgentEvent[] = [
   {
@@ -38,7 +44,7 @@ const events: AgentEvent[] = [
     type: "edit",
     label: "Edit AlignmentGrid.tsx",
     path: "src/components/AlignmentGrid.tsx",
-    diff: { added: 142, removed: 38 },
+    diff: { added: 85, removed: 12 },
     status: "success",
     timestamp: "9:58:42 PM",
   },
@@ -47,150 +53,157 @@ const events: AgentEvent[] = [
   { id: "6", type: "build", label: "Build", status: "running" },
 ];
 
-export const Default: Story = () => {
-  const [mode, setMode] = useState("code");
-  const [prompt, setPrompt] = useState("");
-  const [model, setModel] = useState("opus-4-7");
+/** Stands in for the page the dev server would render. */
+function GridDemo() {
   return (
-    <div className="dark -m-12 flex h-[820px] overflow-hidden bg-background">
-      <Sidebar className="h-full">
-        <Sidebar.Header>
-          <span className="grid size-8 place-items-center rounded-lg bg-primary font-black font-display text-primary-foreground">
-            T
-          </span>
-          <div className="grid">
-            <span className="font-display text-title-md leading-none">acme-web</span>
-            <span className="font-mono text-label text-muted-foreground">
-              claude/alignment-grid
-            </span>
-          </div>
-        </Sidebar.Header>
-        <Sidebar.Section title="Sessions">
-          <Sidebar.Item active>Build the alignment grid demo</Sidebar.Item>
-          <Sidebar.Item>Integrate API client with retries</Sidebar.Item>
-          <Sidebar.Item>Race condition in upload queue</Sidebar.Item>
-          <Sidebar.Item>Add keyboard shortcuts to command palette</Sidebar.Item>
-        </Sidebar.Section>
-        <Sidebar.Footer>
-          <span className="font-mono text-label text-muted-foreground">Settings</span>
-        </Sidebar.Footer>
-      </Sidebar>
-
-      <main className="flex flex-1 flex-col">
-        <TopNav>
-          <TopNav.Left>
-            <TopNav.Breadcrumbs
-              items={[{ label: "acme-web", href: "#" }, { label: "Build the alignment grid demo" }]}
-            />
-          </TopNav.Left>
-          <TopNav.Center>
-            <TopNav.ModeSwitcher
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: "chat", label: "Chat" },
-                { value: "infra", label: "Infra" },
-                { value: "code", label: "Code" },
-              ]}
-            />
-          </TopNav.Center>
-          <TopNav.Right>
-            <Button size="sm" variant="secondary">
-              <GitBranch /> main ← claude/alignment-grid
-            </Button>
-            <Button size="sm">Create PR</Button>
-          </TopNav.Right>
-        </TopNav>
-
-        <div className="grid flex-1 grid-cols-[1fr_1fr] gap-0 overflow-hidden">
-          {/* Left: agent timeline + composer */}
-          <section className="flex flex-col gap-4 overflow-y-auto border-border/40 border-r px-4 py-4">
-            <AgentTimeline events={events} />
-            <RunStats duration="24s" tokens="35.7k" filesChanged={3} />
-            <ChatComposer
-              mode="code"
-              value={prompt}
-              onValueChange={setPrompt}
-              onSubmit={() => undefined}
-              trailingActions={
-                <ModelSelector
-                  value={model}
-                  onChange={setModel}
-                  options={[
-                    { id: "opus-4-7", label: "Opus 4.7", tag: "smart" },
-                    { id: "sonnet-4-6", label: "Sonnet 4.6", tag: "default" },
-                  ]}
-                />
-              }
-            />
-          </section>
-
-          {/* Right: workbench */}
-          <section className="grid grid-rows-[1fr_1fr_auto] gap-2 overflow-hidden p-2">
-            <PreviewPanel
-              url="http://localhost:5173/"
-              onUrlChange={() => undefined}
-              onReload={() => undefined}
-              content={
-                <div className="grid h-full place-items-center bg-muted/30 font-mono text-muted-foreground">
-                  [preview iframe slot]
-                </div>
-              }
-            />
-            <DiffViewer
-              path="src/components/AlignmentGrid.tsx"
-              stats={{ added: 85, removed: 12 }}
-              hunks={[
-                {
-                  id: "h1",
-                  header: "@@ -424,5 +424,5 @@",
-                  lines: [
-                    { kind: "removed", oldNumber: 424, content: "<select stiffness={0.8}" },
-                    { kind: "added", newNumber: 424, content: "<select snap={true}" },
-                    { kind: "added", newNumber: 425, content: "  bounce={false}" },
-                    {
-                      kind: "unchanged",
-                      oldNumber: 426,
-                      newNumber: 426,
-                      content: "  align='center'",
-                    },
-                  ],
-                },
-                {
-                  id: "h2",
-                  collapsed: true,
-                  lines: new Array(38).fill({ kind: "unchanged" }) as never,
-                },
-              ]}
-            />
-            <div className="grid grid-cols-2 gap-2">
-              <TerminalPanel
-                lines={[
-                  { id: "1", kind: "command", content: "tsc --noEmit" },
-                  {
-                    id: "2",
-                    kind: "stderr",
-                    content: "AlignmentGrid.tsx(424,41): Property 'stiffness' is missing…",
-                  },
-                  { id: "3", kind: "ok", content: "[vite] error resolved" },
-                ]}
-              />
-              <RunningTasksPanel
-                tasks={[
-                  {
-                    id: "1",
-                    source: "agent",
-                    label: "Verify constraint solver convergence",
-                    status: "running",
-                  },
-                  { id: "2", source: "bash", label: "npm run dev (background)", status: "running" },
-                  { id: "3", source: "bash", label: "npx tsc --noEmit", status: "completed" },
-                ]}
-              />
-            </div>
-          </section>
-        </div>
-      </main>
+    <div
+      className="grid h-full min-h-48 grid-cols-6 gap-2 p-4"
+      aria-label="Alignment grid demo"
+      role="img"
+    >
+      {Array.from({ length: 24 }, (_, cell) => (
+        <div
+          // biome-ignore lint/suspicious/noArrayIndexKey: the cells never move
+          key={cell}
+          className={cell === 8 ? "rounded-md bg-primary" : "rounded-md border border-border"}
+        />
+      ))}
     </div>
+  );
+}
+
+export const Default: Story = () => {
+  const [prompt, setPrompt] = useState("");
+  const [running, setRunning] = useState(true);
+  const [opened, setOpened] = useState(false);
+  const [view, setView] = useState<ScreenView>("main");
+  const [url, setUrl] = useState("http://localhost:5173/");
+  const [reloads, setReloads] = useState(0);
+  const followUps = useFollowUps();
+  return (
+    <ScreenShell
+      initialMode="code"
+      sidebar={{
+        title: "acme-web",
+        subtitle: "claude/alignment-grid",
+        current: SESSION,
+        sections: [
+          { items: [{ label: "New session", icon: SquarePen }] },
+          {
+            title: "Sessions",
+            items: [
+              { label: SESSION },
+              { label: "Integrate API client with retries" },
+              { label: "Race condition in upload queue" },
+              { label: "Add keyboard shortcuts to command palette" },
+            ],
+          },
+        ],
+      }}
+      breadcrumbs={<TopNav.Breadcrumbs items={[{ label: "acme-web" }, { label: SESSION }]} />}
+      actions={
+        <>
+          <span className="hidden items-center gap-2 whitespace-nowrap font-mono text-muted-foreground text-xs 2xl:inline-flex">
+            <GitBranch className="size-4 shrink-0" aria-hidden="true" />
+            claude/alignment-grid into main
+          </span>
+          <Button size="sm" disabled={opened} onClick={() => setOpened(true)}>
+            {opened ? "PR created" : "Create PR"}
+          </Button>
+        </>
+      }
+      view={view}
+      onViewChange={setView}
+      viewLabels={{ main: "Activity", panel: "Changes" }}
+      panelWidth="half"
+      panel={
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 xl:min-h-full xl:grid-rows-[minmax(16rem,1fr)_auto_auto]">
+          <PreviewPanel
+            url={url}
+            onUrlChange={setUrl}
+            onReload={() => setReloads((count) => count + 1)}
+            content={<GridDemo key={reloads} />}
+          />
+          <DiffViewer
+            path="src/components/AlignmentGrid.tsx"
+            stats={{ added: 85, removed: 12 }}
+            hunks={[
+              {
+                id: "h1",
+                header: "@@ -424,5 +424,5 @@",
+                lines: [
+                  { kind: "removed", oldNumber: 424, content: "<select stiffness={0.8}" },
+                  { kind: "added", newNumber: 424, content: "<select snap={true}" },
+                  { kind: "added", newNumber: 425, content: "  bounce={false}" },
+                  {
+                    kind: "unchanged",
+                    oldNumber: 426,
+                    newNumber: 426,
+                    content: "  align='center'",
+                  },
+                ],
+              },
+              {
+                id: "h2",
+                collapsed: true,
+                lines: new Array(38).fill({ kind: "unchanged" }) as never,
+              },
+            ]}
+          />
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[repeat(2,minmax(0,1fr))]">
+            <TerminalPanel
+              lines={[
+                { id: "1", kind: "command", content: "tsc --noEmit" },
+                {
+                  id: "2",
+                  kind: "stderr",
+                  content: "AlignmentGrid.tsx(424,41): Property 'stiffness' is missing…",
+                },
+                { id: "3", kind: "ok", content: "[vite] error resolved" },
+              ]}
+            />
+            <RunningTasksPanel
+              tasks={[
+                {
+                  id: "1",
+                  source: "agent",
+                  label: "Verify constraint solver convergence",
+                  status: "running",
+                },
+                { id: "2", source: "bash", label: "npm run dev (background)", status: "running" },
+                { id: "3", source: "bash", label: "npx tsc --noEmit", status: "completed" },
+              ]}
+            />
+          </div>
+        </div>
+      }
+      composer={
+        <ScreenComposer
+          mode="code"
+          value={prompt}
+          onValueChange={setPrompt}
+          placeholder="Ask for a change"
+          running={running}
+          onStop={() => setRunning(false)}
+          onSend={(text) => {
+            followUps.add(text, running);
+            setRunning(true);
+          }}
+        />
+      }
+    >
+      <ChatThread>
+        <UserMessage text="Build a demo page for the alignment grid. Panels should snap to the grid instead of easing into place." />
+        <AgentTimeline
+          events={events.map((event) =>
+            event.status === "running" && !running
+              ? { ...event, label: "Build stopped", status: "pending" as const }
+              : event,
+          )}
+        />
+        <RunStats duration="24s" tokens="35.7k" filesChanged={2} />
+        <FollowUps items={followUps.items} />
+      </ChatThread>
+    </ScreenShell>
   );
 };

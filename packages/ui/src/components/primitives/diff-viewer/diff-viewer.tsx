@@ -119,8 +119,8 @@ export function parseUnifiedDiffToHunks(diff: string): DiffHunk[] {
 }
 
 const lineBg: Record<DiffLineKind, string> = {
-  added: "bg-success/10",
-  removed: "bg-destructive/10",
+  added: "bg-success/[0.08]",
+  removed: "bg-destructive/[0.08]",
   unchanged: "",
   meta: "bg-muted/60 text-primary",
 };
@@ -137,7 +137,7 @@ const sign: Record<DiffLineKind, string> = {
  *
  * Visual: two gutter columns (old/new line numbers) + sign + monospaced content.
  * Added/removed rows tinted in success/destructive. Collapsed hunks render as
- * a single muted row "N unmodified lines".
+ * a single muted row "N unmodified lines". Lines wider than the panel scroll sideways inside it.
  *
  * For syntax highlighting, the consumer can render `content` via their own
  * highlighter and pass `unchanged` lines with already-highlighted strings (not
@@ -151,21 +151,21 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
         data-slot="diff-viewer"
         ref={ref}
         className={cn(
-          "overflow-hidden rounded-xl border border-border bg-card font-mono",
+          "flex flex-col overflow-hidden rounded-xl border border-border bg-card font-mono text-card-foreground",
           className,
         )}
         {...props}
       >
-        <header className="flex items-center justify-between gap-3 border-border/40 border-b bg-muted/30 px-3 py-2">
-          <span className="truncate text-code-sm text-foreground">{path}</span>
+        <header className="flex shrink-0 items-center justify-between gap-3 border-border/40 border-b bg-muted/30 px-3 py-2">
+          <span className="min-w-0 break-all text-code-sm text-foreground">{path}</span>
           {stats ? (
-            <span className="font-mono text-code-sm">
+            <span className="shrink-0 font-mono text-code-sm">
               <span className="text-success">+{stats.added}</span>{" "}
               <span className="text-destructive">-{stats.removed}</span>
             </span>
           ) : null}
         </header>
-        <ol className="text-code-sm">
+        <ol className="min-h-0 overflow-auto text-code-sm">
           {resolvedHunks.map((hunk) => (
             <li key={hunk.id}>
               {hunk.collapsed ? (
@@ -181,10 +181,10 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
                     <tbody>
                       {hunk.lines.map((line, idx) => (
                         <tr key={`${hunk.id}-${idx}`} className={lineBg[line.kind]}>
-                          <td className="select-none px-2 text-right text-muted-foreground/60 tabular-nums">
+                          <td className="select-none px-2 text-right text-muted-foreground tabular-nums">
                             {line.oldNumber ?? ""}
                           </td>
-                          <td className="select-none px-2 text-right text-muted-foreground/60 tabular-nums">
+                          <td className="select-none px-2 text-right text-muted-foreground tabular-nums">
                             {line.newNumber ?? ""}
                           </td>
                           <td

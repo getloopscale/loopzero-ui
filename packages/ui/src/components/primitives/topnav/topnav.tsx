@@ -38,7 +38,7 @@ const Left = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       data-slot="top-nav-left"
       ref={ref}
-      className={cn("flex flex-1 items-center gap-3", className)}
+      className={cn("flex min-w-0 flex-1 items-center gap-3", className)}
       {...props}
     />
   ),
@@ -94,7 +94,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       data-slot="top-nav-breadcrumbs"
       ref={ref}
       aria-label="Breadcrumb"
-      className={cn("flex items-center gap-1.5 text-body-sm", className)}
+      className={cn("flex min-w-0 items-center gap-1.5 text-body-sm", className)}
       {...props}
     >
       {items.map((item, idx) => {
@@ -105,7 +105,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             {item.href && !isLast ? (
               <a
                 href={item.href}
-                className="font-sans text-muted-foreground transition-colors hover:text-foreground"
+                className="shrink-0 font-sans text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </a>
@@ -113,7 +113,9 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
               <span
                 className={cn(
                   "font-sans",
-                  isLast ? "font-medium text-foreground" : "text-muted-foreground",
+                  isLast
+                    ? "min-w-0 truncate font-medium text-foreground"
+                    : "shrink-0 text-muted-foreground",
                 )}
                 aria-current={isLast ? "page" : undefined}
               >
@@ -121,7 +123,10 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
               </span>
             )}
             {!isLast ? (
-              <ChevronRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              <ChevronRight
+                className="size-3.5 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
             ) : null}
           </Fragment>
         );

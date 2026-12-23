@@ -92,7 +92,10 @@ const AgentEvent = forwardRef<HTMLDivElement, AgentEventProps>(
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="truncate font-medium text-body-sm text-foreground">{event.label}</span>
             {event.path ? (
-              <span className="truncate font-mono text-code-sm text-muted-foreground">
+              <span
+                title={event.path}
+                className="truncate font-mono text-code-sm text-muted-foreground"
+              >
                 {event.path}
               </span>
             ) : null}

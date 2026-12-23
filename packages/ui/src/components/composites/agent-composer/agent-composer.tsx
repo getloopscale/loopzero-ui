@@ -25,6 +25,8 @@ import { ChatComposer } from "../chat-composer/chat-composer.js";
  *
  * The consumer provides the candidate items per trigger. On selection the
  * trailing token is replaced with the chosen value plus a trailing space.
+ *
+ * Starts at one row of text; `variant="default"` starts at two.
  */
 
 type ItemsProvider = (query: string) => MentionItem[];
@@ -114,6 +116,7 @@ export function AgentComposer({
   containerClassName,
   className,
   textareaProps,
+  variant = "compact",
   ...chatComposerProps
 }: AgentComposerProps) {
   // Trigger detection + manual dismiss state.
@@ -169,6 +172,10 @@ export function AgentComposer({
   };
 
   const interceptKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    // MentionMenu handled this key on `window`. `menuOpen` cannot tell: the browser runs microtasks
+    // between listeners, so React may have closed the menu already, and Enter would then send the
+    // item it has just picked.
+    if (e.defaultPrevented) return;
     if (menuOpen) {
       // Let MentionMenu's global key handler take Arrow/Enter/Esc.
       if (["ArrowDown", "ArrowUp", "Enter", "Escape"].includes(e.key)) {
@@ -199,6 +206,7 @@ export function AgentComposer({
         emptyLabel={activeTrigger ? emptyLabels?.[activeTrigger] : undefined}
       />
       <ChatComposer
+        variant={variant}
         value={value}
         onValueChange={(next) => {
           // If user clears the trigger token, drop the dismissed marker too.

@@ -23,7 +23,7 @@ export const Chat: Story = () => {
       value={v}
       onValueChange={setV}
       onSubmit={(x) => console.log("submit", x)}
-      trailingActions={<ModelSelector value={m} onChange={setM} options={MODELS} />}
+      trailingActions={<ModelSelector variant="quiet" value={m} onChange={setM} options={MODELS} />}
     />
   );
 };
@@ -38,7 +38,7 @@ export const Infra: Story = () => {
       value={v}
       onValueChange={setV}
       contextSlot={<FolderSelector path="~/Downloads/capturas" className="w-full" />}
-      trailingActions={<ModelSelector value={m} onChange={setM} options={MODELS} />}
+      trailingActions={<ModelSelector variant="quiet" value={m} onChange={setM} options={MODELS} />}
     />
   );
 };

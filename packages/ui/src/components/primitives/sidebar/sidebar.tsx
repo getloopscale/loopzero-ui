@@ -24,7 +24,8 @@ import { cn } from "../../../lib/cn.js";
  *   </Sidebar>
  *
  * Width is 260px by default (matches the wiremocks). Pass `className` to override.
- * Sidebar root is `<aside>` with a hairline right border.
+ * Sidebar root is `<aside>` with a hairline right border. When the sections are taller than the
+ * sidebar they scroll, and the header and footer stay in view.
  */
 
 const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
@@ -33,7 +34,7 @@ const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       data-slot="sidebar"
       ref={ref}
       className={cn(
-        "flex h-full w-64 flex-col border-border/40 border-r bg-card text-card-foreground",
+        "flex h-full w-64 flex-col overflow-y-auto border-border/40 border-r bg-card text-card-foreground",
         className,
       )}
       {...props}
@@ -47,7 +48,10 @@ const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       data-slot="sidebar-header"
       ref={ref}
-      className={cn("flex h-16 items-center gap-3 border-border/40 border-b px-5", className)}
+      className={cn(
+        "sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-border/40 border-b bg-inherit px-5",
+        className,
+      )}
       {...props}
     />
   ),
@@ -63,7 +67,7 @@ const Section = forwardRef<HTMLDivElement, SectionProps>(
     <div
       data-slot="sidebar-section"
       ref={ref}
-      className={cn("flex flex-col gap-1 px-3 py-4", className)}
+      className={cn("flex shrink-0 flex-col gap-1 px-3 py-4", className)}
       {...props}
     >
       {title ? (
@@ -270,7 +274,10 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       data-slot="sidebar-footer"
       ref={ref}
-      className={cn("mt-auto border-border/40 border-t px-5 py-4", className)}
+      className={cn(
+        "sticky bottom-0 z-10 mt-auto shrink-0 border-border/40 border-t bg-inherit px-5 py-4",
+        className,
+      )}
       {...props}
     />
   ),

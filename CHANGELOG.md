@@ -667,10 +667,24 @@
 
 ### Added
 
+- `ModelSelector` takes `variant="quiet"`, the model name in small mono text for the action row of a composer; `ModelSelectorVariant` is exported
+- `ProgressChecklist` names the status of each step for screen readers, with `statusLabels` to translate the words, and reports the progress of the running step as a `progressbar`
 - `Markdown` and `MarkdownProps`: a neutral, sanitized GFM markdown component for untrusted text, with an `allowedProtocols` list that sets which URL schemes survive on `href` and `src` (relative URLs and `#` anchors are always kept). `ChatMessageResponse` now renders it, with the same props and output (getloopscale/loopzero-ui#185)
+
+### Changed
+
+- `ChatComposer` and `AgentComposer` have one look: no divider, a round send button that turns into a neutral Stop, and a box that grows with its text. `variant` only sets how tall it starts, two rows with `"default"` or one with `"compact"`
+- `AgentComposer` starts at one row of text; `variant="default"` starts at two
+- Finished steps of `ProgressChecklist` are muted instead of green and struck through
 
 ### Fixed
 
+- Enter on an open `AgentComposer` menu picks the item without also sending the message
+- Near-neutral colors no longer turn pink with the Tailwind v3 preset
+- `Badge`, `DiffViewer` and the list `QuickActionChips` reach a 4.5:1 text contrast in the default theme
+- Long titles in `TaskHeader` and labels in `RunningTasksPanel` wrap instead of being cut, and long `DiffViewer` lines scroll inside the panel
+- `Sidebar` scrolls under its header and footer when its sections are taller than the window
+- `FolderContextCard` tells assistive technology whether a folder is open
 - The default tool registry (behind `ChatMessage`) parses the string results of `shell_exec`, `git_diff`, `read_file`, `list_dir` and `apply_patch` with the sdk-tools adapters, so they render as terminal lines with `exit N`, a `DiffViewer`, a `CodeBlock` and a `DataTable` instead of raw JSON. `defaultClassifyTool` matches exact tool names first and hints only on word boundaries, so `thread_summary` and `execute_sql` are no longer treated as code or terminal (getloopscale/loopzero-ui#188)
 - `useAgentStream` starts from an empty state when its source changes instead of appending to the previous stream, and accepts a factory `() => AsyncIterable` so each mount opens its own iterator and survives React StrictMode's double mount (getloopscale/loopzero-ui#187)
 - `parseUnifiedDiffToHunks` (behind `DiffViewer`) reads the `@@ -a,b +c,d @@` offsets for line numbers, renders git header lines (`diff --git`, `index`, ...) as `meta` instead of code, and ignores the trailing newline and `\ No newline at end of file` (getloopscale/loopzero-ui#189)

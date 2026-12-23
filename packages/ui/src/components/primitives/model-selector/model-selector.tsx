@@ -13,40 +13,59 @@ export interface ModelOption {
   tag?: string;
 }
 
+/**
+ * How the trigger is drawn.
+ *
+ * - `pill`: a bordered pill with a brand-color dot.
+ * - `quiet`: the model name in small mono text with a chevron, for the action row of a compact
+ *   composer.
+ */
+export type ModelSelectorVariant = "pill" | "quiet";
+
 interface ModelSelectorProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
   value: string;
   options: ModelOption[];
   onChange?: (id: string) => void;
+  /** Visual variant. Defaults to `"pill"`. */
+  variant?: ModelSelectorVariant;
 }
 
 /**
  * ModelSelector — chip dropdown for picking the active LLM.
  *
- * Visual: pill with brand-color dot + label + chevron. Dropdown uses Radix Menu.
+ * Visual: pill with brand-color dot + label + chevron, or plain mono text with `variant="quiet"`.
+ * Dropdown uses Radix Menu.
  */
 const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
-  ({ className, value, options, onChange, ...props }, ref) => {
+  ({ className, value, options, onChange, variant = "pill", ...props }, ref) => {
     const current = options.find((o) => o.id === value) ?? options[0];
+    const isQuiet = variant === "quiet";
     return (
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
           <button
             data-slot="model-selector"
+            data-variant={variant}
             ref={ref}
             type="button"
             className={cn(
-              "inline-flex h-8 items-center gap-2 rounded-full border border-border/60 bg-card px-3",
-              "font-medium font-sans text-body-sm text-foreground",
-              "transition-colors duration-base ease-out-soft",
-              "hover:bg-muted",
+              "inline-flex items-center whitespace-nowrap transition-colors duration-base ease-out-soft",
+              isQuiet
+                ? "h-7 min-w-0 gap-1 rounded-md px-2 font-mono text-muted-foreground text-xs hover:bg-muted hover:text-foreground"
+                : "h-8 gap-2 rounded-full border border-border/60 bg-card px-3 font-medium font-sans text-body-sm text-foreground hover:bg-muted",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               className,
             )}
             {...props}
           >
-            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-            {current?.label ?? "Select model"}
-            <ChevronDown className="size-3 text-muted-foreground" aria-hidden="true" />
+            {isQuiet ? null : (
+              <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            )}
+            <span className="min-w-0 truncate">{current?.label ?? "Select model"}</span>
+            <ChevronDown
+              className={cn("shrink-0", isQuiet ? "size-3.5" : "size-3 text-muted-foreground")}
+              aria-hidden="true"
+            />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>

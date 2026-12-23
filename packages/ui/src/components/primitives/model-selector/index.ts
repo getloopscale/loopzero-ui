@@ -1,1 +1,1 @@
-export { ModelSelector, type ModelOption } from "./model-selector.js";
+export { ModelSelector, type ModelOption, type ModelSelectorVariant } from "./model-selector.js";

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { createEvent, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -34,6 +34,14 @@ function Harness({ onSubmit }: { onSubmit?: (v: string) => void }) {
 }
 
 describe("AgentComposer", () => {
+  it("draws the compact composer unless another variant is asked for", () => {
+    const { container, rerender } = render(<AgentComposer value="" onValueChange={() => {}} />);
+    const form = container.querySelector("form");
+    expect(form).toHaveAttribute("data-variant", "compact");
+    rerender(<AgentComposer variant="default" value="" onValueChange={() => {}} />);
+    expect(form).toHaveAttribute("data-variant", "default");
+  });
+
   it("does not show a menu when no trigger is active", () => {
     render(<Harness />);
     expect(screen.queryByRole("menu")).toBeNull();
@@ -119,6 +127,21 @@ describe("AgentComposer", () => {
     fireEvent.keyDown(window, { key: "Enter" });
     expect(onSubmit).not.toHaveBeenCalled();
     expect(ta.value).toBe("/clear ");
+  });
+
+  // A browser runs microtasks between two listeners of one key press, so the menu has already picked
+  // the item, closed and re-rendered by the time the textarea sees the Enter.
+  it("does not submit the item that the same Enter has just picked", () => {
+    const onSubmit = vi.fn();
+    render(<Harness onSubmit={onSubmit} />);
+    const ta = screen.getByRole("textbox") as HTMLTextAreaElement;
+    fireEvent.change(ta, { target: { value: "/" } });
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(ta.value).toBe("/clear ");
+    const sameEnter = createEvent.keyDown(ta, { key: "Enter" });
+    sameEnter.preventDefault();
+    fireEvent(ta, sameEnter);
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it("submits on Enter for a path typed mid-sentence", () => {

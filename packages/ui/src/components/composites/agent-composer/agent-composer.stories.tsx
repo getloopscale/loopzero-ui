@@ -1,6 +1,11 @@
 import type { Story } from "@ladle/react";
-import { Bookmark, FileText, Terminal } from "lucide-react";
-import { useState } from "react";
+import { Bookmark, FileText, MessageSquare, Plus, Terminal } from "lucide-react";
+import { useRef, useState } from "react";
+import { Button } from "../../primitives/button/index.js";
+import { DropdownMenu } from "../../primitives/dropdown-menu/index.js";
+import { ModelSelector } from "../../primitives/model-selector/index.js";
+import { QuickActionChips } from "../../primitives/quick-action-chips/index.js";
+import type { ChatComposerVariant } from "../chat-composer/index.js";
 import { AgentComposer } from "./agent-composer.js";
 
 export default { title: "Composites / Agent / AgentComposer" };
@@ -28,25 +33,116 @@ const MEMORIES = [
   { id: "2", label: "#auth-flow", description: "OAuth device flow", icon: Bookmark },
 ];
 
-export const Default: Story = () => {
+const MODELS = [
+  { id: "gemini-2.5-flash", label: "gemini-2.5-flash", vendor: "Google" },
+  { id: "claude-sonnet-5-5", label: "claude-sonnet-5-5", vendor: "Anthropic" },
+];
+
+const STARTS = [
+  { trigger: "/", label: "Run a command", icon: Terminal },
+  { trigger: "@", label: "Reference a file", icon: FileText },
+  { trigger: "#", label: "Recall a memory", icon: Bookmark },
+];
+
+const SUGGESTIONS = [
+  "How is the factory doing now?",
+  "What needs me?",
+  "How is the backlog going?",
+];
+
+/** The empty chat of LoopFactory. The "+" types a trigger, which opens its menu. */
+function EmptyChat({ variant }: { variant: ChatComposerVariant }) {
   const [value, setValue] = useState("");
+  const [model, setModel] = useState("gemini-2.5-flash");
+  const [running, setRunning] = useState(false);
+  const page = useRef<HTMLDivElement>(null);
+  const picked = useRef(false);
+
+  const send = () => {
+    setValue("");
+    setRunning(true);
+  };
+
   return (
-    <div className="max-w-2xl">
-      <p className="mb-3 font-mono text-label text-muted-foreground">
-        Try typing <code>/</code>, <code>@</code>, or <code>#</code>. Use ↑↓, Enter, Esc.
-      </p>
+    <div
+      ref={page}
+      className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-[770px] flex-col justify-center pb-24"
+    >
+      <h1 className="mb-8 text-center font-normal text-[26px] tracking-tight">
+        Ready when you are.
+      </h1>
       <AgentComposer
-        mode="code"
+        variant={variant}
         value={value}
         onValueChange={setValue}
-        onSubmit={(v) => {
-          alert(`submit: ${v}`);
-          setValue("");
-        }}
+        placeholder="Ask the factory"
+        textareaLabel="Message to the factory"
         commands={COMMANDS}
         files={FILES}
         memories={MEMORIES}
+        running={running}
+        onSubmit={send}
+        onStop={() => setRunning(false)}
+        leadingActions={
+          <DropdownMenu>
+            <DropdownMenu.Trigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="More actions"
+                className="size-7 rounded-md text-muted-foreground hover:text-foreground"
+              >
+                <Plus />
+              </Button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content
+              align="start"
+              side="top"
+              className="min-w-56"
+              onCloseAutoFocus={(event) => {
+                if (!picked.current) return;
+                picked.current = false;
+                event.preventDefault();
+                page.current?.querySelector("textarea")?.focus();
+              }}
+            >
+              {STARTS.map(({ trigger, label, icon: Icon }) => (
+                <DropdownMenu.Item
+                  key={trigger}
+                  onSelect={() => {
+                    picked.current = true;
+                    setValue(trigger);
+                  }}
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  {label}
+                  <span className="ml-auto font-mono text-muted-foreground">{trigger}</span>
+                </DropdownMenu.Item>
+              ))}
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        }
+        trailingActions={
+          <ModelSelector
+            variant="quiet"
+            aria-label={`Model: ${model}`}
+            value={model}
+            onChange={setModel}
+            options={MODELS}
+          />
+        }
+      />
+      <QuickActionChips
+        variant="list"
+        className="mt-6"
+        onSelect={send}
+        actions={SUGGESTIONS.map((label) => ({ id: label, label, icon: MessageSquare }))}
       />
     </div>
   );
-};
+}
+
+export const Default: Story = () => <EmptyChat variant="compact" />;
+
+/** Starts at two rows of text, for a page where longer messages are expected. */
+export const TwoRowCard: Story = () => <EmptyChat variant="default" />;

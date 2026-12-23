@@ -12,6 +12,11 @@ const MODELS = [
   { id: "gemini-2-5", label: "Gemini 2.5", vendor: "Google" },
 ];
 
+export const Quiet: Story = () => {
+  const [value, setValue] = useState("sonnet-4-6");
+  return <ModelSelector variant="quiet" value={value} onChange={setValue} options={MODELS} />;
+};
+
 export const Default: Story = () => {
   const [value, setValue] = useState("sonnet-4-6");
   return <ModelSelector value={value} onChange={setValue} options={MODELS} />;

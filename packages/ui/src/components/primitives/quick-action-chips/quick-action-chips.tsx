@@ -60,7 +60,7 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
                       "flex w-full items-center gap-3 rounded-xl px-4 py-2 text-left text-[15px]",
                       "transition-colors hover:bg-muted/60 hover:text-foreground",
                       focusRing,
-                      a.primary ? "text-foreground" : "text-foreground/55",
+                      a.primary ? "text-foreground" : "text-foreground/65",
                     )}
                   >
                     {Icon ? <Icon className="size-[18px] shrink-0" aria-hidden /> : null}

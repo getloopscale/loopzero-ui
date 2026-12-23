@@ -1,7 +1,6 @@
 import type { Story } from "@ladle/react";
-import { ExternalLink, FileSpreadsheet, Search, Sparkles } from "lucide-react";
+import { Download, FileSpreadsheet, SquarePen } from "lucide-react";
 import { useState } from "react";
-import { ChatComposer } from "../components/composites/chat-composer/chat-composer.js";
 import {
   ChatMessageContent,
   ChatMessageRoot,
@@ -11,176 +10,265 @@ import { ArtifactPreview } from "../components/primitives/artifact-preview/artif
 import { Badge } from "../components/primitives/badge/index.js";
 import { Button } from "../components/primitives/button/index.js";
 import { ChatThread } from "../components/primitives/chat-thread/chat-thread.js";
-import { CreatedFilesCard } from "../components/primitives/created-files-card/created-files-card.js";
-import { ProgressChecklist } from "../components/primitives/progress-checklist/progress-checklist.js";
-import { Sidebar } from "../components/primitives/sidebar/index.js";
-import { TopNav } from "../components/primitives/topnav/index.js";
+import { Table } from "../components/primitives/table/index.js";
+import { FollowUps, ScreenComposer, useFollowUps } from "./screen-composer.js";
+import { ScreenShell, type ScreenView } from "./screen-shell.js";
 
+/**
+ * Task completed. Someone receiving a report decides whether they can trust it, so the rows to check
+ * come first in the message and are marked in the report beside it.
+ */
 export default { title: "Screens / Task Completed" };
 
-export const ExpenseReport: Story = () => {
-  const [mode, setMode] = useState("infra");
-  const [prompt, setPrompt] = useState("");
+const TASK = "Create an expense report from receipts";
+
+interface Expense {
+  id: string;
+  date: string;
+  vendor: string;
+  category: string;
+  amount: number;
+  currency: string;
+  /** What the agent could not confirm. */
+  check?: string;
+}
+
+// Sample data.
+const EXPENSES: Expense[] = [
+  {
+    id: "westin",
+    date: "2016-10-07",
+    vendor: "Westin Bangkok",
+    category: "Hotel",
+    amount: 4270,
+    currency: "THB",
+    check: "Currency looks unusual",
+  },
+  {
+    id: "taxi",
+    date: "2016-10-16",
+    vendor: "Taxi receipt",
+    category: "Travel",
+    amount: 10,
+    currency: "USD",
+    check: "Vendor name is unclear",
+  },
+  {
+    id: "marriott",
+    date: "2016-11-01",
+    vendor: "Beijing Marriott",
+    category: "Hotel",
+    amount: 1180,
+    currency: "CNY",
+    check: "Stay may have been in October",
+  },
+  {
+    id: "bakery",
+    date: "2016-12-12",
+    vendor: "Corner Bakery",
+    category: "Meal",
+    amount: 12.5,
+    currency: "USD",
+  },
+  {
+    id: "gintoneria",
+    date: "2016-12-14",
+    vendor: "Ping Pong Gintoneria",
+    category: "Meal",
+    amount: 185,
+    currency: "USD",
+    check: "Total may be cut off",
+  },
+  {
+    id: "books",
+    date: "2016-12-16",
+    vendor: "Airport Books",
+    category: "Supplies",
+    amount: 24,
+    currency: "USD",
+  },
+];
+
+const TO_CHECK = EXPENSES.filter((row) => row.check);
+
+const TOTALS = [...new Set(EXPENSES.map((row) => row.currency))].map((currency) => {
+  const rows = EXPENSES.filter((row) => row.currency === currency);
+  return {
+    currency,
+    count: rows.length,
+    total: rows.reduce((sum, row) => sum + row.amount, 0),
+  };
+});
+
+const money = (amount: number) =>
+  amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const CSV = [
+  "date,vendor,category,amount,currency,check",
+  ...EXPENSES.map((row) =>
+    [row.date, row.vendor, row.category, row.amount, row.currency, row.check ?? ""].join(","),
+  ),
+].join("\n");
+
+function ExpenseTable() {
   return (
-    <div className="-m-12 flex h-[820px] overflow-hidden bg-background">
-      <Sidebar className="h-full">
-        <Sidebar.Header>
-          <span className="grid size-8 place-items-center rounded-lg bg-primary font-black font-display text-primary-foreground">
-            T
-          </span>
-          <span className="font-display text-title-md">loopzero</span>
-        </Sidebar.Header>
-        <Sidebar.Section>
-          <Sidebar.Item icon={Sparkles}>+ Nova tarefa</Sidebar.Item>
-          <Sidebar.Item icon={Search}>Procurar</Sidebar.Item>
-        </Sidebar.Section>
-        <Sidebar.Section title="Recentes">
-          <Sidebar.Item active>Expense report from receipts</Sidebar.Item>
-        </Sidebar.Section>
-        <Sidebar.Footer>
-          <div className="flex items-center gap-3">
-            <span className="grid size-8 place-items-center rounded-full bg-accent font-bold text-accent-foreground text-label-caps">
-              AA
-            </span>
-            <span className="font-medium text-body-sm">Jane Doe</span>
-          </div>
-        </Sidebar.Footer>
-      </Sidebar>
+    <Table density="compact">
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>Date</Table.HeaderCell>
+          <Table.HeaderCell>Vendor</Table.HeaderCell>
+          <Table.HeaderCell align="right">Amount</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {EXPENSES.map((row) => (
+          <Table.Row key={row.id} className="align-top">
+            <Table.Cell className="whitespace-nowrap font-mono tabular-nums">{row.date}</Table.Cell>
+            <Table.Cell>
+              <p className="break-words">{row.vendor}</p>
+              <p className="text-muted-foreground">{row.category}</p>
+              {row.check ? <p className="text-warning">Check: {row.check}</p> : null}
+            </Table.Cell>
+            <Table.Cell align="right" className="whitespace-nowrap font-mono tabular-nums">
+              {money(row.amount)} {row.currency}
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
 
-      <main className="flex flex-1 flex-col">
-        <TopNav>
-          <TopNav.Left />
-          <TopNav.Center>
-            <TopNav.ModeSwitcher
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: "chat", label: "Chat" },
-                { value: "infra", label: "Infra" },
-                { value: "code", label: "Code" },
-              ]}
-            />
-          </TopNav.Center>
-          <TopNav.Right />
-        </TopNav>
+function CurrencyTable() {
+  return (
+    <Table density="compact">
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>Currency</Table.HeaderCell>
+          <Table.HeaderCell align="right">Items</Table.HeaderCell>
+          <Table.HeaderCell align="right">Total</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {TOTALS.map((row) => (
+          <Table.Row key={row.currency}>
+            <Table.Cell className="font-mono">{row.currency}</Table.Cell>
+            <Table.Cell align="right" className="font-mono tabular-nums">
+              {row.count}
+            </Table.Cell>
+            <Table.Cell align="right" className="font-mono tabular-nums">
+              {money(row.total)}
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
 
-        <div className="grid flex-1 grid-cols-2 overflow-hidden">
-          {/* Left: conversation */}
-          <section className="flex flex-col gap-4 overflow-y-auto px-6 py-6">
-            <TaskHeader title="Create expense report from receipts" status="completed" />
-            <ChatThread>
-              <ChatMessageRoot from="assistant">
-                <ChatMessageContent variant="contained">
-                  <div className="grid gap-3">
-                    <p>Done. Here's your expense report:</p>
-                    <a
-                      // biome-ignore lint/a11y/useValidAnchor: mockup link
-                      href="#"
-                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                    >
-                      View your expense report <ExternalLink className="size-3" />
-                    </a>
-                    <div>
-                      <p className="font-semibold">What's in it:</p>
-                      <p className="text-body-sm text-muted-foreground">
-                        84 line items across two sheets. The <strong>Expense Report</strong> sheet
-                        has every receipt sorted by date, vendor, category, amount, currency, and
-                        notes. The <strong>Currency Summary</strong> sheet has totals by currency.
-                      </p>
-                    </div>
-                    <div>
-                      <p className="font-semibold">
-                        Rows flagged with <Badge variant="warning">VERIFY</Badge>:
-                      </p>
-                      <ul className="ml-4 list-disc text-body-sm">
-                        <li>Taxi receipt · vendor name unclear</li>
-                        <li>Two JPEG images · amounts too blurry</li>
-                        <li>Westin Thailand · THB seems unusual</li>
-                        <li>Beijing Marriott · stay may have been October</li>
-                        <li>Ping Pong Gintoneria · total may be cut off</li>
-                      </ul>
-                    </div>
-                  </div>
-                </ChatMessageContent>
-              </ChatMessageRoot>
-            </ChatThread>
-            <CreatedFilesCard
-              files={[
-                {
-                  id: "x1",
-                  name: "expense-report.xlsx",
-                  icon: FileSpreadsheet,
-                  size: "42 KB",
-                  destination: "Google Drive · /Reports",
-                  href: "#",
-                },
-              ]}
-            />
-            <ChatComposer mode="infra" value={prompt} onValueChange={setPrompt} />
-          </section>
+const SHEETS = [
+  { id: "expenses", label: "Expenses" },
+  { id: "currencies", label: "By currency" },
+];
 
-          {/* Right: artifact preview */}
-          <section className="bg-muted/20 p-4">
-            <ArtifactPreview
-              title="expense-report · XLSX"
-              source="Google Drive · synced 2m ago"
-              onRefresh={() => undefined}
-              onMaximize={() => undefined}
-              onClose={() => undefined}
-              tabs={
-                <>
-                  <Button size="sm" variant="ghost">
-                    Expense Report
-                  </Button>
-                  <Button size="sm" variant="ghost">
-                    Currency Summary
-                  </Button>
-                </>
-              }
+export const ExpenseReport: Story = () => {
+  const [prompt, setPrompt] = useState("");
+  const [view, setView] = useState<ScreenView>("main");
+  const [sheet, setSheet] = useState("expenses");
+  const [running, setRunning] = useState(false);
+  const followUps = useFollowUps();
+  return (
+    <ScreenShell
+      initialMode="infra"
+      sidebar={{
+        title: "LoopZero",
+        current: TASK,
+        sections: [
+          { items: [{ label: "New task", icon: SquarePen }] },
+          { title: "Recent", items: [{ label: TASK }, { label: "Sales invoices as PDF" }] },
+        ],
+      }}
+      view={view}
+      onViewChange={setView}
+      viewLabels={{ main: "Conversation", panel: "Report" }}
+      panelWidth="half"
+      panel={
+        <ArtifactPreview
+          className="rounded-none border-0"
+          title="expense-report.csv"
+          source="Google Drive · /Reports"
+          toolbar={
+            <Button asChild size="sm" variant="secondary">
+              <a
+                href={`data:text/csv;charset=utf-8,${encodeURIComponent(CSV)}`}
+                download="expense-report.csv"
+              >
+                <Download /> Download
+              </a>
+            </Button>
+          }
+          tabs={SHEETS.map(({ id, label }) => (
+            <Button
+              key={id}
+              size="sm"
+              variant={sheet === id ? "secondary" : "ghost"}
+              aria-pressed={sheet === id}
+              onClick={() => setSheet(id)}
             >
-              <div className="p-4 font-mono text-code-sm">
-                <header className="mb-2 grid grid-cols-5 gap-3 border-border/40 border-b pb-1 font-bold text-foreground">
-                  <span>Date</span>
-                  <span>Vendor</span>
-                  <span>Category</span>
-                  <span>Amount</span>
-                  <span>Currency</span>
-                </header>
-                {[
-                  ["07-Oct-16", "Westin", "Hotel", "270.00", "USD"],
-                  ["16-Oct-16", "Taxi Receipt", "Travel", "10.00", "USD", true],
-                  ["16-Dec-14", "Ping Pong", "Meal", "185.00", "USD"],
-                  ["14-Dec-14", "Two JPEG", "Unknown", "40.00", "USD", true],
-                  ["13-Sep-13", "Gintoneria", "Meal", "67.00", "USD"],
-                ].map((row, idx) => (
-                  <div
-                    key={`${row[0]}-${idx}`}
-                    className={`grid grid-cols-5 gap-3 py-1 ${row[5] ? "bg-warning/10" : ""}`}
-                  >
-                    <span>{row[0]}</span>
-                    <span>{row[1]}</span>
-                    <span>{row[2]}</span>
-                    <span>{row[3]}</span>
-                    <span>{row[4]}</span>
-                  </div>
-                ))}
-              </div>
-            </ArtifactPreview>
-          </section>
-        </div>
-      </main>
-
-      <aside className="grid w-72 gap-4 border-border/40 border-l bg-card p-4">
-        <ProgressChecklist
-          title="Progresso"
-          steps={[
-            { id: "1", label: "Scan receipts", status: "done" },
-            { id: "2", label: "Extract line items", status: "done" },
-            { id: "3", label: "Detect uncertainties", status: "done" },
-            { id: "4", label: "Upload to Drive", status: "done" },
-          ]}
+              {label}
+            </Button>
+          ))}
+        >
+          {sheet === "expenses" ? <ExpenseTable /> : <CurrencyTable />}
+        </ArtifactPreview>
+      }
+      composer={
+        <ScreenComposer
+          value={prompt}
+          onValueChange={setPrompt}
+          placeholder="Ask for a change to the report"
+          running={running}
+          onStop={() => setRunning(false)}
+          onSend={(text) => {
+            followUps.add(text, running);
+            setRunning(true);
+          }}
         />
-      </aside>
-    </div>
+      }
+    >
+      <TaskHeader title={TASK} status={running ? "running" : "completed"} />
+      <ChatThread>
+        <ChatMessageRoot from="assistant">
+          <ChatMessageContent variant="flat" className="gap-4">
+            <p>
+              The report has {EXPENSES.length} items. {TO_CHECK.length} of them need a check from
+              you before you send it:
+            </p>
+            <ul className="divide-y divide-border/40 border-border/40 border-y">
+              {TO_CHECK.map((row) => (
+                <li key={row.id} className="flex items-start gap-3 py-2">
+                  <Badge variant="warning" size="sm">
+                    Check
+                  </Badge>
+                  <p className="flex min-w-0 flex-wrap gap-x-3">
+                    <span>{row.vendor}</span>
+                    <span className="text-muted-foreground">{row.check}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p>The second sheet has the totals by currency.</p>
+            <Button
+              variant="secondary"
+              className="self-start xl:hidden"
+              onClick={() => setView("panel")}
+            >
+              <FileSpreadsheet /> Open report
+            </Button>
+          </ChatMessageContent>
+        </ChatMessageRoot>
+        <FollowUps items={followUps.items} />
+      </ChatThread>
+    </ScreenShell>
   );
 };

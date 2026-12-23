@@ -1,4 +1,4 @@
-import { ArrowUp, Mic, Paperclip, Send, Square } from "lucide-react";
+import { ArrowUp, Mic, Paperclip, Square } from "lucide-react";
 import { forwardRef, useEffect, useLayoutEffect, useRef } from "react";
 import type {
   FormEvent,
@@ -14,31 +14,29 @@ import { Button } from "../../primitives/button/index.js";
 export type ComposerMode = "chat" | "code" | "infra";
 
 /**
- * How the composer is drawn.
+ * How tall the composer starts. Both variants look the same and grow with their text up to
+ * {@link composerMaxHeight}, then scroll.
  *
- * - `default`: the two-row card with a divider above the action row.
- * - `compact`: one row that grows with its text up to {@link composerMaxHeight} and then
- *   scrolls, no divider, and a round send button that turns into Stop.
+ * - `default`: two rows of text.
+ * - `compact`: one row.
  */
 export type ChatComposerVariant = "default" | "compact";
 
-/** Line height of the compact textarea (`leading-6`), in pixels. */
-const COMPACT_LINE_PX = 24;
+/** Line height of the textarea (`leading-6`), in pixels. */
+const LINE_PX = 24;
 
 /**
- * The tallest the compact textarea grows before it scrolls: eight lines, or two fifths of the
+ * The tallest the textarea grows before it scrolls: eight lines, or two fifths of the
  * window when that is taller.
  */
 export function composerMaxHeight(windowHeight: number): number {
-  return Math.max(8 * COMPACT_LINE_PX, Math.round(windowHeight * 0.4));
+  return Math.max(8 * LINE_PX, Math.round(windowHeight * 0.4));
 }
 
 interface ChatComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, "onSubmit"> {
   mode?: ComposerMode;
   /**
-   * Visual variant. Defaults to `"default"`. `"compact"` starts at one row, grows with its text
-   * up to {@link composerMaxHeight} and then scrolls, has no divider, and draws a round send
-   * button with an arrow that becomes a round Stop while `running`.
+   * How tall the composer starts: two rows with `"default"`, the default, or one with `"compact"`.
    */
   variant?: ChatComposerVariant;
   value: string;
@@ -90,8 +88,7 @@ interface ChatComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, "onSub
    */
   textareaProps?: Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange">;
   /**
-   * Override the submit button's icon. Defaults to a paper-plane (`Send`), or an arrow
-   * (`ArrowUp`) in the compact variant.
+   * Override the submit button's icon. Defaults to an arrow (`ArrowUp`).
    * Host apps with their own send affordance (e.g. an arrow) pass it here.
    */
   submitIcon?: IconComponent;
@@ -114,6 +111,9 @@ const defaultTextareaLabel: Record<ComposerMode, string> = {
   infra: "Infra command",
 };
 
+/** Icon buttons of the action row. */
+const QUIET_ACTION = "size-7 rounded-md text-muted-foreground hover:text-foreground";
+
 /** Layout effect in the browser; a plain effect on the server, where React 18 warns about the other. */
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -129,10 +129,8 @@ function fitToContent(box: HTMLTextAreaElement): void {
 /**
  * ChatComposer — message input area, shared by Chat / Code / Infra modes.
  *
- * Visual:
- *   - chat / infra → soft card with brand-color ring on focus, generous padding
- *   - code          → compact dense form with mono font, slash prefix hint
- *   - variant="compact" → one growing row, no divider, round send/stop button
+ * Visual: one bordered box with the text above and a row of quiet actions below, ending in a round
+ * send button that turns into Stop. `mode="code"` sets the text in mono.
  *
  * Stateless: caller controls `value` + handles `onSubmit`. Submit fires on Enter
  * (without Shift). Shift+Enter inserts a newline.
@@ -167,19 +165,19 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
     ref,
   ) => {
     const isCompact = variant === "compact";
-    const SubmitIcon = submitIcon ?? (isCompact ? ArrowUp : Send);
+    const SubmitIcon = submitIcon ?? ArrowUp;
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-    // The compact box follows its text. This is done in script rather than with CSS
+    // The box follows its text. This is done in script rather than with CSS
     // `field-sizing: content`, which not every browser supports.
     useBrowserLayoutEffect(() => {
       const box = textareaRef.current;
-      if (!isCompact || !box) return;
+      if (!box) return;
       fitToContent(box);
       const onResize = () => fitToContent(box);
       window.addEventListener("resize", onResize);
       return () => window.removeEventListener("resize", onResize);
-    }, [isCompact, value]);
+    }, [value]);
 
     const handleSubmit = (e: FormEvent) => {
       e.preventDefault();
@@ -206,23 +204,15 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
         ref={ref}
         onSubmit={handleSubmit}
         className={cn(
-          isCompact
-            ? "rounded-xl border border-border bg-card text-card-foreground transition-colors focus-within:border-foreground/40"
-            : [
-                "rounded-2xl border border-border bg-card text-card-foreground transition-shadow",
-                "focus-within:border-primary/60 focus-within:shadow-glow",
-                isCode && "rounded-xl shadow-sm",
-              ],
+          "rounded-xl border border-border bg-card text-card-foreground transition-colors focus-within:border-foreground/40",
           className,
         )}
         {...props}
       >
-        {contextSlot ? (
-          <div className="border-border/40 border-b px-3 pt-3">{contextSlot}</div>
-        ) : null}
+        {contextSlot ? <div className="px-2 pt-2">{contextSlot}</div> : null}
 
         {attachmentsSlot ? (
-          <div className="flex flex-wrap gap-2 px-4 pt-3">{attachmentsSlot}</div>
+          <div className="flex flex-wrap gap-2 px-3 pt-3">{attachmentsSlot}</div>
         ) : null}
 
         <textarea
@@ -232,28 +222,17 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
           onKeyDown={onKeyDown}
           placeholder={placeholder ?? defaultPlaceholder[mode]}
           aria-label={textareaLabel ?? defaultTextareaLabel[mode]}
-          rows={isCode || isCompact ? 1 : 2}
+          rows={isCompact ? 1 : 2}
           {...textareaProps}
           className={cn(
-            "w-full resize-none bg-transparent",
-            "placeholder:text-muted-foreground",
-            "focus:outline-none",
-            isCompact
-              ? "block min-h-6 px-3 pt-2.5 pb-1 text-sm leading-6 [scrollbar-width:thin]"
-              : "px-4 py-3",
-            isCompact && isCode && "font-mono",
-            !isCompact &&
-              (isCode ? "font-mono text-code-md" : "min-h-[3.5rem] font-sans text-body-md"),
+            "block min-h-6 w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-sm leading-6",
+            "[scrollbar-width:thin] placeholder:text-muted-foreground focus:outline-none",
+            isCode && "font-mono",
             textareaProps?.className,
           )}
         />
 
-        <div
-          className={cn(
-            "flex items-center justify-between gap-2",
-            isCompact ? "px-2 pb-2" : "border-border/40 border-t px-3 py-2",
-          )}
-        >
+        <div className="flex items-center justify-between gap-2 px-2 pb-2">
           <div className="flex items-center gap-1">
             {leadingActions !== undefined ? (
               leadingActions
@@ -264,14 +243,13 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 type="button"
                 onClick={onAttach}
                 aria-label="Attach file"
+                className={QUIET_ACTION}
               >
                 <Paperclip />
               </Button>
             ) : null}
           </div>
-          <div
-            className={isCompact ? "flex min-w-0 items-center gap-1.5" : "flex items-center gap-2"}
-          >
+          <div className="flex min-w-0 items-center gap-1.5">
             {trailingActions}
             {onVoiceInput ? (
               <Button
@@ -280,6 +258,7 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 type="button"
                 onClick={onVoiceInput}
                 aria-label="Voice input"
+                className={QUIET_ACTION}
               >
                 <Mic />
               </Button>
@@ -289,13 +268,11 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 type="button"
                 onClick={onStop}
                 size="icon"
-                variant={isCompact ? "primary" : "destructive"}
+                variant="primary"
                 aria-label="Stop generation"
-                {...(isCompact ? { className: "size-8 shrink-0 rounded-full" } : {})}
+                className="size-8 shrink-0 rounded-full"
               >
-                <Square
-                  {...(isCompact ? { className: "size-3 fill-current", "aria-hidden": true } : {})}
-                />
+                <Square className="!size-3 fill-current" aria-hidden="true" />
               </Button>
             ) : (
               <Button
@@ -303,9 +280,9 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 size="icon"
                 disabled={!value.trim()}
                 aria-label={submitLabel ?? "Send message"}
-                {...(isCompact ? { className: "size-8 shrink-0 rounded-full" } : {})}
+                className="size-8 shrink-0 rounded-full"
               >
-                <SubmitIcon {...(isCompact ? { className: "size-4", "aria-hidden": true } : {})} />
+                <SubmitIcon className="size-4" aria-hidden={true} />
               </Button>
             )}
           </div>

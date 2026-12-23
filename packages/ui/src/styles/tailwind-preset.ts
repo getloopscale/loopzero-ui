@@ -2,7 +2,7 @@
  * LoopZero UI Tailwind preset (Tailwind 3).
  *
  * Single source of truth for the design system's utility-level tokens:
- *   - colors mapped to CSS variables (HSL split via `hsl(var(--x) / <alpha>)`)
+ *   - colors mapped to CSS variables (`oklab(from var(--x) l a b / <alpha>)`)
  *   - typescale (display / title / body / label / code tiers)
  *   - radii, shadows, motion timing & duration, keyframes
  *   - tailwindcss-animate plugin
@@ -31,9 +31,13 @@ import animate from "tailwindcss-animate";
 
 // Post-T2.4 (ADR-0005): tokens are OKLCH. The previous `hsl(var(--x) / <alpha>)`
 // pattern resolves to `hsl(oklch(...))` which is invalid CSS — utilities
-// silently fall back to transparent. OKLCH relative-color syntax preserves
+// silently fall back to transparent. Relative-color syntax preserves
 // Tailwind's `<alpha-value>` slot for opacity modifiers (e.g. `bg-primary/50`).
-const hsl = (token: string) => `oklch(from var(${token}) l c h / <alpha-value>)`;
+//
+// OKLab and not OKLCH: Chromium treats the hue of a near-neutral color as powerless and resolves
+// `h` to `none`, so `oklch(from #f4f3ef l c h)` painted the paper background as the pink #f6f2f3.
+// OKLab has no hue to lose and round-trips every token.
+const tokenColor = (token: string) => `oklab(from var(${token}) l a b / <alpha-value>)`;
 
 export const loopZeroUIPreset: Partial<Config> = {
   theme: {
@@ -46,50 +50,50 @@ export const loopZeroUIPreset: Partial<Config> = {
     },
     extend: {
       colors: {
-        background: hsl("--background"),
-        foreground: hsl("--foreground"),
+        background: tokenColor("--background"),
+        foreground: tokenColor("--foreground"),
         card: {
-          DEFAULT: hsl("--card"),
-          foreground: hsl("--card-foreground"),
+          DEFAULT: tokenColor("--card"),
+          foreground: tokenColor("--card-foreground"),
         },
         popover: {
-          DEFAULT: hsl("--popover"),
-          foreground: hsl("--popover-foreground"),
+          DEFAULT: tokenColor("--popover"),
+          foreground: tokenColor("--popover-foreground"),
         },
         primary: {
-          DEFAULT: hsl("--primary"),
-          deep: hsl("--primary-deep"),
-          glow: hsl("--primary-glow"),
-          foreground: hsl("--primary-foreground"),
+          DEFAULT: tokenColor("--primary"),
+          deep: tokenColor("--primary-deep"),
+          glow: tokenColor("--primary-glow"),
+          foreground: tokenColor("--primary-foreground"),
         },
         secondary: {
-          DEFAULT: hsl("--secondary"),
-          foreground: hsl("--secondary-foreground"),
+          DEFAULT: tokenColor("--secondary"),
+          foreground: tokenColor("--secondary-foreground"),
         },
         accent: {
-          DEFAULT: hsl("--accent"),
-          deep: hsl("--accent-deep"),
-          foreground: hsl("--accent-foreground"),
+          DEFAULT: tokenColor("--accent"),
+          deep: tokenColor("--accent-deep"),
+          foreground: tokenColor("--accent-foreground"),
         },
         muted: {
-          DEFAULT: hsl("--muted"),
-          foreground: hsl("--muted-foreground"),
+          DEFAULT: tokenColor("--muted"),
+          foreground: tokenColor("--muted-foreground"),
         },
         success: {
-          DEFAULT: hsl("--success"),
-          foreground: hsl("--success-foreground"),
+          DEFAULT: tokenColor("--success"),
+          foreground: tokenColor("--success-foreground"),
         },
         warning: {
-          DEFAULT: hsl("--warning"),
-          foreground: hsl("--warning-foreground"),
+          DEFAULT: tokenColor("--warning"),
+          foreground: tokenColor("--warning-foreground"),
         },
         destructive: {
-          DEFAULT: hsl("--destructive"),
-          foreground: hsl("--destructive-foreground"),
+          DEFAULT: tokenColor("--destructive"),
+          foreground: tokenColor("--destructive-foreground"),
         },
         info: {
-          DEFAULT: hsl("--info"),
-          foreground: hsl("--info-foreground"),
+          DEFAULT: tokenColor("--info"),
+          foreground: tokenColor("--info-foreground"),
         },
         // Status palette (online/offline/degraded/info) consumed by
         // StatusIndicator via `bg-status-*`. The `--status-*` tokens already
@@ -98,22 +102,25 @@ export const loopZeroUIPreset: Partial<Config> = {
         // resolved to nothing in the v3/Ladle build — transparent dots.
         status: {
           online: {
-            DEFAULT: hsl("--status-online"),
-            foreground: hsl("--status-online-foreground"),
+            DEFAULT: tokenColor("--status-online"),
+            foreground: tokenColor("--status-online-foreground"),
           },
           offline: {
-            DEFAULT: hsl("--status-offline"),
-            foreground: hsl("--status-offline-foreground"),
+            DEFAULT: tokenColor("--status-offline"),
+            foreground: tokenColor("--status-offline-foreground"),
           },
           degraded: {
-            DEFAULT: hsl("--status-degraded"),
-            foreground: hsl("--status-degraded-foreground"),
+            DEFAULT: tokenColor("--status-degraded"),
+            foreground: tokenColor("--status-degraded-foreground"),
           },
-          info: { DEFAULT: hsl("--status-info"), foreground: hsl("--status-info-foreground") },
+          info: {
+            DEFAULT: tokenColor("--status-info"),
+            foreground: tokenColor("--status-info-foreground"),
+          },
         },
-        border: hsl("--border"),
-        input: hsl("--input"),
-        ring: hsl("--ring"),
+        border: tokenColor("--border"),
+        input: tokenColor("--input"),
+        ring: tokenColor("--ring"),
       },
       fontFamily: {
         display: "var(--font-display)",
