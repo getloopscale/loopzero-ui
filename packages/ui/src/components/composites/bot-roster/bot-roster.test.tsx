@@ -54,4 +54,21 @@ describe("BotRoster", () => {
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<BotRoster bots={BOTS} activeHandle="scout" />);
   });
+
+  it("moves only the bots that are doing something", () => {
+    const bots = (["idle", "thinking", "waiting"] as const).map((mood) => ({
+      handle: mood,
+      name: mood,
+      mood,
+    }));
+    const { container } = render(
+      <BotRoster
+        bots={[...bots, { handle: "off", name: "off", mood: "thinking", enabled: false }]}
+      />,
+    );
+    const moving = [...container.querySelectorAll("[data-slot=bot-face]")].map(
+      (face) => !face.hasAttribute("data-still"),
+    );
+    expect(moving).toEqual([false, true, true, false]);
+  });
 });

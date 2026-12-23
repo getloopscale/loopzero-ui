@@ -3,6 +3,7 @@ import {
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
+  BOT_FACE_HAIRS,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
   BotFace,
@@ -144,6 +145,55 @@ export const ItemsOnEveryShape: Story = () => (
               eyes: BOT_FACE_EYES[column % BOT_FACE_EYES.length] ?? "oval",
             }}
           />
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+export const Hair: Story = () => (
+  <div className="grid gap-8">
+    {(["idle", "happy", "waiting", "thinking", "asleep"] as const).map((mood) => (
+      <div key={mood} className="flex flex-wrap gap-6">
+        {BOT_FACE_HAIRS.map((hair, index) => (
+          <BotFace
+            key={hair}
+            seed={hair}
+            size={96}
+            mood={mood}
+            look={{
+              shape: BOT_FACE_SHAPES[(index * 2) % 15] ?? "round",
+              color: COLOR_OF(index),
+              hair,
+            }}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+/** Every hair on every shape, then the short cut that small faces get. */
+export const HairOnEveryShape: Story = () => (
+  <div className="grid gap-3">
+    {BOT_FACE_SHAPES.map((shape, row) => (
+      <div key={shape} className="flex flex-wrap items-end gap-3">
+        {BOT_FACE_HAIRS.map((hair, column) => (
+          <BotFace
+            key={hair}
+            still
+            size={72}
+            look={{
+              shape,
+              hair,
+              color: COLOR_OF(row),
+              eyes: BOT_FACE_EYES[column % BOT_FACE_EYES.length] ?? "oval",
+              finish: BOT_FACE_FINISHES[row % BOT_FACE_FINISHES.length] ?? "flat",
+            }}
+          />
+        ))}
+        {BOT_FACE_HAIRS.map((hair) => (
+          <BotFace key={hair} still size={32} look={{ shape, hair, color: COLOR_OF(row) }} />
         ))}
       </div>
     ))}

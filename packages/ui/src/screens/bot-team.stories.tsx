@@ -75,7 +75,7 @@ const TEAM: Bot[] = [
       role: "Turns findings into posts",
       voice: "Short and direct, first person",
       instructions: "Open with the finding. Link the source. Never invent a number.",
-      face: { shape: "drop", color: "violet", item: "pen" },
+      face: { shape: "pebble", color: "teal", hair: "flame", hairColor: "blue", item: "pen" },
       enabled: true,
     },
     {
@@ -102,7 +102,7 @@ const TEAM: Bot[] = [
       role: "Watches the market for news",
       voice: "",
       instructions: "Prefer the original announcement over coverage of it.",
-      face: { shape: "heart", color: "pink", item: "search" },
+      face: { shape: "round", color: "amber", hair: "sweep", hairColor: "pink", item: "search" },
       enabled: true,
     },
     {

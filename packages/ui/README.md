@@ -164,9 +164,9 @@ import { BotFace, BotRoster, BotStatus, botFaceFor } from "loopzero-ui";
 <BotFace look={botFaceFor("scout")} mood="waiting" label="Scout is waiting for you" />
 ```
 
-A look is plain data: one of 15 shapes and 10 colors, and optionally the `eyes`, the `finish` and an
-`item` that tells the job, as in `{ shape: "egg", color: "blue", item: "mail" }`. `BotFacePicker` edits
-all of it.
+A look is plain data: one of 15 shapes and 10 colors, and optionally `hair`, `eyes`, a `finish` and
+an `item` that tells the job, as in `{ shape: "egg", color: "blue", hair: "flame", item: "mail" }`.
+`BotFacePicker` edits all of it.
 
 `botFaceSvg(look)` returns the same drawing as SVG text, for the picture a chat app shows beside each
 message. The motion ships in `styles.css`; an app that imports only part of the CSS adds

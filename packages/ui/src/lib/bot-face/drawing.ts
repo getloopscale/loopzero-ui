@@ -5,7 +5,9 @@
 
 /**
  * `eyeY` is the height of the eyes and `light` the corner a shaded face is lit from. `clearEyeY` is
- * the height for large eyes or a held item, on a shape whose eyes sit too low for them.
+ * the height for large eyes, hair or a held item, on a shape whose eyes sit too low for them.
+ * `hairWidth` fits the hair to the forehead, and `ears` is how far from the middle the ears of a face
+ * with hair sit, 0 for a shape that has none.
  */
 const SHAPES = {
   round: {
@@ -14,6 +16,8 @@ const SHAPES = {
     accent: "M32 16V9",
     eyeY: 37,
     light: [17, 23],
+    hairWidth: 1,
+    ears: 22,
   },
   square: {
     body: "M24 14h16a14 14 0 0 1 14 14v16a14 14 0 0 1 -14 14h-16a14 14 0 0 1 -14 -14v-16a14 14 0 0 1 14 -14Z",
@@ -21,6 +25,8 @@ const SHAPES = {
     accent: "M15 27c11 -6 23 -6 34 0",
     eyeY: 39,
     light: [15, 19],
+    hairWidth: 1,
+    ears: 22,
   },
   diamond: {
     body: "M32 12L53 36L32 59L11 36Z",
@@ -28,6 +34,8 @@ const SHAPES = {
     accent: "",
     eyeY: 37,
     light: [22, 24],
+    hairWidth: 0.76,
+    ears: 20,
   },
   drop: {
     body: "M32 7C42 20 54 29 54 40A22 22 0 0 1 10 40C10 29 22 20 32 7Z",
@@ -35,6 +43,8 @@ const SHAPES = {
     accent: "M32 7c3 -3 8 -4 12 -2",
     eyeY: 40,
     light: [20, 26],
+    hairWidth: 0.88,
+    ears: 22,
   },
   pixel: {
     body: "M18 14h28v6h6v32h-6v6h-28v-6h-6v-32h6Z",
@@ -42,6 +52,8 @@ const SHAPES = {
     accent: "",
     eyeY: 37,
     light: [14, 20],
+    hairWidth: 1,
+    ears: 20,
   },
   hexagon: {
     body: "M32 12L53 24L53 47L32 59L11 47L11 24Z",
@@ -49,6 +61,8 @@ const SHAPES = {
     accent: "M21 16L15 7 M43 16L49 7",
     eyeY: 37,
     light: [13, 25],
+    hairWidth: 1,
+    ears: 21,
   },
   dome: {
     body: "M10 57v-19a22 22 0 0 1 44 0v19Z",
@@ -56,6 +70,8 @@ const SHAPES = {
     accent: "M32 30L40 23",
     eyeY: 44,
     light: [15, 26],
+    hairWidth: 1,
+    ears: 21,
     clearEyeY: 40,
   },
   heart: {
@@ -64,6 +80,8 @@ const SHAPES = {
     accent: "",
     eyeY: 33,
     light: [14, 21],
+    hairWidth: 1.08,
+    ears: 22,
   },
   flower: {
     body: "M22.3 20.1A11 11 0 0 1 41.8 20.1A11 11 0 0 1 51.5 37A11 11 0 0 1 41.8 53.9A11 11 0 0 1 22.3 53.9A11 11 0 0 1 12.5 37A11 11 0 0 1 22.3 20.1Z",
@@ -71,6 +89,8 @@ const SHAPES = {
     accent: "",
     eyeY: 36,
     light: [18, 26],
+    hairWidth: 1,
+    ears: 21,
   },
   star: {
     body: "M32 9L39 24Q40 26 42 26L57 28L46 39Q45 41 45 43L48 57L34 50Q32 49 30 50L16 57L19 43Q19 41 18 39L7 28L22 26Q24 26 25 24Z",
@@ -78,6 +98,8 @@ const SHAPES = {
     accent: "",
     eyeY: 34,
     light: [25, 25],
+    hairWidth: 0.8,
+    ears: 0,
   },
   cloud: {
     body: "M18 56a12 12 0 0 1 -2 -23a16 16 0 0 1 31 -4a14 14 0 0 1 2 27Z",
@@ -85,6 +107,8 @@ const SHAPES = {
     accent: "",
     eyeY: 39,
     light: [20, 32],
+    hairWidth: 0.95,
+    ears: 24,
   },
   egg: {
     body: "M32 9C44 9 54 26 54 39A22 20 0 0 1 10 39C10 26 20 9 32 9Z",
@@ -92,6 +116,8 @@ const SHAPES = {
     accent: "M32 9c-1 -4 -4 -6 -8 -6 M32 9c1 -3 3 -5 6 -5",
     eyeY: 38,
     light: [19, 20],
+    hairWidth: 0.92,
+    ears: 22,
   },
   capsule: {
     body: "M10 34a13 13 0 0 1 13 -13h18a13 13 0 0 1 13 13v9a13 13 0 0 1 -13 13h-18a13 13 0 0 1 -13 -13Z",
@@ -99,6 +125,8 @@ const SHAPES = {
     accent: "M32 19V11",
     eyeY: 37,
     light: [14, 25],
+    hairWidth: 1.02,
+    ears: 22,
   },
   pebble: {
     body: "M14 24C22 10 44 10 52 26C60 42 50 58 32 58C12 58 6 40 14 24Z",
@@ -106,6 +134,8 @@ const SHAPES = {
     accent: "M18 26c3 -5 8 -8 14 -8",
     eyeY: 37,
     light: [18, 20],
+    hairWidth: 0.96,
+    ears: 23,
   },
   cat: {
     body: "M12 12L25 21H39L52 12V42A20 17 0 0 1 12 42Z",
@@ -113,6 +143,8 @@ const SHAPES = {
     accent: "M17 20v6 M47 20v6",
     eyeY: 38,
     light: [14, 18],
+    hairWidth: 1,
+    ears: 0,
   },
 } as const;
 
@@ -131,8 +163,59 @@ const COLORS = {
 } as const;
 
 const ASLEEP = { fill: "#85858F", line: "#5A5A63" };
+const HAIR_ASLEEP = { fill: "#6C6C76", line: "#4A4A52" };
 const INK = "#141416";
 const WHITE = "#FFFFFF";
+
+/**
+ * Hair, drawn over a forehead that ends at `HAIRLINE` with the eyes at 38. The bottom edge of each
+ * silhouette is its fringe, and `top` its highest point.
+ */
+const HAIR = {
+  sweep: {
+    top: -35,
+    body: "M10 32C2 6 14 -24 45 -35C39 -26 42 -19 47 -11C55 1 59 17 54 32C50 22 37 24 28 22C20 21 14 25 10 32Z",
+    strands: "M20 14C18 0 24 -14 33 -22 M32 13C31 2 34 -6 38 -12 M44 14C46 7 44 2 42 -2",
+  },
+  flame: {
+    top: -34,
+    body: "M11 32C1 14 12 4 11 -13C19 -9 23 -4 25 2C25 -13 31 -26 41 -34C39 -21 46 -12 47 -1C51 -5 52 -10 52 -15C64 0 64 18 53 32C49 22 43 21 39 26C36 19 28 19 25 26C21 21 15 22 11 32Z",
+    strands: "M19 13C16 6 17 0 16 -4 M33 11C32 0 35 -10 37 -18 M48 13C51 8 53 4 53 -1",
+  },
+  spikes: {
+    top: -31,
+    body: "M10 32L2 8L16 13L13 -14L26 3L32 -31L39 3L51 -14L48 13L62 8L54 32L46 21L39 27L32 20L25 27L18 21Z",
+    strands: "M32 -16V8 M19 0L23 11 M45 0L41 11",
+  },
+  puff: {
+    top: -29,
+    body: "M12 28a14 14 0 0 1 -7 -21a14 14 0 0 1 11 -21a17 17 0 0 1 32 0a14 14 0 0 1 11 21a14 14 0 0 1 -7 21a7 7 0 0 1 -13 -6a7 7 0 0 1 -14 0a7 7 0 0 1 -13 6Z",
+    strands: "M13 8a6 6 0 0 1 8 -5 M29 -9a6 6 0 0 1 8 2 M44 7a6 6 0 0 1 7 4 M27 12a6 6 0 0 1 8 -3",
+  },
+  swirl: {
+    top: -33,
+    body: "M12 32C-2 28 0 12 11 11C4 2 12 -9 21 -9C18 -19 30 -20 33 -33C44 -26 46 -16 42 -9C54 -8 58 2 53 11C66 12 66 28 52 32C42 22 22 22 12 32Z",
+    strands: "M12 12C24 17 42 17 52 11 M22 -8C28 -4 38 -4 42 -9",
+  },
+  mohawk: {
+    top: -34,
+    body: "M22 27C13 6 17 -20 33 -34C47 -20 51 6 42 27C38 21 26 21 22 27Z",
+    strands: "M32 13C29 0 31 -12 33 -20",
+  },
+  wave: {
+    top: -34,
+    body: "M10 32C2 10 14 -13 35 -15C51 -17 58 -24 57 -34C74 -20 70 4 54 11C57 18 56 26 54 32C46 21 28 17 10 32Z",
+    strands: "M18 13C22 2 32 -4 44 -6 M31 12C38 5 48 2 57 -6",
+  },
+  bunches: {
+    top: -14,
+    body: "M10 32C6 20 10 10 20 8C12 6 2 2 -4 -12C10 -14 22 -8 26 2H38C42 -8 54 -14 68 -12C62 2 52 6 44 8C54 10 58 20 54 32C46 20 37 21 32 26C27 21 18 20 10 32Z",
+    strands: "M7 -5C14 -2 19 1 22 6 M57 -5C50 -2 45 1 42 6",
+  },
+} as const;
+const HAIRLINE = 28;
+/** How tall hair stands on a small face. */
+const SHORT_HAIR = 36;
 
 /** What a bot can hold. White cards with an ink line, clear of the eyes and the mouth. */
 const ITEMS = {
@@ -168,6 +251,7 @@ export const BOT_FACE_SHAPES = Object.keys(SHAPES) as readonly BotFaceShape[];
 export const BOT_FACE_COLORS = Object.keys(COLORS) as readonly BotFaceColor[];
 
 export type BotFaceEyes = keyof typeof EYES;
+export type BotFaceHair = keyof typeof HAIR;
 export type BotFaceItem = keyof typeof ITEMS;
 /**
  * How the head is painted: one color, a shadow, a colored line around white, or the white
@@ -177,6 +261,8 @@ export type BotFaceFinish = "flat" | "shaded" | "outline" | "sticker";
 
 /** The eye styles, in the order a picker shows them. */
 export const BOT_FACE_EYES = Object.keys(EYES) as readonly BotFaceEyes[];
+/** The hair styles, in the order a picker shows them. */
+export const BOT_FACE_HAIRS = Object.keys(HAIR) as readonly BotFaceHair[];
 /** What a bot can hold, in the order a picker shows it. */
 export const BOT_FACE_ITEMS = Object.keys(ITEMS) as readonly BotFaceItem[];
 /** The finishes, in the order a picker shows them. */
@@ -190,7 +276,11 @@ export interface BotFaceLook {
   accessory?: boolean;
   /** Default `oval`. */
   eyes?: BotFaceEyes;
-  /** What the bot holds, to tell its job. Not drawn below 28 pixels, where it would be a smudge. */
+  /** Bald by default. Hair brings ears and a nose, and takes the place of the accessory. */
+  hair?: BotFaceHair;
+  /** Default: a color that stands out from the head. */
+  hairColor?: BotFaceColor;
+  /** What the bot holds, to tell its job. Not drawn below 36 pixels, the faces that repeat beside messages. */
   item?: BotFaceItem;
   /** Default `flat`. */
   finish?: BotFaceFinish;
@@ -209,6 +299,12 @@ export type BotFaceMood =
   | "happy"
   | "error"
   | "asleep";
+
+/** The color of the hair on a face that names none: always the same one for a head color. */
+export function botFaceHairColor(look: BotFaceLook): BotFaceColor {
+  const next = (BOT_FACE_COLORS.indexOf(look.color) + 4) % BOT_FACE_COLORS.length;
+  return look.hairColor ?? (BOT_FACE_COLORS[next] as BotFaceColor);
+}
 
 /** The hex value of a color, for a swatch. */
 export function botFaceFill(color: BotFaceColor): string {
@@ -250,6 +346,7 @@ export interface FacePath {
   fill?: string;
   stroke?: string;
   strokeWidth?: number;
+  opacity?: number;
   transform?: string;
 }
 
@@ -258,12 +355,15 @@ export interface FaceDrawing {
   box: { x: number; y: number; side: number };
   /** Head, crest and accent. */
   head: FacePath[];
+  hair: FacePath[];
   /** Visor or glasses: behind the eyes, and still while they blink. */
   eyewear: FacePath[];
   /** The part that blinks. */
   eyes: FacePath[];
   mouth: FacePath[];
   item: FacePath[];
+  /** How far a raised hand, and what floats beside the head, move to clear ears and hair. */
+  clearance: { hand: string; aside: string } | null;
   /** Colors in use, for what a mood draws around the head. */
   fill: string;
   line: string;
@@ -350,27 +450,73 @@ function mouthFor(mood: BotFaceMood, y: number): FacePath[] {
 /** The lit part of a shaded face is the head itself, this much smaller and pushed to its corner. */
 const LIT = 0.87;
 
-function headFor(look: BotFaceLook, fill: string, line: string): FacePath[] {
-  const { body, crest, accent, light } = SHAPES[look.shape];
-  const finish = look.finish ?? "flat";
-  const accessory = look.accessory !== false;
-  const paper = finish === "outline" ? WHITE : fill;
-  const head: FacePath[] = [];
-  if (finish === "sticker") {
-    const edge = accessory ? `${body} ${crest} ${accent}`.trim() : body;
-    head.push({ d: edge, stroke: "#CFCBC2", strokeWidth: 13 });
-    head.push({ d: edge, stroke: WHITE, strokeWidth: 11 });
-  }
-  if (finish === "shaded") {
-    const [x, y] = light;
-    head.push({ d: body, fill: line, stroke: line, strokeWidth: 4 });
-    head.push({
-      d: body,
+/** `path` in shadow, and the lit part of it over the shadow. */
+function shadedPaths(d: string, light: readonly [number, number], fill: string, line: string) {
+  const [x, y] = light;
+  return [
+    { d, fill: line, stroke: line, strokeWidth: 4 },
+    {
+      d,
       fill,
       stroke: fill,
       strokeWidth: 4,
       transform: `translate(${x} ${y}) scale(${LIT}) translate(${-x} ${-y})`,
-    });
+    },
+  ];
+}
+
+function hairTransform(look: BotFaceLook, eyeY: number, short: boolean): string {
+  if (!look.hair) return "";
+  const rows = short ? tidy(SHORT_HAIR / (HAIRLINE - HAIR[look.hair].top)) : 1;
+  return `translate(32 ${HAIRLINE + eyeY - 38}) scale(${SHAPES[look.shape].hairWidth} ${rows}) translate(-32 ${-HAIRLINE})`;
+}
+
+function hairFor(look: BotFaceLook, asleep: boolean, transform: string): FacePath[] {
+  if (!look.hair) return [];
+  const { body, strands } = HAIR[look.hair];
+  const { fill, line } = asleep ? HAIR_ASLEEP : COLORS[botFaceHairColor(look)];
+  const paths: FacePath[] =
+    look.finish === "shaded"
+      ? shadedPaths(body, [18, 12], fill, line)
+      : [{ d: body, fill: look.finish === "outline" ? WHITE : fill, stroke: fill, strokeWidth: 4 }];
+  paths.push({ d: strands, stroke: line, strokeWidth: 2.6 });
+  return paths.map((path) => ({
+    ...path,
+    transform: `${transform} ${path.transform ?? ""}`.trim(),
+  }));
+}
+
+const STICKER_EDGE = [
+  { stroke: "#CFCBC2", strokeWidth: 13 },
+  { stroke: WHITE, strokeWidth: 11 },
+] as const;
+
+function headFor(
+  look: BotFaceLook,
+  fill: string,
+  line: string,
+  eyeY: number,
+  hairAt: string,
+): FacePath[] {
+  const { body, crest, accent, light, ears } = SHAPES[look.shape];
+  const finish = look.finish ?? "flat";
+  const accessory = look.accessory !== false && !look.hair;
+  const sides =
+    look.hair && ears ? `${disc(32 - ears, eyeY + 1, 5)} ${disc(32 + ears, eyeY + 1, 5)}` : "";
+  const paper = finish === "outline" ? WHITE : fill;
+  const head: FacePath[] = [];
+  if (finish === "sticker") {
+    const edge = [body, sides, accessory ? `${crest} ${accent}`.trim() : ""]
+      .filter(Boolean)
+      .join(" ");
+    for (const paint of STICKER_EDGE) {
+      if (look.hair) head.push({ d: HAIR[look.hair].body, transform: hairAt, ...paint });
+      head.push({ d: edge, ...paint });
+    }
+  }
+  if (sides) head.push({ d: sides, fill: paper, stroke: fill, strokeWidth: 4 });
+  if (finish === "shaded") {
+    head.push(...shadedPaths(body, light, fill, line));
   } else {
     head.push({ d: body, fill: paper, stroke: fill, strokeWidth: 4 });
   }
@@ -391,31 +537,65 @@ function itemFor(item: BotFaceItem | undefined): FacePath[] {
   return paths.map((path) => ({ ...path, transform: "translate(0 -1.6)" }));
 }
 
-/** Below this many pixels the thing a bot holds is a smudge, so it is left out. */
-const SMALLEST_WITH_ITEM = 28;
+/** Cheeks, and a nose where the eyes leave room for one. */
+function featuresFor(eyes: BotFaceEyes, y: number, line: string): FacePath[] {
+  const cheeks = {
+    d: `${disc(20.5, y + 8, 2.4)} ${disc(43.5, y + 8, 2.4)}`,
+    fill: line,
+    opacity: 0.4,
+  };
+  const nose = { d: disc(32, y + 4.6, 3, 2.3), fill: line };
+  return eyes === "oval" || eyes === "bar" ? [cheeks, nose] : [cheeks];
+}
+
+/** Below this many pixels hair is cut short, so the face keeps the room. */
+const SMALLEST_WITH_LONG_HAIR = 44;
+
+/** Below this many pixels the thing a bot holds is noise repeated beside every message, so it is left out. */
+const SMALLEST_WITH_ITEM = 36;
 
 /** Room for the crest above the 64 by 64 drawing. */
 const BOX = { x: -4, y: -8, side: 72 };
 /** The white edge of a sticker needs more on every side. */
 const STICKER_BOX = { x: -8, y: -11, side: 80 };
+const SHORT_HAIR_BOX = { x: -10, y: -20, side: 84 };
+const HAIR_BOX = { x: -22.5, y: -44, side: 109 };
+
+function boxFor(look: BotFaceLook, short: boolean): FaceDrawing["box"] {
+  const sticker = look.finish === "sticker";
+  if (!look.hair) return sticker ? STICKER_BOX : BOX;
+  const { x, y, side } = short ? SHORT_HAIR_BOX : HAIR_BOX;
+  return sticker ? { x: x - 5, y: y - 5, side: side + 10 } : { x, y, side };
+}
 
 export function drawFace(
   look: BotFaceLook,
   mood: BotFaceMood = "idle",
-  size = SMALLEST_WITH_ITEM,
+  size = SMALLEST_WITH_LONG_HAIR,
 ): FaceDrawing {
   const shape = SHAPES[look.shape];
   const { fill, line } = mood === "asleep" ? ASLEEP : COLORS[look.color];
   const eyes = look.eyes ?? "oval";
   const eyeY =
-    "clearEyeY" in shape && (look.item || eyes !== "oval") ? shape.clearEyeY : shape.eyeY;
+    "clearEyeY" in shape && (look.item || look.hair || eyes !== "oval")
+      ? shape.clearEyeY
+      : shape.eyeY;
+  const short = size < SMALLEST_WITH_LONG_HAIR;
+  const hairAt = hairTransform(look, eyeY, short);
   return {
-    box: look.finish === "sticker" ? STICKER_BOX : BOX,
-    head: headFor(look, fill, line),
+    box: boxFor(look, short),
+    head: headFor(look, fill, line, eyeY, hairAt),
+    hair: hairFor(look, mood === "asleep", hairAt),
     eyewear: eyewearFor(eyes, eyeY),
     eyes: eyesFor(mood, eyes, eyeY),
-    mouth: mouthFor(mood, eyeY + EYES[eyes].mouthDrop),
+    mouth: look.hair
+      ? [
+          ...featuresFor(eyes, eyeY, line),
+          ...mouthFor(mood, eyeY + Math.max(3, EYES[eyes].mouthDrop)),
+        ]
+      : mouthFor(mood, eyeY + EYES[eyes].mouthDrop),
     item: size < SMALLEST_WITH_ITEM ? [] : itemFor(look.item),
+    clearance: look.hair ? { hand: "translate(7 6)", aside: "translate(21 16)" } : null,
     fill,
     line,
   };
@@ -442,14 +622,14 @@ export function botFaceSvg(
   look: BotFaceLook,
   { mood = "idle", size = 256, background }: BotFaceSvgOptions = {},
 ): string {
-  const { box, head, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
-  const paths = [...head, ...eyewear, ...eyes, ...mouth, ...item].map(
-    ({ d, fill = "none", stroke, strokeWidth, transform }) =>
+  const { box, head, hair, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
+  const paths = [...head, ...hair, ...eyewear, ...eyes, ...mouth, ...item].map(
+    ({ d, fill = "none", stroke, strokeWidth, opacity, transform }) =>
       `<path d="${d}" fill="${fill}"${
         stroke
           ? ` stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"`
           : ""
-      }${transform ? ` transform="${transform}"` : ""}/>`,
+      }${opacity ? ` opacity="${opacity}"` : ""}${transform ? ` transform="${transform}"` : ""}/>`,
   );
   const backdrop = background
     ? `<rect x="${box.x}" y="${box.y}" width="${box.side}" height="${box.side}" fill="${escapeAttribute(background)}"/>`

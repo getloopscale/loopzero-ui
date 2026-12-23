@@ -32,6 +32,30 @@ export const Default: Story = () => {
   return <BotRoster bots={BOTS} activeHandle={active} onSelect={setActive} className="max-w-xs" />;
 };
 
+const TEAM: BotSummary[] = (
+  [
+    ["Quill", "Can I publish it?", "waiting", "teal", "flame", "blue", "pen"],
+    ["Scout", "Reading 12 sources", "thinking", "amber", "sweep", "pink", "search"],
+    ["Inbox", "41 threads read, 6 drafts held", "idle", "sky", "wave", "yellow", "mail"],
+    ["Tally", "Report filed, 9 receipts", "idle", "pink", "puff", "violet", "receipt"],
+    ["Patch", "Reproduced 4 of 6", "idle", "violet", "spikes", "green", "code"],
+    ["Gauge", "Signups are up this week", "idle", "orange", "swirl", "sky", "chart"],
+    ["Ringer", "Two calls booked", "idle", "yellow", "bunches", "teal", "phone"],
+    ["Tempo", "Next run on Monday", "idle", "green", "mohawk", "plum", "clock"],
+  ] as const
+).map(([name, lastMessage, mood, color, hair, hairColor, item]) => ({
+  handle: name.toLowerCase(),
+  name,
+  lastMessage,
+  mood,
+  face: { shape: "round", color, hair, hairColor, item },
+}));
+
+/** A full team: two bots have something going on, and only they move. */
+export const FullTeam: Story = () => (
+  <BotRoster bots={TEAM} activeHandle="quill" className="max-w-xs" />
+);
+
 export const Loading: Story = () => <BotRoster bots={[]} loading className="max-w-xs" />;
 
 export const Empty: Story = () => (

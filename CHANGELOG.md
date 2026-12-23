@@ -668,7 +668,8 @@
 ### Added
 
 - Eight more `BotFace` shapes: heart, flower, star, cloud, egg, capsule, pebble and cat. `botFaceFor` keeps dealing the first seven, so a bot with no picked face keeps the one it has
-- `eyes`, `item` and `finish` on `BotFaceLook`: six eye styles, eight things a bot can hold to tell its job, and a shaded, outline or sticker finish. `BotFacePicker` sets them under "More options"
+- `hair` and `hairColor` on `BotFaceLook`: eight big hair styles that fit every shape, sway while the bot is idle and are cut short on small faces. `botFaceFor` gives no hair
+- `eyes`, `item` and `finish` on `BotFaceLook`: six eye styles, eight things a bot can hold to tell its job, and a shaded, outline or sticker finish. `BotFacePicker` sets them all
 - `BotFace`: a bot's face with 7 shapes, 10 colors and 8 moods, moved by what the bot is doing and still under reduced motion. `botFaceFor(handle)` gives a stable face, and `botFaceSvg(look)` returns the same drawing as SVG text
 - Components for a team of bots: `BotFacePicker`, `BotRoster`, `BotRosterItem`, `BotStatus`, `BotMessage`, `BotProfileForm`, `NewBotDialog`, `TeamRulesDialog`, `AutopilotSwitch`, `DeleteBotButton`, `BotRoutineList`, `BotRoutineForm` and `BotComputerPanel`
 - `face` on the descriptors of `AgentProfile` and `AgentHandoff` draws a bot's face in place of the initials, and `requestedBy` on `ApprovalCard` names the bot that asks
@@ -679,6 +680,7 @@
 
 ### Changed
 
+- `BotRoster` moves only the faces of bots that are working or waiting for an answer; an idle or turned off one keeps still
 - `ChatComposer` and `AgentComposer` have one look: no divider, a round send button that turns into a neutral Stop, and a box that grows with its text. `variant` only sets how tall it starts, two rows with `"default"` or one with `"compact"`
 - `AgentComposer` starts at one row of text; `variant="default"` starts at two
 - Finished steps of `ProgressChecklist` are muted instead of green and struck through

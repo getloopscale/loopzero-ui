@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -31,6 +31,35 @@ describe("BotFacePicker", () => {
     expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, item: "mail", finish: "sticker" });
     await userEvent.click(screen.getByRole("radio", { name: "Nothing" }));
     expect(onChange).toHaveBeenLastCalledWith(LOOK);
+  });
+
+  it("adds hair, colors it and takes it off with its color", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<BotFacePicker value={LOOK} onChange={onChange} />);
+    expect(screen.queryByRole("group", { name: "Hair color" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("radio", { name: "Sweep" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, hair: "sweep" });
+    rerender(<BotFacePicker value={{ ...LOOK, hair: "sweep" }} onChange={onChange} />);
+    const colors = within(screen.getByRole("group", { name: "Hair color" }));
+    expect(colors.getByRole("radio", { name: "Pink" })).toBeChecked();
+    await userEvent.click(colors.getByRole("radio", { name: "Green" }));
+    const dyed = { ...LOOK, hair: "sweep", hairColor: "green" } as const;
+    expect(onChange).toHaveBeenLastCalledWith(dyed);
+    rerender(<BotFacePicker value={dyed} onChange={onChange} />);
+    await userEvent.click(screen.getByRole("radio", { name: "None" }));
+    expect(onChange).toHaveBeenLastCalledWith(LOOK);
+  });
+
+  it("draws the shapes without hair, which would make them look alike", () => {
+    const tile = (name: string) =>
+      screen.getByRole("radio", { name }).parentElement?.querySelector("svg")?.innerHTML;
+    const { unmount } = render(<BotFacePicker value={LOOK} onChange={() => undefined} />);
+    const bald = tile("Heart");
+    unmount();
+    render(
+      <BotFacePicker value={{ ...LOOK, hair: "puff", item: "mail" }} onChange={() => undefined} />,
+    );
+    expect(tile("Heart")).toBe(bald);
   });
 
   it("keeps the default name of an option the app did not translate", () => {

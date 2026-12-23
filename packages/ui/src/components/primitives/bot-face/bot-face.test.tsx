@@ -5,6 +5,7 @@ import {
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
+  BOT_FACE_HAIRS,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
   BotFace,
@@ -41,6 +42,7 @@ describe("BotFace", () => {
     const drawings = [
       ...BOT_FACE_SHAPES.map((shape) => botFaceSvg({ ...LOOK, shape })),
       ...BOT_FACE_EYES.slice(1).map((eyes) => botFaceSvg({ ...LOOK, eyes })),
+      ...BOT_FACE_HAIRS.map((hair) => botFaceSvg({ ...LOOK, hair })),
       ...BOT_FACE_ITEMS.map((item) => botFaceSvg({ ...LOOK, item })),
       ...BOT_FACE_FINISHES.slice(1).map((finish) => botFaceSvg({ ...LOOK, finish })),
     ];
@@ -54,6 +56,24 @@ describe("BotFace", () => {
       );
       expect(new Set(moods).size).toBe(moods.length);
     }
+  });
+
+  it("gives hair a color of its own, never the color of the head by default", () => {
+    for (const color of BOT_FACE_COLORS) {
+      const own = botFaceSvg({ shape: "round", color, hair: "puff" });
+      expect(own).not.toBe(botFaceSvg({ shape: "round", color, hair: "puff", hairColor: color }));
+    }
+  });
+
+  it("cuts long hair short on a small face, so the face keeps the room", () => {
+    const side = (size: number) =>
+      Number(
+        render(<BotFace look={{ ...LOOK, hair: "sweep" }} size={size} />)
+          .container.querySelector("svg")
+          ?.getAttribute("viewBox")
+          ?.split(" ")[2],
+      );
+    expect(side(32)).toBeLessThan(side(96));
   });
 
   it("leaves out what the bot holds when the face is too small for it", () => {
@@ -110,7 +130,7 @@ describe("botFaceFor", () => {
 
 describe("botFaceSvg", () => {
   it("draws the face the component draws", () => {
-    const look = { ...LOOK, eyes: "glasses", item: "chart", finish: "shaded" } as const;
+    const look = { ...LOOK, eyes: "bar", hair: "flame", item: "chart", finish: "shaded" } as const;
     const { container } = render(<BotFace look={look} still />);
     const file = new DOMParser().parseFromString(botFaceSvg(look), "image/svg+xml");
     expect(pathsOf(file)).toEqual(pathsOf(container));

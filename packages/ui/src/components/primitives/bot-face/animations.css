@@ -11,6 +11,13 @@
   transform-origin: 50% 100%;
   animation: loopzero-bot-face-breathe 3.4s ease-in-out var(--loopzero-bot-face-offset, 0s) infinite;
 }
+.loopzero-bot-face [data-part="hair"] {
+  transform-origin: 50% 100%;
+  animation: loopzero-bot-face-sway 5s ease-in-out var(--loopzero-bot-face-offset, 0s) infinite;
+}
+.loopzero-bot-face[data-mood="happy"] [data-part="hair"] {
+  animation: loopzero-bot-face-spring 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
 .loopzero-bot-face [data-part="gaze"] {
   transition: transform 0.25s ease-out;
 }
@@ -77,6 +84,28 @@
   }
   50% {
     transform: scale(1.02, 0.97);
+  }
+}
+
+@keyframes loopzero-bot-face-sway {
+  0%,
+  100% {
+    transform: skewX(-1.6deg);
+  }
+  50% {
+    transform: skewX(1.8deg);
+  }
+}
+
+@keyframes loopzero-bot-face-spring {
+  0% {
+    transform: scaleY(0.78);
+  }
+  50% {
+    transform: scaleY(1.1);
+  }
+  100% {
+    transform: scaleY(1);
   }
 }
 

@@ -16,7 +16,7 @@ import { cn } from "../../../lib/cn.js";
 const GAZE_REACH = 2.6;
 
 export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "children"> {
-  /** Shape, color, eyes, finish and what it holds. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
+  /** Shape, color, hair, eyes, finish and what it holds. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
   look: BotFaceLook;
   /** What the bot is doing. Default `idle`. */
   mood?: BotFaceMood;
@@ -86,8 +86,20 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       };
     }, [tracking]);
 
-    const { box, head, eyewear, eyes, mouth, item, fill, line } = drawFace(look, mood, size);
-    const drawn = [look.shape, fill, look.eyes, look.item, look.finish].join();
+    const { box, head, hair, eyewear, eyes, mouth, item, clearance, fill, line } = drawFace(
+      look,
+      mood,
+      size,
+    );
+    const drawn = [
+      look.shape,
+      fill,
+      look.eyes,
+      look.item,
+      look.finish,
+      look.hair,
+      look.hairColor,
+    ].join();
     const rhythm = hashText(seed ?? `${look.shape}-${look.color}`);
     return (
       // biome-ignore lint/a11y/noSvgWithoutTitle: named by `aria-label` when `label` is given, hidden otherwise
@@ -113,6 +125,11 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
         <g key={morph ? drawn : "head"} data-part={morph ? "morph" : undefined}>
           <g data-part="body">
             <FacePaths paths={head} />
+            {hair.length > 0 ? (
+              <g data-part="hair">
+                <FacePaths paths={hair} />
+              </g>
+            ) : null}
             <g ref={gaze} data-part="gaze">
               <g data-part="look">
                 <FacePaths paths={eyewear} />
@@ -126,28 +143,32 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
           </g>
         </g>
         {mood === "thinking" && !still ? (
-          <g data-part="dots" fill={fill}>
+          <g data-part="dots" fill={fill} transform={clearance?.aside}>
             <circle cx={46} cy={-2} r={2.6} />
             <circle cx={54} cy={-4} r={2.6} />
             <circle cx={62} cy={-6} r={2.6} />
           </g>
         ) : null}
         {mood === "waiting" ? (
-          <g data-part="hand">
-            <path d="M61 36V18" stroke={fill} strokeWidth={7} strokeLinecap="round" />
-            <path d="M61 36V29" stroke={line} strokeWidth={3} strokeLinecap="round" />
+          <g transform={clearance?.hand}>
+            <g data-part="hand">
+              <path d="M61 36V18" stroke={fill} strokeWidth={7} strokeLinecap="round" />
+              <path d="M61 36V29" stroke={line} strokeWidth={3} strokeLinecap="round" />
+            </g>
           </g>
         ) : null}
         {mood === "asleep" && !still ? (
-          <path
-            data-part="sleep"
-            d="M50 -2h7l-7 8h7"
-            fill="none"
-            stroke={fill}
-            strokeWidth={2.4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <g transform={clearance?.aside}>
+            <path
+              data-part="sleep"
+              d="M50 -2h7l-7 8h7"
+              fill="none"
+              stroke={fill}
+              strokeWidth={2.4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
         ) : null}
       </svg>
     );

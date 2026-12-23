@@ -6,15 +6,18 @@ import {
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
+  BOT_FACE_HAIRS,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
   type BotFaceColor,
   type BotFaceEyes,
   type BotFaceFinish,
+  type BotFaceHair,
   type BotFaceItem,
   type BotFaceLook,
   type BotFaceShape,
   botFaceFill,
+  botFaceHairColor,
 } from "../../../lib/bot-face/drawing.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
@@ -22,6 +25,9 @@ import { cn } from "../../../lib/cn.js";
 export interface BotFacePickerLabels {
   shape: string;
   color: string;
+  hair: string;
+  noHair: string;
+  hairColor: string;
   /** Opens the eyes, the item and the finish. */
   more: string;
   eyes: string;
@@ -31,6 +37,7 @@ export interface BotFacePickerLabels {
   /** Names of the options. One left out keeps its English name. */
   shapes: Partial<Record<BotFaceShape, string>>;
   colors: Partial<Record<BotFaceColor, string>>;
+  hairs: Partial<Record<BotFaceHair, string>>;
   eyeStyles: Partial<Record<BotFaceEyes, string>>;
   items: Partial<Record<BotFaceItem, string>>;
   finishes: Partial<Record<BotFaceFinish, string>>;
@@ -44,6 +51,9 @@ const capitalized = <T extends string>(names: readonly T[]) =>
 const DEFAULT_LABELS = {
   shape: "Shape",
   color: "Color",
+  hair: "Hair",
+  noHair: "None",
+  hairColor: "Hair color",
   more: "More options",
   eyes: "Eyes",
   item: "Holding",
@@ -51,6 +61,7 @@ const DEFAULT_LABELS = {
   noItem: "Nothing",
   shapes: capitalized(BOT_FACE_SHAPES),
   colors: capitalized(BOT_FACE_COLORS),
+  hairs: capitalized(BOT_FACE_HAIRS),
   eyeStyles: capitalized(BOT_FACE_EYES),
   items: capitalized(BOT_FACE_ITEMS),
   finishes: capitalized(BOT_FACE_FINISHES),
@@ -72,7 +83,10 @@ const FOCUS =
 interface FaceOption {
   id: string;
   label: string;
+  /** The face this option chooses. */
   look: BotFaceLook;
+  /** What its tile draws, when the whole face would hide the difference. Default `look`. */
+  preview?: BotFaceLook;
 }
 
 function FaceOptions({
@@ -92,7 +106,7 @@ function FaceOptions({
     <fieldset className="min-w-0">
       <legend className={LEGEND}>{legend}</legend>
       <div className="flex flex-wrap gap-2">
-        {options.map(({ id, label, look }) => (
+        {options.map(({ id, label, look, preview = look }) => (
           <label
             key={id}
             title={label}
@@ -111,7 +125,55 @@ function FaceOptions({
               aria-label={label}
               className="sr-only"
             />
-            <StillFace look={look} size={32} />
+            <StillFace look={preview} size={36} />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function ColorOptions({
+  legend,
+  name,
+  names,
+  selected,
+  onChange,
+}: {
+  legend: string;
+  name: string;
+  names: Record<BotFaceColor, string>;
+  selected: BotFaceColor;
+  onChange: (color: BotFaceColor) => void;
+}) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className={LEGEND}>{legend}</legend>
+      <div className="flex flex-wrap gap-2">
+        {BOT_FACE_COLORS.map((color) => (
+          <label
+            key={color}
+            title={names[color]}
+            className={cn(
+              "relative grid size-8 cursor-pointer place-items-center rounded-full border-2",
+              FOCUS,
+              color === selected ? "border-foreground" : "border-transparent hover:border-border",
+            )}
+          >
+            <input
+              type="radio"
+              name={name}
+              value={color}
+              checked={color === selected}
+              onChange={() => onChange(color)}
+              aria-label={names[color]}
+              className="sr-only"
+            />
+            <span
+              aria-hidden="true"
+              className="size-5 rounded-full"
+              style={{ backgroundColor: botFaceFill(color) }}
+            />
           </label>
         ))}
       </div>
@@ -120,7 +182,7 @@ function FaceOptions({
 }
 
 /**
- * BotFacePicker: chooses the face of a bot. Shape and color are in view; the eyes, what the bot holds
+ * BotFacePicker: chooses the face of a bot. Shape, color and hair are in view; the eyes, what the bot holds
  * and the finish open under "More options".
  */
 const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
@@ -132,7 +194,10 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
     const eyeStyles = { ...DEFAULT_LABELS.eyeStyles, ...labels?.eyeStyles };
     const items = { ...DEFAULT_LABELS.items, ...labels?.items };
     const finishes = { ...DEFAULT_LABELS.finishes, ...labels?.finishes };
+    const hairs = { ...DEFAULT_LABELS.hairs, ...labels?.hairs };
     const { item: _held, ...emptyHanded } = value;
+    const { hair: _hair, hairColor: _hairColor, ...bald } = value;
+    const { item: _item, ...plain } = bald;
     return (
       <div
         data-slot="bot-face-picker"
@@ -150,41 +215,40 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
               id: shape,
               label: shapes[shape],
               look: { ...value, shape },
+              preview: { ...plain, shape },
             }))}
           />
-          <fieldset className="min-w-0">
-            <legend className={LEGEND}>{text.color}</legend>
-            <div className="flex flex-wrap gap-2">
-              {BOT_FACE_COLORS.map((color) => (
-                <label
-                  key={color}
-                  title={colors[color]}
-                  className={cn(
-                    "relative grid size-8 cursor-pointer place-items-center rounded-full border-2",
-                    FOCUS,
-                    value.color === color
-                      ? "border-foreground"
-                      : "border-transparent hover:border-border",
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name={`${name}-color`}
-                    value={color}
-                    checked={value.color === color}
-                    onChange={() => onChange({ ...value, color })}
-                    aria-label={colors[color]}
-                    className="sr-only"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="size-5 rounded-full"
-                    style={{ backgroundColor: botFaceFill(color) }}
-                  />
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <ColorOptions
+            legend={text.color}
+            name={`${name}-color`}
+            names={colors}
+            selected={value.color}
+            onChange={(color) => onChange({ ...value, color })}
+          />
+          <FaceOptions
+            legend={text.hair}
+            name={`${name}-hair`}
+            selected={value.hair ?? "none"}
+            onChange={onChange}
+            options={[
+              { id: "none", label: text.noHair, look: bald, preview: plain },
+              ...BOT_FACE_HAIRS.map((hair) => ({
+                id: hair,
+                label: hairs[hair],
+                look: { ...value, hair },
+                preview: { ...emptyHanded, hair },
+              })),
+            ]}
+          />
+          {value.hair ? (
+            <ColorOptions
+              legend={text.hairColor}
+              name={`${name}-hair-color`}
+              names={colors}
+              selected={botFaceHairColor(value)}
+              onChange={(hairColor) => onChange({ ...value, hairColor })}
+            />
+          ) : null}
           <details className="min-w-0">
             <summary className="w-fit cursor-pointer rounded-sm py-1 text-body-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {text.more}

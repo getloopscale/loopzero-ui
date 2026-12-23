@@ -45,6 +45,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
   ({ className, bot, active = false, labels, ...props }, ref) => {
     const text = { ...DEFAULT_LABELS, ...labels };
     const enabled = bot.enabled !== false;
+    const mood = enabled ? (bot.mood ?? "idle") : "asleep";
     const unread = bot.unread ?? 0;
     const line = bot.lastMessage ?? bot.role;
     return (
@@ -63,7 +64,9 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
       >
         <BotFace
           look={bot.face ?? botFaceFor(bot.handle)}
-          mood={enabled ? (bot.mood ?? "idle") : "asleep"}
+          mood={mood}
+          // In a list, motion points at the bots that are working or waiting. One at rest keeps still.
+          still={mood === "idle" || mood === "asleep"}
           seed={bot.handle}
           size={40}
         />
