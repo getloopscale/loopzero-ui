@@ -33,7 +33,10 @@ const DANGEROUS_PROTOCOL_PATTERNS: readonly RegExp[] = [
 
 export function safeHref(url: string | null | undefined): string | undefined {
   if (url === null || url === undefined) return undefined;
-  const trimmed = url.trim();
+  // A browser drops control characters from a URL before it reads the protocol, so "java\tscript:"
+  // runs as a script. The pattern has to see what the browser sees.
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are what is removed
+  const trimmed = url.replace(/[\u0000-\u0020]/g, "");
   if (trimmed.length === 0) return undefined;
   for (const pattern of DANGEROUS_PROTOCOL_PATTERNS) {
     if (pattern.test(trimmed)) return undefined;

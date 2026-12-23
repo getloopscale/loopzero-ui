@@ -59,4 +59,11 @@ describe("safeHref", () => {
     // data:image/png is fine — no script execution surface.
     expect(safeHref("data:image/png;base64,iVBOR...")).toBe("data:image/png;base64,iVBOR...");
   });
+
+  it.each(["java\tscript:alert(1)", "java\nscript:alert(1)", "\u0001javascript:alert(1)"])(
+    "blocks %j, which a browser reads as javascript:",
+    (url) => {
+      expect(safeHref(url)).toBeUndefined();
+    },
+  );
 });
