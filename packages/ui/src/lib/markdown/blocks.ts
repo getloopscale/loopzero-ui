@@ -18,6 +18,8 @@ export interface MarkdownBlocks {
   closed: ClosedBlock[];
   /** Link definitions seen in closed blocks, as written: a link in any block may use them. */
   definitions: string[];
+  /** The source of the last render that was not streaming, which closed every block, the last too. */
+  finishedSource?: string;
   components?: Record<string, unknown>;
   protocols?: string;
 }
@@ -49,10 +51,16 @@ export function renderMarkdownBlocks(
   const isStreaming = opts.isStreaming ?? false;
   if (
     !source.startsWith(blocks.closedSource) ||
+    // An app may write a text out without `isStreaming`. What was last then may still grow.
+    (blocks.finishedSource !== undefined && blocks.finishedSource !== source) ||
     blocks.components !== opts.components ||
     blocks.protocols !== protocols
   ) {
-    Object.assign(blocks, createMarkdownBlocks(), { components: opts.components, protocols });
+    Object.assign(blocks, createMarkdownBlocks(), {
+      finishedSource: undefined,
+      components: opts.components,
+      protocols,
+    });
   }
 
   if (FOOTNOTE_DEFINITION.test(source)) {
@@ -88,6 +96,8 @@ export function renderMarkdownBlocks(
     blocks.closedSource = source.slice(0, blocks.closedSource.length + end);
     open = open.slice(end);
   }
+
+  if (!isStreaming) blocks.finishedSource = source;
 
   const elements = blocks.closed.map((block) => block.element);
   if (isStreaming && open.trim() !== "") {

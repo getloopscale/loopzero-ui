@@ -705,6 +705,8 @@
 
 ### Fixed
 
+- `Markdown` shows a text that grows without `isStreaming` as one document again. In 0.11.0 each addition became a paragraph of its own
+- `lucide-react` 1.95 is accepted, for installers that hold back releases younger than a day
 - The published declarations resolve in a project with React 19 that checks its libraries, on TypeScript 5.9 and 7 (#45, #46, #47)
 - The package root can be imported from a React Server Component; it failed with "react does not provide an export named 'useEffect'"
 - `Markdown` parses a finished block once while text streams in, where it parsed the whole answer again for each token (#49)

@@ -56,6 +56,23 @@ describe("renderMarkdownBlocks", () => {
     }
   });
 
+  it("shows a text that grows without streaming as the whole-document parse does", () => {
+    const blocks = createMarkdownBlocks();
+    for (let i = 1; i <= DOCUMENT.length; i++) {
+      const prefix = DOCUMENT.slice(0, i);
+      expect([i, html(prefix, false, blocks)]).toEqual([i, whole(prefix)]);
+    }
+  });
+
+  it("goes on from a finished text, streaming or not", () => {
+    const blocks = createMarkdownBlocks();
+    for (let i = 1; i <= DOCUMENT.length; i++) {
+      const prefix = DOCUMENT.slice(0, i);
+      const isStreaming = i % 3 !== 0;
+      expect([i, html(prefix, isStreaming, blocks)]).toEqual([i, html(prefix, isStreaming)]);
+    }
+  });
+
   it("does not parse a closed block again", () => {
     const paragraph = "A paragraph of some length, with **bold** text in it.\n\n";
     const parsed: number[] = [];
