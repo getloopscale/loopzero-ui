@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { I18nProvider } from "../../../lib/i18n/i18n-provider.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Toast } from "./toast.js";
 import { Toaster, useToast } from "./toaster.js";

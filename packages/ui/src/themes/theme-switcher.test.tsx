@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
-import { I18nProvider } from "../lib/i18n/i18n.js";
+import { I18nProvider } from "../lib/i18n/i18n-provider.js";
 import { dracula } from "./dracula.js";
 import { loopscale } from "./loopscale.js";
 import { ThemeProvider } from "./theme-provider.js";

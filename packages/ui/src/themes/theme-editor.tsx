@@ -5,13 +5,7 @@ import type { ChangeEvent, JSX } from "react";
 import { useCallback, useId, useMemo, useState } from "react";
 
 import { cn } from "../lib/cn.js";
-import {
-  defaultCatalogues,
-  type MessageKey,
-  type TranslateParams,
-  translate,
-  useI18n,
-} from "../lib/i18n/i18n.js";
+import { en, type MessageKey, type TranslateParams, translate, useI18n } from "../lib/i18n/i18n.js";
 import { useLabels } from "../lib/i18n/use-labels.js";
 import { useAsyncAction } from "../lib/use-async-action.js";
 import type { ContrastFinding } from "./contrast.js";
@@ -316,7 +310,7 @@ function builtInLabels(t: Words, number: (value: number) => string): ThemeEditor
 }
 
 const DEFAULT_LABELS: ThemeEditorLabels = /*#__PURE__*/ builtInLabels(
-  (key, params) => translate(defaultCatalogues, "en", key, params),
+  (key, params) => translate({ en }, "en", key, params),
   String,
 );
 

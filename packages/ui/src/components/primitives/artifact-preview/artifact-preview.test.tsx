@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { I18nProvider } from "../../../lib/i18n/i18n-provider.js";
 import { ArtifactPreview } from "./artifact-preview.js";
 
 describe("ArtifactPreview", () => {

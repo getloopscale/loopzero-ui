@@ -10,7 +10,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { JSX } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { I18nProvider } from "../lib/i18n/i18n.js";
+import { I18nProvider } from "../lib/i18n/i18n-provider.js";
 import { cssColorToHex } from "./contrast.js";
 import { loopscale } from "./loopscale.js";
 import { buildRadius, DEFAULT_LABELS, ThemeEditor } from "./theme-editor.js";

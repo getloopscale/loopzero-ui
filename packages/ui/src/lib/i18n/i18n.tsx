@@ -1,15 +1,5 @@
-import {
-  type Context,
-  createContext,
-  createElement,
-  type ReactNode,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { type Context, createContext, useContext } from "react";
 import { enMessages } from "./messages/en/index.js";
-import { svMessages } from "./messages/sv/index.js";
 
 /** A flat catalogue: message key -> template. `{name}` placeholders are interpolated. */
 export type Messages = Readonly<Record<string, string>>;
@@ -19,14 +9,9 @@ export type TranslateParams = Readonly<Record<string, string | number>>;
 /** The components' own words in English. A key ending in `.one` or `.other` is a plural form. */
 export const en: Messages = enMessages;
 
-/** The components' own words in Swedish. */
-export const sv: Messages = svMessages;
-
 type PluralBase<K> = K extends `${infer Base}.${"one" | "other"}` ? Base : K;
 /** A key of the built-in catalogue. A plural is asked for by its base name, with a `count`. */
 export type MessageKey = PluralBase<keyof typeof enMessages>;
-
-export const defaultCatalogues: Catalogues = { en, sv };
 
 function lookUp(messages: Messages | undefined, locale: string, key: string, count: unknown) {
   if (!messages) return undefined;
@@ -84,48 +69,9 @@ export interface I18n {
 // and React's server build has no createContext, so a module-level call would break
 // every server component that imports anything from `loopzero-ui`.
 let i18nContext: Context<I18n | null> | undefined;
-function getI18nContext(): Context<I18n | null> {
+export function getI18nContext(): Context<I18n | null> {
   i18nContext ??= createContext<I18n | null>(null);
   return i18nContext;
-}
-
-export interface I18nProviderProps {
-  /** Locale of the components' own words. A new value replaces what `setLocale` chose. Default "en". */
-  locale?: string;
-  /** Extra or overriding catalogues, merged over the built-in en/sv. */
-  catalogues?: Catalogues;
-  children?: ReactNode;
-}
-
-export function I18nProvider({ locale: initial = "en", catalogues, children }: I18nProviderProps) {
-  const [locale, setLocale] = useState(initial);
-  const [lastInitial, setLastInitial] = useState(initial);
-  if (initial !== lastInitial) {
-    setLastInitial(initial);
-    setLocale(initial);
-  }
-  const merged = useMemo<Catalogues>(() => {
-    const out: Record<string, Messages> = { ...defaultCatalogues };
-    for (const [loc, msgs] of Object.entries(catalogues ?? {})) {
-      out[loc] = { ...out[loc], ...msgs };
-    }
-    return out;
-  }, [catalogues]);
-  const t = useCallback(
-    (key: string, params?: TranslateParams) => translate(merged, locale, key, params),
-    [merged, locale],
-  );
-  const value = useMemo<I18n>(
-    () => ({
-      locale,
-      setLocale,
-      t,
-      formatNumber: (v, o) => formatNumber(locale, v, o),
-      formatDate: (v, o) => formatDate(locale, v, o),
-    }),
-    [locale, t],
-  );
-  return createElement(getI18nContext().Provider, { value }, children);
 }
 
 const english: Catalogues = { en: enMessages };

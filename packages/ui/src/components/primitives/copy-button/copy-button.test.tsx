@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { I18nProvider } from "../../../lib/i18n/i18n-provider.js";
 import { CopyButton } from "./copy-button.js";
 
 function stubClipboard(impl: (value: string) => Promise<void>) {

@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { I18nProvider } from "../../../lib/i18n/i18n-provider.js";
 import type { PermissionRequest } from "../../../types/permission.js";
 import { PermissionModal } from "./permission-modal.js";
 

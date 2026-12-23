@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { I18nProvider } from "../../../lib/i18n/i18n-provider.js";
 import { DropdownMenu } from "../../primitives/dropdown-menu/index.js";
 import { DataTable, type DataTableColumn } from "./data-table.js";
 

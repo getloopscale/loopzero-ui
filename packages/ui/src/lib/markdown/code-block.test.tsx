@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../i18n/i18n.js";
+import { I18nProvider } from "../i18n/i18n-provider.js";
 import { CodeBlock } from "./code-block.js";
 
 describe("CodeBlock — shape + a11y", () => {

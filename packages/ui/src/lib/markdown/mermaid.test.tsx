@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { I18nProvider } from "../i18n/i18n.js";
+import { I18nProvider } from "../i18n/i18n-provider.js";
 import { MermaidDiagram } from "./mermaid.js";
 
 const draw = vi.fn<(id: string, source: string) => Promise<{ svg: string }>>();

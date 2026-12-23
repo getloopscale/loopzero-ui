@@ -61,5 +61,3 @@ export function LoopZeroUIProvider({
     </ThemeProvider>
   );
 }
-
-LoopZeroUIProvider.displayName = "LoopZeroUIProvider";

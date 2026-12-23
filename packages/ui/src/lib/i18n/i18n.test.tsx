@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { en, formatNumber, I18nProvider, sv, translate, useI18n } from "./i18n.js";
+import { en, formatNumber, translate, useI18n } from "./i18n.js";
+import { I18nProvider, sv } from "./i18n-provider.js";
 
 function Page() {
   const { t, locale, setLocale } = useI18n();

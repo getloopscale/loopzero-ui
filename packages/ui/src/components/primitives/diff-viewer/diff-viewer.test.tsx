@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { I18nProvider } from "../../../lib/i18n/i18n-provider.js";
 import { type DiffHunk, DiffViewer, parseUnifiedDiffToHunks } from "./index.js";
 
 const hunks: DiffHunk[] = [
