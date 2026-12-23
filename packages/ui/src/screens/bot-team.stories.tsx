@@ -241,7 +241,7 @@ export const Default: Story = () => {
   const [settings, setSettings] = useState(false);
   const [autopilot, setAutopilot] = useState(false);
   const [rules, setRules] = useState("Cite the source of every number.\nAsk before you publish.");
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const current = team.find((one) => one.handle === handle);
@@ -286,16 +286,16 @@ export const Default: Story = () => {
   const thinking = current?.mood === "thinking";
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background text-foreground">
+    <div className="bg-background text-foreground flex h-dvh overflow-hidden">
       <nav
         aria-label="Team"
         className={cn(
-          "w-full shrink-0 flex-col border-border/40 md:flex md:w-80 md:border-r",
+          "border-border/40 w-full shrink-0 flex-col md:flex md:w-80 md:border-r",
           showBot ? "hidden" : "flex",
         )}
       >
         <div className="flex h-14 shrink-0 items-center gap-1 px-4">
-          <h1 className="flex-1 font-medium text-title-md">Bots</h1>
+          <h1 className="text-title-md flex-1 font-medium">Bots</h1>
           <Button
             variant="ghost"
             size="icon"
@@ -341,7 +341,7 @@ export const Default: Story = () => {
       <main className={cn("min-w-0 flex-1 flex-col md:flex", showBot ? "flex" : "hidden")}>
         {browsing ? (
           <>
-            <header className="flex min-h-14 shrink-0 items-center gap-3 border-border/40 border-b px-4 py-2 sm:px-6">
+            <header className="border-border/40 flex min-h-14 shrink-0 items-center gap-3 border-b px-4 py-2 sm:px-6">
               <Button
                 variant="ghost"
                 size="icon"
@@ -354,7 +354,7 @@ export const Default: Story = () => {
               >
                 <ArrowLeft />
               </Button>
-              <h2 className="font-medium text-body-md">Ready-made bots</h2>
+              <h2 className="text-body-md font-medium">Ready-made bots</h2>
             </header>
             <BotGallery
               className="mx-auto w-full max-w-5xl flex-1 content-start overflow-y-auto px-4 py-6 sm:px-6"
@@ -380,7 +380,7 @@ export const Default: Story = () => {
           </>
         ) : current ? (
           <>
-            <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-border/40 border-b px-4 py-2 sm:px-6">
+            <header className="border-border/40 flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2 sm:px-6">
               <Button
                 variant="ghost"
                 size="icon"
@@ -391,7 +391,7 @@ export const Default: Story = () => {
                 <ArrowLeft />
               </Button>
               <BotFace look={current.face} seed={current.handle} size={32} still />
-              <h2 className="min-w-0 flex-1 truncate font-medium text-body-md">{current.name}</h2>
+              <h2 className="text-body-md min-w-0 flex-1 truncate font-medium">{current.name}</h2>
               <TopNav.ModeSwitcher
                 ariaLabel="View"
                 value={view}
@@ -405,7 +405,7 @@ export const Default: Story = () => {
                 {view === "chat" ? (
                   <>
                     {current.messages.length === 0 ? (
-                      <p className="py-12 text-center text-body-md text-muted-foreground">
+                      <p className="text-body-md text-muted-foreground py-12 text-center">
                         {current.role}
                       </p>
                     ) : null}
@@ -540,7 +540,7 @@ export const Default: Story = () => {
                       }
                     />
                     <section aria-label="Memory" className="border-border border-t pt-6">
-                      <h3 className="font-medium text-body-md">Memory</h3>
+                      <h3 className="text-body-md font-medium">Memory</h3>
                       <BotMemoryList
                         memories={current.memories}
                         onEdit={(id, text) =>
@@ -574,7 +574,7 @@ export const Default: Story = () => {
             {view === "chat" ? (
               <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-2 pb-4 sm:px-6">
                 {current.enabled === false ? (
-                  <p className="text-center text-body-sm text-muted-foreground">
+                  <p className="text-body-sm text-muted-foreground text-center">
                     {current.name} is off. Turn it on in Profile to talk to it.
                   </p>
                 ) : (
@@ -602,7 +602,7 @@ export const Default: Story = () => {
             ) : null}
           </>
         ) : (
-          <p className="m-auto p-6 text-body-md text-muted-foreground">
+          <p className="text-body-md text-muted-foreground m-auto p-6">
             Pick a bot to open its conversation
           </p>
         )}

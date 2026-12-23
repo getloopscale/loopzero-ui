@@ -1,8 +1,8 @@
 "use client";
 
 import { Slot } from "@radix-ui/react-slot";
-import { createContext, forwardRef, useContext } from "react";
 import type { HTMLAttributes } from "react";
+import { createContext, forwardRef, useContext } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -67,8 +67,8 @@ const Root = forwardRef<HTMLDivElement, CardRootProps>(
           data-slot="card"
           ref={ref}
           className={cn(
-            "rounded-xl border border-border bg-card text-card-foreground shadow-md",
-            "transition-shadow duration-base ease-out-soft",
+            "border-border bg-card text-card-foreground rounded-xl border shadow-md",
+            "duration-base ease-out-soft transition-shadow",
             className,
           )}
           {...props}
@@ -182,7 +182,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
         data-slot="card-footer"
         ref={ref}
         className={cn(
-          "flex items-center border-border/40 border-t",
+          "border-border/40 flex items-center border-t",
           footerPadBySize[size],
           className,
         )}

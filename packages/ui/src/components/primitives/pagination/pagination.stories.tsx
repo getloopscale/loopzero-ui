@@ -39,7 +39,7 @@ export const Compact: Story = () => {
 
 export const SinglePage: Story = () => (
   <div>
-    <p className="mb-2 text-body-sm text-muted-foreground">
+    <p className="text-body-sm text-muted-foreground mb-2">
       (Renders nothing when totalPages === 1.)
     </p>
     <Pagination currentPage={1} totalPages={1} onPageChange={() => undefined} />

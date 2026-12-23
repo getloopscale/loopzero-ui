@@ -25,18 +25,18 @@
  *   </ChatMessageBranch>
  */
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import type { JSX } from "react";
 import {
   type ComponentProps,
+  createContext,
   type HTMLAttributes,
   type ReactElement,
-  createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
 } from "react";
-import type { JSX } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Button } from "../../primitives/button/index.js";
 
@@ -153,8 +153,9 @@ export function ChatMessageBranchSelector({
   const { totalBranches } = useMessageBranch();
   if (totalBranches <= 1) return null;
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a <fieldset> brings its own border and legend layout into a message toolbar
     <div
-      className={cn("inline-flex items-center gap-0.5 rounded-md border border-border", className)}
+      className={cn("border-border inline-flex items-center gap-0.5 rounded-md border", className)}
       role="group"
       aria-label="Branch selector"
       {...props}
@@ -219,7 +220,7 @@ export function ChatMessageBranchPage({
     <span
       data-slot="chat-message-branch-page"
       className={cn(
-        "inline-flex items-center px-2 font-mono text-label-caps text-muted-foreground",
+        "text-label-caps text-muted-foreground inline-flex items-center px-2 font-mono",
         className,
       )}
       {...props}

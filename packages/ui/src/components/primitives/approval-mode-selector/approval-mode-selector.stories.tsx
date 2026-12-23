@@ -9,7 +9,7 @@ export const Interactive: Story = () => {
   return (
     <div className="max-w-sm">
       <ApprovalModeSelector value={mode} onChange={setMode} />
-      <p className="mt-3 font-mono text-muted-foreground text-xs">value: {mode}</p>
+      <p className="text-muted-foreground mt-3 font-mono text-xs">value: {mode}</p>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import type { JSX, ReactNode } from "react";
 import {
   createContext,
   useCallback,
@@ -7,7 +8,6 @@ import {
   useRef,
   useState,
 } from "react";
-import type { JSX, ReactNode } from "react";
 import { isDev } from "../lib/env.js";
 import { safeHref } from "../lib/safe-href.js";
 import { COLOR_VALUE_PATTERN } from "./color-value-pattern.js";
@@ -657,4 +657,4 @@ export function isValidFontFamily(value: string): boolean {
   return FONT_FAMILY_PATTERN.test(value);
 }
 
-export { ThemeProvider, shapeToCss, useTheme };
+export { shapeToCss, ThemeProvider, useTheme };

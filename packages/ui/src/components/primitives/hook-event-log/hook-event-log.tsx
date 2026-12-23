@@ -1,6 +1,6 @@
 import { CheckCircle2, CircleX, ShieldAlert } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type HookEventResult = "ok" | "blocked" | "error";
@@ -41,16 +41,16 @@ const HookEventLog = forwardRef<HTMLDivElement, HookEventLogProps>(
     <section
       data-slot="hook-event-log"
       ref={ref}
-      className={cn("rounded-xl border border-border bg-card", className)}
+      className={cn("border-border bg-card rounded-xl border", className)}
       {...props}
     >
-      <header className="flex items-baseline justify-between border-border/40 border-b px-4 py-3">
+      <header className="border-border/40 flex items-baseline justify-between border-b px-4 py-3">
         <h3 className="font-display text-title-md tracking-tight">{title}</h3>
-        <span className="font-mono text-label text-muted-foreground">
+        <span className="text-label text-muted-foreground font-mono">
           {events.length} {events.length === 1 ? "event" : "events"}
         </span>
       </header>
-      <ol className="divide-y divide-border/30">
+      <ol className="divide-border/30 divide-y">
         {events.map((evt) => {
           const cfg = RESULT_CONFIG[evt.result];
           const Icon = cfg.icon;
@@ -62,31 +62,31 @@ const HookEventLog = forwardRef<HTMLDivElement, HookEventLogProps>(
               <Icon aria-hidden="true" className={cn("mt-0.5 size-3.5 shrink-0", cfg.color)} />
               <div className="min-w-0">
                 <p className="flex flex-wrap items-baseline gap-2">
-                  <span className="font-mono text-code-sm text-primary">{evt.event}</span>
-                  <span className="font-mono text-code-sm text-muted-foreground">
+                  <span className="text-code-sm text-primary font-mono">{evt.event}</span>
+                  <span className="text-code-sm text-muted-foreground font-mono">
                     matcher={evt.matcher}
                   </span>
                   {evt.duration ? (
-                    <span className="font-mono text-label text-muted-foreground tabular-nums">
+                    <span className="text-label text-muted-foreground font-mono tabular-nums">
                       {evt.duration}
                     </span>
                   ) : null}
                 </p>
-                <p className="truncate font-mono text-code-sm text-foreground">{evt.command}</p>
+                <p className="text-code-sm text-foreground truncate font-mono">{evt.command}</p>
                 {evt.output ? (
-                  <pre className="mt-1 max-h-24 overflow-auto rounded-md bg-muted/60 px-2 py-1 font-mono text-code-sm text-muted-foreground">
+                  <pre className="bg-muted/60 text-code-sm text-muted-foreground mt-1 max-h-24 overflow-auto rounded-md px-2 py-1 font-mono">
                     {evt.output}
                   </pre>
                 ) : null}
               </div>
-              <span className="font-mono text-label text-muted-foreground tabular-nums">
+              <span className="text-label text-muted-foreground font-mono tabular-nums">
                 {evt.timestamp}
               </span>
             </li>
           );
         })}
         {events.length === 0 ? (
-          <li className="px-4 py-8 text-center font-sans text-body-sm text-muted-foreground">
+          <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
             No hooks have fired yet.
           </li>
         ) : null}

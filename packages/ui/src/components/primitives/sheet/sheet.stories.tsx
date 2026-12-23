@@ -22,7 +22,7 @@ function Demo({ side }: { side: "right" | "left" | "top" | "bottom" }) {
             This is a side panel anchored to the {side} edge. Use it for workspace overlays,
             settings, and contextual filters.
           </p>
-          <ul className="mt-4 list-disc space-y-1 pl-5 text-body-sm text-muted-foreground">
+          <ul className="text-body-sm text-muted-foreground mt-4 list-disc space-y-1 pl-5">
             <li>Modal: blocks the main pane behind a backdrop.</li>
             <li>Slides in from the chosen edge.</li>
             <li>Closes with Esc, overlay click, or the X button.</li>

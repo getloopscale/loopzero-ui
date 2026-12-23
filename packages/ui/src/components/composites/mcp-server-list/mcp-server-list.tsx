@@ -1,8 +1,8 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { forwardRef, useMemo, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useMemo, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import {
   type MCPServer,
@@ -62,13 +62,13 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
             <span />
           )}
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg border border-border/60 bg-muted p-0.5">
+            <div className="border-border/60 bg-muted inline-flex rounded-lg border p-0.5">
               <button
                 type="button"
                 onClick={() => setFilter(null)}
                 aria-pressed={filter === null}
                 className={cn(
-                  "rounded-md px-2.5 py-1 font-mono text-label",
+                  "text-label rounded-md px-2.5 py-1 font-mono",
                   filter === null ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
                 )}
               >
@@ -82,7 +82,7 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
                   aria-pressed={filter === status}
                   disabled={counts[status] === 0}
                   className={cn(
-                    "rounded-md px-2.5 py-1 font-mono text-label uppercase",
+                    "text-label rounded-md px-2.5 py-1 font-mono uppercase",
                     filter === status
                       ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground",
@@ -97,7 +97,7 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
               <button
                 type="button"
                 onClick={onAdd}
-                className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 font-sans text-label text-primary-foreground hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="bg-primary text-label text-primary-foreground hover:shadow-glow focus-visible:ring-ring inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-sans focus-visible:ring-2 focus-visible:outline-none"
               >
                 <Plus className="size-3.5" /> Add server
               </button>
@@ -106,7 +106,7 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
         </header>
 
         {filtered.length === 0 ? (
-          <p className="rounded-xl border border-border/60 border-dashed bg-muted/30 px-4 py-8 text-center font-sans text-body-sm text-muted-foreground">
+          <p className="border-border/60 bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans">
             No servers in this state.
           </p>
         ) : (

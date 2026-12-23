@@ -1,8 +1,8 @@
 "use client";
 
 import { AlertTriangle, FolderOpen, ShieldAlert } from "lucide-react";
-import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import type {
   PermissionDecision,
   PermissionOperation,
@@ -111,9 +111,9 @@ function PermissionModal({
 
   const defaultTitle = (
     <span className="flex items-center gap-2">
-      <ShieldAlert className="size-5 text-warning" aria-hidden="true" />
+      <ShieldAlert className="text-warning size-5" aria-hidden="true" />
       Allow LoopZero to {opsList} files in{" "}
-      <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-code-md text-primary">
+      <code className="bg-muted text-code-md text-primary rounded-md px-1.5 py-0.5 font-mono">
         {request.path}
       </code>
       ?
@@ -135,14 +135,14 @@ function PermissionModal({
           <Dialog.Description>{description ?? defaultDescription}</Dialog.Description>
         </Dialog.Header>
         <Dialog.Body>
-          <div className="flex items-start gap-3 rounded-md border border-border/40 bg-muted/40 p-3">
+          <div className="border-border/40 bg-muted/40 flex items-start gap-3 rounded-md border p-3">
             <FolderOpen
-              className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+              className="text-muted-foreground mt-0.5 size-4 shrink-0"
               aria-hidden="true"
             />
             <div className="grid gap-1">
-              <p className="font-mono text-code-sm text-foreground">{request.path}</p>
-              <p className="flex items-center gap-1.5 font-sans text-label text-warning">
+              <p className="text-code-sm text-foreground font-mono">{request.path}</p>
+              <p className="text-label text-warning flex items-center gap-1.5 font-sans">
                 <AlertTriangle className="size-3" aria-hidden="true" />
                 {text.requestedOps} {opsList}
               </p>

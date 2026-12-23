@@ -1,1 +1,1 @@
-export { ProjectSwitcher, type ProjectStatus } from "./project-switcher.js";
+export { type ProjectStatus, ProjectSwitcher } from "./project-switcher.js";

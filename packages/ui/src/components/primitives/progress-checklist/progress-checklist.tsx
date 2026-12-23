@@ -1,6 +1,6 @@
 import { Check, CircleDashed, Loader2 } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { TaskStep, TaskStepStatus } from "../../../types/task.js";
 
@@ -55,7 +55,7 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
     <section
       data-slot="progress-checklist"
       ref={ref}
-      className={cn("rounded-xl border border-border bg-card p-4", className)}
+      className={cn("border-border bg-card rounded-xl border p-4", className)}
       {...props}
     >
       {title ? (
@@ -79,16 +79,15 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
                 <Icon className={cn("size-3", step.status === "running" && "animate-spin")} />
               </span>
               <div className="min-w-0">
-                <p className={cn("break-words text-body-sm", statusToneText[step.status])}>
+                <p className={cn("text-body-sm break-words", statusToneText[step.status])}>
                   <span className="sr-only">
                     {statusLabels?.[step.status] ?? defaultStatusLabels[step.status]}:{" "}
                   </span>
                   {step.label}
                 </p>
                 {showProgressBars && step.status === "running" && step.progress !== undefined ? (
-                  // biome-ignore lint/a11y/useFocusableInteractive: a progressbar only reports a value, there is nothing to operate
                   <div
-                    className="mt-2 h-1 w-full overflow-hidden rounded-full bg-muted"
+                    className="bg-muted mt-2 h-1 w-full overflow-hidden rounded-full"
                     role="progressbar"
                     aria-label={step.label}
                     aria-valuemin={0}
@@ -96,7 +95,7 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
                     aria-valuenow={Math.round(step.progress * 100)}
                   >
                     <div
-                      className="h-full bg-primary transition-[width] duration-base ease-out-soft"
+                      className="bg-primary duration-base ease-out-soft h-full transition-[width]"
                       style={{ width: `${Math.round(step.progress * 100)}%` }}
                     />
                   </div>

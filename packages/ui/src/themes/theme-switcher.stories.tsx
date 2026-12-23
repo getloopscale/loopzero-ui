@@ -76,7 +76,7 @@ const Showcase = () => (
             Body — Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
             incididunt ut labore et dolore magna aliqua.
           </p>
-          <p className="font-mono text-code-md">$ loopzero deploy api web worker</p>
+          <p className="text-code-md font-mono">$ loopzero deploy api web worker</p>
         </div>
       </Card.Body>
     </Card>

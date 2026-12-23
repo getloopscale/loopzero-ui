@@ -1,1 +1,1 @@
-export { TerminalPanel, type TerminalLine } from "./terminal-panel.js";
+export { type TerminalLine, TerminalPanel } from "./terminal-panel.js";

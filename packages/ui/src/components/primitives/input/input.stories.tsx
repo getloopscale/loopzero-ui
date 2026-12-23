@@ -35,18 +35,10 @@ export const Sizes: Story = () => (
   </div>
 );
 
-function Field({
-  id,
-  label,
-  children,
-}: {
-  id: string;
-  label: string;
-  children: ReactNode;
-}) {
+function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">
-      <label htmlFor={id} className="font-sans text-label text-muted-foreground uppercase">
+      <label htmlFor={id} className="text-label text-muted-foreground font-sans uppercase">
         {label}
       </label>
       {children}

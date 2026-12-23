@@ -1,4 +1,4 @@
-import { type HTMLAttributes, forwardRef } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
 import { cn } from "../../../lib/cn.js";
 
@@ -23,8 +23,8 @@ export const BranchIndicator = forwardRef<HTMLSpanElement, BranchIndicatorProps>
         data-slot="branch-indicator"
         ref={ref}
         className={cn(
-          "inline-flex items-center rounded-full border border-border bg-muted",
-          "px-1.5 py-0.5 font-medium text-muted-foreground text-xs",
+          "border-border bg-muted inline-flex items-center rounded-full border",
+          "text-muted-foreground px-1.5 py-0.5 text-xs font-medium",
           className,
         )}
         title={tooltipText ?? `Run branched ${branchCount - 1} time${branchCount > 2 ? "s" : ""}`}

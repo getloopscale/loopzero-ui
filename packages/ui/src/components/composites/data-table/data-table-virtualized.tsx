@@ -1,18 +1,18 @@
-import { useVirtualizer } from "@tanstack/react-virtual";
 import type { VirtualizerOptions } from "@tanstack/react-virtual";
-import { useRef } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import type { ReactNode } from "react";
+import { useRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { isDev } from "../../../lib/env.js";
 import { EmptyState } from "../../primitives/empty-state/index.js";
 import { Table } from "../../primitives/table/index.js";
+import type { DataTableBaseProps } from "./data-table.js";
 import { DataTableLoading } from "./data-table-loading.js";
 import {
   DataTableHeaderRow,
   DataTableRowActionsCell,
   renderCellContent,
 } from "./data-table-parts.js";
-import type { DataTableBaseProps } from "./data-table.js";
 import { useDataTableSort } from "./use-data-table-sort.js";
 
 /**
@@ -149,12 +149,12 @@ export function DataTableVirtualizedBody<T>(props: DataTableVirtualizedBodyProps
         aria-label="Table scroll area"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: WCAG 2.1.1 / axe scrollable-region-focusable — a keyboard user must be able to focus and scroll the region
         tabIndex={0}
-        className="overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="focus-visible:ring-ring overflow-auto focus-visible:ring-2 focus-visible:outline-none"
         style={{ height: virtualized.height }}
         data-slot="data-table-virtual-scroll"
       >
         <Table aria-rowcount={sortedData.length + 1}>
-          <Table.Header className="sticky top-0 z-10 bg-card">
+          <Table.Header className="bg-card sticky top-0 z-10">
             <DataTableHeaderRow
               columns={columns}
               sort={sort}

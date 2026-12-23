@@ -1,6 +1,6 @@
 import { Eye, Lock, Settings2 } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -55,18 +55,18 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
     <section
       data-slot="tools-list"
       ref={ref}
-      className={cn("rounded-xl border border-border bg-card", className)}
+      className={cn("border-border bg-card rounded-xl border", className)}
       {...props}
     >
       {title ? (
-        <header className="flex items-center justify-between border-border/40 border-b px-4 py-3">
+        <header className="border-border/40 flex items-center justify-between border-b px-4 py-3">
           <h3 className="font-display text-title-md tracking-tight">{title}</h3>
-          <span className="font-mono text-label text-muted-foreground">
+          <span className="text-label text-muted-foreground font-mono">
             {tools.length} {tools.length === 1 ? "tool" : "tools"}
           </span>
         </header>
       ) : null}
-      <ul className="divide-y divide-border/30">
+      <ul className="divide-border/30 divide-y">
         {tools.map((tool) => {
           const Icon = tool.icon ?? Settings2;
           const state = tool.enablement ?? "enabled";
@@ -75,7 +75,7 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
               key={tool.id}
               className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 px-4 py-3"
             >
-              <span className="mt-0.5 grid size-8 place-items-center rounded-md bg-muted text-muted-foreground">
+              <span className="bg-muted text-muted-foreground mt-0.5 grid size-8 place-items-center rounded-md">
                 <Icon className="size-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -88,16 +88,16 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
                   the description always spans the full content column.
                 */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="min-w-0 break-all font-medium font-mono text-body-sm text-foreground">
+                  <span className="text-body-sm text-foreground min-w-0 font-mono font-medium break-all">
                     {tool.name}
                   </span>
                   {tool.source ? (
-                    <span className="font-mono text-label text-muted-foreground uppercase tracking-wider">
+                    <span className="text-label text-muted-foreground font-mono tracking-wider uppercase">
                       {tool.source}
                     </span>
                   ) : null}
                   {tool.badge ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label uppercase">
+                    <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
                       {tool.badge}
                     </span>
                   ) : null}
@@ -106,8 +106,8 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
                     onClick={() => onEnablementChange?.(tool.id, cycle(state))}
                     className={cn(
                       "ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1",
-                      "font-mono text-label uppercase tracking-wider transition-colors",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "text-label font-mono tracking-wider uppercase transition-colors",
+                      "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                       ENABLEMENT_CLASS[state],
                       !onEnablementChange && "pointer-events-none",
                     )}
@@ -124,7 +124,7 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
                   </button>
                 </div>
                 {tool.description ? (
-                  <p className="mt-0.5 text-body-sm text-muted-foreground">{tool.description}</p>
+                  <p className="text-body-sm text-muted-foreground mt-0.5">{tool.description}</p>
                 ) : null}
               </div>
             </li>

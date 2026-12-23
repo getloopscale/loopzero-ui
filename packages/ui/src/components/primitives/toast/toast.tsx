@@ -1,8 +1,8 @@
 import * as ToastPrimitive from "@radix-ui/react-toast";
-import { type VariantProps, cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
-import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ElementRef, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -39,9 +39,9 @@ const toastVariants = cva(
         destructive: "border-destructive/50 bg-popover text-popover-foreground",
       },
       size: {
-        sm: "p-3 text-body-sm",
-        md: "p-4 text-body-md",
-        lg: "p-5 text-body-lg",
+        sm: "text-body-sm p-3",
+        md: "text-body-md p-4",
+        lg: "text-body-lg p-5",
       },
     },
     defaultVariants: { variant: "default", size: "md" },
@@ -49,11 +49,11 @@ const toastVariants = cva(
 );
 
 const iconForVariant: Record<NonNullable<ToastVariant>, ReactNode> = {
-  default: <Info className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />,
-  info: <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />,
-  success: <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" />,
-  warning: <TriangleAlert className="size-4 shrink-0 text-warning" aria-hidden="true" />,
-  destructive: <AlertCircle className="size-4 shrink-0 text-destructive" aria-hidden="true" />,
+  default: <Info className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />,
+  info: <Info className="text-primary size-4 shrink-0" aria-hidden="true" />,
+  success: <CheckCircle2 className="text-success size-4 shrink-0" aria-hidden="true" />,
+  warning: <TriangleAlert className="text-warning size-4 shrink-0" aria-hidden="true" />,
+  destructive: <AlertCircle className="text-destructive size-4 shrink-0" aria-hidden="true" />,
 };
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>["variant"]>;
@@ -86,7 +86,7 @@ const ToastTitle = forwardRef<
   <ToastPrimitive.Title
     data-slot="toast-title"
     ref={ref}
-    className={cn("font-medium text-body-sm text-foreground", className)}
+    className={cn("text-body-sm text-foreground font-medium", className)}
     {...props}
   />
 ));
@@ -99,7 +99,7 @@ const ToastDescription = forwardRef<
   <ToastPrimitive.Description
     data-slot="toast-description"
     ref={ref}
-    className={cn("mt-0.5 text-body-sm text-muted-foreground", className)}
+    className={cn("text-body-sm text-muted-foreground mt-0.5", className)}
     {...props}
   />
 ));
@@ -113,8 +113,8 @@ const ToastClose = forwardRef<
     data-slot="toast-close"
     ref={ref}
     className={cn(
-      "absolute top-2 right-2 rounded-md p-1 text-muted-foreground opacity-70 transition-opacity hover:opacity-100",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "text-muted-foreground absolute top-2 right-2 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100",
+      "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
       className,
     )}
     toast-close=""
@@ -134,8 +134,8 @@ const ToastAction = forwardRef<
     data-slot="toast-action"
     ref={ref}
     className={cn(
-      "mt-2 inline-flex h-7 items-center rounded-md border border-border/60 bg-card px-2 font-sans text-foreground text-label",
-      "transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "border-border/60 bg-card text-foreground text-label mt-2 inline-flex h-7 items-center rounded-md border px-2 font-sans",
+      "hover:bg-muted focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
       className,
     )}
     {...props}
@@ -152,4 +152,4 @@ const Toast = /*#__PURE__*/ Object.assign(ToastRoot, {
   Viewport: ToastPrimitive.Viewport,
 });
 
-export { Toast, toastVariants, type ToastVariant };
+export { Toast, type ToastVariant, toastVariants };

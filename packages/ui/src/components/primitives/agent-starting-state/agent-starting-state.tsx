@@ -1,6 +1,6 @@
 import { Loader2 } from "lucide-react";
-import { forwardRef } from "react";
 import type { OutputHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
@@ -27,14 +27,14 @@ const AgentStartingState = forwardRef<HTMLOutputElement, AgentStartingStateProps
         ref={ref}
         aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "flex items-center gap-3 rounded-xl border border-primary/30 border-dashed bg-primary/5 px-4 py-3",
+          "border-primary/30 bg-primary/5 flex items-center gap-3 rounded-xl border border-dashed px-4 py-3",
           className,
         )}
         {...props}
       >
-        <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
+        <Loader2 className="text-primary size-4 animate-spin" aria-hidden="true" />
         <div className="grid">
-          <span className="font-medium text-body-sm text-foreground">{label}</span>
+          <span className="text-body-sm text-foreground font-medium">{label}</span>
           {hint ? <span className="text-body-sm text-muted-foreground">{hint}</span> : null}
         </div>
       </output>

@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { AttachmentChip } from "./attachment-chip.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("AttachmentChip", () => {
   it("renders the attachment name and size", () => {
     render(

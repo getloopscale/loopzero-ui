@@ -1,6 +1,6 @@
-import { type VariantProps, cva } from "class-variance-authority";
-import { forwardRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import type { TextareaHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -16,21 +16,21 @@ import { cn } from "../../../lib/cn.js";
  */
 const textareaVariants = cva(
   [
-    "flex w-full resize-y rounded-lg border border-input bg-card",
+    "border-input bg-card flex w-full resize-y rounded-lg border",
     "text-foreground placeholder:text-muted-foreground",
-    "transition-[box-shadow,border-color] duration-base ease-out-soft",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "duration-base ease-out-soft transition-[box-shadow,border-color]",
+    "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "focus-visible:border-primary",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
   {
     variants: {
       size: {
-        sm: "min-h-[64px] px-2.5 py-1.5 text-body-sm",
+        sm: "text-body-sm min-h-[64px] px-2.5 py-1.5",
         // md: text scale + padding tighten to body-sm per FAANG density.
         // min-h stays 96px because multiline has its own height rationale.
-        md: "min-h-[6rem] px-[var(--loopscale-control-px,0.75rem)] py-1.5 text-body-sm",
-        lg: "min-h-[128px] px-4 py-2.5 text-body-md",
+        md: "text-body-sm min-h-[6rem] px-[var(--loopscale-control-px,0.75rem)] py-1.5",
+        lg: "text-body-md min-h-[128px] px-4 py-2.5",
       },
     },
     defaultVariants: { size: "md" },

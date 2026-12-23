@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, RotateCw } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface BrowserControlsProps extends HTMLAttributes<HTMLDivElement> {
@@ -26,7 +26,7 @@ const BrowserControls = forwardRef<HTMLDivElement, BrowserControlsProps>(
       data-slot="browser-controls"
       ref={ref}
       className={cn(
-        "flex items-center gap-1 border-border/40 border-b bg-card px-3 py-2",
+        "border-border/40 bg-card flex items-center gap-1 border-b px-3 py-2",
         className,
       )}
       {...props}
@@ -47,9 +47,9 @@ const BrowserControls = forwardRef<HTMLDivElement, BrowserControlsProps>(
         readOnly={readOnlyUrl ?? !onUrlChange}
         aria-label="Address"
         className={cn(
-          "ml-2 h-7 min-w-0 flex-1 rounded-md border border-border/40 bg-muted/40 px-2",
-          "font-mono text-code-sm text-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "border-border/40 bg-muted/40 ml-2 h-7 min-w-0 flex-1 rounded-md border px-2",
+          "text-code-sm text-foreground font-mono",
+          "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
         )}
       />
     </div>
@@ -73,8 +73,8 @@ function NavBtn({
       aria-label={ariaLabel}
       disabled={!onClick}
       className={cn(
-        "rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors",
+        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
         "disabled:opacity-30 disabled:hover:bg-transparent",
       )}
     >

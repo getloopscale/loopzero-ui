@@ -1,6 +1,6 @@
 import { ChevronsUpDown, GitBranch } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -58,14 +58,14 @@ const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(
     const content = (
       <>
         <span
-          className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary font-black font-display text-primary-foreground"
+          className="bg-primary font-display text-primary-foreground grid size-8 shrink-0 place-items-center rounded-lg font-black"
           aria-hidden="true"
         >
           {inferredBrand}
         </span>
         <div className="grid min-w-0 flex-1 text-left">
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="truncate font-display text-title-md leading-none">{workspace}</span>
+            <span className="font-display text-title-md truncate leading-none">{workspace}</span>
             <span
               className={cn("size-1.5 shrink-0 rounded-full", STATUS_CLASS[status])}
               aria-label={STATUS_LABEL[status]}
@@ -73,13 +73,13 @@ const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(
             />
           </div>
           {branch ? (
-            <span className="mt-1 inline-flex items-center gap-1 truncate font-mono text-label text-muted-foreground">
+            <span className="text-label text-muted-foreground mt-1 inline-flex items-center gap-1 truncate font-mono">
               <GitBranch className="size-3 shrink-0" aria-hidden="true" /> {branch}
             </span>
           ) : null}
         </div>
         {isInteractive ? (
-          <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <ChevronsUpDown className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
         ) : null}
       </>
     );
@@ -87,7 +87,7 @@ const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(
     if (!isInteractive) {
       return (
         <div
-          className={cn("flex w-full items-center gap-3 px-5 py-3 text-card-foreground", className)}
+          className={cn("text-card-foreground flex w-full items-center gap-3 px-5 py-3", className)}
           aria-disabled={disabled || undefined}
         >
           {content}
@@ -103,9 +103,9 @@ const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(
         onClick={onClick}
         disabled={disabled}
         className={cn(
-          "flex w-full items-center gap-3 px-5 py-3 text-card-foreground",
-          "transition-colors hover:bg-muted/40",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "text-card-foreground flex w-full items-center gap-3 px-5 py-3",
+          "hover:bg-muted/40 transition-colors",
+          "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
           "disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}

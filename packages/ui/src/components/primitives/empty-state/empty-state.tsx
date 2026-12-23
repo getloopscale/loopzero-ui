@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -33,23 +33,23 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       data-slot="empty-state"
       ref={ref}
       className={cn(
-        "grid place-items-center gap-3 rounded-2xl border border-border bg-card px-6 py-12 text-center",
+        "border-border bg-card grid place-items-center gap-3 rounded-2xl border px-6 py-12 text-center",
         dashed ? "border-border/60 border-dashed" : "border-border/40",
         className,
       )}
       {...props}
     >
       {Icon ? (
-        <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+        <span className="bg-primary/10 text-primary grid size-12 place-items-center rounded-2xl">
           <Icon className="size-6" aria-hidden="true" />
         </span>
       ) : null}
       {eyebrow ? (
-        <p className="font-mono text-label-caps text-muted-foreground uppercase">{eyebrow}</p>
+        <p className="text-label-caps text-muted-foreground font-mono uppercase">{eyebrow}</p>
       ) : null}
       <h3 className="font-display text-foreground text-title-md">{title}</h3>
       {description ? (
-        <p className="max-w-md text-body-sm text-muted-foreground">{description}</p>
+        <p className="text-body-sm text-muted-foreground max-w-md">{description}</p>
       ) : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>

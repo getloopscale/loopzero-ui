@@ -50,7 +50,7 @@ const ENTRIES: AuditEntry[] = [
 ];
 
 export const Mixed: Story = () => (
-  <div className="max-w-3xl rounded-xl border bg-card">
+  <div className="bg-card max-w-3xl rounded-xl border">
     {ENTRIES.map((e) => (
       <AuditLogEntry key={e.id} entry={e} />
     ))}

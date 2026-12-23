@@ -101,7 +101,7 @@ export const Default: Story = () => {
           </ChatThread>
         ) : (
           <div className="flex flex-1 flex-col justify-center gap-8 pb-16">
-            <h1 className="text-balance text-center font-normal text-2xl tracking-tight">
+            <h1 className="text-center text-2xl font-normal tracking-tight text-balance">
               Back to work, Jane?
             </h1>
             <div className="grid grid-cols-[minmax(0,1fr)] gap-6">

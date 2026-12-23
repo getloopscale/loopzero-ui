@@ -36,14 +36,14 @@ const OKLCH_RELATIVE_OR_STATIC =
 // Other CSS color functions — conservative content (no nested parens/words).
 const CONSERVATIVE_COLOR_FN = String.raw`(?:rgb|rgba|hsl|hsla|lab|lch|color)\(\s*[\d.\s%,/+\-]+\s*\)`;
 
-const HEX = String.raw`#[0-9a-fA-F]{3,8}`;
+const HEX = `#[0-9a-fA-F]{3,8}`;
 
 // HSL split: "H S% L%" or "H S L" (legacy ColorScale convention).
 const HSL_SPLIT = String.raw`-?\d+(?:\.\d+)?%?(?:\s+-?\d+(?:\.\d+)?%?){1,3}`;
 
 const VAR_REF = String.raw`var\(--[a-zA-Z0-9-]+(?:\s*,\s*[^();{}]+)?\)`;
 
-const KEYWORDS = String.raw`transparent|currentColor|inherit|initial|unset`;
+const KEYWORDS = `transparent|currentColor|inherit|initial|unset`;
 
 export const COLOR_VALUE_PATTERN = new RegExp(
   `^(${HEX}|${OKLCH_RELATIVE_OR_STATIC}|${CONSERVATIVE_COLOR_FN}|${HSL_SPLIT}|${VAR_REF}|${KEYWORDS})$`,

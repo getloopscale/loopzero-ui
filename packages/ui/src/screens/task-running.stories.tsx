@@ -56,7 +56,7 @@ export const Default: Story = () => {
       onViewChange={setView}
       viewLabels={{ main: "Conversation", panel: "Progress 1/3" }}
       panel={
-        <div className="divide-y divide-border/40">
+        <div className="divide-border/40 divide-y">
           <ProgressChecklist
             className={INSPECTOR_SECTION}
             title="Progress"
@@ -122,7 +122,7 @@ export const Default: Story = () => {
             <ul className="grid gap-2">
               {FOLDERS.map(({ name, content }) => (
                 <li key={name} className="flex flex-wrap gap-x-2">
-                  <span className="font-mono text-code-md">{name}</span>
+                  <span className="text-code-md font-mono">{name}</span>
                   <span className="text-muted-foreground">{content}</span>
                 </li>
               ))}

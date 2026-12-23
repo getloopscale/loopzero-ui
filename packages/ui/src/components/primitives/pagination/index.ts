@@ -1,5 +1,5 @@
 export {
-  Pagination,
   computePageRange,
+  Pagination,
   type PaginationProps,
 } from "./pagination.js";

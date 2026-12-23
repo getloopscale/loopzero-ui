@@ -4,7 +4,7 @@ import { ProjectSwitcher } from "./project-switcher.js";
 export default { title: "Primitives / App Chrome / ProjectSwitcher" };
 
 export const States: Story = () => (
-  <div className="grid max-w-xs gap-4 rounded-xl border border-border/40 bg-card p-4">
+  <div className="border-border/40 bg-card grid max-w-xs gap-4 rounded-xl border p-4">
     <ProjectSwitcher
       workspace="acme-web"
       branch="claude/alignment-grid"
@@ -19,7 +19,7 @@ export const States: Story = () => (
 );
 
 export const Interactive: Story = () => (
-  <div className="max-w-xs rounded-xl border border-border/40 bg-card p-2">
+  <div className="border-border/40 bg-card max-w-xs rounded-xl border p-2">
     <ProjectSwitcher
       workspace="acme-web"
       branch="claude/alignment-grid"

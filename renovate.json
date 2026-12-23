@@ -1,4 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>getloopscale/renovate-config"]
+  "extends": ["github>getloopscale/renovate-config"],
+  "dependencyDashboard": false,
+  "packageRules": [
+    {
+      "description": "Node stays on the floor the package declares in `engines`, so CI fails on an API that Node 22.19 does not have. The types follow the same major.",
+      "matchPackageNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    },
+    {
+      "description": "The devDependency is Tailwind 3 on purpose: it builds and tests `loopzero-ui/preset-v3-legacy` and `styles-v3-legacy.css`. Tailwind 4 comes in through `@tailwindcss/cli`, which compiles the shipped stylesheet.",
+      "matchPackageNames": ["tailwindcss"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
 }

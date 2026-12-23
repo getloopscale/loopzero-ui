@@ -1,6 +1,6 @@
 import * as LabelPrimitive from "@radix-ui/react-label";
-import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ElementRef } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -21,7 +21,7 @@ const Label = forwardRef<ElementRef<typeof LabelPrimitive.Root>, LabelProps>(
       data-slot="label"
       ref={ref}
       className={cn(
-        "inline-flex items-center gap-1 font-medium font-sans text-body-sm text-foreground",
+        "text-body-sm text-foreground inline-flex items-center gap-1 font-sans font-medium",
         "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
         className,
       )}

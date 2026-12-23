@@ -1,6 +1,6 @@
 export {
-  CapabilityIndicator,
-  capabilityPresets,
   type Capability,
+  CapabilityIndicator,
   type CapabilityState,
+  capabilityPresets,
 } from "./capability-indicator.js";

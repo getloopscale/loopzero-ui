@@ -22,7 +22,7 @@ export const DeleteConfirmation: Story = () => (
       </Dialog.Header>
       <Dialog.Body>
         <p>
-          Type <code className="rounded-sm bg-muted px-1 font-mono">acme-api</code> to confirm.
+          Type <code className="bg-muted rounded-sm px-1 font-mono">acme-api</code> to confirm.
         </p>
       </Dialog.Body>
       <Dialog.Footer>

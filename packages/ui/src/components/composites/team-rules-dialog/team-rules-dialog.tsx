@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
+import { useState } from "react";
 import { type AsyncAction, useAsyncAction } from "../../../lib/use-async-action.js";
 import { Button } from "../../primitives/button/index.js";
 import { Dialog } from "../../primitives/dialog/index.js";
@@ -103,7 +103,7 @@ function TeamRulesForm({
         ) : null}
       </div>
       {action.error ? (
-        <p role="alert" className="break-words px-6 pt-3 text-body-sm text-destructive">
+        <p role="alert" className="text-body-sm text-destructive px-6 pt-3 break-words">
           {text.error}: {action.error}
         </p>
       ) : null}

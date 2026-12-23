@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Badge } from "./badge.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Badge", () => {
   it("applies default variant classes", () => {
     render(<Badge>x</Badge>);

@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { isDev } from "../../../lib/env.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
@@ -153,9 +153,9 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
                   onClick={() => toggle(level)}
                   aria-pressed={active}
                   className={cn(
-                    "rounded-md border px-2 py-1 font-mono text-label uppercase tracking-wider",
-                    "transition-colors duration-base ease-out-soft",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    "text-label rounded-md border px-2 py-1 font-mono tracking-wider uppercase",
+                    "duration-base ease-out-soft transition-colors",
+                    "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
                     active
                       ? cn("border-border/60 bg-muted", levelClasses[level])
                       : "border-border/30 text-muted-foreground/50 hover:text-muted-foreground",
@@ -169,33 +169,33 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
         ) : null}
         <div
           className={cn(
-            "overflow-y-auto rounded-lg border border-border bg-card",
-            "font-mono text-code-sm",
+            "border-border bg-card overflow-y-auto rounded-lg border",
+            "text-code-sm font-mono",
           )}
           style={{ height }}
         >
           {truncated ? (
-            <output className="block border-border/30 border-b bg-muted/40 px-4 py-1.5 text-label text-muted-foreground">
+            <output className="border-border/30 bg-muted/40 text-label text-muted-foreground block border-b px-4 py-1.5">
               Showing last {maxLines.toLocaleString()} of {filtered.length.toLocaleString()} lines (
               {hiddenCount.toLocaleString()} earlier lines hidden)
             </output>
           ) : null}
           {visible.length === 0 ? (
-            <p className="px-4 py-3 text-muted-foreground">No log lines.</p>
+            <p className="text-muted-foreground px-4 py-3">No log lines.</p>
           ) : (
-            <ol className="divide-y divide-border/30" aria-live={effectiveLive} aria-atomic="false">
+            <ol className="divide-border/30 divide-y" aria-live={effectiveLive} aria-atomic="false">
               {visible.map((line) => (
                 <li
                   key={line.id}
-                  className="grid grid-cols-[auto_auto_1fr] gap-3 px-4 py-1.5 leading-relaxed hover:bg-muted/30"
+                  className="hover:bg-muted/30 grid grid-cols-[auto_auto_1fr] gap-3 px-4 py-1.5 leading-relaxed"
                 >
-                  <span className="select-none text-muted-foreground">{line.timestamp}</span>
-                  <span className={cn("select-none font-bold", levelClasses[line.level])}>
+                  <span className="text-muted-foreground select-none">{line.timestamp}</span>
+                  <span className={cn("font-bold select-none", levelClasses[line.level])}>
                     [{levelLabels[line.level]}]
                   </span>
                   <span className={levelClasses[line.level]}>
                     {line.source ? (
-                      <span className="mr-2 text-muted-foreground">{line.source}:</span>
+                      <span className="text-muted-foreground mr-2">{line.source}:</span>
                     ) : null}
                     {line.message}
                   </span>

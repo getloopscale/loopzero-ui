@@ -1,1 +1,1 @@
-export { MCPServerCard, type MCPServer, type MCPServerStatus } from "./mcp-server-card.js";
+export { type MCPServer, MCPServerCard, type MCPServerStatus } from "./mcp-server-card.js";

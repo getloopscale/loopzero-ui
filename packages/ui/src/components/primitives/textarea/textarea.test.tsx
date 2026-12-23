@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Textarea } from "./textarea.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Textarea", () => {
   it("renders a textarea with the provided rows", () => {
     render(<Textarea aria-label="Notes" rows={5} />);

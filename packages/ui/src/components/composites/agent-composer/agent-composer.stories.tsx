@@ -68,7 +68,7 @@ function EmptyChat({ variant }: { variant: ChatComposerVariant }) {
       ref={page}
       className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-[770px] flex-col justify-center pb-24"
     >
-      <h1 className="mb-8 text-center font-normal text-[26px] tracking-tight">
+      <h1 className="mb-8 text-center text-[26px] font-normal tracking-tight">
         Ready when you are.
       </h1>
       <AgentComposer
@@ -90,7 +90,7 @@ function EmptyChat({ variant }: { variant: ChatComposerVariant }) {
                 variant="ghost"
                 size="icon"
                 aria-label="More actions"
-                className="size-7 rounded-md text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground size-7 rounded-md"
               >
                 <Plus />
               </Button>
@@ -116,7 +116,7 @@ function EmptyChat({ variant }: { variant: ChatComposerVariant }) {
                 >
                   <Icon className="size-4" aria-hidden="true" />
                   {label}
-                  <span className="ml-auto font-mono text-muted-foreground">{trigger}</span>
+                  <span className="text-muted-foreground ml-auto font-mono">{trigger}</span>
                 </DropdownMenu.Item>
               ))}
             </DropdownMenu.Content>

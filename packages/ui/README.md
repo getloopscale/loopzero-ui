@@ -10,7 +10,7 @@
 
 A React component library built for AI-agent surfaces, coding agents and chat. **153 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
 
-*The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0.*
+_The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0._
 
 <!-- BEGIN:counts -->
 [![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)
@@ -46,14 +46,14 @@ Most component libraries optimize for marketing pages. `loopzero-ui` is built fo
 
 The agent UI gap is real — most teams reach for shadcn for the primitives and build the agent-specific parts from scratch, losing weeks before shipping a real surface.
 
-| Surface need | `loopzero-ui` | shadcn / Radix | Tremor | Build it yourself |
-|---|---|---|---|---|
-| Generic primitives (buttons, tables, dialogs) | **Yes** (same Radix foundation) | Yes | Limited | Slow |
-| Agent-specific primitives (`AgentEvent`, `ToolCall`, `MCPServerCard`) | **Yes** | None | None | Weeks |
-| Ten runtime-swappable themes | **Built-in** | DIY | DIY | DIY |
-| shadcn-compatible registry | **Yes** | Original | No | N/A |
-| ESM-only, tree-shake via barrel | **Yes** | Yes | Yes | DIY |
-| a11y enforced as a quality gate | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual | Often skipped |
+| Surface need                                                          | `loopzero-ui`                                                                           | shadcn / Radix        | Tremor  | Build it yourself |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------- | ------- | ----------------- |
+| Generic primitives (buttons, tables, dialogs)                         | **Yes** (same Radix foundation)                                                         | Yes                   | Limited | Slow              |
+| Agent-specific primitives (`AgentEvent`, `ToolCall`, `MCPServerCard`) | **Yes**                                                                                 | None                  | None    | Weeks             |
+| Ten runtime-swappable themes                                          | **Built-in**                                                                            | DIY                   | DIY     | DIY               |
+| shadcn-compatible registry                                            | **Yes**                                                                                 | Original              | No      | N/A               |
+| ESM-only, tree-shake via barrel                                       | **Yes**                                                                                 | Yes                   | Yes     | DIY               |
+| a11y enforced as a quality gate                                       | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual  | Often skipped     |
 
 Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 150 components cover what an agent app would otherwise write by hand.
 
@@ -141,7 +141,7 @@ import { ThemeProvider, ThemeScript, builtinThemes } from "loopzero-ui";
       {children}
     </ThemeProvider>
   </body>
-</html>
+</html>;
 ```
 
 ### Option C — point your AI assistant at `llms.txt`
@@ -180,7 +180,7 @@ message. The motion ships in `styles.css`; an app that imports only part of the 
 ## Component catalog
 
 <!-- BEGIN:component-catalog-intro -->
-**153 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
+**153 components**, organized by mechanical rule: a _primitive_ imports no other `loopzero-ui` component; a _composite_ does.
 <!-- END:component-catalog-intro -->
 
 <details>
@@ -242,18 +242,18 @@ pnpm playground   # http://localhost:5180
 
 Ten themes ship out of the box, all driven by the same token set. `loopscale`, the brand, is the default and the values in `tokens.css`; the other nine are opt-in. Swap at runtime with `<ThemeProvider />` + `<ThemeSwitcher />`; `builtinThemes` is the array of all of them.
 
-| Theme | Vibe |
-|---|---|
-| `loopscale` *(default)* | The LoopScale brand: ink and paper, one lime accent |
-| `classic-paper` | Warm light, document-first reading |
-| `aurora-terminal` | High-contrast dev terminal feel |
-| `vercel-mono` | Monochrome, hairline borders |
-| `github-dark` | Familiar code-host dark |
-| `dracula` | The editor classic |
-| `one-dark` | Atom's palette |
-| `anthropic-style` | Warm neutrals, low chroma |
-| `openai-style` | Clean greys, green accent |
-| `linear-glass` | Translucent surfaces, cool blues |
+| Theme                   | Vibe                                                |
+| ----------------------- | --------------------------------------------------- |
+| `loopscale` _(default)_ | The LoopScale brand: ink and paper, one lime accent |
+| `classic-paper`         | Warm light, document-first reading                  |
+| `aurora-terminal`       | High-contrast dev terminal feel                     |
+| `vercel-mono`           | Monochrome, hairline borders                        |
+| `github-dark`           | Familiar code-host dark                             |
+| `dracula`               | The editor classic                                  |
+| `one-dark`              | Atom's palette                                      |
+| `anthropic-style`       | Warm neutrals, low chroma                           |
+| `openai-style`          | Clean greys, green accent                           |
+| `linear-glass`          | Translucent surfaces, cool blues                    |
 
 ```tsx
 import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
@@ -261,7 +261,7 @@ import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
 <ThemeProvider defaultTheme="loopscale" themes={builtinThemes}>
   <ThemeSwitcher />
   {/* your app */}
-</ThemeProvider>
+</ThemeProvider>;
 ```
 
 ### Your own theme
@@ -287,7 +287,6 @@ so both unlayered CSS and `@layer base` in your app win over it. (Before the fix
 outranked anything a consumer wrote — a full `defineTheme` was the only way through.) Use
 `defineTheme` for a palette, a CSS override for one value in one place.
 
-
 ---
 
 ## Design system: LoopScale
@@ -295,17 +294,17 @@ outranked anything a consumer wrote — a full `defineTheme` was the only way th
 Ink and paper neutrals with lime as the only brand color. Dark is the default mode; light is a
 full peer.
 
-| Token | Light | Dark |
-|---|---|---|
-| Background | `#F4F3EF` paper | `#111415` ink |
-| Card | `#FBFAF7` | `#181C1D` |
-| Border | `#DCDAD3` | `#2A3032` |
-| Text | `#16191A` | `#E7E6E0` bone |
-| Muted text | `#5A615F` | `#9BA29F` |
-| Primary (the brand color as text, links, focus) | `#556B00` olive | `#C4E34F` lime |
-| Accent (lime fill, ink text on top) | `#C4E34F` | `#C4E34F` |
-| Display and body font | **Hanken Grotesk** | **Hanken Grotesk** |
-| Mono (code, labels, numbers) | **JetBrains Mono** | **JetBrains Mono** |
+| Token                                           | Light              | Dark               |
+| ----------------------------------------------- | ------------------ | ------------------ |
+| Background                                      | `#F4F3EF` paper    | `#111415` ink      |
+| Card                                            | `#FBFAF7`          | `#181C1D`          |
+| Border                                          | `#DCDAD3`          | `#2A3032`          |
+| Text                                            | `#16191A`          | `#E7E6E0` bone     |
+| Muted text                                      | `#5A615F`          | `#9BA29F`          |
+| Primary (the brand color as text, links, focus) | `#556B00` olive    | `#C4E34F` lime     |
+| Accent (lime fill, ink text on top)             | `#C4E34F`          | `#C4E34F`          |
+| Display and body font                           | **Hanken Grotesk** | **Hanken Grotesk** |
+| Mono (code, labels, numbers)                    | **JetBrains Mono** | **JetBrains Mono** |
 
 Lime has no contrast as text on paper, so the light theme uses the olive for anything that has to
 be read, and lime appears there only as a fill with ink text. Status colors (`success`,
@@ -315,7 +314,6 @@ glow tokens are `none`, and depth comes from the two background steps and a 1px 
 (4.5:1) in both modes.
 
 **Type scale:** `64 / 48 / 40 / 32 / 28 / 24 / 20 / 18 / 14 / 13 / 12` px.
-
 
 ### Fonts
 
@@ -434,7 +432,7 @@ const scene: WhiteboardData = {
   ],
 };
 
-<Whiteboard data={scene} fitOnLoad />
+<Whiteboard data={scene} fitOnLoad />;
 ```
 
 ```bash
@@ -460,7 +458,7 @@ Adds rate limiting to the public API.
 - Refill rate: 100 req/sec
 - Burst capacity: 200 tokens`;
 
-<Slide markdown={md} aspectRatio="16:9" />
+<Slide markdown={md} aspectRatio="16:9" />;
 ```
 
 Note: IDs generated from markdown headings are prefixed with `user-content-` by the default sanitize schema (`hast-util-sanitize` clobber protection). Consumers wanting raw anchors override via the `components` prop.
@@ -492,15 +490,15 @@ Use ← / → / Space, swipe on mobile, or click thumbnails.
 
 # Done`;
 
-<SlideDeck slides={deck} transition="fade" />
+<SlideDeck slides={deck} transition="fade" />;
 ```
 
-| Engine | Subpath | Status |
-|---|---|---|
-| Whiteboard (view-only, JSON → SVG, Excalidraw aesthetic) | `loopzero-ui/whiteboard` | Available |
-| Slide (view-only, markdown → themed surface, Marp-inspired) | `loopzero-ui/slide` | Available |
+| Engine                                                                    | Subpath                  | Status    |
+| ------------------------------------------------------------------------- | ------------------------ | --------- |
+| Whiteboard (view-only, JSON → SVG, Excalidraw aesthetic)                  | `loopzero-ui/whiteboard` | Available |
+| Slide (view-only, markdown → themed surface, Marp-inspired)               | `loopzero-ui/slide`      | Available |
 | SlideDeck (multi-slide deck w/ navigation + presenter + fullscreen + PDF) | `loopzero-ui/slide-deck` | Available |
-| Diagram | TBD | Roadmap |
+| Diagram                                                                   | TBD                      | Roadmap   |
 
 Each engine ships behind the same gate chain (test + story + a11y + registry + bundle isolation). No version commitment for the Roadmap items — these are not on the 0.1 / 1.0 line.
 
@@ -508,11 +506,11 @@ Each engine ships behind the same gate chain (test + story + a11y + registry + b
 
 The component count is the floor, not the ceiling. The next surfaces on the roadmap are creative and authoring tools — built in-house under the same quality gates, not third-party wrappers.
 
-| Item | Type | Inspiration | Status |
-|---|---|---|---|
-| Slide engine | Primitive | Marp | Explorer (RFC) |
+| Item                 | Type      | Inspiration      | Status         |
+| -------------------- | --------- | ---------------- | -------------- |
+| Slide engine         | Primitive | Marp             | Explorer (RFC) |
 | Slide deck composite | Composite | Marp / Reveal.js | Explorer (RFC) |
-| Diagram engine | Primitive | Mermaid | Explorer (RFC) |
+| Diagram engine       | Primitive | Mermaid          | Explorer (RFC) |
 
 Each engine is a multi-quarter effort and lands through an individual RFC. No version commitment yet — these are not on the 0.1 / 1.0 line. Each engine ships behind the same gate chain (test + story + a11y + registry + bundle). Names will be locked at RFC time, not before.
 

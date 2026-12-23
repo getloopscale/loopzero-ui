@@ -17,7 +17,7 @@ export const Provider: GlobalProvider = ({ children, globalState }) => {
       respectSystemMode={false}
       storageKey={null}
     >
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="bg-background text-foreground min-h-screen">
         {isScreen ? children : <div className="container py-12">{children}</div>}
       </div>
     </ThemeProvider>

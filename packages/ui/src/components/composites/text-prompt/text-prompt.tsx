@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useId, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
@@ -104,8 +104,8 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
         ref={ref}
         aria-labelledby={questionId}
         className={cn(
-          "grid w-full gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-md",
-          "transition-shadow duration-base ease-out-soft",
+          "border-border bg-card text-card-foreground grid w-full gap-4 rounded-xl border p-5 shadow-md",
+          "duration-base ease-out-soft transition-shadow",
           className,
         )}
         {...props}

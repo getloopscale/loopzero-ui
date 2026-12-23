@@ -6,11 +6,11 @@ export default { title: "Primitives / Agent / ToolResult" };
 export const Variants: Story = () => (
   <div className="grid max-w-2xl gap-4">
     <section className="grid gap-1">
-      <p className="font-mono text-label-caps text-muted-foreground uppercase">text</p>
+      <p className="text-label-caps text-muted-foreground font-mono uppercase">text</p>
       <ToolResult>Operation completed successfully. 18 files processed in 1.2 seconds.</ToolResult>
     </section>
     <section className="grid gap-1">
-      <p className="font-mono text-label-caps text-muted-foreground uppercase">code</p>
+      <p className="text-label-caps text-muted-foreground font-mono uppercase">code</p>
       <ToolResult variant="code">
         {`$ pnpm test
 ✓ src/lib/cn.test.ts (5)
@@ -20,7 +20,7 @@ Test Files  22 passed
       </ToolResult>
     </section>
     <section className="grid gap-1">
-      <p className="font-mono text-label-caps text-muted-foreground uppercase">json</p>
+      <p className="text-label-caps text-muted-foreground font-mono uppercase">json</p>
       <ToolResult variant="json">
         {`{
   "id": "dpl_8f3jka",

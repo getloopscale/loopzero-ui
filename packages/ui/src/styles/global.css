@@ -30,7 +30,9 @@
     background-color: var(--background);
     color: var(--foreground);
     /* OpenType ligatures globally. */
-    font-feature-settings: "liga" 1, "ss01" 1;
+    font-feature-settings:
+      "liga" 1,
+      "ss01" 1;
   }
 
   /* Display headings inherit theme display font (Hanken Grotesk by default).
@@ -50,7 +52,9 @@
   kbd,
   samp {
     font-family: var(--font-mono);
-    font-feature-settings: "tnum" 1, "liga" 1;
+    font-feature-settings:
+      "tnum" 1,
+      "liga" 1;
   }
 
   /* Focus ring: 2px in the brand color with a 2px offset. */

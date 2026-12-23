@@ -1,7 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
@@ -59,9 +59,9 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ref={ref}
             type="button"
             className={cn(
-              "inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-2 rounded-full border border-border/60 bg-card pr-3 pl-1",
-              "transition-colors hover:bg-muted",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "border-border/60 bg-card inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-2 rounded-full border pr-3 pl-1",
+              "hover:bg-muted transition-colors",
+              "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               className,
             )}
             {...props}
@@ -71,7 +71,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ) : (
               <span
                 className={cn(
-                  "grid size-7 place-items-center rounded-full font-bold font-mono text-label",
+                  "text-label grid size-7 place-items-center rounded-full font-mono font-bold",
                   TONE_CLASS[active.tone ?? "primary"],
                 )}
                 aria-hidden="true"
@@ -79,10 +79,10 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                 {initials}
               </span>
             )}
-            <span className="font-medium font-sans text-body-sm text-foreground">
+            <span className="text-body-sm text-foreground font-sans font-medium">
               {active.name}
             </span>
-            <ChevronDown className="size-3 text-muted-foreground" aria-hidden="true" />
+            <ChevronDown className="text-muted-foreground size-3" aria-hidden="true" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
@@ -90,12 +90,12 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             align="start"
             sideOffset={6}
             className={cn(
-              "z-50 min-w-[18rem] overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[18rem] overflow-hidden rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
           >
-            <DropdownMenu.Label className="px-2 py-1.5 font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <DropdownMenu.Label className="text-label-caps text-muted-foreground px-2 py-1.5 font-mono tracking-wider uppercase">
               Switch agent
             </DropdownMenu.Label>
             {agents.map((agent) => {
@@ -107,7 +107,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                   onSelect={() => onChange?.(agent.id)}
                   className={cn(
                     "flex cursor-pointer items-start gap-3 rounded-md px-2 py-2",
-                    "focus:bg-muted focus:outline-none data-[highlighted]:bg-muted",
+                    "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
                   )}
                 >
                   {agent.face ? (
@@ -115,7 +115,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                   ) : (
                     <span
                       className={cn(
-                        "mt-0.5 grid size-8 place-items-center rounded-full font-bold font-mono text-label",
+                        "text-label mt-0.5 grid size-8 place-items-center rounded-full font-mono font-bold",
                         TONE_CLASS[agent.tone ?? "muted"],
                       )}
                       aria-hidden="true"
@@ -125,9 +125,9 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                   )}
                   <div className="grid min-w-0 flex-1 gap-0.5">
                     <span className="flex items-center gap-2">
-                      <span className="font-medium text-body-sm">{agent.name}</span>
+                      <span className="text-body-sm font-medium">{agent.name}</span>
                       {agent.badge ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-accent px-1.5 py-0 font-mono text-accent-foreground text-label uppercase">
+                        <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-1.5 py-0 font-mono uppercase">
                           <Sparkles className="size-2.5" aria-hidden="true" />
                           {agent.badge}
                         </span>
@@ -140,7 +140,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     ) : null}
                   </div>
                   {isActive ? (
-                    <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <Check className="text-primary mt-1 size-4 shrink-0" aria-hidden="true" />
                   ) : null}
                 </DropdownMenu.Item>
               );

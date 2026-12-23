@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, GitCommitHorizontal, X } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export interface ReviewFile {
@@ -63,14 +63,14 @@ const DIFF_ROW_CLASS: Record<DiffRow["kind"], string> = {
 function FileDiff({ file }: { file: ReviewFile }) {
   return (
     <div
-      className="overflow-hidden rounded-xl border border-border/40"
+      className="border-border/40 overflow-hidden rounded-xl border"
       data-testid="review-file-diff"
       data-path={file.path}
     >
-      <div className="flex items-center gap-2 border-border/40 border-b bg-card/80 px-3 py-1.5 font-mono text-xs">
-        <span className="truncate text-foreground">{file.path}</span>
-        <span className="ml-auto shrink-0 text-success">+{file.additions}</span>
-        <span className="shrink-0 text-destructive">-{file.deletions}</span>
+      <div className="border-border/40 bg-card/80 flex items-center gap-2 border-b px-3 py-1.5 font-mono text-xs">
+        <span className="text-foreground truncate">{file.path}</span>
+        <span className="text-success ml-auto shrink-0">+{file.additions}</span>
+        <span className="text-destructive shrink-0">-{file.deletions}</span>
       </div>
       <pre className="overflow-auto font-mono text-xs leading-relaxed">
         {parseDiff(file.diff).map((row) => (
@@ -79,10 +79,10 @@ function FileDiff({ file }: { file: ReviewFile }) {
             data-testid={`diff-line-${row.kind}`}
             className={cn("flex", DIFF_ROW_CLASS[row.kind])}
           >
-            <span className="w-10 shrink-0 select-none border-border/30 border-r px-1 text-right text-muted-foreground/60">
+            <span className="border-border/30 text-muted-foreground/60 w-10 shrink-0 border-r px-1 text-right select-none">
               {row.kind === "meta" ? "" : (row.newNo ?? row.oldNo)}
             </span>
-            <span className="min-w-0 flex-1 whitespace-pre px-2">{row.text || " "}</span>
+            <span className="min-w-0 flex-1 px-2 whitespace-pre">{row.text || " "}</span>
           </span>
         ))}
       </pre>
@@ -106,20 +106,20 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
         data-slot="code-review-panel"
         ref={ref}
         className={cn(
-          "flex min-h-0 w-full flex-col overflow-hidden rounded-xl border border-border/40",
+          "border-border/40 flex min-h-0 w-full flex-col overflow-hidden rounded-xl border",
           className,
         )}
         {...props}
       >
-        <div className="flex items-center gap-1 border-border/40 border-b bg-card/80 px-3 py-2">
-          <span className="flex items-center gap-1 rounded-full bg-muted/50 px-3 py-0.5 font-medium text-foreground text-xs">
+        <div className="border-border/40 bg-card/80 flex items-center gap-1 border-b px-3 py-2">
+          <span className="bg-muted/50 text-foreground flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-medium">
             Review
             {onClose ? (
               <button
                 type="button"
                 aria-label="Close review"
                 onClick={onClose}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <X className="size-3" aria-hidden="true" />
               </button>
@@ -134,7 +134,7 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
               type="button"
               onClick={onCommit}
               disabled={!onCommit}
-              className="flex h-6 items-center gap-1 rounded-md bg-muted/60 px-2 text-foreground text-xs transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+              className="bg-muted/60 text-foreground hover:bg-muted flex h-6 items-center gap-1 rounded-md px-2 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-60"
             >
               <GitCommitHorizontal className="size-3.5" aria-hidden="true" />
               Commit
@@ -147,12 +147,12 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
               <FileDiff key={file.path} file={file} />
             ))}
           </div>
-          <div className="w-36 shrink-0 overflow-auto border-border/40 border-l px-2 py-2.5">
+          <div className="border-border/40 w-36 shrink-0 overflow-auto border-l px-2 py-2.5">
             <button
               type="button"
               onClick={() => onSelect?.(null)}
               className={cn(
-                "flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-xs transition-colors hover:bg-muted/40",
+                "hover:bg-muted/40 flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-xs transition-colors",
                 selectedPath == null ? "text-foreground" : "text-muted-foreground",
               )}
             >
@@ -169,7 +169,7 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
                       type="button"
                       onClick={() => onSelect?.(file.path)}
                       className={cn(
-                        "w-full truncate rounded-md px-1.5 py-1 text-left font-mono text-xs transition-colors hover:bg-muted/40",
+                        "hover:bg-muted/40 w-full truncate rounded-md px-1.5 py-1 text-left font-mono text-xs transition-colors",
                         active ? "bg-muted/50 text-foreground" : "text-muted-foreground",
                       )}
                       title={file.path}
@@ -188,5 +188,5 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
 );
 CodeReviewPanel.displayName = "CodeReviewPanel";
 
-export { CodeReviewPanel };
 export type { CodeReviewPanelProps };
+export { CodeReviewPanel };

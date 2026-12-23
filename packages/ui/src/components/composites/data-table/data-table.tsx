@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { Fragment, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { EmptyState } from "../../primitives/empty-state/index.js";
 import { Pagination } from "../../primitives/pagination/index.js";
@@ -227,7 +227,7 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
     // vertical scrolling real.
     <div data-slot="data-table" className={cn("w-full overflow-x-auto", className)}>
       <Table>
-        <Table.Header className={stickyHeader ? "sticky top-0 z-10 bg-card" : undefined}>
+        <Table.Header className={stickyHeader ? "bg-card sticky top-0 z-10" : undefined}>
           <DataTableHeaderRow
             columns={columns}
             sort={sort}
@@ -254,7 +254,7 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
                           aria-expanded={isExpanded}
                           aria-controls={`expanded-${key}`}
                           aria-label={isExpanded ? "Collapse row" : "Expand row"}
-                          className="inline-flex items-center justify-center rounded-md p-0.5 hover:bg-muted"
+                          className="hover:bg-muted inline-flex items-center justify-center rounded-md p-0.5"
                         >
                           {isExpanded ? (
                             <ChevronDown aria-hidden="true" className="size-4" />

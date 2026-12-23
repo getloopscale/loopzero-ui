@@ -29,12 +29,12 @@ import type { SlideValidationError } from "./schema.js";
 import type { SlideTheme } from "./themes/index.js";
 import { useSlideFit } from "./use-slide-fit.js";
 
-export type { SlideTheme } from "./themes/index.js";
+export type { SlidePlugin } from "./plugin.js";
 export type {
   SlideValidationError,
   SlideValidationErrorCode,
 } from "./schema.js";
-export type { SlidePlugin } from "./plugin.js";
+export type { SlideTheme } from "./themes/index.js";
 
 export interface SlideAspectRatio {
   width: number;

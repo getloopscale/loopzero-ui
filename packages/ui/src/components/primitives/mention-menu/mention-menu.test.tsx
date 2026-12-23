@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type MentionItem, MentionMenu } from "./mention-menu.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const items: MentionItem[] = [
   { id: "1", label: "/clear", description: "Reset session" },
   { id: "2", label: "/help", description: "Show help" },

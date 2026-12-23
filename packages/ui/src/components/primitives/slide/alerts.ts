@@ -42,10 +42,10 @@ export function detectAlerts(tree: Root): Root {
 
 function transformIfAlert(node: Blockquote): void {
   const firstChild = node.children[0];
-  if (!firstChild || firstChild.type !== "paragraph") return;
+  if (firstChild?.type !== "paragraph") return;
   const paragraph = firstChild as Paragraph;
   const firstInline = paragraph.children[0];
-  if (!firstInline || firstInline.type !== "text") return;
+  if (firstInline?.type !== "text") return;
   const text = firstInline as Text;
   const match = ALERT_RE.exec(text.value);
   if (!match) return;

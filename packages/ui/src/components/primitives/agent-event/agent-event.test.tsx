@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { AgentEvent as AgentEventModel } from "../../../types/agent.js";
 import { AgentEvent } from "./agent-event.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const baseEvent: AgentEventModel = {
   id: "e1",
   label: "Read src/index.ts",

@@ -15,7 +15,7 @@
  */
 import type { Root as HastRoot } from "hast";
 import type { Root as MdastRoot } from "mdast";
-import { type ReactElement, createElement } from "react";
+import { createElement, type ReactElement } from "react";
 import { isDev } from "../env.js";
 import { preprocessStreaming } from "./streaming-preprocess.js";
 
@@ -52,7 +52,7 @@ export async function parseBody(body: string): Promise<MdastRoot> {
 export async function mdastToHast(tree: MdastRoot): Promise<HastRoot> {
   const { toHast } = await import("mdast-util-to-hast");
   const hast = toHast(tree, { allowDangerousHtml: false });
-  if (!hast || hast.type !== "root") {
+  if (hast?.type !== "root") {
     return { type: "root", children: hast ? [hast] : [] } as HastRoot;
   }
   return hast as HastRoot;

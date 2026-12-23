@@ -1,6 +1,6 @@
 import { Brain, Folder, FolderOpen, User } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -55,15 +55,15 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
       <section
         data-slot="memory-editor"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card", className)}
+        className={cn("border-border bg-card rounded-xl border", className)}
         {...props}
       >
-        <header className="flex items-center justify-between gap-3 border-border/40 border-b px-4 py-3">
+        <header className="border-border/40 flex items-center justify-between gap-3 border-b px-4 py-3">
           <div className="flex items-center gap-2">
-            <Brain className="size-4 text-primary" aria-hidden="true" />
+            <Brain className="text-primary size-4" aria-hidden="true" />
             <h3 className="font-display text-title-md tracking-tight">{title}</h3>
           </div>
-          <div className="inline-flex items-center rounded-lg border border-border/60 bg-muted p-0.5">
+          <div className="border-border/60 bg-muted inline-flex items-center rounded-lg border p-0.5">
             {(["global", "project", "session"] as const).map((scope) => {
               const meta = SCOPE_META[scope];
               const Icon = meta.icon;
@@ -76,8 +76,8 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
                   aria-pressed={isActive}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1",
-                    "font-sans text-label transition-colors",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "text-label font-sans transition-colors",
+                    "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                     isActive
                       ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground",
@@ -93,19 +93,19 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
 
         {active ? (
           <>
-            <div className="flex items-center justify-between gap-3 border-border/40 border-b bg-muted/30 px-4 py-2">
+            <div className="border-border/40 bg-muted/30 flex items-center justify-between gap-3 border-b px-4 py-2">
               <div className="flex min-w-0 items-center gap-2">
-                <ActiveIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
-                <span className="truncate font-mono text-code-sm text-foreground">
+                <ActiveIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+                <span className="text-code-sm text-foreground truncate font-mono">
                   {active.path}
                 </span>
                 {active.modifiedAt ? (
-                  <span className="shrink-0 font-mono text-label text-muted-foreground">
+                  <span className="text-label text-muted-foreground shrink-0 font-mono">
                     · {active.modifiedAt}
                   </span>
                 ) : null}
               </div>
-              <span className="font-sans text-label text-muted-foreground italic">
+              <span className="text-label text-muted-foreground font-sans italic">
                 {SCOPE_META[active.scope].hint}
               </span>
             </div>
@@ -113,7 +113,7 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
               value={active.content}
               onChange={(e) => onContentChange(active.scope, e.target.value)}
               rows={12}
-              className="w-full resize-y bg-transparent px-4 py-3 font-mono text-code-md text-foreground placeholder:text-muted-foreground focus:outline-none"
+              className="text-code-md text-foreground placeholder:text-muted-foreground w-full resize-y bg-transparent px-4 py-3 font-mono focus:outline-none"
               placeholder={`# ${SCOPE_META[active.scope].label} notes\n\nWrite Markdown the agent should keep in context.`}
             />
           </>

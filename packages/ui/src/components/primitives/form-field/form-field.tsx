@@ -2,6 +2,13 @@
 
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { AlertCircle } from "lucide-react";
+import type {
+  ComponentPropsWithoutRef,
+  ElementRef,
+  HTMLAttributes,
+  ReactElement,
+  ReactNode,
+} from "react";
 import {
   Children,
   cloneElement,
@@ -10,13 +17,6 @@ import {
   isValidElement,
   useContext,
   useId,
-} from "react";
-import type {
-  ComponentPropsWithoutRef,
-  ElementRef,
-  HTMLAttributes,
-  ReactElement,
-  ReactNode,
 } from "react";
 import { cn } from "../../../lib/cn.js";
 
@@ -131,7 +131,7 @@ const FormFieldLabel = forwardRef<ElementRef<typeof LabelPrimitive.Root>, FormFi
         ref={ref}
         htmlFor={fieldId}
         className={cn(
-          "inline-flex items-center gap-1 font-medium font-sans text-foreground",
+          "text-foreground inline-flex items-center gap-1 font-sans font-medium",
           labelFontBySize[size],
           "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
           className,
@@ -205,7 +205,7 @@ const FormFieldError = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParag
         ref={ref}
         id={errorId}
         role="alert"
-        className={cn("flex items-center gap-1 text-destructive", hintFontBySize[size], className)}
+        className={cn("text-destructive flex items-center gap-1", hintFontBySize[size], className)}
         {...props}
       >
         <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />

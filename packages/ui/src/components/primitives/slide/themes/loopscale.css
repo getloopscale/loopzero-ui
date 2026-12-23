@@ -37,7 +37,11 @@
     var(--loopzero-slide-accent) 15%,
     transparent
   );
-  --loopzero-slide-color-tint-weak: color-mix(in srgb, var(--loopzero-slide-accent) 7%, transparent);
+  --loopzero-slide-color-tint-weak: color-mix(
+    in srgb,
+    var(--loopzero-slide-accent) 7%,
+    transparent
+  );
   --loopzero-slide-color-border: color-mix(in srgb, var(--loopzero-slide-accent) 30%, transparent);
   --loopzero-slide-color-link: color-mix(in srgb, var(--loopzero-slide-accent) 70%, currentColor);
   --loopzero-slide-color-blockquote-bar: color-mix(

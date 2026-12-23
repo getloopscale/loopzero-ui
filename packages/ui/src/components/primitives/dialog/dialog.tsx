@@ -1,7 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -33,7 +33,7 @@ const Overlay = forwardRef<
     data-slot="dialog-overlay"
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-background/80",
+      "bg-background/80 fixed inset-0 z-50",
       "data-[state=open]:fade-in-0 data-[state=open]:animate-in",
       "data-[state=closed]:fade-out-0 data-[state=closed]:animate-out",
       className,
@@ -57,8 +57,8 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
         data-slot="dialog-content"
         ref={ref}
         className={cn(
-          "-translate-x-1/2 -translate-y-1/2 fixed top-1/2 left-1/2 z-50 w-full max-w-lg",
-          "rounded-2xl border border-border bg-card text-card-foreground shadow-lg",
+          "fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2",
+          "border-border bg-card text-card-foreground rounded-2xl border shadow-lg",
           "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
           "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
           "duration-base",
@@ -72,7 +72,7 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
             className={cn(
               "absolute top-4 right-4 rounded-md p-1 opacity-70",
               "transition-opacity hover:opacity-100",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+              "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               "disabled:pointer-events-none",
             )}
           >
@@ -92,7 +92,7 @@ const Header = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
 Header.displayName = "Dialog.Header";
 
 const Body = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("px-6 pb-6 text-body-md text-muted-foreground", className)} {...props} />
+  <div className={cn("text-body-md text-muted-foreground px-6 pb-6", className)} {...props} />
 );
 Body.displayName = "Dialog.Body";
 

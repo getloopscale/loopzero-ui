@@ -1,11 +1,5 @@
 export type TaskStatus =
-  | "idle"
-  | "permission_required"
-  | "starting"
-  | "running"
-  | "verifying"
-  | "completed"
-  | "failed";
+  "idle" | "permission_required" | "starting" | "running" | "verifying" | "completed" | "failed";
 
 export type TaskStepStatus = "pending" | "running" | "done" | "skipped";
 

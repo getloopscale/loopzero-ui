@@ -1,3 +1,31 @@
+export { anthropicStyle } from "./anthropic-style.js";
+export { auroraTerminal } from "./aurora-terminal.js";
+export { classicPaper } from "./classic-paper.js";
+export { hex, hexToHsl, rgb, rgbToHslLegacy } from "./color.js";
+export {
+  auditColorScale,
+  CONTRAST_PAIRS,
+  type ContrastFinding,
+  type ContrastLevel,
+  contrastLevel,
+  contrastRatio,
+  cssColorToHex,
+  relativeLuminance,
+  WCAG_AA,
+} from "./contrast.js";
+export { type DefineThemeInput, defineTheme } from "./define.js";
+export { type Density, type DensityContextValue, useDensity } from "./density.js";
+export { type DeriveOptions, deriveColorScale, toOklch } from "./derive.js";
+export { dracula } from "./dracula.js";
+export { githubDark } from "./github-dark.js";
+export { linearGlass } from "./linear-glass.js";
+export { loopscale } from "./loopscale.js";
+export { oneDark } from "./one-dark.js";
+export { openaiStyle } from "./openai-style.js";
+export { ThemeEditor, type ThemeEditorProps } from "./theme-editor.js";
+export { ThemeProvider, useTheme } from "./theme-provider.js";
+export { ThemeScript } from "./theme-script.js";
+export { ThemeSwitcher } from "./theme-switcher.js";
 export type {
   ColorScale,
   MotionScale,
@@ -8,39 +36,11 @@ export type {
   ThemeFonts,
   ThemeMode,
 } from "./types.js";
-export { ThemeProvider, useTheme } from "./theme-provider.js";
-export { ThemeScript } from "./theme-script.js";
-export { ThemeSwitcher } from "./theme-switcher.js";
-export { ThemeEditor, type ThemeEditorProps } from "./theme-editor.js";
-export { deriveColorScale, toOklch, type DeriveOptions } from "./derive.js";
-export { readStoredTheme, useStoredTheme, type StoredThemeApi } from "./use-stored-theme.js";
-export {
-  CONTRAST_PAIRS,
-  WCAG_AA,
-  auditColorScale,
-  contrastLevel,
-  contrastRatio,
-  cssColorToHex,
-  relativeLuminance,
-  type ContrastFinding,
-  type ContrastLevel,
-} from "./contrast.js";
-export { loopscale } from "./loopscale.js";
-export { classicPaper } from "./classic-paper.js";
-export { auroraTerminal } from "./aurora-terminal.js";
-export { defineTheme, type DefineThemeInput } from "./define.js";
-export { hex, hexToHsl, rgb, rgbToHslLegacy } from "./color.js";
-export { useDensity, type Density, type DensityContextValue } from "./density.js";
+export { readStoredTheme, type StoredThemeApi, useStoredTheme } from "./use-stored-theme.js";
 // Seven new themes — RFC 0007, plan: seven-themes (2026-05-22).
 // Trademark-safe slugs (D1.1) — `*-style` / `*-mono` / `*-glass` suffixes,
 // description includes "Inspired by, not affiliated with [X]".
 export { vercelMono } from "./vercel-mono.js";
-export { githubDark } from "./github-dark.js";
-export { dracula } from "./dracula.js";
-export { oneDark } from "./one-dark.js";
-export { anthropicStyle } from "./anthropic-style.js";
-export { openaiStyle } from "./openai-style.js";
-export { linearGlass } from "./linear-glass.js";
 
 import { anthropicStyle } from "./anthropic-style.js";
 import { auroraTerminal } from "./aurora-terminal.js";

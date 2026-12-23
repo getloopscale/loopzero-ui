@@ -8,8 +8,7 @@
  * one — we render the `tooltip` prop as a `title` attribute for now; a
  * proper Tooltip primitive lands in a follow-up RFC).
  */
-import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
-import type { JSX } from "react";
+import type { ComponentProps, HTMLAttributes, JSX, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Button } from "../../primitives/button/index.js";
 

@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { CONTRAST_PAIRS, WCAG_AA, auditColorScale } from "./contrast.js";
+import { auditColorScale, CONTRAST_PAIRS, WCAG_AA } from "./contrast.js";
 import { loopscale } from "./loopscale.js";
 
 describe("auditColorScale", () => {

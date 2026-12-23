@@ -41,9 +41,8 @@ describe("AgentStreaming", () => {
     // The outer wrapper inside the component should NOT carry role=status
     // or aria-live, because the parent live region (provided by ancestor)
     // is the single announcement source.
-    const wrappers = container.querySelectorAll("div[aria-label='Agent is responding']");
-    expect(wrappers.length).toBe(1);
-    const wrapper = wrappers[0] as HTMLElement;
+    const wrapper = container.querySelector("[data-slot='agent-streaming']") as HTMLElement;
+    expect(wrapper).toHaveTextContent("Agent is responding");
     expect(wrapper.getAttribute("role")).toBeNull();
     expect(wrapper.getAttribute("aria-live")).toBeNull();
   });

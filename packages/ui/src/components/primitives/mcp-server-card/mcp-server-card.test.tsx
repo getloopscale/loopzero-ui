@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type MCPServer, MCPServerCard } from "./mcp-server-card.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const server: MCPServer = {
   id: "s1",
   name: "postgres",

@@ -14,7 +14,7 @@ export const Plans: Story = () => {
         { id: "pro", label: "Pro", hint: "$29/mo · 3 projects · 10 members" },
         { id: "team", label: "Team", hint: "$79/mo · 10 projects · 25 members" },
       ].map((opt) => (
-        <div key={opt.id} className="flex items-start gap-3 rounded-lg border border-border/40 p-3">
+        <div key={opt.id} className="border-border/40 flex items-start gap-3 rounded-lg border p-3">
           <RadioGroup.Item value={opt.id} id={opt.id} className="mt-0.5" />
           <div className="grid gap-0.5">
             <Label htmlFor={opt.id}>{opt.label}</Label>

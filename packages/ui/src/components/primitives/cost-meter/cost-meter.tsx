@@ -1,6 +1,6 @@
 import { Coins, TrendingDown, TrendingUp } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface CostMeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
@@ -32,13 +32,13 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
           data-slot="cost-meter"
           ref={ref}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card px-2.5 py-1",
-            "font-mono text-label",
+            "border-border/60 bg-card inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1",
+            "text-label font-mono",
             className,
           )}
           {...props}
         >
-          <Coins className="size-3 text-primary" aria-hidden="true" />
+          <Coins className="text-primary size-3" aria-hidden="true" />
           <span className="text-foreground tabular-nums">{formatUsd(cost)}</span>
           {budget ? <span className="text-muted-foreground">/ {formatUsd(budget)}</span> : null}
         </div>
@@ -53,17 +53,17 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
       <div
         data-slot="cost-meter"
         ref={ref}
-        className={cn("grid gap-2 rounded-xl border border-border bg-card p-4", className)}
+        className={cn("border-border bg-card grid gap-2 rounded-xl border p-4", className)}
         {...props}
       >
         <header className="flex items-baseline justify-between">
-          <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+          <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             {title}
           </span>
           {delta ? (
             <span
               className={cn(
-                "inline-flex items-center gap-1 font-mono text-body-sm tabular-nums",
+                "text-body-sm inline-flex items-center gap-1 font-mono tabular-nums",
                 delta.value >= 0 ? "text-warning" : "text-success",
               )}
             >
@@ -79,11 +79,11 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
           ) : null}
         </header>
         <div className="flex items-baseline gap-1.5">
-          <span className="font-bold font-display text-display-md text-foreground tabular-nums leading-none">
+          <span className="font-display text-display-md text-foreground leading-none font-bold tabular-nums">
             {formatUsd(cost)}
           </span>
           {budget !== undefined ? (
-            <span className="font-mono text-body-sm text-muted-foreground">
+            <span className="text-body-sm text-muted-foreground font-mono">
               of {formatUsd(budget)}
             </span>
           ) : null}
@@ -91,7 +91,7 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
         {budget !== undefined ? (
           <div className="grid gap-1">
             <div
-              className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+              className="bg-muted h-1.5 w-full overflow-hidden rounded-full"
               role="progressbar"
               tabIndex={-1}
               aria-valuenow={percent}
@@ -106,7 +106,7 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
                 style={{ width: `${Math.min(100, percent)}%` }}
               />
             </div>
-            <span className="font-mono text-label text-muted-foreground tabular-nums">
+            <span className="text-label text-muted-foreground font-mono tabular-nums">
               {percent}% of budget {overBudget ? "· over!" : "used"}
             </span>
           </div>

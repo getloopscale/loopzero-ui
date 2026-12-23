@@ -36,16 +36,6 @@ import { cn } from "../../../lib/cn.js";
 import {
   type DataUIPart,
   type FileUIPart,
-  type MessageRole,
-  type ReasoningFileUIPart,
-  type ReasoningUIPart,
-  type SourceDocumentUIPart,
-  type SourceUrlUIPart,
-  type SteeringMessageUIPart,
-  type TextUIPart,
-  type ToolUIPart,
-  type UIMessage,
-  type UIMessagePart,
   isDataUIPart,
   isFileUIPart,
   isReasoningFileUIPart,
@@ -56,6 +46,16 @@ import {
   isStepStartUIPart,
   isTextUIPart,
   isToolUIPart,
+  type MessageRole,
+  type ReasoningFileUIPart,
+  type ReasoningUIPart,
+  type SourceDocumentUIPart,
+  type SourceUrlUIPart,
+  type SteeringMessageUIPart,
+  type TextUIPart,
+  type ToolUIPart,
+  type UIMessage,
+  type UIMessagePart,
 } from "../../../types/chat.js";
 import {
   AgentToolRenderer,
@@ -118,16 +118,16 @@ export const ChatMessageContent = forwardRef<HTMLDivElement, ChatMessageContentP
       data-slot="chat-message-content"
       ref={ref}
       className={cn(
-        "flex w-fit min-w-0 max-w-full flex-col gap-2 overflow-hidden text-body-md",
+        "text-body-md flex w-fit max-w-full min-w-0 flex-col gap-2 overflow-hidden",
         // User bubble — secondary surface, right-aligned (within the `is-user` group)
         "group-[.is-user]:ml-auto",
         variant !== "flat" &&
-          "group-[.is-user]:rounded-2xl group-[.is-user]:rounded-tr-md group-[.is-user]:border group-[.is-user]:border-border/40 group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-3",
+          "group-[.is-user]:border-border/40 group-[.is-user]:bg-secondary group-[.is-user]:rounded-2xl group-[.is-user]:rounded-tr-md group-[.is-user]:border group-[.is-user]:px-4 group-[.is-user]:py-3",
         // Assistant card — primary accent border-left
         variant === "contained" &&
-          "group-[.is-assistant]:rounded-2xl group-[.is-assistant]:rounded-tl-md group-[.is-assistant]:border group-[.is-assistant]:border-border/40 group-[.is-assistant]:border-l-2 group-[.is-assistant]:border-l-primary group-[.is-assistant]:bg-card group-[.is-assistant]:px-5 group-[.is-assistant]:py-4 group-[.is-assistant]:shadow-sm",
+          "group-[.is-assistant]:border-border/40 group-[.is-assistant]:border-l-primary group-[.is-assistant]:bg-card group-[.is-assistant]:rounded-2xl group-[.is-assistant]:rounded-tl-md group-[.is-assistant]:border group-[.is-assistant]:border-l-2 group-[.is-assistant]:px-5 group-[.is-assistant]:py-4 group-[.is-assistant]:shadow-sm",
         // System callout — accent-deep border
-        "group-[.is-system]:rounded-lg group-[.is-system]:border group-[.is-system]:border-accent-deep/40 group-[.is-system]:border-l-4 group-[.is-system]:bg-accent/10 group-[.is-system]:px-4 group-[.is-system]:py-2 group-[.is-system]:text-body-sm",
+        "group-[.is-system]:border-accent-deep/40 group-[.is-system]:bg-accent/10 group-[.is-system]:text-body-sm group-[.is-system]:rounded-lg group-[.is-system]:border group-[.is-system]:border-l-4 group-[.is-system]:px-4 group-[.is-system]:py-2",
         "group-[.is-assistant]:text-foreground group-[.is-user]:text-secondary-foreground",
         className,
       )}
@@ -203,7 +203,7 @@ export function renderPart(part: UIMessagePart, opts: RenderPartOptions = {}): R
   if (isStepStartUIPart(part)) {
     return (
       overrides["step-start"]?.() ?? (
-        <hr className="my-3 border-border" aria-label="Step boundary" />
+        <hr className="border-border my-3" aria-label="Step boundary" />
       )
     );
   }
@@ -212,6 +212,7 @@ export function renderPart(part: UIMessagePart, opts: RenderPartOptions = {}): R
     return (
       <div data-slot="steering-message" className="border-border border-l-2 pl-3">
         {part.parts.map((inner, idx) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: parts only append, so the index is stable
           <div key={`${inner.type}-${idx}`}>{renderPart(inner, opts)}</div>
         ))}
       </div>
@@ -263,6 +264,7 @@ export const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
         variant={variant ?? (message.role === "assistant" ? "contained" : undefined)}
       >
         {message.parts.map((part, idx) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: parts only append, so the index is stable
           <div key={`${part.type}-${idx}`}>
             {renderPart(part, { dataRenderers, partRenderers, toolRenderers, classifyTool })}
           </div>

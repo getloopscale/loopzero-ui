@@ -123,13 +123,13 @@ function ExpenseTable() {
       <Table.Body>
         {EXPENSES.map((row) => (
           <Table.Row key={row.id} className="align-top">
-            <Table.Cell className="whitespace-nowrap font-mono tabular-nums">{row.date}</Table.Cell>
+            <Table.Cell className="font-mono whitespace-nowrap tabular-nums">{row.date}</Table.Cell>
             <Table.Cell>
               <p className="break-words">{row.vendor}</p>
               <p className="text-muted-foreground">{row.category}</p>
               {row.check ? <p className="text-warning">Check: {row.check}</p> : null}
             </Table.Cell>
-            <Table.Cell align="right" className="whitespace-nowrap font-mono tabular-nums">
+            <Table.Cell align="right" className="font-mono whitespace-nowrap tabular-nums">
               {money(row.amount)} {row.currency}
             </Table.Cell>
           </Table.Row>
@@ -244,7 +244,7 @@ export const ExpenseReport: Story = () => {
               The report has {EXPENSES.length} items. {TO_CHECK.length} of them need a check from
               you before you send it:
             </p>
-            <ul className="divide-y divide-border/40 border-border/40 border-y">
+            <ul className="divide-border/40 border-border/40 divide-y border-y">
               {TO_CHECK.map((row) => (
                 <li key={row.id} className="flex items-start gap-3 py-2">
                   <Badge variant="warning" size="sm">

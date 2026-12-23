@@ -2,10 +2,10 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Inbox, Rocket } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Button } from "../button/button.js";
 import { EmptyState } from "./empty-state.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("EmptyState", () => {
   it("renders title (required)", () => {
     render(<EmptyState title="No projects yet" />);

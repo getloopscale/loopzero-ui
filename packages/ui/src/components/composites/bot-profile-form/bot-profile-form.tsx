@@ -1,12 +1,12 @@
 "use client";
 
-import { forwardRef, useId, useState } from "react";
 import type { FormEvent, FormHTMLAttributes, ReactNode } from "react";
+import { forwardRef, useId, useState } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { useAsyncAction } from "../../../lib/use-async-action.js";
-import { BotFacePicker, type BotFacePickerLabels } from "../../primitives/bot-face-picker/index.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
+import { BotFacePicker, type BotFacePickerLabels } from "../../primitives/bot-face-picker/index.js";
 import { Button } from "../../primitives/button/index.js";
 import { FormField } from "../../primitives/form-field/index.js";
 import { Input } from "../../primitives/input/index.js";
@@ -159,7 +159,7 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
         </FormField>
         <div className="flex items-start justify-between gap-4">
           <div className="grid gap-1">
-            <label htmlFor={`${id}-enabled`} className="w-fit font-medium text-body-sm">
+            <label htmlFor={`${id}-enabled`} className="text-body-sm w-fit font-medium">
               {text.enabled}
             </label>
             <p id={`${id}-enabled-hint`} className="text-body-sm text-muted-foreground">
@@ -176,7 +176,7 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
         </div>
         {children}
         {error ? (
-          <p role="alert" className="break-words text-body-sm text-destructive">
+          <p role="alert" className="text-body-sm text-destructive break-words">
             {text.error}: {error}
           </p>
         ) : null}
@@ -184,7 +184,6 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
           <Button type="submit" disabled={pending || !profile.name.trim()}>
             {pending ? text.saving : text.save}
           </Button>
-          {/* biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control */}
           <span role="status" className="text-body-sm text-muted-foreground">
             {saved ? text.saved : null}
           </span>

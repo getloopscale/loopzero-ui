@@ -4,13 +4,13 @@ import { SkillEditor } from "./skill-editor.js";
 export default { title: "Composites / Agent / SkillEditor" };
 
 export const NewSkill: Story = () => (
-  <div className="max-w-2xl rounded-xl border border-border/40 bg-card p-6">
+  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
     <SkillEditor onSave={() => undefined} onCancel={() => undefined} />
   </div>
 );
 
 export const EditExisting: Story = () => (
-  <div className="max-w-2xl rounded-xl border border-border/40 bg-card p-6">
+  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
     <SkillEditor
       initial={{
         id: "s1",

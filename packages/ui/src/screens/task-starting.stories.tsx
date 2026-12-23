@@ -42,7 +42,7 @@ export const Default: Story = () => {
       onViewChange={setView}
       viewLabels={{ main: "Conversation", panel: "Plan" }}
       panel={
-        <div className="divide-y divide-border/40">
+        <div className="divide-border/40 divide-y">
           <ProgressChecklist
             className={INSPECTOR_SECTION}
             title="Plan"

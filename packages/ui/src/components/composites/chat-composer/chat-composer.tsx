@@ -1,5 +1,4 @@
 import { ArrowUp, Mic, Paperclip, Square } from "lucide-react";
-import { forwardRef, useEffect, useLayoutEffect, useRef } from "react";
 import type {
   FormEvent,
   HTMLAttributes,
@@ -7,6 +6,7 @@ import type {
   ReactNode,
   TextareaHTMLAttributes,
 } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 import { Button } from "../../primitives/button/index.js";
@@ -220,7 +220,7 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
         ref={ref}
         onSubmit={handleSubmit}
         className={cn(
-          "rounded-xl border border-border bg-card text-card-foreground transition-colors focus-within:border-foreground/40",
+          "border-border bg-card text-card-foreground focus-within:border-foreground/40 rounded-xl border transition-colors",
           className,
         )}
         {...props}
@@ -242,7 +242,7 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
           {...textareaProps}
           className={cn(
             "block min-h-6 w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-sm leading-6",
-            "[scrollbar-width:thin] placeholder:text-muted-foreground focus:outline-none",
+            "placeholder:text-muted-foreground [scrollbar-width:thin] focus:outline-none",
             isCode && "font-mono",
             textareaProps?.className,
           )}

@@ -68,11 +68,11 @@ function CollapsibleSection({
 }: CollapsibleSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="rounded border border-border" data-testid={testId}>
+    <section className="border-border rounded border" data-testid={testId}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between px-3 py-2 text-left font-medium text-sm hover:bg-muted/30"
+        className="hover:bg-muted/30 flex w-full items-center justify-between px-3 py-2 text-left text-sm font-medium"
         aria-expanded={open}
         data-testid={`${testId}-toggle`}
       >
@@ -99,12 +99,12 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
         className={cn("flex flex-col gap-3", className)}
         data-testid={dataTestId ?? "stability-bundle-viewer"}
       >
-        <header className="flex items-start gap-3 rounded border border-border bg-card p-3">
+        <header className="border-border bg-card flex items-start gap-3 rounded border p-3">
           <Icon className={cn("size-5", meta.className)} aria-hidden />
           <div className="flex-1">
             <div className="flex items-baseline gap-2">
               <span
-                className={cn("font-semibold text-sm", meta.className)}
+                className={cn("text-sm font-semibold", meta.className)}
                 data-testid="stability-severity"
               >
                 {meta.label}
@@ -125,7 +125,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
             <button
               type="button"
               onClick={onCopy}
-              className="rounded border border-border px-2 py-1 text-xs hover:bg-muted/30"
+              className="border-border hover:bg-muted/30 rounded border px-2 py-1 text-xs"
               data-testid="stability-copy"
             >
               Copy
@@ -140,7 +140,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
             </p>
             {bundle.error.stack !== undefined && bundle.error.stack.length > 0 && (
               <pre
-                className="mt-2 overflow-x-auto rounded bg-muted/30 p-2 text-xs"
+                className="bg-muted/30 mt-2 overflow-x-auto rounded p-2 text-xs"
                 data-testid="stability-stack"
               >
                 {bundle.error.stack}
@@ -176,7 +176,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
 
         {configEntries.length > 0 && (
           <CollapsibleSection title="Config" testId="stability-section-config" defaultOpen={false}>
-            <pre className="overflow-x-auto rounded bg-muted/30 p-2 text-xs">
+            <pre className="bg-muted/30 overflow-x-auto rounded p-2 text-xs">
               {JSON.stringify(bundle.config, null, 2)}
             </pre>
           </CollapsibleSection>
@@ -188,7 +188,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
             testId="stability-section-metadata"
             defaultOpen={false}
           >
-            <pre className="overflow-x-auto rounded bg-muted/30 p-2 text-xs">
+            <pre className="bg-muted/30 overflow-x-auto rounded p-2 text-xs">
               {JSON.stringify(bundle.metadata, null, 2)}
             </pre>
           </CollapsibleSection>

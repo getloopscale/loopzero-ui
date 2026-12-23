@@ -1,6 +1,6 @@
 import { Clock, Play, Square, Trash2 } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type CronJobStatus = "idle" | "running" | "failed" | "disabled";
@@ -55,7 +55,7 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
         data-slot="cron-job-card"
         ref={ref}
         className={cn(
-          "grid gap-3 rounded-xl border border-border bg-card p-4",
+          "border-border bg-card grid gap-3 rounded-xl border p-4",
           job.status === "disabled" && "opacity-70",
           className,
         )}
@@ -64,14 +64,14 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
         <header className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h4 className="font-display text-title-md tracking-tight">{job.name}</h4>
-            <p className="mt-0.5 inline-flex items-center gap-2 font-mono text-code-sm text-muted-foreground">
+            <p className="text-code-sm text-muted-foreground mt-0.5 inline-flex items-center gap-2 font-mono">
               <Clock className="size-3" aria-hidden="true" /> {job.schedule}
             </p>
           </div>
           <span
             className={cn(
               "inline-flex items-center rounded-full border px-2.5 py-0.5",
-              "font-mono text-label uppercase tracking-wider",
+              "text-label font-mono tracking-wider uppercase",
               cfg.class,
             )}
           >
@@ -79,11 +79,11 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
           </span>
         </header>
 
-        <p className="line-clamp-2 rounded-md bg-muted/60 px-3 py-2 font-mono text-code-sm text-foreground">
+        <p className="bg-muted/60 text-code-sm text-foreground line-clamp-2 rounded-md px-3 py-2 font-mono">
           {job.prompt}
         </p>
 
-        <div className="grid grid-cols-2 gap-3 font-mono text-label text-muted-foreground">
+        <div className="text-label text-muted-foreground grid grid-cols-2 gap-3 font-mono">
           <span>
             <span className="text-muted-foreground/60">last:</span> {job.lastRun ?? "never"}
           </span>
@@ -101,7 +101,7 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
             <button
               type="button"
               onClick={() => onRunNow(job.id)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               <Play className="size-3" /> Run now
             </button>
@@ -110,7 +110,7 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
             <button
               type="button"
               onClick={() => onToggle(job.id, !enabled)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               <Square className="size-3" /> {enabled ? "Pause" : "Enable"}
             </button>
@@ -120,7 +120,7 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
               type="button"
               onClick={() => onRemove(job.id)}
               aria-label={`Remove ${job.name}`}
-              className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md p-1.5 focus-visible:ring-2 focus-visible:outline-none"
             >
               <Trash2 className="size-3.5" />
             </button>

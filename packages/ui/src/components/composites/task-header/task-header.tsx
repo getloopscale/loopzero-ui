@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { TaskStatus } from "../../../types/task.js";
 import { Badge } from "../../primitives/badge/index.js";
@@ -60,19 +60,19 @@ const TaskHeader = forwardRef<HTMLElement, TaskHeaderProps>(
       data-slot="task-header"
       ref={ref}
       className={cn(
-        "flex items-center justify-between gap-3 rounded-xl border border-border/40 bg-card px-4 py-3",
+        "border-border/40 bg-card flex items-center justify-between gap-3 rounded-xl border px-4 py-3",
         className,
       )}
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <h2 className="min-w-0 break-words font-display text-title-md tracking-tight">{title}</h2>
+        <h2 className="font-display text-title-md min-w-0 tracking-tight break-words">{title}</h2>
         {onToggle ? (
           <button
             type="button"
             onClick={onToggle}
             aria-label="Toggle task details"
-            className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring shrink-0 rounded-md p-1 focus-visible:ring-2 focus-visible:outline-none"
           >
             <ChevronDown className="size-4" />
           </button>

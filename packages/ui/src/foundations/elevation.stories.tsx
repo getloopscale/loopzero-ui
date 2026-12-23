@@ -13,7 +13,7 @@ const SHADOWS = [
 export const Levels: Story = () => (
   <div className="grid gap-8">
     <header className="grid gap-1">
-      <p className="font-mono text-label-caps text-primary uppercase tracking-wider">
+      <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
         foundations / elevation
       </p>
       <h1 className="font-display text-display-md tracking-tight">Elevation</h1>
@@ -27,12 +27,12 @@ export const Levels: Story = () => (
       {SHADOWS.map((s) => (
         <div
           key={s.token}
-          className={`flex h-40 flex-col justify-end rounded-2xl border bg-card p-5 ${s.token}`}
+          className={`bg-card flex h-40 flex-col justify-end rounded-2xl border p-5 ${s.token}`}
         >
-          <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+          <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             {s.token}
           </code>
-          <p className="mt-1 text-body-sm text-foreground">{s.note}</p>
+          <p className="text-body-sm text-foreground mt-1">{s.note}</p>
         </div>
       ))}
     </section>
@@ -40,18 +40,18 @@ export const Levels: Story = () => (
     <section className="grid gap-3">
       <h2 className="font-display text-title-lg">Background textures</h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="flex h-32 items-end rounded-2xl border bg-card bg-dotted-brand p-4">
-          <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+        <div className="bg-card bg-dotted-brand flex h-32 items-end rounded-2xl border p-4">
+          <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             .bg-dotted-brand
           </code>
         </div>
-        <div className="flex h-32 items-end rounded-2xl border bg-card bg-dotted-brand-strong p-4">
-          <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+        <div className="bg-card bg-dotted-brand-strong flex h-32 items-end rounded-2xl border p-4">
+          <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             .bg-dotted-brand-strong
           </code>
         </div>
-        <div className="flex h-32 items-end rounded-2xl border bg-card bg-hero-glow p-4">
-          <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+        <div className="bg-card bg-hero-glow flex h-32 items-end rounded-2xl border p-4">
+          <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             .bg-hero-glow
           </code>
         </div>

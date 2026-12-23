@@ -17,10 +17,10 @@ const sample: Rule = {
 export const NewRule: Story = () => {
   const [saved, setSaved] = useState<unknown>(null);
   return (
-    <div className="max-w-2xl rounded-xl border border-border/40 bg-card p-6">
+    <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
       <RuleEditor onSave={(d) => setSaved(d)} onCancel={() => undefined} />
       {saved ? (
-        <pre className="mt-4 overflow-x-auto rounded bg-muted/40 p-3 font-mono text-code-sm">
+        <pre className="bg-muted/40 text-code-sm mt-4 overflow-x-auto rounded p-3 font-mono">
           {JSON.stringify(saved, null, 2)}
         </pre>
       ) : null}
@@ -29,7 +29,7 @@ export const NewRule: Story = () => {
 };
 
 export const EditExisting: Story = () => (
-  <div className="max-w-2xl rounded-xl border border-border/40 bg-card p-6">
+  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
     <RuleEditor
       initial={sample}
       onSave={() => undefined}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 /**
  * `<MermaidDiagram>` — Mermaid diagram renderer.
  *
@@ -17,7 +18,6 @@
  * because the produced SVG goes through Mermaid's own sanitizer first.
  */
 import { useEffect, useRef, useState } from "react";
-import type { JSX } from "react";
 import { cn } from "../cn.js";
 
 interface MermaidLib {
@@ -97,7 +97,7 @@ export function MermaidDiagram({ source, className }: MermaidDiagramProps): JSX.
   return (
     <pre
       className={cn(
-        "my-4 overflow-x-auto rounded-lg border border-border bg-muted/30 p-3 text-code-sm",
+        "border-border bg-muted/30 text-code-sm my-4 overflow-x-auto rounded-lg border p-3",
         failed && "border-warning/40",
         className,
       )}

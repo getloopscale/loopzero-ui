@@ -65,7 +65,7 @@ function GridDemo() {
         <div
           // biome-ignore lint/suspicious/noArrayIndexKey: the cells never move
           key={cell}
-          className={cell === 8 ? "rounded-md bg-primary" : "rounded-md border border-border"}
+          className={cell === 8 ? "bg-primary rounded-md" : "border-border rounded-md border"}
         />
       ))}
     </div>
@@ -103,7 +103,7 @@ export const Default: Story = () => {
       breadcrumbs={<TopNav.Breadcrumbs items={[{ label: "acme-web" }, { label: SESSION }]} />}
       actions={
         <>
-          <span className="hidden items-center gap-2 whitespace-nowrap font-mono text-muted-foreground text-xs 2xl:inline-flex">
+          <span className="text-muted-foreground hidden items-center gap-2 font-mono text-xs whitespace-nowrap 2xl:inline-flex">
             <GitBranch className="size-4 shrink-0" aria-hidden="true" />
             claude/alignment-grid into main
           </span>

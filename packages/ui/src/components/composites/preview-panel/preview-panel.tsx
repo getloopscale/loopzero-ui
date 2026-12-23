@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { BrowserControls } from "../../primitives/browser-controls/index.js";
 
@@ -34,7 +34,7 @@ const PreviewPanel = forwardRef<HTMLElement, PreviewPanelProps>(
       data-slot="preview-panel"
       ref={ref}
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card",
+        "border-border bg-card flex h-full flex-col overflow-hidden rounded-xl border",
         className,
       )}
       {...props}
@@ -46,9 +46,9 @@ const PreviewPanel = forwardRef<HTMLElement, PreviewPanelProps>(
         {...(onForward ? { onForward } : {})}
         {...(onReload ? { onReload } : {})}
       />
-      <div className="flex-1 overflow-hidden bg-background">{content}</div>
+      <div className="bg-background flex-1 overflow-hidden">{content}</div>
       {logsSlot ? (
-        <div className="max-h-48 overflow-auto border-border/40 border-t bg-card">{logsSlot}</div>
+        <div className="border-border/40 bg-card max-h-48 overflow-auto border-t">{logsSlot}</div>
       ) : null}
     </section>
   ),

@@ -1,5 +1,5 @@
-import { forwardRef, useMemo } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useMemo } from "react";
 import { cn } from "../../../lib/cn.js";
 import { toUsageMetrics } from "./usage-metrics.js";
 
@@ -101,7 +101,7 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
       <section
         data-slot="token-usage-chart"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card p-4", className)}
+        className={cn("border-border bg-card rounded-xl border p-4", className)}
         aria-label="Token usage over time"
         {...props}
       >
@@ -111,14 +111,14 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
           ) : (
             <span />
           )}
-          <span className="font-mono text-label text-muted-foreground tabular-nums">
+          <span className="text-label text-muted-foreground font-mono tabular-nums">
             total · {formatTokens(total)}
           </span>
         </header>
         <div className="mt-3 grid grid-cols-[auto_1fr] gap-2">
           {/* Y-axis ticks */}
           <div
-            className="grid font-mono text-label text-muted-foreground"
+            className="text-label text-muted-foreground grid font-mono"
             style={{ height, gridTemplateRows: "1fr 1fr 1fr" }}
             aria-hidden="true"
           >
@@ -214,7 +214,7 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
         </div>
         {/* x-axis labels — aligned with the chart column of the parent grid */}
         <div
-          className="mt-1 grid grid-cols-[auto_1fr] gap-2 font-mono text-label text-muted-foreground"
+          className="text-label text-muted-foreground mt-1 grid grid-cols-[auto_1fr] gap-2 font-mono"
           aria-hidden="true"
         >
           <span aria-hidden="true" />
@@ -251,13 +251,13 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
           </tbody>
         </table>
         {showLegend ? (
-          <footer className="mt-3 flex items-center gap-4 font-mono text-label text-muted-foreground">
+          <footer className="text-label text-muted-foreground mt-3 flex items-center gap-4 font-mono">
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 rounded-sm bg-accent" aria-hidden="true" />
+              <span className="bg-accent size-2 rounded-sm" aria-hidden="true" />
               Input
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 rounded-sm bg-primary" aria-hidden="true" />
+              <span className="bg-primary size-2 rounded-sm" aria-hidden="true" />
               Output
             </span>
           </footer>

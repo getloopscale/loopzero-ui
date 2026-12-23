@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { AgentEvent as AgentEventModel } from "../../../types/agent.js";
 import { AgentEvent } from "../../primitives/agent-event/index.js";
@@ -31,7 +31,7 @@ const AgentTimeline = forwardRef<HTMLOListElement, AgentTimelineProps>(
       className={cn(
         "grid gap-1",
         showLine &&
-          "relative pl-4 before:absolute before:top-1 before:bottom-1 before:left-[11px] before:w-px before:bg-border/60",
+          "before:bg-border/60 relative pl-4 before:absolute before:top-1 before:bottom-1 before:left-[11px] before:w-px",
         className,
       )}
       {...props}

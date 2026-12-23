@@ -1,6 +1,6 @@
 import { MonitorOff } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Button } from "../../primitives/button/index.js";
 
@@ -96,12 +96,12 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
           data-size={size}
           ref={ref}
           aria-label={`${botName}: ${status}`}
-          className={cn("flex w-56 min-w-0 max-w-full flex-col gap-2", className)}
+          className={cn("flex w-56 max-w-full min-w-0 flex-col gap-2", className)}
           {...props}
         >
           <div
             className={cn(
-              "relative aspect-video w-full overflow-hidden rounded-lg border bg-muted",
+              "bg-muted relative aspect-video w-full overflow-hidden rounded-lg border",
               state === "person" ? "border-primary" : "border-border",
             )}
           >
@@ -116,7 +116,7 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
               {live ? (
                 children
               ) : (
-                <MonitorOff className="size-5 place-self-center text-muted-foreground" />
+                <MonitorOff className="text-muted-foreground size-5 place-self-center" />
               )}
             </div>
             {onOpen ? (
@@ -125,16 +125,15 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
                 aria-label={text.open(botName)}
                 disabled={pending}
                 onClick={onOpen}
-                className="absolute inset-0 rounded-lg transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                className="hover:bg-foreground/5 focus-visible:ring-ring absolute inset-0 rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
               />
             ) : null}
           </div>
-          {/* biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control */}
-          <p role="status" className="break-words text-muted-foreground text-xs">
+          <p role="status" className="text-muted-foreground text-xs break-words">
             {status}
           </p>
           {error ? (
-            <p role="alert" className="break-words text-destructive text-xs">
+            <p role="alert" className="text-destructive text-xs break-words">
               {error}
             </p>
           ) : null}
@@ -151,8 +150,7 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
         {...props}
       >
         <div className="flex min-h-9 flex-wrap items-center gap-2">
-          {/* biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control */}
-          <p role="status" className="min-w-0 flex-1 basis-48 break-words font-medium text-body-sm">
+          <p role="status" className="text-body-sm min-w-0 flex-1 basis-48 font-medium break-words">
             {status}
           </p>
           {state === "off" && onWatch ? (
@@ -177,21 +175,21 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
           ) : null}
         </div>
         {error ? (
-          <p role="alert" className="break-words text-body-sm text-destructive">
+          <p role="alert" className="text-body-sm text-destructive break-words">
             {error}
           </p>
         ) : null}
         <div
           className={cn(
-            "grid aspect-video w-full overflow-hidden rounded-lg border bg-muted",
-            state === "person" ? "border-primary ring-2 ring-primary" : "border-border",
+            "bg-muted grid aspect-video w-full overflow-hidden rounded-lg border",
+            state === "person" ? "border-primary ring-primary ring-2" : "border-border",
           )}
         >
           {live ? (
             children
           ) : (
             <MonitorOff
-              className="size-6 place-self-center text-muted-foreground"
+              className="text-muted-foreground size-6 place-self-center"
               aria-hidden="true"
             />
           )}

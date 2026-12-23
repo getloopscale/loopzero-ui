@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Lock, Plus, ShieldQuestion, Trash2 } from "lucide-react";
-import { forwardRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type PermissionDecisionKind = "allow" | "ask" | "deny";
@@ -91,13 +91,13 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
       <section
         data-slot="permission-matrix"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card", className)}
+        className={cn("border-border bg-card rounded-xl border", className)}
         {...props}
       >
         {title ? (
-          <header className="flex items-baseline justify-between border-border/40 border-b px-4 py-3">
+          <header className="border-border/40 flex items-baseline justify-between border-b px-4 py-3">
             <h3 className="font-display text-title-md tracking-tight">{title}</h3>
-            <span className="font-mono text-label text-muted-foreground">
+            <span className="text-label text-muted-foreground font-mono">
               {rules.length} {rules.length === 1 ? "rule" : "rules"}
             </span>
           </header>
@@ -105,7 +105,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
 
         {onAdd && toolOptions && toolOptions.length > 0 ? (
           <form
-            className="grid grid-cols-[1fr_2fr_auto_auto] gap-2 border-border/40 border-b p-3"
+            className="border-border/40 grid grid-cols-[1fr_2fr_auto_auto] gap-2 border-b p-3"
             onSubmit={(e) => {
               e.preventDefault();
               submit();
@@ -115,7 +115,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
               value={newTool}
               onChange={(e) => setNewTool(e.target.value)}
               aria-label="Tool"
-              className="h-[var(--loopscale-control-h,2.25rem)] rounded-md border border-input bg-card px-[var(--loopscale-control-px,0.5rem)] font-mono text-code-sm"
+              className="border-input bg-card text-code-sm h-[var(--loopscale-control-h,2.25rem)] rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono"
             >
               <option value="*">* (any tool)</option>
               {toolOptions.map((t) => (
@@ -130,13 +130,13 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
               onChange={(e) => setNewPath(e.target.value)}
               placeholder="path glob (e.g. src/**/*.ts)"
               aria-label="Path"
-              className="h-[var(--loopscale-control-h,2.25rem)] rounded-md border border-input bg-card px-[var(--loopscale-control-px,0.5rem)] font-mono text-code-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-input bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             />
             <select
               value={newDecision}
               onChange={(e) => setNewDecision(e.target.value as PermissionDecisionKind)}
               aria-label="Decision"
-              className="h-[var(--loopscale-control-h,2.25rem)] rounded-md border border-input bg-card px-[var(--loopscale-control-px,0.5rem)] font-mono text-code-sm uppercase"
+              className="border-input bg-card text-code-sm h-[var(--loopscale-control-h,2.25rem)] rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono uppercase"
             >
               <option value="allow">allow</option>
               <option value="ask">ask</option>
@@ -144,21 +144,21 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
             </select>
             <button
               type="submit"
-              className="inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md bg-primary px-[var(--loopscale-control-px,0.75rem)] font-sans text-label text-primary-foreground hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="bg-primary text-label text-primary-foreground hover:shadow-glow focus-visible:ring-ring inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:outline-none"
             >
               <Plus className="size-3.5" /> Add
             </button>
           </form>
         ) : null}
 
-        <ul className="divide-y divide-border/30">
+        <ul className="divide-border/30 divide-y">
           {rules.map((rule) => (
             <li
               key={rule.id}
               className="grid grid-cols-[1fr_2fr_auto_auto] items-center gap-3 px-4 py-2.5"
             >
-              <span className="truncate font-mono text-code-sm text-foreground">{rule.tool}</span>
-              <span className="truncate font-mono text-code-sm text-muted-foreground">
+              <span className="text-code-sm text-foreground truncate font-mono">{rule.tool}</span>
+              <span className="text-code-sm text-muted-foreground truncate font-mono">
                 {rule.path}
               </span>
               <button
@@ -166,8 +166,8 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
                 onClick={() => onDecisionChange?.(rule.id, cycle(rule.decision))}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1",
-                  "font-mono text-label uppercase tracking-wider transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "text-label font-mono tracking-wider uppercase transition-colors",
+                  "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                   DECISION_CLASS[rule.decision],
                   !onDecisionChange && "pointer-events-none",
                 )}
@@ -180,7 +180,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
                   type="button"
                   onClick={() => onRemove(rule.id)}
                   aria-label={`Remove rule ${rule.tool} ${rule.path}`}
-                  className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md p-1.5 focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <Trash2 className="size-3.5" />
                 </button>
@@ -188,7 +188,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
             </li>
           ))}
           {rules.length === 0 ? (
-            <li className="px-4 py-8 text-center font-sans text-body-sm text-muted-foreground">
+            <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
               No permission rules configured. The agent will fall back to default policy.
             </li>
           ) : null}

@@ -17,8 +17,8 @@
  * Used by `parseMarkdownToReact` via the `components.code` override.
  */
 import { CheckIcon, CopyIcon } from "lucide-react";
-import { useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "../cn.js";
 
 export interface CodeBlockProps {
@@ -114,22 +114,22 @@ export function CodeBlock({ code, language, themes, className }: CodeBlockProps)
   return (
     <div
       className={cn(
-        "group relative my-4 overflow-hidden rounded-lg border border-border bg-muted/30",
+        "group border-border bg-muted/30 relative my-4 overflow-hidden rounded-lg border",
         className,
       )}
       data-loopcode-block=""
     >
-      <div className="flex items-center justify-between border-border border-b bg-muted/50 px-3 py-1.5">
-        <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+      <div className="border-border bg-muted/50 flex items-center justify-between border-b px-3 py-1.5">
+        <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
           {language || "text"}
         </span>
         <button
           type="button"
           onClick={handleCopy}
           className={cn(
-            "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-label",
-            "text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring",
+            "text-label inline-flex h-7 items-center gap-1.5 rounded-md px-2",
+            "text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
+            "focus-visible:outline-ring focus-visible:outline focus-visible:outline-2",
           )}
           aria-label={copied ? "Copied" : "Copy code"}
         >
@@ -148,12 +148,12 @@ export function CodeBlock({ code, language, themes, className }: CodeBlockProps)
       </div>
       {html ? (
         <div
-          className="[&_pre]:!bg-transparent [&_pre]:!m-0 [&_pre]:!p-0 overflow-x-auto p-3 text-code-sm"
+          className="text-code-sm overflow-x-auto p-3 [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki output is sanitized HTML it produced itself; no user input flows through
           dangerouslySetInnerHTML={{ __html: html }}
         />
       ) : (
-        <pre className="overflow-x-auto p-3 text-code-sm">
+        <pre className="text-code-sm overflow-x-auto p-3">
           <code className={language ? `language-${language}` : undefined}>{code}</code>
         </pre>
       )}

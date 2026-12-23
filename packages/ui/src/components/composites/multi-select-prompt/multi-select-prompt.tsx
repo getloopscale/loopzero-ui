@@ -1,9 +1,9 @@
 "use client";
 
-import { forwardRef, useId, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
+import { forwardRef, useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
-import { OTHER_OPTION_VALUE, type PromptOption, digitKeyToIndex } from "../../../lib/prompt.js";
+import { digitKeyToIndex, OTHER_OPTION_VALUE, type PromptOption } from "../../../lib/prompt.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
 import { Checkbox } from "../../primitives/checkbox/index.js";
@@ -152,8 +152,8 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
         aria-labelledby={questionId}
         onKeyDown={handleKeyDown}
         className={cn(
-          "grid w-full gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-md",
-          "transition-shadow duration-base ease-out-soft",
+          "border-border bg-card text-card-foreground grid w-full gap-4 rounded-xl border p-5 shadow-md",
+          "duration-base ease-out-soft transition-shadow",
           className,
         )}
         {...props}
@@ -195,7 +195,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
                 {numbersVisible && index < 9 ? (
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 rounded border border-border bg-muted px-1.5 font-mono text-label text-muted-foreground"
+                    className="border-border bg-muted text-label text-muted-foreground mt-0.5 shrink-0 rounded border px-1.5 font-mono"
                   >
                     {index + 1}
                   </span>
@@ -204,7 +204,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
             ))}
 
             {allowOther ? (
-              <div className="flex flex-col gap-2 border-border/40 border-t pt-2">
+              <div className="border-border/40 flex flex-col gap-2 border-t pt-2">
                 <div className="flex items-start gap-3">
                   <Checkbox
                     id={optionId(OTHER_OPTION_VALUE)}
@@ -214,7 +214,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
                   />
                   <Label
                     htmlFor={optionId(OTHER_OPTION_VALUE)}
-                    className="flex-1 cursor-pointer text-body-md"
+                    className="text-body-md flex-1 cursor-pointer"
                   >
                     {otherLabel}
                   </Label>
@@ -234,8 +234,8 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
           </fieldset>
 
           {hasPreview ? (
-            <div className="rounded-lg border border-border/60 bg-muted/40 p-3">
-              <p className="mb-2 font-sans text-label-caps text-muted-foreground uppercase tracking-wider">
+            <div className="border-border/60 bg-muted/40 rounded-lg border p-3">
+              <p className="text-label-caps text-muted-foreground mb-2 font-sans tracking-wider uppercase">
                 Preview
               </p>
               {selectedPreviews.length > 0 ? (
@@ -243,7 +243,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
                   {selectedPreviews.map((option) => (
                     <div
                       key={option.value}
-                      className="whitespace-pre-wrap break-words font-mono text-code-sm text-foreground"
+                      className="text-code-sm text-foreground font-mono break-words whitespace-pre-wrap"
                     >
                       {option.preview}
                     </div>

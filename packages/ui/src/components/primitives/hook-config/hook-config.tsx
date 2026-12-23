@@ -1,17 +1,12 @@
 "use client";
 
 import { Plus, Trash2, Zap } from "lucide-react";
-import { forwardRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type HookEvent =
-  | "PreToolUse"
-  | "PostToolUse"
-  | "UserPromptSubmit"
-  | "Stop"
-  | "SessionStart"
-  | "SessionEnd";
+  "PreToolUse" | "PostToolUse" | "UserPromptSubmit" | "Stop" | "SessionStart" | "SessionEnd";
 
 export interface HookEntry {
   id: string;
@@ -63,22 +58,22 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
       <section
         data-slot="hook-config"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card", className)}
+        className={cn("border-border bg-card rounded-xl border", className)}
         {...props}
       >
-        <header className="flex items-baseline justify-between border-border/40 border-b px-4 py-3">
+        <header className="border-border/40 flex items-baseline justify-between border-b px-4 py-3">
           <div className="flex items-center gap-2">
-            <Zap className="size-4 text-primary" aria-hidden="true" />
+            <Zap className="text-primary size-4" aria-hidden="true" />
             <h3 className="font-display text-title-md tracking-tight">{title}</h3>
           </div>
-          <span className="font-mono text-label text-muted-foreground">
+          <span className="text-label text-muted-foreground font-mono">
             {hooks.length} {hooks.length === 1 ? "hook" : "hooks"}
           </span>
         </header>
 
         {onAdd ? (
           <form
-            className="grid grid-cols-[140px_140px_1fr_auto] items-center gap-2 border-border/40 border-b p-3"
+            className="border-border/40 grid grid-cols-[140px_140px_1fr_auto] items-center gap-2 border-b p-3"
             onSubmit={(e) => {
               e.preventDefault();
               submit();
@@ -88,7 +83,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               value={event}
               onChange={(e) => setEvent(e.target.value as HookEvent)}
               aria-label="Event"
-              className="h-[var(--loopscale-control-h,2.25rem)] rounded-md border border-input bg-card px-[var(--loopscale-control-px,0.5rem)] font-mono text-code-sm"
+              className="border-input bg-card text-code-sm h-[var(--loopscale-control-h,2.25rem)] rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono"
             >
               {HOOK_EVENTS.map((evt) => (
                 <option key={evt} value={evt}>
@@ -102,7 +97,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               onChange={(e) => setMatcher(e.target.value)}
               placeholder="matcher (Bash, Write, *)"
               aria-label="Matcher"
-              className="h-[var(--loopscale-control-h,2.25rem)] rounded-md border border-input bg-card px-[var(--loopscale-control-px,0.5rem)] font-mono text-code-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-input bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             />
             <input
               type="text"
@@ -110,18 +105,18 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               onChange={(e) => setCommand(e.target.value)}
               placeholder='command (e.g. "./scripts/audit.sh")'
               aria-label="Command"
-              className="h-[var(--loopscale-control-h,2.25rem)] rounded-md border border-input bg-card px-[var(--loopscale-control-px,0.5rem)] font-mono text-code-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-input bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md bg-primary px-[var(--loopscale-control-px,0.75rem)] font-sans text-label text-primary-foreground hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="bg-primary text-label text-primary-foreground hover:shadow-glow focus-visible:ring-ring inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:outline-none"
             >
               <Plus className="size-3.5" /> Add
             </button>
           </form>
         ) : null}
 
-        <ul className="divide-y divide-border/30">
+        <ul className="divide-border/30 divide-y">
           {hooks.map((hook) => {
             const enabled = hook.enabled ?? true;
             return (
@@ -132,9 +127,9 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
                   !enabled && "opacity-50",
                 )}
               >
-                <span className="font-mono text-code-sm text-primary">{hook.event}</span>
-                <span className="font-mono text-code-sm text-muted-foreground">{hook.matcher}</span>
-                <span className="truncate font-mono text-code-sm text-foreground">
+                <span className="text-code-sm text-primary font-mono">{hook.event}</span>
+                <span className="text-code-sm text-muted-foreground font-mono">{hook.matcher}</span>
+                <span className="text-code-sm text-foreground truncate font-mono">
                   {hook.command}
                 </span>
                 {onToggle ? (
@@ -143,7 +138,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
                     onClick={() => onToggle(hook.id, !enabled)}
                     aria-pressed={enabled}
                     className={cn(
-                      "rounded-full border px-2.5 py-0.5 font-mono text-label uppercase",
+                      "text-label rounded-full border px-2.5 py-0.5 font-mono uppercase",
                       enabled
                         ? "border-success/40 bg-success/15 text-success"
                         : "border-border/40 bg-muted text-muted-foreground",
@@ -159,7 +154,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
                     type="button"
                     onClick={() => onRemove(hook.id)}
                     aria-label={`Remove hook ${hook.event} ${hook.matcher}`}
-                    className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md p-1.5 focus-visible:ring-2 focus-visible:outline-none"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
@@ -170,7 +165,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
             );
           })}
           {hooks.length === 0 ? (
-            <li className="px-4 py-8 text-center font-sans text-body-sm text-muted-foreground">
+            <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
               No hooks configured.
             </li>
           ) : null}
@@ -181,4 +176,4 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
 );
 HookConfig.displayName = "HookConfig";
 
-export { HookConfig, HOOK_EVENTS };
+export { HOOK_EVENTS, HookConfig };

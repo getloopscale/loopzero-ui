@@ -7,7 +7,7 @@ import {
   PauseCircle,
   XCircle,
 } from "lucide-react";
-import { type HTMLAttributes, forwardRef } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
 import { cn } from "../../../lib/cn.js";
 
@@ -18,12 +18,7 @@ import { cn } from "../../../lib/cn.js";
  */
 
 export type RunStatus =
-  | "queued"
-  | "in_progress"
-  | "finished"
-  | "error"
-  | "cancelled"
-  | "interrupted";
+  "queued" | "in_progress" | "finished" | "error" | "cancelled" | "interrupted";
 
 export interface RunStatusPillProps extends Omit<HTMLAttributes<HTMLSpanElement>, "title"> {
   status: RunStatus;
@@ -80,11 +75,10 @@ export const RunStatusPill = forwardRef<HTMLSpanElement, RunStatusPillProps>(
       <span
         data-slot="run-status-pill"
         ref={ref}
-        // biome-ignore lint/a11y/useSemanticElements: inline status badge — <span role="status"> keeps it phrasing-content compatible inside chat headers and table cells, where the implicit <output> placement would break layout
         role="status"
         aria-live="polite"
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium text-xs",
+          "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium",
           meta.className,
           className,
         )}

@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { forwardRef, useId, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useId, useState } from "react";
 import { type BotFaceLook, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { useAsyncAction } from "../../../lib/use-async-action.js";
@@ -96,31 +96,35 @@ function GalleryCard({
   bot,
   onAdd,
   text,
-}: { bot: GalleryBot; onAdd?: (id: string) => unknown; text: BotGalleryLabels }) {
+}: {
+  bot: GalleryBot;
+  onAdd?: (id: string) => unknown;
+  text: BotGalleryLabels;
+}) {
   const nameId = useId();
   const { pending, error, run } = useAsyncAction();
   return (
-    <li className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-4">
+    <li className="border-border bg-card flex min-w-0 flex-col gap-3 rounded-lg border p-4">
       <div className="flex min-w-0 items-start gap-3">
         <BotFace look={bot.face ?? botFaceFor(bot.id)} size={56} still className="shrink-0" />
         <div className="grid min-w-0 flex-1 gap-0.5">
-          <h3 id={nameId} className="break-words font-medium text-body-md">
+          <h3 id={nameId} className="text-body-md font-medium break-words">
             {bot.name}
           </h3>
-          <p className="break-words text-body-sm text-muted-foreground">{bot.role}</p>
+          <p className="text-body-sm text-muted-foreground break-words">{bot.role}</p>
         </div>
       </div>
       {error ? (
-        <p role="alert" className="break-words text-body-sm text-destructive">
+        <p role="alert" className="text-body-sm text-destructive break-words">
           {text.addError}: {error}
         </p>
       ) : null}
       <div className="mt-auto flex min-h-9 min-w-0 items-center justify-between gap-3">
-        <span className="min-w-0 truncate text-muted-foreground text-xs">
+        <span className="text-muted-foreground min-w-0 truncate text-xs">
           {bot.author ? text.author(bot.author) : null}
         </span>
         {bot.added ? (
-          <span className="shrink-0 px-3 text-body-sm text-muted-foreground">{text.added}</span>
+          <span className="text-body-sm text-muted-foreground shrink-0 px-3">{text.added}</span>
         ) : onAdd ? (
           <Button
             size="sm"
@@ -171,7 +175,6 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
       );
     } else if (loading) {
       content = (
-        // biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control
         <div role="status" className={GRID}>
           <span className="sr-only">{text.loading}</span>
           {["a", "b", "c", "d"].map((card) => (
@@ -187,7 +190,7 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
           <div className="grid min-w-0 gap-3">
             <div className="relative max-w-sm">
               <Search
-                className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground"
+                className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
                 aria-hidden="true"
               />
               <Input
@@ -209,8 +212,8 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
                     aria-pressed={option === current}
                     onClick={() => setCategory(option)}
                     className={cn(
-                      "min-h-8 rounded-full border px-3 text-body-sm transition-colors",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "text-body-sm min-h-8 rounded-full border px-3 transition-colors",
+                      "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                       option === current
                         ? "border-foreground bg-foreground text-background"
                         : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -222,7 +225,6 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
               </div>
             ) : null}
           </div>
-          {/* biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control */}
           <p role="status" className="sr-only">
             {text.results(shown.length)}
           </p>

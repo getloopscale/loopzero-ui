@@ -1,6 +1,7 @@
 import type { Story } from "@ladle/react";
 import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
 import type { UIMessage } from "../../../types/chat.js";
+import { ChatMessage } from "./chat-message.js";
 import { ChatMessageAction, ChatMessageActions } from "./chat-message-actions.js";
 import {
   ChatMessageBranch,
@@ -12,7 +13,6 @@ import {
 } from "./chat-message-branch.js";
 import { ChatMessageResponse } from "./chat-message-response.js";
 import { ChatMessageToolbar } from "./chat-message-toolbar.js";
-import { ChatMessage } from "./chat-message.js";
 
 export const UserPlainText: Story = () => {
   const msg: UIMessage = {

@@ -1,8 +1,8 @@
 import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { DataTableVirtualizedOptions } from "./data-table-virtualized.js";
 import type { DataTableProps } from "./data-table.js";
 import { DataTable } from "./data-table.js";
+import type { DataTableVirtualizedOptions } from "./data-table-virtualized.js";
 
 interface Row {
   id: string;

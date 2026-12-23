@@ -9,7 +9,7 @@ export const Settings: Story = () => {
   const [autoAccept, setAutoAccept] = useState(true);
   const [notify, setNotify] = useState(false);
   return (
-    <div className="grid max-w-sm gap-4 rounded-xl border bg-card p-4">
+    <div className="bg-card grid max-w-sm gap-4 rounded-xl border p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="grid gap-0.5">
           <Label htmlFor="autoaccept">Auto-accept edits</Label>

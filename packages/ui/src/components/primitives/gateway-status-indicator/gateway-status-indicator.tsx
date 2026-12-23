@@ -1,4 +1,4 @@
-import { type HTMLAttributes, forwardRef } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
 import { cn } from "../../../lib/cn.js";
 
@@ -67,7 +67,7 @@ export const GatewayStatusIndicator = forwardRef<HTMLSpanElement, GatewayStatusI
         ref={ref}
         role="img"
         aria-label={meta.aria}
-        className={cn("inline-flex items-center gap-2 font-medium text-xs", className)}
+        className={cn("inline-flex items-center gap-2 text-xs font-medium", className)}
         data-testid={dataTestId ?? "gateway-status-indicator"}
         data-status={status}
         {...rest}
@@ -84,7 +84,7 @@ export const GatewayStatusIndicator = forwardRef<HTMLSpanElement, GatewayStatusI
           <span className="text-foreground">
             {meta.label}
             {latency !== null && (
-              <span className="ml-1 text-muted-foreground" data-testid="gateway-latency">
+              <span className="text-muted-foreground ml-1" data-testid="gateway-latency">
                 {latency}
               </span>
             )}

@@ -1,8 +1,8 @@
 "use client";
 
 import { RotateCcw, Sparkles } from "lucide-react";
-import { forwardRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface SystemPromptEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
@@ -48,16 +48,16 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
       <section
         data-slot="system-prompt-editor"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card", className)}
+        className={cn("border-border bg-card rounded-xl border", className)}
         {...props}
       >
-        <header className="flex items-center justify-between gap-3 border-border/40 border-b px-4 py-3">
+        <header className="border-border/40 flex items-center justify-between gap-3 border-b px-4 py-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="size-4 text-primary" aria-hidden="true" />
+            <Sparkles className="text-primary size-4" aria-hidden="true" />
             <h3 className="font-display text-title-md tracking-tight">{title}</h3>
             <span
               className={cn(
-                "inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-label uppercase tracking-wider",
+                "text-label inline-flex items-center rounded-full border px-2 py-0.5 font-mono tracking-wider uppercase",
                 usingOverride
                   ? "border-primary/40 bg-primary/10 text-primary"
                   : "border-border/40 bg-muted text-muted-foreground",
@@ -68,14 +68,14 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
           </div>
           <div className="flex items-center gap-2">
             {tokenEstimate !== undefined ? (
-              <span className="font-mono text-label text-muted-foreground tabular-nums">
+              <span className="text-label text-muted-foreground font-mono tabular-nums">
                 ~{tokenEstimate.toLocaleString()} tokens
               </span>
             ) : null}
             <button
               type="button"
               onClick={() => setShowDefault((v) => !v)}
-              className="rounded-md px-2 py-1 font-mono text-label text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-label text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring rounded-md px-2 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               {showDefault ? "Hide" : "Show"} default
             </button>
@@ -83,7 +83,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
               <button
                 type="button"
                 onClick={() => onOverrideChange("")}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-label text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="text-label text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
               >
                 <RotateCcw className="size-3" /> Reset
               </button>
@@ -92,7 +92,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
         </header>
 
         {showDefault ? (
-          <pre className="max-h-48 overflow-auto border-border/40 border-b bg-muted/40 px-4 py-3 font-mono text-code-sm text-muted-foreground">
+          <pre className="border-border/40 bg-muted/40 text-code-sm text-muted-foreground max-h-48 overflow-auto border-b px-4 py-3 font-mono">
             {defaultPrompt}
           </pre>
         ) : null}
@@ -105,7 +105,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
           }
           rows={8}
           className={cn(
-            "w-full resize-y bg-transparent px-4 py-3 font-mono text-code-md text-foreground",
+            "text-code-md text-foreground w-full resize-y bg-transparent px-4 py-3 font-mono",
             "placeholder:text-muted-foreground",
             "focus:outline-none",
           )}

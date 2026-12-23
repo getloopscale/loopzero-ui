@@ -1,1 +1,1 @@
-export { Alert, type AlertProps, type AlertIntent } from "./alert.js";
+export { Alert, type AlertIntent, type AlertProps } from "./alert.js";

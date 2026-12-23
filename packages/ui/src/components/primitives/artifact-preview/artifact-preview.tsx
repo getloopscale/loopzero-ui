@@ -1,6 +1,6 @@
 import { Maximize2, RefreshCw, X } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface ArtifactPreviewProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
@@ -38,16 +38,16 @@ const ArtifactPreview = forwardRef<HTMLElement, ArtifactPreviewProps>(
       data-slot="artifact-preview"
       ref={ref}
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card",
+        "border-border bg-card flex h-full flex-col overflow-hidden rounded-xl border",
         className,
       )}
       {...props}
     >
-      <header className="flex items-center gap-3 border-border/40 border-b px-3 py-2">
+      <header className="border-border/40 flex items-center gap-3 border-b px-3 py-2">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium text-body-sm text-foreground">{title}</p>
+          <p className="text-body-sm text-foreground truncate font-medium">{title}</p>
           {source ? (
-            <p className="truncate font-mono text-label text-muted-foreground">{source}</p>
+            <p className="text-label text-muted-foreground truncate font-mono">{source}</p>
           ) : null}
         </div>
         {toolbar ?? (
@@ -72,7 +72,7 @@ const ArtifactPreview = forwardRef<HTMLElement, ArtifactPreviewProps>(
       </header>
       <div className="flex-1 overflow-auto">{children}</div>
       {tabs ? (
-        <footer className="flex items-center gap-1 border-border/40 border-t px-2 py-1">
+        <footer className="border-border/40 flex items-center gap-1 border-t px-2 py-1">
           {tabs}
         </footer>
       ) : null}
@@ -96,8 +96,8 @@ function ToolbarButton({
       onClick={onClick}
       aria-label={ariaLabel}
       className={cn(
-        "rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors",
+        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
       )}
     >
       {children}

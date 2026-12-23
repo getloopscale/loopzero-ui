@@ -1,6 +1,6 @@
 import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
-import { forwardRef } from "react";
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -93,11 +93,11 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
           <Icon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", config.iconColor)} />
           <div className="min-w-0 flex-1">
             {hasTitle ? (
-              <div className="font-medium font-sans text-body-sm text-foreground">{title}</div>
+              <div className="text-body-sm text-foreground font-sans font-medium">{title}</div>
             ) : null}
             {hasDescription ? (
               <div
-                className={cn("font-sans text-body-sm text-muted-foreground", hasTitle && "mt-0.5")}
+                className={cn("text-body-sm text-muted-foreground font-sans", hasTitle && "mt-0.5")}
               >
                 {description}
               </div>
@@ -110,9 +110,9 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
               onClick={onDismiss}
               aria-label="Dismiss"
               className={cn(
-                "shrink-0 rounded p-0.5 text-muted-foreground transition-colors",
+                "text-muted-foreground shrink-0 rounded p-0.5 transition-colors",
                 "hover:text-foreground",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               )}
             >
               <X aria-hidden="true" className="size-4" />

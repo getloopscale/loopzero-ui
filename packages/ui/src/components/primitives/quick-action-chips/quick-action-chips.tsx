@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -58,7 +58,7 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
                     onClick={() => onSelect?.(a.id)}
                     className={cn(
                       "flex w-full items-center gap-3 rounded-xl px-4 py-2 text-left text-[15px]",
-                      "transition-colors hover:bg-muted/60 hover:text-foreground",
+                      "hover:bg-muted/60 hover:text-foreground transition-colors",
                       focusRing,
                       a.primary ? "text-foreground" : "text-foreground/65",
                     )}
@@ -91,11 +91,11 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
               onClick={() => onSelect?.(a.id)}
               className={cn(
                 "inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-2 rounded-full border px-4",
-                "font-medium font-sans text-body-sm",
-                "transition-[box-shadow,background-color,border-color,color] duration-base ease-out-soft",
+                "text-body-sm font-sans font-medium",
+                "duration-base ease-out-soft transition-[box-shadow,background-color,border-color,color]",
                 focusRing,
                 a.primary
-                  ? "border-transparent bg-primary text-primary-foreground hover:shadow-glow"
+                  ? "bg-primary text-primary-foreground hover:shadow-glow border-transparent"
                   : "border-border/60 bg-card text-foreground hover:border-primary/40 hover:bg-muted",
               )}
             >

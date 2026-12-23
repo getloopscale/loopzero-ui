@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useState } from "react";
 import type { FormEvent, FormHTMLAttributes } from "react";
+import { forwardRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useAsyncAction } from "../../../lib/use-async-action.js";
 import { Button } from "../../primitives/button/index.js";
@@ -306,7 +306,7 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
           ) : null}
         </div>
         {error ? (
-          <p role="alert" className="break-words text-body-sm text-destructive">
+          <p role="alert" className="text-body-sm text-destructive break-words">
             {text.error}: {error}
           </p>
         ) : null}

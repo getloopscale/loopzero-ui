@@ -1,1 +1,1 @@
-export { AgentEditor, type AgentDraft } from "./agent-editor.js";
+export { type AgentDraft, AgentEditor } from "./agent-editor.js";

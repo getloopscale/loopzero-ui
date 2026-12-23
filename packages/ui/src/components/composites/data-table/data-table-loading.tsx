@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Skeleton } from "../../primitives/skeleton/index.js";
 import { Table } from "../../primitives/table/index.js";
-import { DataTableHeaderRow } from "./data-table-parts.js";
 import type { DataTableColumn } from "./data-table.js";
+import { DataTableHeaderRow } from "./data-table-parts.js";
 
 /** Skeleton state shared by both DataTable modes (extracted — 300-line hook floor). */
 export function DataTableLoading<T>(props: {
@@ -18,7 +18,7 @@ export function DataTableLoading<T>(props: {
   return (
     <div data-slot="data-table" className={cn("w-full", className)}>
       <Table>
-        <Table.Header className={stickyHeader ? "sticky top-0 bg-card" : undefined}>
+        <Table.Header className={stickyHeader ? "bg-card sticky top-0" : undefined}>
           {/* the header reused without a sort affordance (the skeleton is inert) — F-arch-1 */}
           <DataTableHeaderRow
             columns={columns.map((col) => ({ ...col, sortable: false }))}

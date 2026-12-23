@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 type Variant = "text" | "code" | "json";
@@ -38,7 +38,7 @@ const ToolResult = forwardRef<HTMLDivElement, ToolResultProps>(
       <div data-slot="tool-result" ref={ref} className={className} {...props}>
         <pre
           className={cn(
-            "overflow-x-auto whitespace-pre-wrap font-mono text-code-sm",
+            "text-code-sm overflow-x-auto font-mono whitespace-pre-wrap",
             variant === "json" ? "text-primary-glow" : "text-foreground",
           )}
         >

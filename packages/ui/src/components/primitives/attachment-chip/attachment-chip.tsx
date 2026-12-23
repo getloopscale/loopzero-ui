@@ -1,6 +1,6 @@
 import { File, FileCode, FileImage, FileSpreadsheet, FileText, X } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 import type { Attachment } from "../../../types/chat.js";
@@ -31,14 +31,14 @@ const AttachmentChip = forwardRef<HTMLDivElement, AttachmentChipProps>(
         data-slot="attachment-chip"
         ref={ref}
         className={cn(
-          "inline-flex max-w-[18rem] items-center gap-2 rounded-md border border-border/40 bg-muted/60 px-2 py-1",
-          "font-mono text-code-sm text-muted-foreground",
+          "border-border/40 bg-muted/60 inline-flex max-w-[18rem] items-center gap-2 rounded-md border px-2 py-1",
+          "text-code-sm text-muted-foreground font-mono",
           className,
         )}
         {...props}
       >
-        <Icon className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-        <span className="truncate text-foreground" title={attachment.name}>
+        <Icon className="text-primary size-3.5 shrink-0" aria-hidden="true" />
+        <span className="text-foreground truncate" title={attachment.name}>
           {attachment.name}
         </span>
         {attachment.size ? <span>· {attachment.size}</span> : null}
@@ -48,8 +48,8 @@ const AttachmentChip = forwardRef<HTMLDivElement, AttachmentChipProps>(
             onClick={() => onRemove(attachment.id)}
             aria-label={`Remove ${attachment.name}`}
             className={cn(
-              "ml-1 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-destructive",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "text-muted-foreground hover:bg-muted hover:text-destructive ml-1 rounded-sm p-0.5 transition-colors",
+              "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
             )}
           >
             <X className="size-3" />

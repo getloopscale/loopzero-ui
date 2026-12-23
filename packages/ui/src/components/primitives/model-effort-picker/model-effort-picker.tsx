@@ -2,8 +2,8 @@
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDown, Sparkles } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export interface ModelEffortOption {
@@ -45,23 +45,23 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
             type="button"
             aria-label={`Model picker — ${active?.name ?? "model"}, ${effort} effort`}
             className={cn(
-              "group inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-background px-2 py-1 text-xs",
-              "transition-colors hover:border-primary/40",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "group border-border/60 bg-background inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs",
+              "hover:border-primary/40 transition-colors",
+              "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               className,
             )}
             {...props}
           >
-            <span className="flex size-4 items-center justify-center rounded bg-primary/15 text-primary">
+            <span className="bg-primary/15 text-primary flex size-4 items-center justify-center rounded">
               <Sparkles className="size-3" aria-hidden="true" />
             </span>
-            <span className="font-medium text-foreground">{active?.name}</span>
+            <span className="text-foreground font-medium">{active?.name}</span>
             <span className="text-muted-foreground/60" aria-hidden="true">
               ·
             </span>
             <span className="text-muted-foreground">{effort}</span>
             <ChevronDown
-              className="size-3 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
+              className="text-muted-foreground size-3 transition-transform group-data-[state=open]:rotate-180"
               aria-hidden="true"
             />
           </button>
@@ -71,12 +71,12 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
             sideOffset={6}
             align="end"
             className={cn(
-              "z-50 w-72 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              "bg-popover text-popover-foreground z-50 w-72 overflow-hidden rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
           >
-            <DropdownMenu.Label className="px-2 py-1.5 text-muted-foreground text-xs uppercase tracking-wide">
+            <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 text-xs tracking-wide uppercase">
               Model
             </DropdownMenu.Label>
             <DropdownMenu.RadioGroup value={model} onValueChange={onModelChange}>
@@ -86,25 +86,25 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
                   value={option.id}
                   className={cn(
                     "flex cursor-pointer items-start rounded-md px-2 py-2",
-                    "focus:bg-muted focus:outline-none data-[highlighted]:bg-muted",
+                    "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
                   )}
                 >
                   <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="font-medium text-foreground text-sm leading-none">
+                    <span className="text-foreground text-sm leading-none font-medium">
                       {option.name}
                     </span>
                     {option.blurb ? (
                       <span className="text-muted-foreground text-xs">{option.blurb}</span>
                     ) : null}
-                    <span className="font-mono text-[10px] text-muted-foreground/60">
+                    <span className="text-muted-foreground/60 font-mono text-[10px]">
                       {option.id}
                     </span>
                   </span>
                 </DropdownMenu.RadioItem>
               ))}
             </DropdownMenu.RadioGroup>
-            <DropdownMenu.Separator className="my-1 h-px bg-border/60" />
-            <DropdownMenu.Label className="px-2 py-1.5 text-muted-foreground text-xs uppercase tracking-wide">
+            <DropdownMenu.Separator className="bg-border/60 my-1 h-px" />
+            <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 text-xs tracking-wide uppercase">
               Reasoning effort
             </DropdownMenu.Label>
             <DropdownMenu.RadioGroup value={effort} onValueChange={onEffortChange}>
@@ -113,8 +113,8 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
                   key={option}
                   value={option}
                   className={cn(
-                    "cursor-pointer rounded-md px-2 py-1.5 text-body-sm",
-                    "focus:bg-muted focus:outline-none data-[highlighted]:bg-muted",
+                    "text-body-sm cursor-pointer rounded-md px-2 py-1.5",
+                    "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
                   )}
                 >
                   {option}
@@ -129,5 +129,5 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
 );
 ModelEffortPicker.displayName = "ModelEffortPicker";
 
-export { ModelEffortPicker };
 export type { ModelEffortPickerProps };
+export { ModelEffortPicker };

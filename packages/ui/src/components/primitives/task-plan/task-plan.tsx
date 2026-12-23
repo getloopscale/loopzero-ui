@@ -1,6 +1,6 @@
 import { CheckCircle2, Circle, CircleDashed, CircleX, Loader2 } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type PlanNodeStatus = "pending" | "running" | "done" | "skipped" | "failed";
@@ -76,7 +76,7 @@ const TaskNode = forwardRef<HTMLLIElement, TaskNodeProps>(
           </div>
         </div>
         {node.children && node.children.length > 0 ? (
-          <ul className="grid gap-1 border-border/30 border-l pl-2">
+          <ul className="border-border/30 grid gap-1 border-l pl-2">
             {node.children.map((child) => (
               <TaskNode key={child.id} node={child} depth={depth + 1} />
             ))}
@@ -112,7 +112,7 @@ const TaskPlan = forwardRef<HTMLElement, TaskPlanProps>(
       <section
         data-slot="task-plan"
         ref={ref}
-        className={cn("rounded-xl border border-border bg-card p-4", className)}
+        className={cn("border-border bg-card rounded-xl border p-4", className)}
         {...props}
       >
         <header className="mb-3 flex items-baseline justify-between gap-3">
@@ -121,7 +121,7 @@ const TaskPlan = forwardRef<HTMLElement, TaskPlanProps>(
           ) : (
             <span />
           )}
-          <span className="font-mono text-label text-muted-foreground tabular-nums">
+          <span className="text-label text-muted-foreground font-mono tabular-nums">
             {computedSummary}
           </span>
         </header>

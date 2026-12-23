@@ -1,6 +1,6 @@
 import { Menu } from "lucide-react";
-import { useState } from "react";
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { Button } from "../components/primitives/button/index.js";
 import { Sheet } from "../components/primitives/sheet/index.js";
 import { Sidebar } from "../components/primitives/sidebar/index.js";
@@ -53,9 +53,9 @@ function ScreenSidebar({
       <Sidebar.Header>
         <Mark />
         <div className="grid min-w-0">
-          <span className="truncate font-medium text-body-md">{title}</span>
+          <span className="text-body-md truncate font-medium">{title}</span>
           {subtitle ? (
-            <span className="truncate font-mono text-muted-foreground text-xs">{subtitle}</span>
+            <span className="text-muted-foreground truncate font-mono text-xs">{subtitle}</span>
           ) : null}
         </div>
       </Sidebar.Header>
@@ -80,12 +80,12 @@ function ScreenSidebar({
       <Sidebar.Footer>
         <div className="flex items-center gap-3">
           <span
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-muted font-medium text-xs"
+            className="bg-muted grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium"
             aria-hidden="true"
           >
             JD
           </span>
-          <span className="truncate text-body-md">Jane Doe</span>
+          <span className="text-body-md truncate">Jane Doe</span>
         </div>
       </Sidebar.Footer>
     </Sidebar>
@@ -142,7 +142,7 @@ export function ScreenShell({
   const gutter = "mx-auto w-full max-w-3xl px-4 sm:px-6";
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background text-foreground">
+    <div className="bg-background text-foreground flex h-dvh overflow-hidden">
       <ScreenSidebar {...sidebar} className="hidden shrink-0 lg:flex" />
 
       <main className="flex min-w-0 flex-1 flex-col">
@@ -172,7 +172,7 @@ export function ScreenShell({
         </TopNav>
 
         {panel ? (
-          <div className="flex shrink-0 justify-center border-border/40 border-b py-2 xl:hidden">
+          <div className="border-border/40 flex shrink-0 justify-center border-b py-2 xl:hidden">
             <TopNav.ModeSwitcher
               ariaLabel="View"
               value={view}
@@ -202,7 +202,7 @@ export function ScreenShell({
             <section
               aria-label={viewLabels.panel}
               className={cn(
-                "min-w-0 flex-1 flex-col overflow-y-auto border-border/40 xl:flex xl:border-l",
+                "border-border/40 min-w-0 flex-1 flex-col overflow-y-auto xl:flex xl:border-l",
                 panelWidth === "inspector" && "xl:w-80 xl:flex-none",
                 view === "panel" ? "flex" : "hidden",
               )}

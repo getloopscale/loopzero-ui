@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type DiffLineKind = "added" | "removed" | "unchanged" | "meta";
@@ -151,45 +151,46 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
         data-slot="diff-viewer"
         ref={ref}
         className={cn(
-          "flex flex-col overflow-hidden rounded-xl border border-border bg-card font-mono text-card-foreground",
+          "border-border bg-card text-card-foreground flex flex-col overflow-hidden rounded-xl border font-mono",
           className,
         )}
         {...props}
       >
-        <header className="flex shrink-0 items-center justify-between gap-3 border-border/40 border-b bg-muted/30 px-3 py-2">
-          <span className="min-w-0 break-all text-code-sm text-foreground">{path}</span>
+        <header className="border-border/40 bg-muted/30 flex shrink-0 items-center justify-between gap-3 border-b px-3 py-2">
+          <span className="text-code-sm text-foreground min-w-0 break-all">{path}</span>
           {stats ? (
-            <span className="shrink-0 font-mono text-code-sm">
+            <span className="text-code-sm shrink-0 font-mono">
               <span className="text-success">+{stats.added}</span>{" "}
               <span className="text-destructive">-{stats.removed}</span>
             </span>
           ) : null}
         </header>
-        <ol className="min-h-0 overflow-auto text-code-sm">
+        <ol className="text-code-sm min-h-0 overflow-auto">
           {resolvedHunks.map((hunk) => (
             <li key={hunk.id}>
               {hunk.collapsed ? (
-                <div className="px-3 py-1 text-muted-foreground italic">
+                <div className="text-muted-foreground px-3 py-1 italic">
                   {hunk.lines.length} unmodified lines
                 </div>
               ) : (
                 <>
                   {hunk.header ? (
-                    <div className="bg-muted/60 px-3 py-1 text-primary">{hunk.header}</div>
+                    <div className="bg-muted/60 text-primary px-3 py-1">{hunk.header}</div>
                   ) : null}
                   <table className="w-full border-collapse" aria-label={`Diff hunk for ${path}`}>
                     <tbody>
                       {hunk.lines.map((line, idx) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the lines of a hunk never reorder
                         <tr key={`${hunk.id}-${idx}`} className={lineBg[line.kind]}>
-                          <td className="select-none px-2 text-right text-muted-foreground tabular-nums">
+                          <td className="text-muted-foreground px-2 text-right tabular-nums select-none">
                             {line.oldNumber ?? ""}
                           </td>
-                          <td className="select-none px-2 text-right text-muted-foreground tabular-nums">
+                          <td className="text-muted-foreground px-2 text-right tabular-nums select-none">
                             {line.newNumber ?? ""}
                           </td>
                           <td
                             className={cn(
-                              "select-none pr-1 pl-2",
+                              "pr-1 pl-2 select-none",
                               line.kind === "added" && "text-success",
                               line.kind === "removed" && "text-destructive",
                               line.kind === "meta" && "text-primary",

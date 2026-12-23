@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { PermissionMatrix, type PermissionRule } from "./permission-matrix.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const rules: PermissionRule[] = [
   { id: "r1", tool: "Bash", path: "*", decision: "ask", note: "Confirm before running" },
   { id: "r2", tool: "Write", path: "src/**", decision: "allow" },

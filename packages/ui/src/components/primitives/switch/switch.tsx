@@ -1,7 +1,7 @@
 import * as SwitchPrimitive from "@radix-ui/react-switch";
-import { type VariantProps, cva } from "class-variance-authority";
-import { forwardRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithoutRef, ElementRef } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -17,8 +17,8 @@ import { cn } from "../../../lib/cn.js";
 const switchVariants = cva(
   [
     "peer inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent",
-    "transition-[background-color,box-shadow] duration-base ease-out-soft",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "duration-base ease-out-soft transition-[background-color,box-shadow]",
+    "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "data-[state=checked]:bg-primary data-[state=checked]:shadow-[0_0_8px_hsl(var(--primary)/0.35)]",
     "data-[state=unchecked]:bg-muted",
     "disabled:cursor-not-allowed disabled:opacity-50",
@@ -56,8 +56,8 @@ const Switch = forwardRef<ElementRef<typeof SwitchPrimitive.Root>, SwitchProps>(
     >
       <SwitchPrimitive.Thumb
         className={cn(
-          "pointer-events-none block rounded-full bg-card shadow-sm",
-          "transition-transform duration-base ease-out-soft",
+          "bg-card pointer-events-none block rounded-full shadow-sm",
+          "duration-base ease-out-soft transition-transform",
           thumbClassBySize[size ?? "md"],
         )}
       />

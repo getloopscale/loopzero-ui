@@ -1,6 +1,6 @@
 import { BookOpen, Sparkles, User, Users } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 import type { Mode } from "../../../types/mode.js";
@@ -50,7 +50,7 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
         data-slot="skill-card"
         ref={ref}
         className={cn(
-          "grid gap-3 rounded-xl border border-border bg-card p-4",
+          "border-border bg-card grid gap-3 rounded-xl border p-4",
           !enabled && "opacity-60",
           className,
         )}
@@ -58,12 +58,12 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
       >
         <header className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className={cn("grid size-8 place-items-center rounded-md bg-muted", config.tone)}>
+            <span className={cn("bg-muted grid size-8 place-items-center rounded-md", config.tone)}>
               <Icon className="size-4" aria-hidden="true" />
             </span>
             <div className="grid">
-              <h4 className="font-medium font-mono text-body-sm text-foreground">{skill.name}</h4>
-              <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+              <h4 className="text-body-sm text-foreground font-mono font-medium">{skill.name}</h4>
+              <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
                 {config.label}
               </span>
             </div>
@@ -75,8 +75,8 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
               aria-pressed={enabled}
               className={cn(
                 "inline-flex items-center rounded-full border px-2.5 py-0.5",
-                "font-mono text-label uppercase tracking-wider transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "text-label font-mono tracking-wider uppercase transition-colors",
+                "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                 enabled
                   ? "border-success/40 bg-success/15 text-success"
                   : "border-border/40 bg-muted text-muted-foreground",
@@ -91,13 +91,13 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
         ) : null}
         {skill.allowedTools && skill.allowedTools.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">
-            <span className="font-mono text-label text-muted-foreground uppercase tracking-wider">
+            <span className="text-label text-muted-foreground font-mono tracking-wider uppercase">
               tools:
             </span>
             {skill.allowedTools.map((tool) => (
               <span
                 key={tool}
-                className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 font-mono text-foreground text-label"
+                className="bg-muted text-foreground text-label inline-flex items-center rounded-md px-2 py-0.5 font-mono"
               >
                 {tool}
               </span>
@@ -106,13 +106,13 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
         ) : null}
         {skill.triggers && skill.triggers.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">
-            <span className="font-mono text-label text-muted-foreground uppercase tracking-wider">
+            <span className="text-label text-muted-foreground font-mono tracking-wider uppercase">
               triggers:
             </span>
             {skill.triggers.map((trigger) => (
               <span
                 key={trigger}
-                className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 font-mono text-label text-primary"
+                className="bg-primary/10 text-label text-primary inline-flex items-center rounded-md px-2 py-0.5 font-mono"
               >
                 {trigger}
               </span>

@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { cssColorToHex } from "./contrast.js";
 import { loopscale } from "./loopscale.js";
-import { DEFAULT_LABELS, ThemeEditor, buildRadius } from "./theme-editor.js";
+import { buildRadius, DEFAULT_LABELS, ThemeEditor } from "./theme-editor.js";
 import { ThemeProvider, useTheme } from "./theme-provider.js";
 import type { Theme } from "./types.js";
 

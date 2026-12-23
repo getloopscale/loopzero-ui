@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useId, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useId, useState } from "react";
 import { type BotFaceLook, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { safeHref } from "../../../lib/safe-href.js";
@@ -85,7 +85,7 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
         ref={ref}
         aria-labelledby={`${id}-summary`}
         className={cn(
-          "grid min-w-0 gap-3 rounded-lg border border-border bg-card p-4 text-body-sm",
+          "border-border bg-card text-body-sm grid min-w-0 gap-3 rounded-lg border p-4",
           className,
         )}
         {...props}
@@ -96,19 +96,18 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
             <h3
               id={`${id}-summary`}
               className={cn(
-                "break-words font-medium text-body-md",
+                "text-body-md font-medium break-words",
                 undone && "text-muted-foreground line-through",
               )}
             >
               {summary}
             </h3>
-            <p className="break-words text-muted-foreground">
+            <p className="text-muted-foreground break-words">
               {botName}
               {time ? <> · {time}</> : null}
             </p>
           </div>
-          {/* biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control */}
-          <div role="status" className="shrink-0 text-muted-foreground">
+          <div role="status" className="text-muted-foreground shrink-0">
             {undone ? text.undone : null}
           </div>
           {onUndo && !undone ? (
@@ -124,7 +123,7 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
           ) : null}
         </header>
         {error ? (
-          <p role="alert" className="break-words text-destructive">
+          <p role="alert" className="text-destructive break-words">
             {text.undoError}: {error}
           </p>
         ) : null}
@@ -132,7 +131,7 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
           <ul
             id={`${id}-items`}
             aria-labelledby={`${id}-summary`}
-            className="grid divide-y divide-border border-border border-t"
+            className="divide-border border-border grid divide-y border-t"
           >
             {shown.map((item) => {
               const href = safeHref(item.href);
@@ -143,7 +142,7 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-w-0 flex-1 basis-40 break-words underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="focus-visible:ring-ring min-w-0 flex-1 basis-40 break-words underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
                     >
                       {item.label}
                     </a>
@@ -151,7 +150,7 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
                     <span className="min-w-0 flex-1 basis-40 break-words">{item.label}</span>
                   )}
                   {item.detail ? (
-                    <span className="min-w-0 break-words text-muted-foreground">{item.detail}</span>
+                    <span className="text-muted-foreground min-w-0 break-words">{item.detail}</span>
                   ) : null}
                 </li>
               );

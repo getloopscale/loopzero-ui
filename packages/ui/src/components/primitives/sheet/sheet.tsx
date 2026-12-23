@@ -1,8 +1,8 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { type VariantProps, cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
-import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -34,7 +34,7 @@ const Overlay = forwardRef<
     data-slot="sheet-overlay"
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-background/80",
+      "bg-background/80 fixed inset-0 z-50",
       "data-[state=open]:fade-in-0 data-[state=open]:animate-in",
       "data-[state=closed]:fade-out-0 data-[state=closed]:animate-out",
       className,
@@ -46,8 +46,8 @@ Overlay.displayName = "Sheet.Overlay";
 
 const sheetVariants = cva(
   [
-    "fixed z-50 flex flex-col gap-3 border-border/40 bg-card text-card-foreground shadow-lg",
-    "transition duration-base ease-out-soft",
+    "border-border/40 bg-card text-card-foreground fixed z-50 flex flex-col gap-3 shadow-lg",
+    "duration-base ease-out-soft transition",
     "data-[state=closed]:animate-out data-[state=open]:animate-in",
   ],
   {
@@ -87,7 +87,7 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
             className={cn(
               "absolute top-4 right-4 rounded-md p-1 opacity-70",
               "transition-opacity hover:opacity-100",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+              "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               "disabled:pointer-events-none",
             )}
           >
@@ -103,21 +103,21 @@ Content.displayName = "Sheet.Content";
 
 const Header = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("flex flex-col gap-1.5 border-border/40 border-b px-6 py-5 text-left", className)}
+    className={cn("border-border/40 flex flex-col gap-1.5 border-b px-6 py-5 text-left", className)}
     {...props}
   />
 );
 Header.displayName = "Sheet.Header";
 
 const Body = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex-1 overflow-y-auto px-6 py-4 text-body-md", className)} {...props} />
+  <div className={cn("text-body-md flex-1 overflow-y-auto px-6 py-4", className)} {...props} />
 );
 Body.displayName = "Sheet.Body";
 
 const Footer = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse gap-2 border-border/40 border-t px-6 py-4 sm:flex-row sm:justify-end",
+      "border-border/40 flex flex-col-reverse gap-2 border-t px-6 py-4 sm:flex-row sm:justify-end",
       className,
     )}
     {...props}

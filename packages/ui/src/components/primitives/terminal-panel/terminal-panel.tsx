@@ -1,6 +1,6 @@
 import { Terminal as TerminalIcon } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
@@ -52,27 +52,27 @@ const TerminalPanel = forwardRef<HTMLDivElement, TerminalPanelProps>(
       <div
         data-slot="terminal-panel"
         ref={ref}
-        className={cn("overflow-hidden rounded-xl border border-border bg-card", className)}
+        className={cn("border-border bg-card overflow-hidden rounded-xl border", className)}
         {...props}
       >
-        <header className="flex items-center gap-2 border-border/40 border-b px-3 py-2">
-          <TerminalIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          <span className="font-sans text-label-caps text-muted-foreground uppercase tracking-wider">
+        <header className="border-border/40 flex items-center gap-2 border-b px-3 py-2">
+          <TerminalIcon className="text-muted-foreground size-3.5" aria-hidden="true" />
+          <span className="text-label-caps text-muted-foreground font-sans tracking-wider uppercase">
             {title}
           </span>
         </header>
         <ol
-          className="grid gap-0.5 px-3 py-2 font-mono text-code-sm"
+          className="text-code-sm grid gap-0.5 px-3 py-2 font-mono"
           aria-live={effectiveLive}
           aria-atomic="false"
         >
           {lines.map((line) => {
             const kind = line.kind ?? "stdout";
             return (
-              <li key={line.id} className={cn("whitespace-pre-wrap break-words", kindColor[kind])}>
+              <li key={line.id} className={cn("break-words whitespace-pre-wrap", kindColor[kind])}>
                 {kind === "command" ? (
                   <>
-                    <span className="select-none text-primary">{promptPrefix} </span>
+                    <span className="text-primary select-none">{promptPrefix} </span>
                     {line.content}
                   </>
                 ) : kind === "prompt" ? (

@@ -1,15 +1,8 @@
-import {
-  type LucideIcon,
-  MessageCircle,
-  Power,
-  Send,
-  Settings,
-  Slack,
-  Webhook,
-} from "lucide-react";
+import { type LucideProps, MessageCircle, Power, Send, Settings, Webhook } from "lucide-react";
+import type { ComponentType, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
-import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
+import { SlackIcon } from "./slack-icon.js";
 
 export type ChannelPlatform = "telegram" | "discord" | "slack" | "whatsapp" | "webhook" | "mcp";
 
@@ -25,10 +18,10 @@ export interface Channel {
   messageCount?: number;
 }
 
-const PLATFORM_ICON: Record<ChannelPlatform, LucideIcon> = {
+const PLATFORM_ICON: Record<ChannelPlatform, ComponentType<LucideProps>> = {
   telegram: Send,
   discord: MessageCircle,
-  slack: Slack,
+  slack: SlackIcon,
   whatsapp: MessageCircle,
   webhook: Webhook,
   mcp: Webhook,
@@ -94,16 +87,16 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
       <article
         data-slot="channel-card"
         ref={ref}
-        className={cn("grid gap-3 rounded-xl border border-border bg-card p-4", className)}
+        className={cn("border-border bg-card grid gap-3 rounded-xl border p-4", className)}
         aria-label={`Channel ${channel.name}`}
         {...props}
       >
         <header className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <Icon className="text-primary size-4 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <h4 className="font-medium font-mono text-body-sm text-foreground">{channel.name}</h4>
-              <p className="truncate font-mono text-label text-muted-foreground">
+              <h4 className="text-body-sm text-foreground font-mono font-medium">{channel.name}</h4>
+              <p className="text-label text-muted-foreground truncate font-mono">
                 {PLATFORM_LABEL[channel.platform]}
               </p>
             </div>
@@ -111,7 +104,7 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
           <span
             className={cn(
               "inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5",
-              "font-mono text-label uppercase tracking-wider",
+              "text-label font-mono tracking-wider uppercase",
               cfg.class,
             )}
           >
@@ -120,20 +113,20 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
         </header>
 
         {channel.description ? (
-          <p className="font-sans text-body-sm text-muted-foreground">{channel.description}</p>
+          <p className="text-body-sm text-muted-foreground font-sans">{channel.description}</p>
         ) : null}
 
         {(channel.lastSeen !== undefined || channel.messageCount !== undefined) && (
-          <dl className="grid grid-cols-2 gap-2 font-mono text-label">
+          <dl className="text-label grid grid-cols-2 gap-2 font-mono">
             {channel.lastSeen !== undefined ? (
               <div>
-                <dt className="text-muted-foreground uppercase tracking-wider">Last seen</dt>
+                <dt className="text-muted-foreground tracking-wider uppercase">Last seen</dt>
                 <dd className="text-foreground">{channel.lastSeen}</dd>
               </div>
             ) : null}
             {channel.messageCount !== undefined ? (
               <div>
-                <dt className="text-muted-foreground uppercase tracking-wider">Messages</dt>
+                <dt className="text-muted-foreground tracking-wider uppercase">Messages</dt>
                 <dd className="text-foreground">{channel.messageCount.toLocaleString()}</dd>
               </div>
             ) : null}
@@ -145,7 +138,7 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
             <button
               type="button"
               onClick={() => onConfigure(channel.id)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               <Settings className="size-3" /> Configure
             </button>
@@ -157,7 +150,7 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
               disabled={togglePending}
               aria-pressed={enabled}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none",
                 togglePending && "cursor-not-allowed opacity-60",
                 enabled && "text-success",
               )}

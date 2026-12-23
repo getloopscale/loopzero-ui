@@ -20,22 +20,22 @@ const SCALE = [
 export const Scale: Story = () => (
   <div className="grid gap-8">
     <header className="grid gap-1">
-      <p className="font-mono text-label-caps text-primary uppercase tracking-wider">
+      <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
         foundations / typography
       </p>
       <h1 className="font-display text-display-md tracking-tight">Typographic scale</h1>
       <p className="text-body-md text-muted-foreground">
         Sizes / weights / line-heights configured in{" "}
         <code className="font-mono">tailwind.config.ts</code>. Default font is{" "}
-        <code className="font-mono text-primary">Hanken Grotesk</code>; swap themes to see{" "}
+        <code className="text-primary font-mono">Hanken Grotesk</code>; swap themes to see{" "}
         <code className="font-mono">Inter</code>, etc.
       </p>
     </header>
 
-    <section className="grid divide-y divide-border/40 rounded-2xl border bg-card">
+    <section className="divide-border/40 bg-card grid divide-y rounded-2xl border">
       {SCALE.map((s) => (
         <div key={s.name} className="grid grid-cols-[160px_1fr] items-baseline gap-6 px-5 py-4">
-          <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+          <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             text-{s.name}
           </code>
           <p className={s.class}>{s.sample}</p>
@@ -43,11 +43,11 @@ export const Scale: Story = () => (
       ))}
     </section>
 
-    <section className="grid gap-3 rounded-2xl border bg-card p-6">
-      <p className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+    <section className="bg-card grid gap-3 rounded-2xl border p-6">
+      <p className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
         font-mono · code-md / code-sm
       </p>
-      <pre className="overflow-x-auto rounded-lg bg-muted/40 p-4 font-mono text-code-md text-foreground">
+      <pre className="bg-muted/40 text-code-md text-foreground overflow-x-auto rounded-lg p-4 font-mono">
         {`$ loopzero deploy api web worker
 ✓ Build success (24s, 35.7k tokens)
 ✓ Deploy live → https://acme-api.getloopscale.com`}

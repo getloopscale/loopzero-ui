@@ -1,5 +1,4 @@
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { forwardRef } from "react";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -8,6 +7,7 @@ import type {
   ReactNode,
   Ref,
 } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -34,7 +34,7 @@ const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       data-slot="sidebar"
       ref={ref}
       className={cn(
-        "flex h-full w-64 flex-col overflow-y-auto border-border/40 border-r bg-card text-card-foreground",
+        "border-border/40 bg-card text-card-foreground flex h-full w-64 flex-col overflow-y-auto border-r",
         className,
       )}
       {...props}
@@ -49,7 +49,7 @@ const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       data-slot="sidebar-header"
       ref={ref}
       className={cn(
-        "sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-border/40 border-b bg-inherit px-5",
+        "border-border/40 sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b bg-inherit px-5",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ const Section = forwardRef<HTMLDivElement, SectionProps>(
       {...props}
     >
       {title ? (
-        <p className="px-2 pb-1 font-sans text-label-caps text-muted-foreground uppercase">
+        <p className="text-label-caps text-muted-foreground px-2 pb-1 font-sans uppercase">
           {title}
         </p>
       ) : null}
@@ -167,9 +167,9 @@ const Item = forwardRef<HTMLElement, ItemProps>(
   ) => {
     const classes = cn(
       "group flex w-full items-center gap-3 rounded-lg px-2 py-2",
-      "font-medium font-sans text-body-sm",
-      "transition-colors duration-base ease-out-soft",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+      "text-body-sm font-sans font-medium",
+      "duration-base ease-out-soft transition-colors",
+      "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
       active
         ? "bg-primary/10 text-primary"
         : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -190,7 +190,7 @@ const Item = forwardRef<HTMLElement, ItemProps>(
         {count !== undefined ? (
           <span
             className={cn(
-              "ml-auto rounded-full px-1.5 py-0.5 font-mono text-label",
+              "text-label ml-auto rounded-full px-1.5 py-0.5 font-mono",
               active ? "bg-primary text-primary-foreground" : "bg-muted-foreground/15",
             )}
           >
@@ -224,7 +224,7 @@ const Item = forwardRef<HTMLElement, ItemProps>(
           {count !== undefined ? (
             <span
               className={cn(
-                "ml-auto rounded-full px-1.5 py-0.5 font-mono text-label",
+                "text-label ml-auto rounded-full px-1.5 py-0.5 font-mono",
                 active ? "bg-primary text-primary-foreground" : "bg-muted-foreground/15",
               )}
             >
@@ -275,7 +275,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       data-slot="sidebar-footer"
       ref={ref}
       className={cn(
-        "sticky bottom-0 z-10 mt-auto shrink-0 border-border/40 border-t bg-inherit px-5 py-4",
+        "border-border/40 sticky bottom-0 z-10 mt-auto shrink-0 border-t bg-inherit px-5 py-4",
         className,
       )}
       {...props}

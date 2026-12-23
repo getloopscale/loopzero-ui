@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type LaneState = "started" | "blocked" | "failed" | "finished";
@@ -80,23 +80,23 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
           return (
             <div
               key={id}
-              className="grid auto-rows-max gap-2 rounded-xl border border-border/40 bg-card p-3"
+              className="border-border/40 bg-card grid auto-rows-max gap-2 rounded-xl border p-3"
             >
               <header className="flex items-center justify-between px-1">
                 <span
                   className={cn(
-                    "font-mono text-label-caps uppercase tracking-wider",
+                    "text-label-caps font-mono tracking-wider uppercase",
                     meta.headerClass,
                   )}
                 >
                   {label}
                 </span>
-                <span className="font-mono text-label text-muted-foreground tabular-nums">
+                <span className="text-label text-muted-foreground font-mono tabular-nums">
                   {lane.cards.length}
                 </span>
               </header>
               {lane.cards.length === 0 ? (
-                <p className="rounded-md border border-border/40 border-dashed px-3 py-4 text-center font-sans text-body-sm text-muted-foreground">
+                <p className="border-border/40 text-body-sm text-muted-foreground rounded-md border border-dashed px-3 py-4 text-center font-sans">
                   empty
                 </p>
               ) : (
@@ -106,12 +106,12 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
                       key={card.id}
                       className={cn("grid gap-1 rounded-md border p-3", meta.cardClass)}
                     >
-                      <p className="font-medium text-body-sm text-foreground">{card.title}</p>
+                      <p className="text-body-sm text-foreground font-medium">{card.title}</p>
                       {card.description ? (
                         <p className="text-body-sm text-muted-foreground">{card.description}</p>
                       ) : null}
                       {card.footer ? (
-                        <p className="font-mono text-label text-muted-foreground">{card.footer}</p>
+                        <p className="text-label text-muted-foreground font-mono">{card.footer}</p>
                       ) : null}
                     </li>
                   ))}

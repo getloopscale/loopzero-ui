@@ -20,9 +20,9 @@
     "types": ["@testing-library/jest-dom"],
     "declaration": false,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
       "~/*": ["./src/*"],
+      "@ladle/react": ["./.ladle/ladle-react.d.ts"],
       "loopzero-ui": ["./src/index.ts"],
       "loopzero-ui/whiteboard": ["./src/components/primitives/whiteboard/index.ts"],
       "loopzero-ui/*": ["./src/*"]

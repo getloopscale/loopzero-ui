@@ -2,8 +2,8 @@ import type { SVGProps } from "react";
 import {
   type BotFaceLook,
   type BotFaceMood,
-  type FacePath,
   drawFace,
+  type FacePath,
   viewBoxOf,
 } from "./drawing.js";
 

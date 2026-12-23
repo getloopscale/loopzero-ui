@@ -1,6 +1,6 @@
 import { Sparkles } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
@@ -31,30 +31,30 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
         ref={ref}
         role={inLiveRegion ? undefined : "status"}
         aria-live={inLiveRegion ? undefined : "polite"}
-        aria-label="Agent is responding"
         className={cn(
-          "flex w-full items-start gap-3 rounded-xl border border-border/40 bg-card/40 px-4 py-3",
+          "border-border/40 bg-card/40 flex w-full items-start gap-3 rounded-xl border px-4 py-3",
           className,
         )}
         {...props}
       >
         <span
-          className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/15 text-primary"
+          className="bg-primary/15 text-primary grid size-7 shrink-0 place-items-center rounded-full"
           aria-hidden="true"
         >
           <Sparkles className="size-3.5" />
         </span>
+        <span className="sr-only">Agent is responding</span>
         <div className="grid min-w-0 flex-1 gap-1">
           {model ? (
-            <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               {model}
             </span>
           ) : null}
           {partial ? (
-            <span className="break-words text-body-md text-foreground">
+            <span className="text-body-md text-foreground break-words">
               {partial}
               <span
-                className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-primary align-middle"
+                className="bg-primary ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse align-middle"
                 aria-hidden="true"
               />
             </span>
@@ -63,7 +63,7 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
               <Dot delay={0} />
               <Dot delay={120} />
               <Dot delay={240} />
-              <span className="ml-1 text-body-sm text-muted-foreground">thinking…</span>
+              <span className="text-body-sm text-muted-foreground ml-1">thinking…</span>
             </span>
           )}
         </div>
@@ -76,7 +76,7 @@ AgentStreaming.displayName = "AgentStreaming";
 function Dot({ delay }: { delay: number }) {
   return (
     <span
-      className="size-1.5 animate-pulse rounded-full bg-primary"
+      className="bg-primary size-1.5 animate-pulse rounded-full"
       style={{ animationDelay: `${delay}ms` }}
     />
   );

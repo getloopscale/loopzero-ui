@@ -1,6 +1,6 @@
 export {
   Table,
-  type TableProps,
   type TableCellProps,
   type TableHeaderCellProps,
+  type TableProps,
 } from "./table.js";

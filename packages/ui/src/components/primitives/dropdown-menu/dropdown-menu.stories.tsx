@@ -6,7 +6,7 @@ export default { title: "Primitives / Overlays / DropdownMenu" };
 
 export const Default: Story = () => (
   <DropdownMenu>
-    <DropdownMenu.Trigger className="rounded-md border border-border/60 px-3 py-1.5 font-sans text-body-sm">
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
       Open menu
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>
@@ -20,7 +20,7 @@ export const Default: Story = () => (
 
 export const WithLabel: Story = () => (
   <DropdownMenu>
-    <DropdownMenu.Trigger className="rounded-md border border-border/60 px-3 py-1.5 font-sans text-body-sm">
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
       Actions
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>
@@ -36,7 +36,7 @@ export const WithLabel: Story = () => (
 
 export const WithIcons: Story = () => (
   <DropdownMenu>
-    <DropdownMenu.Trigger className="rounded-md border border-border/60 px-3 py-1.5 font-sans text-body-sm">
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
       Open
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>
@@ -60,7 +60,7 @@ export const WithIcons: Story = () => (
 
 export const WithCheckboxItems: Story = () => (
   <DropdownMenu>
-    <DropdownMenu.Trigger className="rounded-md border border-border/60 px-3 py-1.5 font-sans text-body-sm">
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
       View options
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>
@@ -73,7 +73,7 @@ export const WithCheckboxItems: Story = () => (
 
 export const WithDisabledItem: Story = () => (
   <DropdownMenu>
-    <DropdownMenu.Trigger className="rounded-md border border-border/60 px-3 py-1.5 font-sans text-body-sm">
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
       Open
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Card } from "./card.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Card", () => {
   it("renders composed children", () => {
     render(

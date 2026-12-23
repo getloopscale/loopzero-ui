@@ -8,8 +8,8 @@ import {
   Terminal,
   Trash2,
 } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -63,7 +63,7 @@ const CapabilityIndicator = forwardRef<HTMLUListElement, CapabilityIndicatorProp
             title={typeof c.hint === "string" ? c.hint : undefined}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5",
-              "font-sans text-label",
+              "text-label font-sans",
               "transition-colors",
               stateClasses[state],
             )}

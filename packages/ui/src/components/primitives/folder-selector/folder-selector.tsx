@@ -1,6 +1,6 @@
 import { ChevronDown, Folder } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface FolderSelectorProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -27,19 +27,19 @@ const FolderSelector = forwardRef<HTMLButtonElement, FolderSelectorProps>(
       ref={ref}
       type="button"
       className={cn(
-        "inline-flex items-center gap-2 rounded-lg border border-border/60 bg-card",
-        "font-mono text-code-sm text-foreground",
-        "transition-colors duration-base ease-out-soft",
+        "border-border/60 bg-card inline-flex items-center gap-2 rounded-lg border",
+        "text-code-sm text-foreground font-mono",
+        "duration-base ease-out-soft transition-colors",
         "hover:border-primary/40 hover:bg-muted",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
         compact ? "h-8 px-2.5" : "h-10 px-3",
         className,
       )}
       {...props}
     >
-      <Folder className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <Folder className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate text-left">{path}</span>
-      <ChevronDown className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <ChevronDown className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
     </button>
   ),
 );

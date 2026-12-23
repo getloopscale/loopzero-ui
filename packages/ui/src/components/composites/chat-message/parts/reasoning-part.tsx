@@ -25,7 +25,7 @@ export function ReasoningPart({ part, defaultOpen }: ReasoningPartProps): JSX.El
     <details
       data-slot="reasoning-part"
       className={cn(
-        "my-2 rounded-md border border-border bg-muted/20 px-3 py-2",
+        "border-border bg-muted/20 my-2 rounded-md border px-3 py-2",
         "[&[open]]:bg-muted/40",
       )}
       open={open}
@@ -33,16 +33,16 @@ export function ReasoningPart({ part, defaultOpen }: ReasoningPartProps): JSX.El
     >
       <summary
         className={cn(
-          "cursor-pointer list-none font-mono text-label-caps text-muted-foreground uppercase tracking-wider",
+          "text-label-caps text-muted-foreground cursor-pointer list-none font-mono tracking-wider uppercase",
           "flex items-center gap-1.5 marker:hidden",
-          "transition-colors hover:text-foreground",
+          "hover:text-foreground transition-colors",
         )}
       >
         <BrainCircuitIcon className="size-3.5" aria-hidden="true" />
         <span>Reasoning</span>
         {isStreaming ? <span className="text-primary/80">…</span> : null}
       </summary>
-      <div className="mt-2 border-border border-t pt-2">
+      <div className="border-border mt-2 border-t pt-2">
         <ChatMessageResponse text={part.text} isStreaming={isStreaming} />
       </div>
     </details>

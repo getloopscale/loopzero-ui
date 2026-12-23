@@ -58,7 +58,7 @@ const DeleteBotButton = forwardRef<HTMLButtonElement, DeleteBotButtonProps>(
             <Dialog.Description>{text.description}</Dialog.Description>
           </Dialog.Header>
           {error ? (
-            <p role="alert" className="break-words px-6 text-body-sm text-destructive">
+            <p role="alert" className="text-body-sm text-destructive px-6 break-words">
               {text.error}: {error}
             </p>
           ) : null}

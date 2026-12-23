@@ -1,7 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, Moon, Palette, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "../lib/cn.js";
 import { useTheme } from "./theme-provider.js";
 
@@ -59,13 +59,13 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
             type="button"
             aria-label={`Theme: ${theme.label}`}
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-lg border border-border/60 bg-card px-3",
-              "font-medium font-sans text-body-sm text-foreground",
-              "transition-colors hover:bg-muted",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "border-border/60 bg-card inline-flex h-9 items-center gap-2 rounded-lg border px-3",
+              "text-body-sm text-foreground font-sans font-medium",
+              "hover:bg-muted transition-colors",
+              "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             )}
           >
-            <Palette className="size-4 text-primary" aria-hidden="true" />
+            <Palette className="text-primary size-4" aria-hidden="true" />
             <span>{theme.label}</span>
           </button>
         </DropdownMenu.Trigger>
@@ -74,7 +74,7 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
             align="end"
             sideOffset={6}
             className={cn(
-              "z-50 min-w-[16rem] overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[16rem] overflow-hidden rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
@@ -85,17 +85,17 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
                 onSelect={() => setTheme(t.name)}
                 className={cn(
                   "flex cursor-pointer items-start justify-between gap-3 rounded-md px-2 py-2",
-                  "focus:bg-muted focus:outline-none data-[highlighted]:bg-muted",
+                  "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
                 )}
               >
                 <span className="flex min-w-0 flex-col">
-                  <span className="font-medium text-body-sm">{t.label}</span>
+                  <span className="text-body-sm font-medium">{t.label}</span>
                   {t.description ? (
                     <span className="text-body-sm text-muted-foreground">{t.description}</span>
                   ) : null}
                 </span>
                 {t.name === theme.name ? (
-                  <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <Check className="text-primary mt-1 size-4 shrink-0" aria-hidden="true" />
                 ) : null}
               </DropdownMenu.Item>
             ))}
@@ -134,9 +134,9 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
             mounted ? `Switch to ${mode === "light" ? "dark" : "light"} mode` : "Switch colour mode"
           }
           className={cn(
-            "inline-flex size-9 items-center justify-center rounded-lg border border-border/60 bg-card",
-            "text-foreground transition-colors hover:bg-muted",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "border-border/60 bg-card inline-flex size-9 items-center justify-center rounded-lg border",
+            "text-foreground hover:bg-muted transition-colors",
+            "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
           )}
         >
           {mounted ? (

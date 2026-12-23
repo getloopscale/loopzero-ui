@@ -30,14 +30,14 @@ export function DataPart({ part, renderers }: DataPartProps): JSX.Element {
 
   return (
     <details
-      className={cn("my-2 rounded-md border border-border bg-muted/20 px-3 py-1.5 text-body-sm")}
+      className={cn("border-border bg-muted/20 text-body-sm my-2 rounded-md border px-3 py-1.5")}
       data-loopzero-data={name}
     >
-      <summary className="flex cursor-pointer items-center gap-1.5 font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+      <summary className="text-label-caps text-muted-foreground flex cursor-pointer items-center gap-1.5 font-mono tracking-wider uppercase">
         <CodeIcon className="size-3" aria-hidden="true" />
         <span>data-{name}</span>
       </summary>
-      <pre className="mt-2 overflow-x-auto border-border border-t pt-2 text-code-sm">
+      <pre className="border-border text-code-sm mt-2 overflow-x-auto border-t pt-2">
         <code>{safeStringify(part.data)}</code>
       </pre>
     </details>

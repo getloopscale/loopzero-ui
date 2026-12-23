@@ -18,7 +18,7 @@ import type { Root as MdastRoot } from "mdast";
 import type { ReactElement } from "react";
 import { detectAlerts } from "./alerts.js";
 import { extractMarpitBackgrounds } from "./marpit-bg.js";
-import { type MergedSanitizeExtensions, type SlidePlugin, composePlugins } from "./plugin.js";
+import { composePlugins, type MergedSanitizeExtensions, type SlidePlugin } from "./plugin.js";
 import { collectTagCounts, getSlideSanitizeSchema } from "./sanitize.js";
 import { type SlideFrontmatter, type SlideValidationError, sanitizeBgUrl } from "./schema.js";
 import { validateSlide } from "./validate.js";
@@ -67,7 +67,7 @@ export async function parseBody(body: string): Promise<MdastRoot> {
 export async function mdastToHast(tree: MdastRoot): Promise<HastRoot> {
   const { toHast } = await import("mdast-util-to-hast");
   const hast = toHast(tree, { allowDangerousHtml: false });
-  if (!hast || hast.type !== "root") {
+  if (hast?.type !== "root") {
     return { type: "root", children: hast ? [hast] : [] } as HastRoot;
   }
   return hast as HastRoot;

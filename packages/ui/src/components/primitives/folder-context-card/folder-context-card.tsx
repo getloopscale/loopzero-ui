@@ -1,6 +1,6 @@
 import { ChevronRight, File, Folder } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -47,7 +47,7 @@ const FolderContextCard = forwardRef<HTMLElement, FolderContextCardProps>(
     <section
       data-slot="folder-context-card"
       ref={ref}
-      className={cn("rounded-xl border border-border bg-card p-4", className)}
+      className={cn("border-border bg-card rounded-xl border p-4", className)}
       {...props}
     >
       {title ? (
@@ -83,16 +83,16 @@ function Tree({
               aria-expanded={hasChildren ? !!entry.open : undefined}
               className={cn(
                 "flex w-full items-center gap-2 rounded-md px-2 py-1.5",
-                "font-sans text-body-sm text-foreground",
-                "transition-colors hover:bg-muted",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "text-body-sm text-foreground font-sans",
+                "hover:bg-muted transition-colors",
+                "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               )}
               style={{ paddingLeft: `${0.5 + depth * 0.9}rem` }}
             >
               {hasChildren ? (
                 <ChevronRight
                   className={cn(
-                    "size-3 shrink-0 text-muted-foreground transition-transform",
+                    "text-muted-foreground size-3 shrink-0 transition-transform",
                     entry.open && "rotate-90",
                   )}
                   aria-hidden="true"

@@ -1,1 +1,1 @@
-export { RecentFoldersList, type RecentFolder } from "./recent-folders-list.js";
+export { type RecentFolder, RecentFoldersList } from "./recent-folders-list.js";

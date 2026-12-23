@@ -2,8 +2,8 @@
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Hand } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type ApprovalMode = "ask" | "auto-edits" | "readonly";
@@ -39,8 +39,8 @@ const ApprovalModeSelector = forwardRef<HTMLButtonElement, ApprovalModeSelectorP
             className={cn(
               "inline-flex h-6 items-center gap-1 rounded-md px-1",
               "text-muted-foreground text-xs",
-              "transition-colors hover:text-foreground",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "hover:text-foreground transition-colors",
+              "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               className,
             )}
             {...props}
@@ -55,7 +55,7 @@ const ApprovalModeSelector = forwardRef<HTMLButtonElement, ApprovalModeSelectorP
             sideOffset={6}
             align="start"
             className={cn(
-              "z-50 min-w-[12rem] overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[12rem] overflow-hidden rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
@@ -67,11 +67,11 @@ const ApprovalModeSelector = forwardRef<HTMLButtonElement, ApprovalModeSelectorP
                 className={cn(
                   "flex cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-1.5",
                   "text-body-sm",
-                  "focus:bg-muted focus:outline-none data-[highlighted]:bg-muted",
+                  "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
                 )}
               >
                 {mode.label}
-                {mode.value === value ? <Check className="size-3.5 text-primary" /> : null}
+                {mode.value === value ? <Check className="text-primary size-3.5" /> : null}
               </DropdownMenu.Item>
             ))}
           </DropdownMenu.Content>
@@ -82,5 +82,5 @@ const ApprovalModeSelector = forwardRef<HTMLButtonElement, ApprovalModeSelectorP
 );
 ApprovalModeSelector.displayName = "ApprovalModeSelector";
 
-export { ApprovalModeSelector };
 export type { ApprovalModeSelectorProps };
+export { ApprovalModeSelector };

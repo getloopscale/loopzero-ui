@@ -1,10 +1,10 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Toast } from "./toast.js";
 import { Toaster, useToast } from "./toaster.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 function FireToast({
   variant,
   title,

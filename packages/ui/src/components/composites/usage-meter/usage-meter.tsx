@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Progress } from "../../primitives/progress/index.js";
 
@@ -77,7 +77,7 @@ const UsageMeter = forwardRef<HTMLDivElement, UsageMeterProps>(
         data-slot="usage-meter"
         ref={ref}
         className={cn(
-          "grid gap-3 rounded-xl border border-border bg-card p-4",
+          "border-border bg-card grid gap-3 rounded-xl border p-4",
           compact && "gap-2",
           className,
         )}
@@ -89,7 +89,7 @@ const UsageMeter = forwardRef<HTMLDivElement, UsageMeterProps>(
             {title ? (
               <span
                 className={cn(
-                  "font-mono text-label-caps text-muted-foreground uppercase tracking-wider",
+                  "text-label-caps text-muted-foreground font-mono tracking-wider uppercase",
                 )}
               >
                 {title}
@@ -125,8 +125,8 @@ const UsageMeter = forwardRef<HTMLDivElement, UsageMeterProps>(
 
           return (
             <div key={key} className="grid gap-1.5">
-              <div className="flex items-baseline justify-between gap-3 text-body-sm">
-                <span className="truncate text-muted-foreground">{metric.label}</span>
+              <div className="text-body-sm flex items-baseline justify-between gap-3">
+                <span className="text-muted-foreground truncate">{metric.label}</span>
                 <span
                   className={cn(
                     "shrink-0 font-mono tabular-nums",

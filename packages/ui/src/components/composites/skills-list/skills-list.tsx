@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { forwardRef, useMemo, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useMemo, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { type Skill, SkillCard, type SkillState } from "../../primitives/skill-card/index.js";
 
@@ -54,7 +54,7 @@ const SkillsList = forwardRef<HTMLDivElement, SkillsListProps>(
             {searchable ? (
               <div className="relative">
                 <Search
-                  className="-translate-y-1/2 absolute top-1/2 left-2 size-3.5 text-muted-foreground"
+                  className="text-muted-foreground absolute top-1/2 left-2 size-3.5 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -63,14 +63,14 @@ const SkillsList = forwardRef<HTMLDivElement, SkillsListProps>(
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Filter skills…"
                   aria-label="Filter skills"
-                  className="h-8 w-56 rounded-md border border-input bg-card pr-2 pl-7 font-mono text-code-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="border-input bg-card text-code-sm text-foreground focus-visible:ring-ring h-8 w-56 rounded-md border pr-2 pl-7 font-mono focus-visible:ring-2 focus-visible:outline-none"
                 />
               </div>
             ) : null}
           </header>
         ) : null}
         {filtered.length === 0 ? (
-          <p className="rounded-xl border border-border/60 border-dashed bg-muted/30 px-4 py-8 text-center font-sans text-body-sm text-muted-foreground">
+          <p className="border-border/60 bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans">
             No skills match {q ? `"${q}"` : "the current filter"}.
           </p>
         ) : (

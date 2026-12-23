@@ -9,7 +9,7 @@
 import { converter, parse } from "culori";
 import { describe, expect, it } from "vitest";
 
-import { WCAG_AA, contrastLevel, contrastRatio, relativeLuminance } from "./contrast.js";
+import { contrastLevel, contrastRatio, relativeLuminance, WCAG_AA } from "./contrast.js";
 
 /** Reference luminance, via culori: parse → linear sRGB → WCAG coefficients. */
 function referenceLuminance(color: string): number {

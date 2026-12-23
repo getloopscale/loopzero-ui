@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Sheet } from "./sheet.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 function Example({ side }: { side?: "right" | "left" | "top" | "bottom" }) {
   return (
     <Sheet>

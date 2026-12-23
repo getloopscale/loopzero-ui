@@ -1,6 +1,6 @@
 import { Bot, CornerDownRight, Loader2 } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type SubAgentState = "spawning" | "running" | "completed" | "failed" | "cancelled";
@@ -53,19 +53,19 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
         data-slot="sub-agent-dispatch"
         ref={ref}
         className={cn(
-          "grid gap-2 rounded-lg border border-primary/30 border-l-2 border-l-primary bg-card px-4 py-3",
+          "border-primary/30 border-l-primary bg-card grid gap-2 rounded-lg border border-l-2 px-4 py-3",
           className,
         )}
         {...props}
       >
         <header className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <CornerDownRight className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-            <Bot className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span className="font-medium font-mono text-code-sm text-foreground">dispatch</span>
-            <span className="font-mono text-code-sm text-primary">{run.agent}</span>
+            <CornerDownRight className="text-primary size-3.5 shrink-0" aria-hidden="true" />
+            <Bot className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <span className="text-code-sm text-foreground font-mono font-medium">dispatch</span>
+            <span className="text-code-sm text-primary font-mono">{run.agent}</span>
             {run.duration ? (
-              <span className="font-mono text-label text-muted-foreground tabular-nums">
+              <span className="text-label text-muted-foreground font-mono tabular-nums">
                 · {run.duration}
               </span>
             ) : null}
@@ -73,7 +73,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
           <span
             className={cn(
               "inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5",
-              "font-mono text-label uppercase tracking-wider",
+              "text-label font-mono tracking-wider uppercase",
               cfg.class,
             )}
           >
@@ -83,21 +83,21 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
         </header>
 
         <p className="text-body-sm text-foreground">
-          <span className="mr-2 font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+          <span className="text-label-caps text-muted-foreground mr-2 font-mono tracking-wider uppercase">
             task
           </span>
           {run.task}
         </p>
 
         {run.lastEvent ? (
-          <p className="truncate font-mono text-code-sm text-muted-foreground">
+          <p className="text-code-sm text-muted-foreground truncate font-mono">
             <span className="text-muted-foreground/60">›</span> {run.lastEvent}
           </p>
         ) : null}
 
         {run.result ? (
-          <p className="rounded-md bg-muted/40 px-3 py-2 text-body-sm text-foreground">
-            <span className="mr-2 font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+          <p className="bg-muted/40 text-body-sm text-foreground rounded-md px-3 py-2">
+            <span className="text-label-caps text-muted-foreground mr-2 font-mono tracking-wider uppercase">
               result
             </span>
             {run.result}
@@ -109,7 +109,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
             <button
               type="button"
               onClick={() => onCancel(run.id)}
-              className="rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-border/60 bg-card text-label text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               Cancel
             </button>

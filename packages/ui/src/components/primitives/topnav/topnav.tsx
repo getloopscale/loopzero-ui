@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
-import { Fragment, forwardRef } from "react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
+import { Fragment, forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -24,7 +24,7 @@ const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       data-slot="top-nav"
       ref={ref}
       className={cn(
-        "flex h-16 items-center justify-between gap-4 border-border/40 border-b bg-card px-6",
+        "border-border/40 bg-card flex h-16 items-center justify-between gap-4 border-b px-6",
         className,
       )}
       {...props}
@@ -94,7 +94,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       data-slot="top-nav-breadcrumbs"
       ref={ref}
       aria-label="Breadcrumb"
-      className={cn("flex min-w-0 items-center gap-1.5 text-body-sm", className)}
+      className={cn("text-body-sm flex min-w-0 items-center gap-1.5", className)}
       {...props}
     >
       {items.map((item, idx) => {
@@ -105,7 +105,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             {item.href && !isLast ? (
               <a
                 href={item.href}
-                className="shrink-0 font-sans text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground shrink-0 font-sans transition-colors"
               >
                 {item.label}
               </a>
@@ -114,8 +114,8 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                 className={cn(
                   "font-sans",
                   isLast
-                    ? "min-w-0 truncate font-medium text-foreground"
-                    : "shrink-0 text-muted-foreground",
+                    ? "text-foreground min-w-0 truncate font-medium"
+                    : "text-muted-foreground shrink-0",
                 )}
                 aria-current={isLast ? "page" : undefined}
               >
@@ -124,7 +124,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             )}
             {!isLast ? (
               <ChevronRight
-                className="size-3.5 shrink-0 text-muted-foreground"
+                className="text-muted-foreground size-3.5 shrink-0"
                 aria-hidden="true"
               />
             ) : null}
@@ -166,7 +166,7 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
       if (!onChange || options.length === 0) return;
       const idx = options.findIndex((o) => o.value === value);
-      const current = idx >= 0 ? idx : 0;
+      const current = Math.max(idx, 0);
       let nextIdx: number | null = null;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         nextIdx = (current + 1) % options.length;
@@ -191,7 +191,7 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
         aria-label={ariaLabel}
         onKeyDown={handleKeyDown}
         className={cn(
-          "inline-flex items-center rounded-lg border border-border/60 bg-muted p-1",
+          "border-border/60 bg-muted inline-flex items-center rounded-lg border p-1",
           className,
         )}
         {...props}
@@ -199,18 +199,18 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
         {options.map((opt) => {
           const isActive = opt.value === value;
           return (
+            // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA radiogroup pattern requires role="radio" on buttons for segmented controls
             <button
               key={opt.value}
               type="button"
-              // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA radiogroup pattern requires role="radio" on buttons for segmented controls
               role="radio"
               aria-checked={isActive}
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange?.(opt.value)}
               className={cn(
-                "rounded-md px-3 py-1.5 font-medium font-sans text-body-sm",
-                "transition-all duration-base ease-out-soft",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "text-body-sm rounded-md px-3 py-1.5 font-sans font-medium",
+                "duration-base ease-out-soft transition-all",
+                "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                 isActive
                   ? "bg-card text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground",

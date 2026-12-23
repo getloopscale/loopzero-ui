@@ -1,6 +1,6 @@
 import { Clock, Coins, FileEdit } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface RunStatsProps extends HTMLAttributes<HTMLDivElement> {
@@ -23,7 +23,7 @@ const RunStats = forwardRef<HTMLDivElement, RunStatsProps>(
       data-slot="run-stats"
       ref={ref}
       className={cn(
-        "flex flex-wrap items-center gap-3 font-mono text-code-sm text-muted-foreground",
+        "text-code-sm text-muted-foreground flex flex-wrap items-center gap-3 font-mono",
         className,
       )}
       {...props}

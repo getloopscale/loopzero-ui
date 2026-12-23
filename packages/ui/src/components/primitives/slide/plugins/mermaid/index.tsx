@@ -266,7 +266,7 @@ export function mermaidPlugin(opts: MermaidPluginOptions = {}): SlidePlugin {
           if (node.tagName !== "code") return;
           const className = (node.properties?.className as string[] | undefined) ?? [];
           if (!className.includes("language-mermaid")) return;
-          if (!parent || parent.tagName !== "pre") return;
+          if (parent?.tagName !== "pre") return;
           const codeNode = node.children?.[0];
           const source = codeNode && codeNode.type === "text" ? codeNode.value : "";
           // Replace the entire <pre> with our custom element. hast-util-to-jsx-runtime

@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useId } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Switch } from "../../primitives/switch/index.js";
 
@@ -40,7 +40,7 @@ const AutopilotSwitch = forwardRef<HTMLDivElement, AutopilotSwitchProps>(
         {...props}
       >
         <div className="grid min-w-0 gap-1">
-          <label htmlFor={id} className="w-fit font-medium text-body-md">
+          <label htmlFor={id} className="text-body-md w-fit font-medium">
             {label}
           </label>
           {description ? (
@@ -49,7 +49,7 @@ const AutopilotSwitch = forwardRef<HTMLDivElement, AutopilotSwitchProps>(
             </p>
           ) : null}
           {error ? (
-            <p role="alert" className="break-words text-body-sm text-destructive">
+            <p role="alert" className="text-body-sm text-destructive break-words">
               {error}
             </p>
           ) : null}

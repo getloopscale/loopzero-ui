@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, ChevronRight, Loader2, X } from "lucide-react";
-import { useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -20,11 +20,11 @@ import type { IconComponent } from "../../../lib/types.js";
 export type ToolCallStatus = "running" | "success" | "failed" | "queued" | "skipped";
 
 const STATUS_ICON: Record<ToolCallStatus, ReactNode> = {
-  running: <Loader2 className="size-3.5 animate-spin text-primary" aria-hidden="true" />,
-  success: <Check className="size-3.5 text-success" aria-hidden="true" />,
-  failed: <X className="size-3.5 text-destructive" aria-hidden="true" />,
-  queued: <span className="size-2 rounded-full bg-warning" aria-hidden="true" />,
-  skipped: <span className="size-2 rounded-full bg-muted-foreground" aria-hidden="true" />,
+  running: <Loader2 className="text-primary size-3.5 animate-spin" aria-hidden="true" />,
+  success: <Check className="text-success size-3.5" aria-hidden="true" />,
+  failed: <X className="text-destructive size-3.5" aria-hidden="true" />,
+  queued: <span className="bg-warning size-2 rounded-full" aria-hidden="true" />,
+  skipped: <span className="bg-muted-foreground size-2 rounded-full" aria-hidden="true" />,
 };
 
 const STATUS_LABEL: Record<ToolCallStatus, string> = {
@@ -69,7 +69,7 @@ export function ToolCallCard({
     <article
       data-slot="tool-call-card"
       className={cn(
-        "overflow-hidden rounded-lg border border-border/40 bg-card/40 text-card-foreground",
+        "border-border/40 bg-card/40 text-card-foreground overflow-hidden rounded-lg border",
         className,
       )}
       {...props}
@@ -86,20 +86,20 @@ export function ToolCallCard({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? `Collapse ${tool} details` : `Expand ${tool} details`}
-            className="-m-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md p-1 text-muted-foreground hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="text-muted-foreground hover:bg-muted/30 focus-visible:ring-ring -m-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md p-1 focus-visible:ring-2 focus-visible:outline-none"
           >
             <ChevronRight
-              className={cn("size-3.5 transition-transform duration-base", open && "rotate-90")}
+              className={cn("duration-base size-3.5 transition-transform", open && "rotate-90")}
               aria-hidden="true"
             />
           </button>
         ) : null}
         {Icon ? (
-          <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <Icon className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
         ) : null}
-        <span className="shrink-0 font-medium font-mono text-code-sm text-foreground">{tool}</span>
+        <span className="text-code-sm text-foreground shrink-0 font-mono font-medium">{tool}</span>
         {target ? (
-          <span className="truncate font-mono text-code-sm text-muted-foreground">{target}</span>
+          <span className="text-code-sm text-muted-foreground truncate font-mono">{target}</span>
         ) : null}
         <span
           role="img"
@@ -109,13 +109,13 @@ export function ToolCallCard({
           {STATUS_ICON[status]}
         </span>
         {timestamp ? (
-          <span className="shrink-0 font-mono text-label text-muted-foreground tabular-nums">
+          <span className="text-label text-muted-foreground shrink-0 font-mono tabular-nums">
             {timestamp}
           </span>
         ) : null}
       </div>
       {expandable && open ? (
-        <div className="border-border/40 border-t bg-muted/20 px-3 py-2 font-mono text-code-sm">
+        <div className="border-border/40 bg-muted/20 text-code-sm border-t px-3 py-2 font-mono">
           {output}
         </div>
       ) : null}

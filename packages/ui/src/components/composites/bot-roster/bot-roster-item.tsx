@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { type BotFaceLook, type BotFaceMood, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
@@ -48,11 +48,15 @@ function UnreadBadge({
   label,
   count,
   className,
-}: { label: string; count: number; className?: string }) {
+}: {
+  label: string;
+  count: number;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
-        "grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1.5 font-medium text-primary-foreground text-xs",
+        "bg-primary text-primary-foreground grid h-5 min-w-5 shrink-0 place-items-center rounded-full px-1.5 text-xs font-medium",
         className,
       )}
     >
@@ -89,7 +93,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
     } as const;
     const look = cn(
       "relative min-w-0 rounded-lg transition-colors",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+      "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
       active ? "bg-muted" : "hover:bg-muted",
     );
 
@@ -131,7 +135,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
           <span className="grid w-full min-w-0 gap-0.5">
             <span
               className={cn(
-                "truncate text-body-md",
+                "text-body-md truncate",
                 unread > 0 ? "font-semibold" : "font-medium",
                 !enabled && "text-muted-foreground",
               )}
@@ -140,7 +144,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
             </span>
             {enabled ? null : <span className="text-muted-foreground text-xs">{text.off}</span>}
             {line ? (
-              <span className="line-clamp-2 break-words text-body-sm text-muted-foreground">
+              <span className="text-body-sm text-muted-foreground line-clamp-2 break-words">
                 {line}
               </span>
             ) : null}
@@ -166,7 +170,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
           <span className="flex min-w-0 items-baseline gap-2">
             <span
               className={cn(
-                "truncate text-body-md",
+                "text-body-md truncate",
                 unread > 0 ? "font-semibold" : "font-medium",
                 !enabled && "text-muted-foreground",
               )}
@@ -174,7 +178,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
               {bot.name}
             </span>
             {bot.lastMessageAt || !enabled ? (
-              <span className="ml-auto shrink-0 text-muted-foreground text-xs">
+              <span className="text-muted-foreground ml-auto shrink-0 text-xs">
                 {enabled ? bot.lastMessageAt : text.off}
               </span>
             ) : null}
@@ -183,7 +187,7 @@ const BotRosterItem = forwardRef<HTMLButtonElement, BotRosterItemProps>(
             <span className="flex min-w-0 items-center gap-2">
               <span
                 className={cn(
-                  "truncate text-body-sm",
+                  "text-body-sm truncate",
                   unread > 0 ? "text-foreground" : "text-muted-foreground",
                 )}
               >

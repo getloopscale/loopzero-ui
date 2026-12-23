@@ -74,7 +74,7 @@ export const Compact: Story = () => {
   const [running, setRunning] = useState(false);
   return (
     <div className="mx-auto flex w-full max-w-[770px] flex-col gap-6">
-      <h1 className="text-center font-normal text-[26px] tracking-tight">Ready when you are.</h1>
+      <h1 className="text-center text-[26px] font-normal tracking-tight">Ready when you are.</h1>
       <ChatComposer
         variant="compact"
         value={v}
@@ -95,7 +95,7 @@ export const Compact: Story = () => {
           </Button>
         }
         trailingActions={
-          <span className="font-mono text-muted-foreground text-xs">sonnet-4-6</span>
+          <span className="text-muted-foreground font-mono text-xs">sonnet-4-6</span>
         }
       />
       <QuickActionChips

@@ -1,6 +1,6 @@
 import { Cloud, FileSpreadsheet, Folder, SquarePen } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -84,10 +84,10 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
         {...props}
       >
         <header className="mb-3 flex items-center gap-2">
-          <HeaderIcon className="size-4 text-primary" aria-hidden="true" />
+          <HeaderIcon className="text-primary size-4" aria-hidden="true" />
           <h3 className="font-display text-title-md tracking-tight">{resolvedTitle}</h3>
           {headerAggregate ? (
-            <span className="font-mono text-code-sm">
+            <span className="text-code-sm font-mono">
               <span className="text-success">+{headerAggregate.additions}</span>{" "}
               <span className="text-destructive">-{headerAggregate.deletions}</span>
             </span>
@@ -105,22 +105,22 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
                   target={file.href ? "_blank" : undefined}
                   rel={file.href ? "noreferrer" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-md border border-border/40 bg-card px-3 py-2",
+                    "border-border/40 bg-card flex items-center gap-3 rounded-md border px-3 py-2",
                     file.href &&
-                      "transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "hover:border-primary/40 hover:bg-muted focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   )}
                 >
-                  <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                  <Icon className="text-primary size-5 shrink-0" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-mono text-code-md text-foreground">{file.name}</p>
+                    <p className="text-code-md text-foreground truncate font-mono">{file.name}</p>
                     {file.destination ? (
-                      <p className="flex items-center gap-1 truncate text-body-sm text-muted-foreground">
+                      <p className="text-body-sm text-muted-foreground flex items-center gap-1 truncate">
                         <Folder className="size-3 shrink-0" aria-hidden="true" /> {file.destination}
                       </p>
                     ) : null}
                   </div>
                   {file.additions != null || file.deletions != null ? (
-                    <span className="shrink-0 font-mono text-code-sm">
+                    <span className="text-code-sm shrink-0 font-mono">
                       {file.additions != null ? (
                         <span className="text-success">+{file.additions}</span>
                       ) : null}{" "}
@@ -130,7 +130,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
                     </span>
                   ) : null}
                   {file.size ? (
-                    <span className="font-mono text-code-sm text-muted-foreground">
+                    <span className="text-code-sm text-muted-foreground font-mono">
                       {file.size}
                     </span>
                   ) : null}

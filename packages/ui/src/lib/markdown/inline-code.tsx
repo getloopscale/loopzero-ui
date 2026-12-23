@@ -5,8 +5,7 @@
  * via subtle surface treatment. Per the design system: muted background, mono
  * font, slight horizontal padding.
  */
-import type { HTMLAttributes } from "react";
-import type { JSX } from "react";
+import type { HTMLAttributes, JSX } from "react";
 import { cn } from "../cn.js";
 
 export type InlineCodeProps = HTMLAttributes<HTMLElement>;
@@ -15,7 +14,7 @@ export function InlineCode({ className, children, ...props }: InlineCodeProps): 
   return (
     <code
       className={cn(
-        "rounded bg-muted px-1.5 py-0.5 font-mono text-code-sm text-foreground",
+        "bg-muted text-code-sm text-foreground rounded px-1.5 py-0.5 font-mono",
         className,
       )}
       {...props}

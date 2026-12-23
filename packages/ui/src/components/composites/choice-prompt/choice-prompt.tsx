@@ -1,13 +1,13 @@
 "use client";
 
-import { forwardRef, useId, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
+import { forwardRef, useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import {
-  OTHER_OPTION_VALUE,
-  type PromptOption,
   digitKeyToIndex,
   isOtherValue,
+  OTHER_OPTION_VALUE,
+  type PromptOption,
 } from "../../../lib/prompt.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
@@ -156,8 +156,8 @@ const ChoicePrompt = forwardRef<HTMLElement, ChoicePromptProps>(
         aria-labelledby={questionId}
         onKeyDown={handleKeyDown}
         className={cn(
-          "grid w-full gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-md",
-          "transition-shadow duration-base ease-out-soft",
+          "border-border bg-card text-card-foreground grid w-full gap-4 rounded-xl border p-5 shadow-md",
+          "duration-base ease-out-soft transition-shadow",
           className,
         )}
         {...props}
@@ -203,7 +203,7 @@ const ChoicePrompt = forwardRef<HTMLElement, ChoicePromptProps>(
                 {numbersVisible && index < 9 ? (
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 rounded border border-border bg-muted px-1.5 font-mono text-label text-muted-foreground"
+                    className="border-border bg-muted text-label text-muted-foreground mt-0.5 shrink-0 rounded border px-1.5 font-mono"
                   >
                     {index + 1}
                   </span>
@@ -212,7 +212,7 @@ const ChoicePrompt = forwardRef<HTMLElement, ChoicePromptProps>(
             ))}
 
             {allowOther ? (
-              <div className="flex flex-col gap-2 border-border/40 border-t pt-2">
+              <div className="border-border/40 flex flex-col gap-2 border-t pt-2">
                 <div className="flex items-start gap-3">
                   <RadioGroup.Item
                     value={OTHER_OPTION_VALUE}
@@ -221,7 +221,7 @@ const ChoicePrompt = forwardRef<HTMLElement, ChoicePromptProps>(
                   />
                   <Label
                     htmlFor={optionId(OTHER_OPTION_VALUE)}
-                    className="flex-1 cursor-pointer text-body-md"
+                    className="text-body-md flex-1 cursor-pointer"
                   >
                     {otherLabel}
                   </Label>
@@ -241,12 +241,12 @@ const ChoicePrompt = forwardRef<HTMLElement, ChoicePromptProps>(
           </RadioGroup>
 
           {hasPreview ? (
-            <div className="rounded-lg border border-border/60 bg-muted/40 p-3">
-              <p className="mb-2 font-sans text-label-caps text-muted-foreground uppercase tracking-wider">
+            <div className="border-border/60 bg-muted/40 rounded-lg border p-3">
+              <p className="text-label-caps text-muted-foreground mb-2 font-sans tracking-wider uppercase">
                 Preview
               </p>
               {selectedPreview != null ? (
-                <div className="whitespace-pre-wrap break-words font-mono text-code-sm text-foreground">
+                <div className="text-code-sm text-foreground font-mono break-words whitespace-pre-wrap">
                   {selectedPreview}
                 </div>
               ) : (

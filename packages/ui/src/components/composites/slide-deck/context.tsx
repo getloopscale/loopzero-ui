@@ -4,7 +4,7 @@
  * DeckContext — internal Context shared between `<SlideDeck>` and its
  * dot-namespace sub-components (`<SlideDeck.Controls>`, etc.). ADR D14.
  */
-import { type Dispatch, createContext, useContext } from "react";
+import { createContext, type Dispatch, useContext } from "react";
 import type { SlidePlugin, SlideProps } from "../../primitives/slide/index.js";
 import type { SlideDeckSlide, SlideDeckTransition } from "./schema.js";
 import type { DeckAction, DeckState } from "./use-deck-state.js";

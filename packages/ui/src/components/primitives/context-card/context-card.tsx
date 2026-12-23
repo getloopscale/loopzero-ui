@@ -1,6 +1,6 @@
 import { BookOpen } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -27,7 +27,7 @@ const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
         data-slot="context-card"
         ref={ref}
         className={cn(
-          "grid content-start gap-3 rounded-xl border border-border/40 bg-muted/30 p-4",
+          "border-border/40 bg-muted/30 grid content-start gap-3 rounded-xl border p-4",
           className,
         )}
         {...props}
@@ -35,7 +35,7 @@ const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
         {illustration ? (
           <div className="flex justify-center">{illustration}</div>
         ) : (
-          <Icon className="size-5 text-primary" aria-hidden="true" />
+          <Icon className="text-primary size-5" aria-hidden="true" />
         )}
         {title ? <h3 className="font-display text-title-md tracking-tight">{title}</h3> : null}
         {description ? <p className="text-body-sm text-muted-foreground">{description}</p> : null}

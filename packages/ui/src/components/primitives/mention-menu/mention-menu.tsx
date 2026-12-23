@@ -1,8 +1,8 @@
 "use client";
 
 import { Hash, type LucideIcon, Slash } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -137,7 +137,7 @@ export function MentionMenu({
       tabIndex={-1}
       className={cn(
         "absolute bottom-full left-0 z-40 mb-2 w-[22rem] max-w-full",
-        "overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-md",
+        "bg-popover text-popover-foreground overflow-hidden rounded-lg border shadow-md",
         "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
         className,
       )}
@@ -145,18 +145,18 @@ export function MentionMenu({
     >
       <div
         role="presentation"
-        className="flex items-center justify-between gap-2 border-border/40 border-b bg-muted/30 px-3 py-2"
+        className="border-border/40 bg-muted/30 flex items-center justify-between gap-2 border-b px-3 py-2"
       >
-        <span className="inline-flex items-center gap-1.5 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <span className="text-label text-muted-foreground inline-flex items-center gap-1.5 font-mono tracking-wider uppercase">
           <TriggerIcon className="size-3" aria-hidden="true" />
           {resolvedTitle}
         </span>
-        <span className="font-mono text-label text-muted-foreground tabular-nums">
+        <span className="text-label text-muted-foreground font-mono tabular-nums">
           {items.length}
         </span>
       </div>
       {items.length === 0 ? (
-        <div role="presentation" className="px-3 py-4 text-body-sm text-muted-foreground">
+        <div role="presentation" className="text-body-sm text-muted-foreground px-3 py-4">
           {emptyLabel}
         </div>
       ) : (
@@ -175,23 +175,23 @@ export function MentionMenu({
                   onClick={() => onSelect(item)}
                   className={cn(
                     "flex w-full items-start gap-3 px-3 py-2 text-left",
-                    "transition-colors duration-base ease-out-soft",
+                    "duration-base ease-out-soft transition-colors",
                     active ? "bg-muted" : "hover:bg-muted/60",
                   )}
                   data-active={active || undefined}
                 >
                   {Icon ? (
                     <Icon
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                      className="text-muted-foreground mt-0.5 size-4 shrink-0"
                       aria-hidden="true"
                     />
                   ) : null}
                   <span className="grid min-w-0 flex-1 gap-0.5">
-                    <span className="truncate font-medium font-mono text-code-md">
+                    <span className="text-code-md truncate font-mono font-medium">
                       {item.label}
                     </span>
                     {item.description ? (
-                      <span className="truncate font-sans text-label text-muted-foreground">
+                      <span className="text-label text-muted-foreground truncate font-sans">
                         {item.description}
                       </span>
                     ) : null}

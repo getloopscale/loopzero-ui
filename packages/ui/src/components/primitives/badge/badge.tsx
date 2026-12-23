@@ -1,6 +1,6 @@
-import { type VariantProps, cva } from "class-variance-authority";
-import { forwardRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -23,8 +23,8 @@ import { cn } from "../../../lib/cn.js";
  */
 const badgeVariants = cva(
   [
-    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border",
-    "font-sans uppercase tracking-wider",
+    "inline-flex items-center gap-1.5 rounded-full border whitespace-nowrap",
+    "font-sans tracking-wider uppercase",
     "transition-colors",
   ],
   {
@@ -36,12 +36,12 @@ const badgeVariants = cva(
         success: "border-success/40 bg-card text-success",
         warning: "border-warning/40 bg-card text-warning",
         destructive: "border-destructive/40 bg-card text-destructive",
-        outline: "border-border bg-transparent text-foreground",
+        outline: "border-border text-foreground bg-transparent",
       },
       size: {
-        sm: "px-2 py-0.5 text-label-caps",
-        md: "px-2.5 py-0.5 text-label",
-        lg: "px-3 py-1 text-body-md",
+        sm: "text-label-caps px-2 py-0.5",
+        md: "text-label px-2.5 py-0.5",
+        lg: "text-body-md px-3 py-1",
       },
     },
     defaultVariants: { variant: "default", size: "md" },

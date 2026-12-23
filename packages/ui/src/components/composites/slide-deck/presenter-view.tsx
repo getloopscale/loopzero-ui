@@ -81,6 +81,7 @@ export const PresenterView: FC<PresenterViewProps> = ({ className }) => {
       >
         <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>Presenter view</h3>
         <span
+          role="timer"
           aria-label="Elapsed time"
           style={{ fontVariantNumeric: "tabular-nums", fontSize: 14 }}
         >

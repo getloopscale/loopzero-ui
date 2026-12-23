@@ -34,7 +34,7 @@ export const ProjectListing: Story = () => (
       { name: "acme-worker", branch: "feature/queue", status: "warning", version: "v0.4.1" },
       { name: "acme-cli", branch: "main", status: "destructive", version: "—" },
     ].map((p) => (
-      <Card key={p.name} className="transition-shadow hover:shadow-glow">
+      <Card key={p.name} className="hover:shadow-glow transition-shadow">
         <Card.Header>
           <div className="flex items-center justify-between">
             <Card.Title>{p.name}</Card.Title>
@@ -56,7 +56,7 @@ export const ProjectListing: Story = () => (
             <GitBranch className="size-3" /> {p.branch}
           </Card.Description>
         </Card.Header>
-        <Card.Body className="font-mono text-code-sm text-muted-foreground">{p.version}</Card.Body>
+        <Card.Body className="text-code-sm text-muted-foreground font-mono">{p.version}</Card.Body>
         <Card.Footer>
           <Button variant="ghost" size="sm">
             Logs

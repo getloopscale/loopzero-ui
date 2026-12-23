@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { CopyButton } from "../../primitives/copy-button/index.js";
 
@@ -39,26 +39,26 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
         data-slot="code-block"
         ref={ref}
         className={cn(
-          "relative rounded-lg border border-border/40 bg-muted/40 font-mono text-body-sm",
+          "border-border/40 bg-muted/40 text-body-sm relative rounded-lg border font-mono",
           className,
         )}
         {...props}
       >
         {caption !== undefined ? (
-          <div className="border-border/40 border-b px-3 py-1.5 font-sans text-label text-muted-foreground">
+          <div className="border-border/40 text-label text-muted-foreground border-b px-3 py-1.5 font-sans">
             {caption}
           </div>
         ) : null}
         {copyable ? (
           <CopyButton value={code} aria-label="Copy code" className="absolute top-2 right-2" />
         ) : null}
-        <pre className="overflow-x-auto p-3 text-foreground">
+        <pre className="text-foreground overflow-x-auto p-3">
           {terminal ? (
             <code>
               {lines.map((line, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: code lines are positional; reorder requires consumer recompute.
                 <span key={i} className="block whitespace-pre">
-                  <span className="select-none text-muted-foreground">$ </span>
+                  <span className="text-muted-foreground select-none">$ </span>
                   {line}
                 </span>
               ))}

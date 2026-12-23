@@ -28,7 +28,7 @@ export const Severities: Story = () => (
       request="Bash · rm -rf node_modules"
       description="This will permanently delete files."
       details={
-        <code className="block whitespace-pre font-mono text-code-sm">
+        <code className="text-code-sm block font-mono whitespace-pre">
           $ rm -rf node_modules $ pnpm install --frozen-lockfile
         </code>
       }

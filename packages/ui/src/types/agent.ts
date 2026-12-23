@@ -1,14 +1,7 @@
 import type { ReactNode } from "react";
 
 export type AgentEventType =
-  | "command"
-  | "file_read"
-  | "file_write"
-  | "edit"
-  | "lint"
-  | "typecheck"
-  | "build"
-  | "tool";
+  "command" | "file_read" | "file_write" | "edit" | "lint" | "typecheck" | "build" | "tool";
 
 export type AgentEventStatus = "pending" | "running" | "success" | "failed";
 

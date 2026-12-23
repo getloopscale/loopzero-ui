@@ -1,7 +1,7 @@
 export {
   type CustomLane,
-  LaneBoard,
   type Lane,
+  LaneBoard,
   type LaneCard,
   type LaneState,
   type LaneTone,

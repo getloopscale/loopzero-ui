@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useAsyncAction } from "../../../lib/use-async-action.js";
 import { Button } from "../../primitives/button/index.js";
@@ -106,7 +106,7 @@ function EditMemory({
         }}
       />
       {error ? (
-        <p role="alert" className="break-words text-body-sm text-destructive">
+        <p role="alert" className="text-body-sm text-destructive break-words">
           {text.saveError}: {error}
         </p>
       ) : null}
@@ -153,7 +153,7 @@ function ForgetMemory({
           <Dialog.Description className="break-words">{memory.text}</Dialog.Description>
         </Dialog.Header>
         {error ? (
-          <p role="alert" className="break-words px-6 text-body-sm text-destructive">
+          <p role="alert" className="text-body-sm text-destructive px-6 break-words">
             {text.forgetError}: {error}
           </p>
         ) : null}
@@ -209,11 +209,11 @@ function MemoryRow({
   return (
     <li className="flex min-w-0 flex-wrap items-start gap-x-4 gap-y-2 py-4">
       <div className="grid min-w-0 flex-1 basis-60 gap-1">
-        <p id={id} className="whitespace-pre-wrap break-words text-body-md">
+        <p id={id} className="text-body-md break-words whitespace-pre-wrap">
           {memory.text}
         </p>
         {memory.source || memory.learnedAt ? (
-          <p className="break-words text-body-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground break-words">
             {memory.source}
             {memory.source && memory.learnedAt ? " · " : null}
             {memory.learnedAt}
@@ -260,7 +260,7 @@ const BotMemoryList = forwardRef<HTMLDivElement, BotMemoryListProps>(
             className="border-0 bg-transparent px-4 py-8"
           />
         ) : (
-          <ul aria-label={text.list} className="divide-y divide-border">
+          <ul aria-label={text.list} className="divide-border divide-y">
             {memories.map((memory) => (
               <MemoryRow
                 key={memory.id}

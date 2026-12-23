@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import type { FormEvent, HTMLAttributes } from "react";
+import { useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { ALL_MODES, MODE_LABEL, type Mode } from "../../../types/mode.js";
 import type { AgentProfileDescriptor } from "../../primitives/agent-profile/index.js";
@@ -210,7 +210,7 @@ export function AgentEditor({
             onChange={(e) => setSystemPrompt(e.target.value)}
             rows={6}
             placeholder="You are the Coder. You write code, edit files, and run verification…"
-            className="min-h-[10rem] flex-1 font-mono text-code-sm"
+            className="text-code-sm min-h-[10rem] flex-1 font-mono"
           />
         </FormField.Control>
         <FormField.Hint>Leave empty to inherit the workspace default.</FormField.Hint>
@@ -240,7 +240,7 @@ export function AgentEditor({
                   onClick={() => toggleSkill(s.id)}
                   aria-pressed={on}
                   className={cn(
-                    "inline-flex h-7 items-center rounded-full border px-3 font-mono text-body-sm transition-colors",
+                    "text-body-sm inline-flex h-7 items-center rounded-full border px-3 font-mono transition-colors",
                     on
                       ? "border-primary bg-primary/15 text-primary"
                       : "border-border/60 bg-card text-muted-foreground hover:text-foreground",
@@ -266,7 +266,7 @@ export function AgentEditor({
                 onClick={() => toggleMode(m)}
                 aria-pressed={on}
                 className={cn(
-                  "inline-flex h-7 items-center rounded-full border px-3 font-mono text-body-sm transition-colors",
+                  "text-body-sm inline-flex h-7 items-center rounded-full border px-3 font-mono transition-colors",
                   on
                     ? "border-primary bg-primary/15 text-primary"
                     : "border-border/60 bg-card text-muted-foreground hover:text-foreground",
@@ -284,7 +284,7 @@ export function AgentEditor({
         </FormField.Hint>
       </FormField>
 
-      <footer className="flex items-center justify-between gap-2 border-border/40 border-t pt-4">
+      <footer className="border-border/40 flex items-center justify-between gap-2 border-t pt-4">
         <div>
           {onDelete ? (
             <Button type="button" variant="ghost" onClick={onDelete}>

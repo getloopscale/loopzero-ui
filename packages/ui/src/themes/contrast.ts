@@ -19,7 +19,7 @@ import type { ColorScale } from "./types.js";
 /** A colour's relative luminance per WCAG 2.1, or `null` if the string cannot be read. */
 export type Luminance = number | null;
 
-const clamp01 = (n: number): number => (n < 0 ? 0 : n > 1 ? 1 : n);
+const clamp01 = (n: number): number => (n < 0 ? 0 : Math.min(n, 1));
 
 /** sRGB channel (0–1, gamma-encoded) → linear light. WCAG 2.1 §relative luminance. */
 function linearise(channel: number): number {

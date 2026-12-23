@@ -1,12 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
 import type { FormEvent } from "react";
+import { useId, useState } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { type AsyncAction, useAsyncAction } from "../../../lib/use-async-action.js";
-import { BotFacePicker, type BotFacePickerLabels } from "../../primitives/bot-face-picker/index.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
+import { BotFacePicker, type BotFacePickerLabels } from "../../primitives/bot-face-picker/index.js";
 import { Button } from "../../primitives/button/index.js";
 import { Dialog } from "../../primitives/dialog/index.js";
 import { FormField } from "../../primitives/form-field/index.js";
@@ -117,7 +117,7 @@ function NewBotForm({
   const choice = (picked: boolean) =>
     cn(
       "relative flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors",
-      "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+      "has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2",
       picked ? "border-foreground bg-muted" : "border-border hover:bg-muted",
     );
 
@@ -130,7 +130,7 @@ function NewBotForm({
       <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto px-6 py-3">
         {templates.length > 0 ? (
           <fieldset disabled={action.pending} className="min-w-0">
-            <legend className="mb-2 font-medium text-body-sm">{text.start}</legend>
+            <legend className="text-body-sm mb-2 font-medium">{text.start}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {templates.map((option) => (
                 <label key={option.id} className={choice(option.id === templateId)}>
@@ -144,7 +144,7 @@ function NewBotForm({
                   />
                   <BotFace look={option.face} size={36} still />
                   <span className="grid min-w-0">
-                    <span className="font-medium text-body-md">{option.name}</span>
+                    <span className="text-body-md font-medium">{option.name}</span>
                     <span className="text-body-sm text-muted-foreground">{option.role}</span>
                   </span>
                 </label>
@@ -159,7 +159,7 @@ function NewBotForm({
                   className="sr-only"
                 />
                 <span className="grid min-w-0">
-                  <span className="font-medium text-body-md">{text.custom}</span>
+                  <span className="text-body-md font-medium">{text.custom}</span>
                   <span className="text-body-sm text-muted-foreground">{text.customHint}</span>
                 </span>
               </label>
@@ -211,7 +211,7 @@ function NewBotForm({
         </div>
       </div>
       {action.error ? (
-        <p role="alert" className="break-words px-6 pt-3 text-body-sm text-destructive">
+        <p role="alert" className="text-body-sm text-destructive px-6 pt-3 break-words">
           {text.error}: {action.error}
         </p>
       ) : null}

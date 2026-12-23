@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Input } from "../input/input.js";
 import { FormField } from "./form-field.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("FormField", () => {
   it("auto-wires htmlFor / id between label and control", () => {
     render(

@@ -92,27 +92,27 @@ const HIGHLIGHTS = [
 export const Default: Story = () => (
   <div className="grid gap-12">
     {/* Hero */}
-    <header className="relative grid gap-6 overflow-hidden rounded-3xl border bg-card bg-hero-glow px-10 py-12">
-      <span className="font-mono text-label-caps text-primary uppercase tracking-wider">
+    <header className="bg-card bg-hero-glow relative grid gap-6 overflow-hidden rounded-3xl border px-10 py-12">
+      <span className="text-label-caps text-primary font-mono tracking-wider uppercase">
         loopzero-ui · 0.0.0
       </span>
-      <h1 className="text-balance font-display text-display-2xl tracking-tight">
+      <h1 className="font-display text-display-2xl tracking-tight text-balance">
         Forged for <span className="text-primary">AI agents</span>.
       </h1>
-      <p className="max-w-2xl text-balance text-body-lg text-muted-foreground">
+      <p className="text-body-lg text-muted-foreground max-w-2xl text-balance">
         Framework-agnostic React component library in the LoopScale brand: ink and paper neutrals,
         one lime accent, editorial typography, and a shadcn-compatible registry. Built to power{" "}
-        <code className="font-mono text-primary">loopcode</code>,{" "}
-        <code className="font-mono text-primary">loopzero-agents</code>, and any tool that needs to
+        <code className="text-primary font-mono">loopcode</code>,{" "}
+        <code className="text-primary font-mono">loopzero-agents</code>, and any tool that needs to
         render an AI agent in production.
       </p>
       <dl className="mt-2 grid grid-cols-3 gap-6 md:grid-cols-6">
         {STATS.map((s) => (
           <div key={s.label} className="grid gap-0.5">
-            <dt className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <dt className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               {s.label}
             </dt>
-            <dd className="font-bold font-display text-display-md tabular-nums">{s.value}</dd>
+            <dd className="font-display text-display-md font-bold tabular-nums">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -128,16 +128,16 @@ export const Default: Story = () => (
             <a
               key={s.title}
               href={s.path}
-              className="group flex flex-col gap-3 rounded-2xl border bg-card p-6 transition-shadow duration-base ease-out-soft hover:border-primary/40 hover:shadow-glow"
+              className="group bg-card duration-base ease-out-soft hover:border-primary/40 hover:shadow-glow flex flex-col gap-3 rounded-2xl border p-6 transition-shadow"
             >
-              <span className="grid size-10 place-items-center rounded-lg bg-primary/15 text-primary">
+              <span className="bg-primary/15 text-primary grid size-10 place-items-center rounded-lg">
                 <Icon className="size-5" />
               </span>
               <div className="grid gap-1">
                 <h3 className="font-display text-title-lg">{s.title}</h3>
                 <p className="text-body-sm text-muted-foreground">{s.description}</p>
               </div>
-              <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-label-caps text-primary uppercase tracking-wider">
+              <span className="text-label-caps text-primary mt-auto inline-flex items-center gap-1.5 font-mono tracking-wider uppercase">
                 {s.cta} →
               </span>
             </a>
@@ -155,9 +155,9 @@ export const Default: Story = () => (
           return (
             <div
               key={h.title}
-              className="grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border bg-card p-5"
+              className="bg-card grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border p-5"
             >
-              <span className="grid size-10 place-items-center rounded-lg bg-accent text-accent-foreground">
+              <span className="bg-accent text-accent-foreground grid size-10 place-items-center rounded-lg">
                 <Icon className="size-5" />
               </span>
               <div className="grid gap-1">
@@ -173,7 +173,7 @@ export const Default: Story = () => (
     {/* Quickstart */}
     <section className="grid gap-3">
       <h2 className="font-display text-headline tracking-tight">Quickstart</h2>
-      <pre className="overflow-x-auto rounded-2xl border bg-card p-5 font-mono text-code-md">
+      <pre className="bg-card text-code-md overflow-x-auto rounded-2xl border p-5 font-mono">
         {`pnpm add loopzero-ui
 
 # in your app root
@@ -187,9 +187,9 @@ import "loopzero-ui/styles.css";
       </pre>
     </section>
 
-    <footer className="flex items-center justify-between gap-4 border-border/40 border-t pt-6">
-      <p className="flex items-center gap-2 text-body-sm text-muted-foreground">
-        <CheckCircle2 className="size-3.5 text-success" /> All checks green · typecheck · lint ·{" "}
+    <footer className="border-border/40 flex items-center justify-between gap-4 border-t pt-6">
+      <p className="text-body-sm text-muted-foreground flex items-center gap-2">
+        <CheckCircle2 className="text-success size-3.5" /> All checks green · typecheck · lint ·{" "}
         {RAW_STATS.tests} tests
       </p>
       <p className="text-body-sm text-muted-foreground">

@@ -10,7 +10,7 @@ export const WithLogs: Story = () => (
     url="http://localhost:5173/"
     onReload={() => undefined}
     content={
-      <div className="grid h-full place-items-center bg-muted/30 font-mono text-muted-foreground">
+      <div className="bg-muted/30 text-muted-foreground grid h-full place-items-center font-mono">
         [preview iframe slot]
       </div>
     }

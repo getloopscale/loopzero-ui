@@ -1,15 +1,15 @@
 "use client";
 
 import { AlertTriangle, Check, RotateCcw } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
 import type { ChangeEvent, JSX } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { cn } from "../lib/cn.js";
-import { auditColorScale, cssColorToHex } from "./contrast.js";
 import type { ContrastFinding } from "./contrast.js";
+import { auditColorScale, cssColorToHex } from "./contrast.js";
 import { defineTheme } from "./define.js";
-import { useDensity } from "./density.js";
 import type { Density } from "./density.js";
+import { useDensity } from "./density.js";
 import { deriveColorScale } from "./derive.js";
 import { isValidFontFamily, useTheme } from "./theme-provider.js";
 import type { ColorScale, RadiusScale, Theme, ThemeFonts, ThemeMode } from "./types.js";
@@ -690,7 +690,7 @@ function ThemeEditor({
   return (
     <section
       data-slot="theme-editor"
-      className={cn("flex flex-col gap-5 rounded-xl border border-border bg-card p-5", className)}
+      className={cn("border-border bg-card flex flex-col gap-5 rounded-xl border p-5", className)}
     >
       <header className="flex items-center justify-between gap-3">
         <div>
@@ -701,9 +701,9 @@ function ThemeEditor({
           type="button"
           onClick={reset}
           className={cn(
-            "inline-flex h-9 items-center gap-2 rounded-lg border border-border/60 px-3",
-            "font-medium text-body-sm transition-colors hover:bg-muted",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "border-border/60 inline-flex h-9 items-center gap-2 rounded-lg border px-3",
+            "text-body-sm hover:bg-muted font-medium transition-colors",
+            "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
           )}
         >
           <RotateCcw className="size-4" aria-hidden="true" />
@@ -712,22 +712,22 @@ function ThemeEditor({
       </header>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.brandSection}
         </legend>
-        <label className="flex items-center gap-3 text-body-sm">
+        <label className="text-body-sm flex items-center gap-3">
           <input
             type="color"
             onChange={onSeedChange}
             aria-label={labels.brandColour}
-            className="size-9 shrink-0 cursor-pointer rounded-md border border-border/60 bg-transparent"
+            className="border-border/60 size-9 shrink-0 cursor-pointer rounded-md border bg-transparent"
           />
-          <span className="min-w-0 text-muted-foreground">{labels.brandHint}</span>
+          <span className="text-muted-foreground min-w-0">{labels.brandHint}</span>
         </label>
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.colourSection}
         </legend>
         {/*
@@ -743,23 +743,23 @@ function ThemeEditor({
             onToggle={(event) => {
               if (event.currentTarget.open) setOpenGroup(group.id);
             }}
-            className="rounded-lg border border-border/60"
+            className="border-border/60 rounded-lg border"
           >
-            <summary className="cursor-pointer px-3 py-2 font-medium text-body-sm marker:text-muted-foreground">
+            <summary className="text-body-sm marker:text-muted-foreground cursor-pointer px-3 py-2 font-medium">
               {labels.groups[group.id]}
-              <span className="ml-2 font-mono text-label text-muted-foreground">
+              <span className="text-label text-muted-foreground ml-2 font-mono">
                 {group.tokens.length}
               </span>
             </summary>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2 px-3 pt-1 pb-3">
               {group.tokens.map((token) => (
-                <label key={token} className="flex items-center gap-2 text-body-sm">
+                <label key={token} className="text-body-sm flex items-center gap-2">
                   <input
                     type="color"
                     value={asSwatch(colors[token])}
                     onChange={onColorChange(token)}
                     aria-label={labels.colours[token]}
-                    className="size-7 shrink-0 cursor-pointer rounded-md border border-border/60 bg-transparent"
+                    className="border-border/60 size-7 shrink-0 cursor-pointer rounded-md border bg-transparent"
                   />
                   <span className="min-w-0 truncate">{labels.colours[token]}</span>
                 </label>
@@ -770,7 +770,7 @@ function ThemeEditor({
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.cornerSection}
         </legend>
         {/*
@@ -788,8 +788,8 @@ function ThemeEditor({
               key={value}
               className={cn(
                 "inline-flex h-9 cursor-pointer items-center px-3",
-                "font-medium text-body-sm transition-colors",
-                "border has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+                "text-body-sm font-medium transition-colors",
+                "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
                 radius === value
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border/60 hover:bg-muted",
@@ -813,7 +813,7 @@ function ThemeEditor({
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.densitySection}
         </legend>
         {/*
@@ -826,8 +826,8 @@ function ThemeEditor({
               key={value}
               className={cn(
                 "inline-flex h-9 cursor-pointer items-center rounded-lg px-3",
-                "font-medium text-body-sm transition-colors",
-                "border has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+                "text-body-sm font-medium transition-colors",
+                "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
                 spacing === value
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border/60 hover:bg-muted",
@@ -850,7 +850,7 @@ function ThemeEditor({
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.elevationSection}
         </legend>
         <PresetRow
@@ -863,7 +863,7 @@ function ThemeEditor({
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.motionSection}
         </legend>
         <PresetRow
@@ -876,7 +876,7 @@ function ThemeEditor({
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <legend className="text-label text-muted-foreground pb-2 font-mono tracking-wider uppercase">
           {labels.typographySection}
         </legend>
         <PresetRow
@@ -895,14 +895,14 @@ function ThemeEditor({
           Per slot, so a custom display face can sit over a preset's body and mono. Blank means
           unused — the preset stays in charge until somebody types.
         */}
-        <details className="rounded-lg border border-border/60">
-          <summary className="cursor-pointer px-3 py-2 font-medium text-body-sm marker:text-muted-foreground">
+        <details className="border-border/60 rounded-lg border">
+          <summary className="text-body-sm marker:text-muted-foreground cursor-pointer px-3 py-2 font-medium">
             {labels.customFont}
           </summary>
-          <div className="flex flex-col gap-2 border-border/40 border-t px-3 py-3">
+          <div className="border-border/40 flex flex-col gap-2 border-t px-3 py-3">
             {(["display", "body", "mono"] as const).map((slot) => (
-              <label key={slot} className="flex items-center gap-2 text-body-sm">
-                <span className="w-20 shrink-0 font-mono text-label text-muted-foreground uppercase">
+              <label key={slot} className="text-body-sm flex items-center gap-2">
+                <span className="text-label text-muted-foreground w-20 shrink-0 font-mono uppercase">
                   {labels.fontSlots[slot]}
                 </span>
                 <input
@@ -913,9 +913,9 @@ function ThemeEditor({
                   spellCheck={false}
                   aria-invalid={invalidFontSlot(slot)}
                   className={cn(
-                    "min-w-0 flex-1 rounded-md border border-input bg-card px-2 py-1",
-                    "font-mono text-code-sm text-foreground",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "border-input bg-card min-w-0 flex-1 rounded-md border px-2 py-1",
+                    "text-code-sm text-foreground font-mono",
+                    "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                     invalidFontSlot(slot) && "border-destructive",
                   )}
                 />
@@ -937,8 +937,8 @@ function ThemeEditor({
           }}
           className={cn(
             "inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4",
-            "font-medium text-body-sm transition-colors",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "text-body-sm font-medium transition-colors",
+            "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
             "bg-primary text-primary-foreground hover:bg-primary/90",
           )}
@@ -977,8 +977,8 @@ function PresetRow<T extends string>({
           key={option}
           className={cn(
             "inline-flex h-9 cursor-pointer items-center rounded-lg px-3",
-            "font-medium text-body-sm transition-colors",
-            "border has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+            "text-body-sm font-medium transition-colors",
+            "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
             value === option
               ? "border-primary bg-primary/10 text-primary"
               : "border-border/60 hover:bg-muted",
@@ -1020,16 +1020,16 @@ function ContrastReport({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <span className="font-mono text-label text-muted-foreground uppercase tracking-wider">
+        <span className="text-label text-muted-foreground font-mono tracking-wider uppercase">
           {labels.contrastSection}
         </span>
         {failing.length > 0 ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-destructive/15 px-2 py-0.5 font-mono text-destructive text-label uppercase">
+          <span className="bg-destructive/15 text-destructive text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
             <AlertTriangle className="size-3" aria-hidden="true" />
             {labels.belowMinimum(failing.length)}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 font-mono text-label text-success uppercase">
+          <span className="bg-success/15 text-label text-success inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
             <Check className="size-3" aria-hidden="true" />
             {labels.allPass}
           </span>
@@ -1042,9 +1042,9 @@ function ContrastReport({
         {ordered.map((finding) => (
           <li
             key={`${finding.foreground}-${finding.background}`}
-            className="flex items-center justify-between gap-3 font-mono text-label"
+            className="text-label flex items-center justify-between gap-3 font-mono"
           >
-            <span className="min-w-0 truncate text-muted-foreground">
+            <span className="text-muted-foreground min-w-0 truncate">
               {finding.foreground} on {finding.background}
             </span>
             <span
@@ -1100,5 +1100,5 @@ function buildRadius(base: string): RadiusScale {
   };
 }
 
-export { DEFAULT_LABELS, ThemeEditor, buildRadius };
 export type { ThemeMode };
+export { buildRadius, DEFAULT_LABELS, ThemeEditor };

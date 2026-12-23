@@ -1,6 +1,6 @@
 import { CalendarDays, Eye, GitBranch, Image, Sparkles, Wrench } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -66,14 +66,14 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
         type={onSelect ? "button" : undefined}
         onClick={onSelect ? () => onSelect(model.id) : undefined}
         className={cn(
-          "grid gap-3 rounded-xl border border-border bg-card p-4 text-left",
-          "transition-[border-color,box-shadow] duration-base ease-out-soft",
+          "border-border bg-card grid gap-3 rounded-xl border p-4 text-left",
+          "duration-base ease-out-soft transition-[border-color,box-shadow]",
           selected
             ? "border-primary shadow-glow"
             : onSelect
               ? "hover:border-primary/40 hover:shadow-sm"
               : "",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
           className,
         )}
         aria-pressed={onSelect ? !!selected : undefined}
@@ -82,12 +82,12 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
         <header className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h4 className="font-display text-title-md tracking-tight">{model.name}</h4>
-            <p className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <p className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               {model.vendor}
             </p>
           </div>
           {model.tag ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label uppercase">
+            <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
               {typeof model.tag === "string" && model.tag.toLowerCase() === "smart" ? (
                 <Sparkles className="size-3" />
               ) : null}
@@ -100,39 +100,39 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
           <p className="text-body-sm text-muted-foreground">{model.description}</p>
         ) : null}
 
-        <dl className="grid grid-cols-2 gap-3 border-border/30 border-t pt-3 font-mono">
+        <dl className="border-border/30 grid grid-cols-2 gap-3 border-t pt-3 font-mono">
           <div className="grid gap-0.5">
-            <dt className="text-label-caps text-muted-foreground uppercase tracking-wider">
+            <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
               Context
             </dt>
-            <dd className="font-medium text-body-sm tabular-nums">
+            <dd className="text-body-sm font-medium tabular-nums">
               {formatTokens(model.contextWindow)} tok
             </dd>
           </div>
           <div className="grid gap-0.5">
-            <dt className="text-label-caps text-muted-foreground uppercase tracking-wider">
+            <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
               Max output
             </dt>
-            <dd className="font-medium text-body-sm tabular-nums">
+            <dd className="text-body-sm font-medium tabular-nums">
               {formatTokens(model.maxOutput)} tok
             </dd>
           </div>
           {model.pricePerMInput !== undefined ? (
             <div className="grid gap-0.5">
-              <dt className="text-label-caps text-muted-foreground uppercase tracking-wider">
+              <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
                 Input
               </dt>
-              <dd className="font-medium text-body-sm tabular-nums">
+              <dd className="text-body-sm font-medium tabular-nums">
                 {formatUsd(model.pricePerMInput)} <span className="text-muted-foreground">/M</span>
               </dd>
             </div>
           ) : null}
           {model.pricePerMOutput !== undefined ? (
             <div className="grid gap-0.5">
-              <dt className="text-label-caps text-muted-foreground uppercase tracking-wider">
+              <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
                 Output
               </dt>
-              <dd className="font-medium text-body-sm tabular-nums">
+              <dd className="text-body-sm font-medium tabular-nums">
                 {formatUsd(model.pricePerMOutput)} <span className="text-muted-foreground">/M</span>
               </dd>
             </div>
@@ -147,7 +147,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
                 <span
                   key={cap.id}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-label",
+                    "text-label inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono",
                     cap.enabled
                       ? "bg-success/15 text-success"
                       : "bg-muted text-muted-foreground line-through",
@@ -162,7 +162,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
         ) : null}
 
         {model.cutoff ? (
-          <p className="inline-flex items-center gap-1 font-mono text-label text-muted-foreground">
+          <p className="text-label text-muted-foreground inline-flex items-center gap-1 font-mono">
             <CalendarDays className="size-3" aria-hidden="true" /> Knowledge cutoff · {model.cutoff}
           </p>
         ) : null}

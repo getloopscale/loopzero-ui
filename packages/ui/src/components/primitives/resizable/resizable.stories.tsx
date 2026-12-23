@@ -12,7 +12,7 @@ const pane = "flex h-full items-center justify-center p-4 text-body-sm text-mute
 
 /** A side bar, an agent and an editor, as in an IDE. Drag a separator or focus it and use the arrow keys. */
 export const Workbench: Story = () => (
-  <div className="h-80 rounded-md border border-border">
+  <div className="border-border h-80 rounded-md border">
     <ResizablePanelGroup id="story-workbench">
       <ResizablePanel defaultSize="20" minSize="10" maxSize="40">
         <div className={pane}>Side bar</div>
@@ -31,7 +31,7 @@ export const Workbench: Story = () => (
 
 /** A terminal under the editor. */
 export const Vertical: Story = () => (
-  <div className="h-80 rounded-md border border-border">
+  <div className="border-border h-80 rounded-md border">
     <ResizablePanelGroup orientation="vertical">
       <ResizablePanel defaultSize="70">
         <div className={pane}>Editor</div>
@@ -48,7 +48,7 @@ export const Vertical: Story = () => (
 export const RememberedLayout: Story = () => {
   const { defaultLayout, onLayoutChanged } = useDefaultLayout({ id: "story-remembered" });
   return (
-    <div className="h-80 rounded-md border border-border">
+    <div className="border-border h-80 rounded-md border">
       <ResizablePanelGroup
         id="story-remembered"
         defaultLayout={defaultLayout}

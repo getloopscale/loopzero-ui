@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { CSSProperties, SVGProps } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import {
   type BotFaceLook,
   type BotFaceMood,

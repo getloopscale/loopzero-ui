@@ -1,6 +1,6 @@
 import { Plug, RotateCcw, Server } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type MCPServerStatus = "connected" | "degraded" | "disconnected" | "starting";
@@ -55,15 +55,15 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
       <article
         data-slot="mcp-server-card"
         ref={ref}
-        className={cn("grid gap-3 rounded-xl border border-border bg-card p-4", className)}
+        className={cn("border-border bg-card grid gap-3 rounded-xl border p-4", className)}
         {...props}
       >
         <header className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Server className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <Server className="text-primary size-4 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <h4 className="font-medium font-mono text-body-sm text-foreground">{server.name}</h4>
-              <p className="truncate font-mono text-label text-muted-foreground">
+              <h4 className="text-body-sm text-foreground font-mono font-medium">{server.name}</h4>
+              <p className="text-label text-muted-foreground truncate font-mono">
                 {server.endpoint}
               </p>
             </div>
@@ -71,7 +71,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
           <span
             className={cn(
               "inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5",
-              "font-mono text-label uppercase tracking-wider",
+              "text-label font-mono tracking-wider uppercase",
               cfg.class,
             )}
           >
@@ -80,21 +80,21 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
         </header>
 
         {server.message ? (
-          <p className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 font-mono text-code-sm text-warning">
+          <p className="border-warning/30 bg-warning/10 text-code-sm text-warning rounded-md border px-3 py-2 font-mono">
             {server.message}
           </p>
         ) : null}
 
         {server.tools.length > 0 ? (
           <div className="grid gap-1.5">
-            <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               {server.tools.length} tools
             </span>
             <div className="flex flex-wrap gap-1.5">
               {server.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 font-mono text-foreground text-label"
+                  className="bg-muted text-foreground text-label inline-flex items-center rounded-md px-2 py-0.5 font-mono"
                 >
                   {tool}
                 </span>
@@ -105,14 +105,14 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
 
         {server.resources && server.resources.length > 0 ? (
           <div className="grid gap-1.5">
-            <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               {server.resources.length} resources
             </span>
             <div className="flex flex-wrap gap-1.5">
               {server.resources.map((r) => (
                 <span
                   key={r}
-                  className="inline-flex items-center rounded-md bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label"
+                  className="bg-accent text-accent-foreground text-label inline-flex items-center rounded-md px-2 py-0.5 font-mono"
                 >
                   {r}
                 </span>
@@ -126,7 +126,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
             <button
               type="button"
               onClick={() => onRestart(server.id)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               <RotateCcw className="size-3" /> Restart
             </button>
@@ -135,7 +135,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
             <button
               type="button"
               onClick={() => onDisconnect(server.id)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-card px-2.5 py-1 font-mono text-label hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-border/60 bg-card text-label hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               <Plug className="size-3" /> Disconnect
             </button>

@@ -1,7 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Pencil } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -57,9 +57,9 @@ const IntentSelector = forwardRef<HTMLButtonElement, IntentSelectorProps>(
                 onClick={() => onChange?.(opt.id)}
                 aria-pressed={opt.id === value}
                 className={cn(
-                  "flex min-h-24 flex-col justify-between rounded-xl border border-border/40 bg-card/60 p-3 text-left",
-                  "transition-colors hover:border-primary/40",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "border-border/40 bg-card/60 flex min-h-24 flex-col justify-between rounded-xl border p-3 text-left",
+                  "hover:border-primary/40 transition-colors",
+                  "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                   opt.id === value && "border-primary/50",
                 )}
               >
@@ -71,7 +71,7 @@ const IntentSelector = forwardRef<HTMLButtonElement, IntentSelectorProps>(
                 >
                   <OptIcon className="size-4" aria-hidden="true" />
                 </span>
-                <span className="mt-3 font-medium text-foreground text-xs leading-snug">
+                <span className="text-foreground mt-3 text-xs leading-snug font-medium">
                   {opt.label}
                 </span>
               </button>
@@ -89,18 +89,18 @@ const IntentSelector = forwardRef<HTMLButtonElement, IntentSelectorProps>(
             ref={ref}
             type="button"
             className={cn(
-              "inline-flex h-8 items-center gap-2 rounded-full border border-border/60 bg-card px-3",
-              "font-medium font-sans text-body-sm text-foreground",
-              "transition-colors duration-base ease-out-soft",
+              "border-border/60 bg-card inline-flex h-8 items-center gap-2 rounded-full border px-3",
+              "text-body-sm text-foreground font-sans font-medium",
+              "duration-base ease-out-soft transition-colors",
               "hover:bg-muted",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               className,
             )}
             {...props}
           >
-            <Icon className="size-3.5 text-primary" aria-hidden="true" />
+            <Icon className="text-primary size-3.5" aria-hidden="true" />
             {current?.label ?? "Select intent"}
-            <ChevronDown className="size-3 text-muted-foreground" aria-hidden="true" />
+            <ChevronDown className="text-muted-foreground size-3" aria-hidden="true" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
@@ -108,7 +108,7 @@ const IntentSelector = forwardRef<HTMLButtonElement, IntentSelectorProps>(
             sideOffset={6}
             align="start"
             className={cn(
-              "z-50 min-w-[16rem] overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[16rem] overflow-hidden rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
@@ -126,7 +126,7 @@ const IntentSelector = forwardRef<HTMLButtonElement, IntentSelectorProps>(
                     "data-[highlighted]:bg-muted",
                   )}
                 >
-                  <OptIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <OptIcon className="text-primary mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span className="flex flex-1 flex-col">
                     <span className="font-medium">{opt.label}</span>
                     {opt.description ? (
@@ -134,7 +134,7 @@ const IntentSelector = forwardRef<HTMLButtonElement, IntentSelectorProps>(
                     ) : null}
                   </span>
                   {opt.id === value ? (
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                    <Check className="text-primary mt-0.5 size-3.5 shrink-0" />
                   ) : null}
                 </DropdownMenu.Item>
               );

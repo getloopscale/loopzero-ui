@@ -1,6 +1,6 @@
 import { Sparkles, X } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
@@ -53,17 +53,17 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
         ref={ref}
         aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-lg border border-warning/40 bg-warning/10 px-4 py-3",
+          "border-warning/40 bg-warning/10 grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-lg border px-4 py-3",
           className,
         )}
         {...props}
       >
-        <Sparkles className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+        <Sparkles className="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <div className="grid gap-1">
-          <p className="flex items-baseline gap-2 font-medium text-body-sm text-foreground">
+          <p className="text-body-sm text-foreground flex items-baseline gap-2 font-medium">
             {title}
             {turnsRemaining !== undefined ? (
-              <span className="inline-flex items-center rounded-full bg-warning/20 px-2 py-0.5 font-mono text-label text-warning tabular-nums">
+              <span className="bg-warning/20 text-label text-warning inline-flex items-center rounded-full px-2 py-0.5 font-mono tabular-nums">
                 {turnsRemaining} {turnsRemaining === 1 ? "turn" : "turns"} left
               </span>
             ) : null}
@@ -85,7 +85,7 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
             <button
               type="button"
               onClick={onCompactNow}
-              className="mt-1 inline-flex w-fit items-center rounded-md border border-warning/40 bg-card px-2.5 py-1 font-mono text-label text-warning hover:bg-warning/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-warning/40 bg-card text-label text-warning hover:bg-warning/20 focus-visible:ring-ring mt-1 inline-flex w-fit items-center rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               Compact now
             </button>
@@ -96,7 +96,7 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss"
-            className="rounded-md p-1 text-warning hover:bg-warning/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="text-warning hover:bg-warning/20 focus-visible:ring-ring rounded-md p-1 focus-visible:ring-2 focus-visible:outline-none"
           >
             <X className="size-3.5" />
           </button>

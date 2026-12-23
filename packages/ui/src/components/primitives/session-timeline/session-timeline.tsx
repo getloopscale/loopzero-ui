@@ -1,6 +1,6 @@
 import { ChevronRight, Clock, Coins, MessageSquare, Sparkles } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type SessionStatus = "active" | "completed" | "failed" | "aborted";
@@ -54,19 +54,19 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
     <section
       data-slot="session-timeline"
       ref={ref}
-      className={cn("rounded-xl border border-border bg-card", className)}
+      className={cn("border-border bg-card rounded-xl border", className)}
       aria-label="Session history"
       {...props}
     >
       {title ? (
-        <header className="flex items-baseline justify-between border-border/40 border-b px-4 py-3">
+        <header className="border-border/40 flex items-baseline justify-between border-b px-4 py-3">
           <h3 className="font-display text-title-md tracking-tight">{title}</h3>
-          <span className="font-mono text-label text-muted-foreground">
+          <span className="text-label text-muted-foreground font-mono">
             {sessions.length} {sessions.length === 1 ? "session" : "sessions"}
           </span>
         </header>
       ) : null}
-      <ul className="divide-y divide-border/30">
+      <ul className="divide-border/30 divide-y">
         {sessions.map((s) => {
           const RowTag = onOpen ? "button" : "div";
           return (
@@ -82,18 +82,18 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate font-medium text-body-sm text-foreground">{s.title}</p>
+                    <p className="text-body-sm text-foreground truncate font-medium">{s.title}</p>
                     <span
                       className={cn(
                         "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5",
-                        "font-mono text-label uppercase tracking-wider",
+                        "text-label font-mono tracking-wider uppercase",
                         STATUS_CLASS[s.status],
                       )}
                     >
                       {STATUS_LABEL[s.status]}
                     </span>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-3 font-mono text-label text-muted-foreground">
+                  <div className="text-label text-muted-foreground mt-1 flex flex-wrap items-center gap-3 font-mono">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="size-3" aria-hidden="true" /> {s.startedAt}
                       {s.duration ? <> · {s.duration}</> : null}
@@ -120,7 +120,7 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                 </div>
                 {onOpen ? (
                   <ChevronRight
-                    className="size-4 shrink-0 text-muted-foreground"
+                    className="text-muted-foreground size-4 shrink-0"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -129,7 +129,7 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
           );
         })}
         {sessions.length === 0 ? (
-          <li className="px-4 py-8 text-center font-sans text-body-sm text-muted-foreground">
+          <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
             No sessions yet.
           </li>
         ) : null}

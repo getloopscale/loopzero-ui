@@ -1,6 +1,6 @@
 import { CalendarClock, CornerDownRight } from "lucide-react";
-import { forwardRef } from "react";
 import type { ReactNode } from "react";
+import { forwardRef } from "react";
 import { type BotFaceLook, type BotFaceMood, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
@@ -53,10 +53,10 @@ const BotMessage = forwardRef<HTMLDivElement, BotMessageProps>(
       >
         <BotFace look={face ?? botFaceFor(name)} mood={mood} still={!mood} seed={name} size={32} />
         <div className="grid min-w-0 flex-1 gap-1">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-body-sm">
-            <span className="break-words font-medium">{name}</span>
+          <div className="text-body-sm flex min-w-0 flex-wrap items-baseline gap-x-2">
+            <span className="font-medium break-words">{name}</span>
             {origin ? (
-              <span className="inline-flex min-w-0 items-center gap-1 text-muted-foreground">
+              <span className="text-muted-foreground inline-flex min-w-0 items-center gap-1">
                 <OriginIcon className="size-3.5 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   {origin.kind === "bot" ? text.bot(origin.name) : text.routine(origin.name)}
@@ -66,7 +66,7 @@ const BotMessage = forwardRef<HTMLDivElement, BotMessageProps>(
             {time ? <span className="text-muted-foreground text-xs">{time}</span> : null}
           </div>
           {variant === "bubble" ? (
-            <div className="w-fit min-w-0 max-w-full rounded-2xl rounded-tl-md bg-muted px-4 py-3">
+            <div className="bg-muted w-fit max-w-full min-w-0 rounded-2xl rounded-tl-md px-4 py-3">
               <ChatMessage variant="flat" {...message} className="max-w-full" />
             </div>
           ) : (

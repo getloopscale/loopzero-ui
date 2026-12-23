@@ -44,9 +44,9 @@ export const Expandable: Story = () => (
       rowKey={(r) => r.id}
       expandable={(d) =>
         d.status === "pending" ? (
-          <div className="font-mono text-body-sm">
+          <div className="text-body-sm font-mono">
             <p className="text-muted-foreground">DNS records to add:</p>
-            <pre className="mt-2 rounded bg-card p-2">_acme-challenge.{d.name} TXT abc123…</pre>
+            <pre className="bg-card mt-2 rounded p-2">_acme-challenge.{d.name} TXT abc123…</pre>
           </div>
         ) : null
       }
@@ -113,7 +113,7 @@ export const FullyFeatured: Story = () => (
       rowKey={(r) => r.id}
       expandable={(d) =>
         d.status === "pending" ? (
-          <div className="font-mono text-body-sm text-muted-foreground">
+          <div className="text-body-sm text-muted-foreground font-mono">
             Add DNS record: _acme-challenge.{d.name}
           </div>
         ) : null

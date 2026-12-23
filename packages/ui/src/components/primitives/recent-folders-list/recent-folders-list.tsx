@@ -1,6 +1,6 @@
 import { Folder } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export interface RecentFolder {
@@ -29,11 +29,11 @@ const RecentFoldersList = forwardRef<HTMLDivElement, RecentFoldersListProps>(
     <div
       data-slot="recent-folders-list"
       ref={ref}
-      className={cn("rounded-xl border border-border bg-card", className)}
+      className={cn("border-border bg-card rounded-xl border", className)}
       {...props}
     >
       {title ? (
-        <p className="border-border/40 border-b px-3 py-2 font-sans text-label-caps text-muted-foreground uppercase tracking-wider">
+        <p className="border-border/40 text-label-caps text-muted-foreground border-b px-3 py-2 font-sans tracking-wider uppercase">
           {title}
         </p>
       ) : null}
@@ -46,7 +46,7 @@ const RecentFoldersList = forwardRef<HTMLDivElement, RecentFoldersListProps>(
               className={cn(
                 "flex w-full items-center gap-3 px-3 py-2",
                 "text-left transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                 folder.active ? "bg-primary/10 text-primary" : "hover:bg-muted",
               )}
             >
@@ -58,8 +58,8 @@ const RecentFoldersList = forwardRef<HTMLDivElement, RecentFoldersListProps>(
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-body-sm">{folder.name}</p>
-                <p className="truncate font-mono text-label text-muted-foreground">{folder.path}</p>
+                <p className="text-body-sm truncate font-medium">{folder.name}</p>
+                <p className="text-label text-muted-foreground truncate font-mono">{folder.path}</p>
               </div>
             </button>
           </li>

@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type QuickAction, QuickActionChips } from "./quick-action-chips.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const actions: QuickAction[] = [
   { id: "write", label: "Write", primary: true },
   { id: "learn", label: "Learn" },

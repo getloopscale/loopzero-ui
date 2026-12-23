@@ -1,6 +1,6 @@
 import { Bot, ShieldAlert, User } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 
@@ -52,7 +52,7 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
         data-slot="audit-log-entry"
         ref={ref}
         className={cn(
-          "grid grid-cols-[auto_1fr_auto] items-start gap-3 border-border/30 border-b px-3 py-2",
+          "border-border/30 grid grid-cols-[auto_1fr_auto] items-start gap-3 border-b px-3 py-2",
           "last:border-b-0",
           className,
         )}
@@ -60,7 +60,7 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
       >
         <span
           className={cn(
-            "mt-0.5 grid size-7 place-items-center rounded-md bg-muted text-muted-foreground",
+            "bg-muted text-muted-foreground mt-0.5 grid size-7 place-items-center rounded-md",
             sev === "warning" && "text-warning",
             sev === "error" && "text-destructive",
           )}
@@ -69,26 +69,26 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
           <Icon className="size-3.5" />
         </span>
         <div className="min-w-0">
-          <p className="flex flex-wrap items-baseline gap-2 text-body-sm">
-            <span className="font-medium font-mono text-code-sm text-foreground">
+          <p className="text-body-sm flex flex-wrap items-baseline gap-2">
+            <span className="text-code-sm text-foreground font-mono font-medium">
               {entry.actor.name}
             </span>
-            <span className={cn("font-mono text-code-sm", SEVERITY_CLASS[sev])}>
+            <span className={cn("text-code-sm font-mono", SEVERITY_CLASS[sev])}>
               {entry.action}
             </span>
             {entry.target ? (
-              <span className="truncate font-mono text-code-sm text-foreground/80">
+              <span className="text-code-sm text-foreground/80 truncate font-mono">
                 {entry.target}
               </span>
             ) : null}
           </p>
           {entry.detail ? (
-            <div className="mt-1 rounded-md bg-muted/40 px-2.5 py-1.5 font-mono text-code-sm text-muted-foreground">
+            <div className="bg-muted/40 text-code-sm text-muted-foreground mt-1 rounded-md px-2.5 py-1.5 font-mono">
               {entry.detail}
             </div>
           ) : null}
         </div>
-        <span className="shrink-0 font-mono text-label text-muted-foreground tabular-nums">
+        <span className="text-label text-muted-foreground shrink-0 font-mono tabular-nums">
           {entry.timestamp}
         </span>
       </article>

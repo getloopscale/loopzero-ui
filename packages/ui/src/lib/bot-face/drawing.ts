@@ -310,14 +310,7 @@ export interface BotFaceLook {
  * `asleep` is a bot that is turned off.
  */
 export type BotFaceMood =
-  | "idle"
-  | "listening"
-  | "thinking"
-  | "writing"
-  | "waiting"
-  | "happy"
-  | "error"
-  | "asleep";
+  "idle" | "listening" | "thinking" | "writing" | "waiting" | "happy" | "error" | "asleep";
 
 /** The color of the hair on a face that names none: always the same one for a head color. */
 export function botFaceHairColor(look: BotFaceLook): BotFaceColor {

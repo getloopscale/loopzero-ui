@@ -25,7 +25,7 @@ const SHORTCODE_RE = /:([a-z0-9_+-]+):/g;
 function isInsideCodeOrPre(ancestors: ReadonlyArray<{ type: string; tagName?: string }>): boolean {
   for (let i = ancestors.length - 1; i >= 0; i--) {
     const a = ancestors[i];
-    if (!a || a.type !== "element") continue;
+    if (a?.type !== "element") continue;
     if (a.tagName === "code" || a.tagName === "pre") return true;
   }
   return false;

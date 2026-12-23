@@ -31,7 +31,7 @@ const RADII = [
 export const Scale: Story = () => (
   <div className="grid gap-10">
     <header className="grid gap-1">
-      <p className="font-mono text-label-caps text-primary uppercase tracking-wider">
+      <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
         foundations / spacing
       </p>
       <h1 className="font-display text-display-md tracking-tight">Spacing & radii</h1>
@@ -43,18 +43,18 @@ export const Scale: Story = () => (
 
     <section className="grid gap-3">
       <h2 className="font-display text-title-lg">Spacing scale</h2>
-      <div className="grid divide-y divide-border/40 rounded-2xl border bg-card">
+      <div className="divide-border/40 bg-card grid divide-y rounded-2xl border">
         {SPACES.map((s) => (
           <div
             key={s.token}
             className="grid grid-cols-[180px_80px_1fr] items-center gap-6 px-5 py-3"
           >
-            <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               --{s.token}
             </code>
-            <span className="font-mono text-body-sm text-muted-foreground">{s.px}px</span>
+            <span className="text-body-sm text-muted-foreground font-mono">{s.px}px</span>
             <div className="flex h-6 items-center">
-              <span className="h-4 rounded-sm bg-primary" style={{ width: `${s.px}px` }} />
+              <span className="bg-primary h-4 rounded-sm" style={{ width: `${s.px}px` }} />
             </div>
           </div>
         ))}
@@ -67,16 +67,16 @@ export const Scale: Story = () => (
         {RADII.map((r) => (
           <div
             key={r.token}
-            className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-5"
+            className="bg-card flex flex-col items-center gap-2 rounded-2xl border p-5"
           >
             <span
-              className="h-16 w-16 border border-primary bg-primary/20"
+              className="border-primary bg-primary/20 h-16 w-16 border"
               style={{ borderRadius: `var(--${r.token})` }}
             />
-            <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               --{r.token}
             </code>
-            <span className="font-mono text-body-sm text-muted-foreground">{r.value}</span>
+            <span className="text-body-sm text-muted-foreground font-mono">{r.value}</span>
           </div>
         ))}
       </div>

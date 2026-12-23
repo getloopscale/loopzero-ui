@@ -17,7 +17,7 @@
  * audit exists to reject, so deriving one would be a strange thing for this package to do.
  */
 
-import { WCAG_AA, contrastRatio } from "./contrast.js";
+import { contrastRatio, WCAG_AA } from "./contrast.js";
 import type { ColorScale, ThemeMode } from "./types.js";
 
 /** OKLCH components, in the units CSS uses: L 0–1, C 0–0.4ish, H degrees. */

@@ -13,7 +13,7 @@ export const Statuses: Story = () => (
       target="tsc --noEmit"
       status="success"
       timestamp="9:58 PM"
-      output={<pre className="whitespace-pre-wrap text-success">[vite] ready in 504 ms</pre>}
+      output={<pre className="text-success whitespace-pre-wrap">[vite] ready in 504 ms</pre>}
     />
     <ToolCallCard
       tool="Bash"
@@ -23,7 +23,7 @@ export const Statuses: Story = () => (
       timestamp="9:59 PM"
       defaultExpanded
       output={
-        <pre className="whitespace-pre-wrap text-destructive">
+        <pre className="text-destructive whitespace-pre-wrap">
           FAIL src/components/AlignmentGrid.test.tsx{"\n"}
           {"  "}× renders snap mode (12ms){"\n"}
           {"    "}Expected: "snap"{"\n"}
@@ -44,7 +44,7 @@ export const Statuses: Story = () => (
       target="stiffness"
       status="success"
       output={
-        <pre className="whitespace-pre-wrap text-muted-foreground">
+        <pre className="text-muted-foreground whitespace-pre-wrap">
           src/components/AlignmentGrid.tsx:424: stiffness={"{"}0.8{"}"}
           {"\n"}
           src/components/PanelGrid.tsx:88: stiffness: 1{"\n"}

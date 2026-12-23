@@ -35,7 +35,7 @@ const items: AgentStreamItem[] = [
     status: "success",
     timestamp: "9:58:14 PM",
     output: (
-      <pre className="whitespace-pre-wrap text-muted-foreground">
+      <pre className="text-muted-foreground whitespace-pre-wrap">
         src/components/AlignmentGrid.tsx:424: stiffness={"{"}0.8{"}"}
         {"\n"}src/components/PanelGrid.tsx:88: stiffness: 1{"\n"}src/styles/tokens.css:85:
         --align-stiffness: 0.8;
@@ -81,7 +81,7 @@ const items: AgentStreamItem[] = [
     timestamp: "9:59 PM",
     defaultExpanded: true,
     output: (
-      <pre className="whitespace-pre-wrap text-destructive">
+      <pre className="text-destructive whitespace-pre-wrap">
         FAIL src/components/AlignmentGrid.test.tsx{"\n"}× renders snap mode (12ms){"\n"}
         Expected: "snap" / Received: "stiffness"
       </pre>

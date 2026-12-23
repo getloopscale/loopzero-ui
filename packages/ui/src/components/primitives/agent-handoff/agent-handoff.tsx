@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
@@ -43,7 +43,7 @@ function Avatar({ party }: { party: HandoffParty }) {
       ) : (
         <span
           className={cn(
-            "grid size-7 place-items-center rounded-full font-bold font-mono text-label",
+            "text-label grid size-7 place-items-center rounded-full font-mono font-bold",
             TONE_CLASS[party.tone ?? "primary"],
           )}
           aria-hidden="true"
@@ -51,7 +51,7 @@ function Avatar({ party }: { party: HandoffParty }) {
           {inits}
         </span>
       )}
-      <span className="font-medium font-mono text-code-sm text-foreground">{party.name}</span>
+      <span className="text-code-sm text-foreground font-mono font-medium">{party.name}</span>
     </span>
   );
 }
@@ -67,21 +67,21 @@ const AgentHandoff = forwardRef<HTMLElement, AgentHandoffProps>(
       data-slot="agent-handoff"
       ref={ref}
       className={cn(
-        "grid gap-2 rounded-lg border border-primary/30 border-dashed bg-primary/5 px-4 py-3",
+        "border-primary/30 bg-primary/5 grid gap-2 rounded-lg border border-dashed px-4 py-3",
         className,
       )}
       {...props}
     >
       <header className="flex items-center gap-2">
         <Avatar party={from} />
-        <ArrowRight className="size-4 text-primary" aria-hidden="true" />
+        <ArrowRight className="text-primary size-4" aria-hidden="true" />
         <Avatar party={to} />
-        <span className="ml-auto font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+        <span className="text-label-caps text-muted-foreground ml-auto font-mono tracking-wider uppercase">
           handoff
         </span>
       </header>
       <p className="text-body-sm text-foreground">{reason}</p>
-      {footer ? <p className="font-mono text-label text-muted-foreground">{footer}</p> : null}
+      {footer ? <p className="text-label text-muted-foreground font-mono">{footer}</p> : null}
     </article>
   ),
 );

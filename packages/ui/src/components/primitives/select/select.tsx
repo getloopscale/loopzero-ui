@@ -1,8 +1,8 @@
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { type VariantProps, cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
-import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ElementRef } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -15,10 +15,10 @@ import { cn } from "../../../lib/cn.js";
  */
 const selectTriggerVariants = cva(
   [
-    "flex w-full items-center justify-between gap-2 rounded-lg border border-input bg-card",
+    "border-input bg-card flex w-full items-center justify-between gap-2 rounded-lg border",
     "text-foreground placeholder:text-muted-foreground",
-    "transition-[border-color,box-shadow] duration-base ease-out-soft",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "duration-base ease-out-soft transition-[border-color,box-shadow]",
+    "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "focus-visible:border-primary",
     "data-[placeholder]:text-muted-foreground",
     "disabled:cursor-not-allowed disabled:opacity-50",
@@ -27,9 +27,9 @@ const selectTriggerVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-8 px-2.5 py-1 text-body-sm",
-        md: "h-[var(--loopscale-control-h,2rem)] px-[var(--loopscale-control-px,0.75rem)] py-1.5 text-body-sm",
-        lg: "h-11 px-4 py-2.5 text-body-md",
+        sm: "text-body-sm h-8 px-2.5 py-1",
+        md: "text-body-sm h-[var(--loopscale-control-h,2rem)] px-[var(--loopscale-control-px,0.75rem)] py-1.5",
+        lg: "text-body-md h-11 px-4 py-2.5",
       },
     },
     defaultVariants: { size: "md" },
@@ -73,7 +73,7 @@ const SelectTrigger = forwardRef<ElementRef<typeof SelectPrimitive.Trigger>, Sel
       {/* The chevron itself, not wrapped in `SelectPrimitive.Icon asChild`: the shadcn CLI turns
           `asChild` into Base UI's `render` prop for Base UI styles, which Radix's Icon rejects.
           `Icon` adds only `aria-hidden`, which the svg sets itself, so the DOM is the same. */}
-      <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <ChevronDown className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
     </SelectPrimitive.Trigger>
   ),
 );
@@ -119,10 +119,10 @@ const SelectContent = forwardRef<
       ref={ref}
       position={position}
       className={cn(
-        "relative z-50 min-w-[12rem] overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-md",
+        "bg-popover text-popover-foreground relative z-50 min-w-[12rem] overflow-hidden rounded-lg border shadow-md",
         "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
         "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
-        position === "popper" && "data-[side=top]:-translate-y-1 data-[side=bottom]:translate-y-1",
+        position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
         className,
       )}
       {...props}
@@ -151,7 +151,7 @@ const SelectLabel = forwardRef<
     data-slot="select-label"
     ref={ref}
     className={cn(
-      "px-2 py-1.5 font-mono text-label-caps text-muted-foreground uppercase tracking-wider",
+      "text-label-caps text-muted-foreground px-2 py-1.5 font-mono tracking-wider uppercase",
       className,
     )}
     {...props}
@@ -167,7 +167,7 @@ const SelectItem = forwardRef<
     data-slot="select-item"
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-default select-none items-center gap-2 rounded-md py-1.5 pr-2 pl-7",
+      "relative flex w-full cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-7 select-none",
       "text-body-sm outline-none",
       "focus:bg-muted focus:text-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
@@ -177,7 +177,7 @@ const SelectItem = forwardRef<
   >
     <span className="absolute left-1.5 flex h-3.5 w-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="size-3.5 text-primary" aria-hidden="true" />
+        <Check className="text-primary size-3.5" aria-hidden="true" />
       </SelectPrimitive.ItemIndicator>
     </span>
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -192,7 +192,7 @@ const SelectSeparator = forwardRef<
   <SelectPrimitive.Separator
     data-slot="select-separator"
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-border/40", className)}
+    className={cn("bg-border/40 -mx-1 my-1 h-px", className)}
     {...props}
   />
 ));

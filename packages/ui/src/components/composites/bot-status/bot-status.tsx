@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { type BotFaceLook, type BotFaceMood, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
@@ -48,9 +48,8 @@ const BotStatus = forwardRef<HTMLDivElement, BotStatusProps>(
     <div
       data-slot="bot-status"
       ref={ref}
-      // biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control
       role="status"
-      className={cn("min-w-0 items-center text-body-sm", VARIANT[variant].root, className)}
+      className={cn("text-body-sm min-w-0 items-center", VARIANT[variant].root, className)}
       {...props}
     >
       <BotFace

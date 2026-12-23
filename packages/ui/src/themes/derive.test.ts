@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { WCAG_AA, auditColorScale, contrastRatio } from "./contrast.js";
+import { auditColorScale, contrastRatio, WCAG_AA } from "./contrast.js";
 import { deriveColorScale, toOklch } from "./derive.js";
 import type { ThemeMode } from "./types.js";
 

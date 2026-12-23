@@ -92,7 +92,7 @@ export function composePlugins(plugins: SlidePlugin[]): PluginComposer {
         const previous = current;
         try {
           const result = await p.mdastTransform(current);
-          if (!result || result.type !== "root") {
+          if (result?.type !== "root") {
             // Defensive: a buggy plugin may return a non-Root node. Reject and
             // keep the previous tree so subsequent plugins see a valid input.
             throw new Error("mdastTransform returned non-Root node");
@@ -112,7 +112,7 @@ export function composePlugins(plugins: SlidePlugin[]): PluginComposer {
         const previous = current;
         try {
           const result = await p.hastTransform(current);
-          if (!result || result.type !== "root") {
+          if (result?.type !== "root") {
             throw new Error("hastTransform returned non-Root node");
           }
           current = result;

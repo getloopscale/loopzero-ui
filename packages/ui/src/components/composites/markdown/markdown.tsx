@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
 /**
  * `<Markdown>` — sanitized, GFM-capable markdown renderer for untrusted text.
  *
@@ -13,7 +14,6 @@
  * `<MessageResponse>` (Apache-2.0, see NOTICE).
  */
 import { useEffect, useState } from "react";
-import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import { CodeBlock } from "../../../lib/markdown/code-block.js";
 import { InlineCode } from "../../../lib/markdown/inline-code.js";
@@ -154,23 +154,23 @@ export function Markdown({
       data-slot="markdown"
       {...rest}
       className={cn(
-        "prose-loopzero max-w-none text-body-md text-foreground leading-relaxed",
+        "prose-loopzero text-body-md text-foreground max-w-none leading-relaxed",
         // First/last child margin reset — fork from vercel/ai-elements
         "[&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
         // Heading sizes use our typescale, not browser defaults
-        "[&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:font-semibold [&_h1]:text-title-lg",
-        "[&_h2]:mt-3 [&_h2]:mb-2 [&_h2]:font-semibold [&_h2]:text-title-md",
-        "[&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:font-semibold [&_h3]:text-body-lg",
+        "[&_h1]:text-title-lg [&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:font-semibold",
+        "[&_h2]:text-title-md [&_h2]:mt-3 [&_h2]:mb-2 [&_h2]:font-semibold",
+        "[&_h3]:text-body-lg [&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:font-semibold",
         "[&_p]:my-2",
         "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5",
         "[&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5",
         "[&_li]:my-0.5",
-        "[&_blockquote]:my-2 [&_blockquote]:border-primary/40 [&_blockquote]:border-l-2 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground",
+        "[&_blockquote]:border-primary/40 [&_blockquote]:text-muted-foreground [&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:pl-3",
         "[&_a:hover]:text-primary-deep [&_a]:text-primary [&_a]:underline",
         "[&_table]:my-3 [&_table]:w-full [&_table]:border-collapse",
-        "[&_th]:border [&_th]:border-border [&_th]:bg-muted/40 [&_th]:px-3 [&_th]:py-1.5 [&_th]:text-left",
-        "[&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-1.5",
-        "[&_hr]:my-4 [&_hr]:border-border",
+        "[&_th]:border-border [&_th]:bg-muted/40 [&_th]:border [&_th]:px-3 [&_th]:py-1.5 [&_th]:text-left",
+        "[&_td]:border-border [&_td]:border [&_td]:px-3 [&_td]:py-1.5",
+        "[&_hr]:border-border [&_hr]:my-4",
         className,
       )}
     >

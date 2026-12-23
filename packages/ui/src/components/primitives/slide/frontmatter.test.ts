@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_RAW_FRONTMATTER, extractFrontmatter } from "./frontmatter.js";
+import { extractFrontmatter, MAX_RAW_FRONTMATTER } from "./frontmatter.js";
 
 describe("extractFrontmatter", () => {
   it("returns null for markdown without --- block", () => {

@@ -71,21 +71,20 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
       <div
         data-slot="export-chat-dialog"
         ref={ref}
-        // biome-ignore lint/a11y/useSemanticElements: custom modal backdrop, not browser <dialog>; aria-modal preserves a11y semantics
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-chat-dialog-title"
         className={cn(
-          "fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur",
+          "bg-background/80 fixed inset-0 z-50 flex items-center justify-center backdrop-blur",
           className,
         )}
         data-testid={dataTestId ?? "export-chat-dialog"}
       >
-        <div className="w-full max-w-sm rounded-lg border border-border bg-card p-4 shadow-lg">
-          <h2 id="export-chat-dialog-title" className="font-semibold text-base">
+        <div className="border-border bg-card w-full max-w-sm rounded-lg border p-4 shadow-lg">
+          <h2 id="export-chat-dialog-title" className="text-base font-semibold">
             Export chat
             {sessionLabel !== undefined && sessionLabel.length > 0 && (
-              <span className="ml-2 text-muted-foreground text-xs">{sessionLabel}</span>
+              <span className="text-muted-foreground ml-2 text-xs">{sessionLabel}</span>
             )}
           </h2>
 
@@ -94,7 +93,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
             {availableFormats.map((f) => (
               <label
                 key={f}
-                className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-muted/30"
+                className="hover:bg-muted/30 flex cursor-pointer items-center gap-2 rounded px-2 py-1"
               >
                 <input
                   type="radio"
@@ -115,7 +114,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
               type="button"
               onClick={() => onOpenChange(false)}
               disabled={exporting}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted/30 disabled:opacity-50"
+              className="border-border hover:bg-muted/30 rounded-md border px-3 py-1.5 text-sm disabled:opacity-50"
               data-testid="export-chat-cancel"
             >
               Cancel
@@ -124,7 +123,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
               type="button"
               onClick={handleExport}
               disabled={exporting}
-              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 font-medium text-primary-foreground text-sm hover:bg-primary/90 disabled:opacity-50"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-50"
               data-testid="export-chat-submit"
             >
               {exporting ? (

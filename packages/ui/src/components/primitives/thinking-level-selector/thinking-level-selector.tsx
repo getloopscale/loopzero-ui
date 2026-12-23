@@ -59,8 +59,8 @@ export const ThinkingLevelSelector = forwardRef<HTMLSelectElement, ThinkingLevel
         ref={ref}
         aria-label="Thinking level"
         className={cn(
-          "rounded-md border border-border bg-background px-2 py-1 text-sm",
-          "focus:outline-none focus:ring-2 focus:ring-primary",
+          "border-border bg-background rounded-md border px-2 py-1 text-sm",
+          "focus:ring-primary focus:ring-2 focus:outline-none",
           disabled && "cursor-not-allowed opacity-50",
           className,
         )}

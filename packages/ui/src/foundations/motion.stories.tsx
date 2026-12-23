@@ -19,7 +19,7 @@ export const Tokens: Story = () => {
   return (
     <div className="grid gap-10">
       <header className="grid gap-1">
-        <p className="font-mono text-label-caps text-primary uppercase tracking-wider">
+        <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
           foundations / motion
         </p>
         <h1 className="font-display text-display-md tracking-tight">Motion tokens</h1>
@@ -37,15 +37,15 @@ export const Tokens: Story = () => {
               key={d.token}
               type="button"
               onClick={() => setTick((t) => t + 1)}
-              className="grid grid-cols-[180px_80px_1fr] items-center gap-6 rounded-xl border bg-card px-5 py-3 text-left hover:bg-muted/40"
+              className="bg-card hover:bg-muted/40 grid grid-cols-[180px_80px_1fr] items-center gap-6 rounded-xl border px-5 py-3 text-left"
             >
-              <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+              <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
                 --{d.token}
               </code>
-              <span className="font-mono text-body-sm text-muted-foreground">{d.value}</span>
+              <span className="text-body-sm text-muted-foreground font-mono">{d.value}</span>
               <span
                 key={`${d.token}-${tick}`}
-                className={`h-3 origin-left animate-[scaleX_0.36s_var(--ease-out-soft)] rounded-full bg-primary ${d.token}`}
+                className={`bg-primary h-3 origin-left animate-[scaleX_0.36s_var(--ease-out-soft)] rounded-full ${d.token}`}
                 style={{ animationDuration: d.value, transform: "scaleX(1)" }}
               />
             </button>
@@ -61,18 +61,18 @@ export const Tokens: Story = () => {
               key={e.token}
               type="button"
               onClick={() => setTick((t) => t + 1)}
-              className="grid gap-3 rounded-xl border bg-card p-5 text-left hover:bg-muted/40"
+              className="bg-card hover:bg-muted/40 grid gap-3 rounded-xl border p-5 text-left"
             >
               <div className="flex items-center justify-between">
-                <code className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+                <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
                   --{e.token}
                 </code>
-                <span className="font-mono text-label text-muted-foreground">click to replay</span>
+                <span className="text-label text-muted-foreground font-mono">click to replay</span>
               </div>
-              <span className="font-mono text-body-sm text-muted-foreground">{e.value}</span>
+              <span className="text-body-sm text-muted-foreground font-mono">{e.value}</span>
               <span
                 key={`${e.token}-${tick}`}
-                className="h-3 w-full origin-left rounded-full bg-primary"
+                className="bg-primary h-3 w-full origin-left rounded-full"
                 style={{
                   animation: `slideRight 600ms var(--${e.token}) forwards`,
                 }}
@@ -88,14 +88,14 @@ export const Tokens: Story = () => {
           <button
             type="button"
             onClick={() => setTick((t) => t + 1)}
-            className="rounded-xl border bg-card p-5 text-left hover:bg-muted/40"
+            className="bg-card hover:bg-muted/40 rounded-xl border p-5 text-left"
           >
-            <code className="mb-2 block font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <code className="text-label-caps text-muted-foreground mb-2 block font-mono tracking-wider uppercase">
               animate-fade-in-up
             </code>
             <span
               key={`fade-${tick}`}
-              className="block animate-fade-in-up rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-body-sm"
+              className="animate-fade-in-up border-primary/40 bg-primary/10 text-body-sm block rounded-md border px-3 py-2"
             >
               Card entrance, used in lists & timelines.
             </span>
@@ -103,13 +103,13 @@ export const Tokens: Story = () => {
           <button
             type="button"
             onClick={() => setTick((t) => t + 1)}
-            className="rounded-xl border bg-card p-5 text-left hover:bg-muted/40"
+            className="bg-card hover:bg-muted/40 rounded-xl border p-5 text-left"
           >
-            <code className="mb-2 block font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <code className="text-label-caps text-muted-foreground mb-2 block font-mono tracking-wider uppercase">
               animate-pulse-glow
             </code>
-            <span className="inline-flex size-3 animate-pulse-glow rounded-full bg-success" />
-            <span className="ml-3 text-body-sm">Status indicator pulse (running, building).</span>
+            <span className="animate-pulse-glow bg-success inline-flex size-3 rounded-full" />
+            <span className="text-body-sm ml-3">Status indicator pulse (running, building).</span>
           </button>
         </div>
       </section>

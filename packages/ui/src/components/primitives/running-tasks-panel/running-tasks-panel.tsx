@@ -1,6 +1,6 @@
 import { Bot, CheckCircle2, Loader2, Terminal, XCircle } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type TaskSource = "agent" | "bash" | "tool";
@@ -43,7 +43,7 @@ const RunningTasksPanel = forwardRef<HTMLElement, RunningTasksPanelProps>(
         data-slot="running-tasks-panel"
         ref={ref}
         className={cn(
-          "rounded-xl border border-border bg-card p-4 text-card-foreground",
+          "border-border bg-card text-card-foreground rounded-xl border p-4",
           className,
         )}
         {...props}
@@ -71,7 +71,7 @@ function Group({
 }) {
   return (
     <div>
-      <h4 className="mb-2 font-sans text-label-caps text-muted-foreground uppercase tracking-wider">
+      <h4 className="text-label-caps text-muted-foreground mb-2 font-sans tracking-wider uppercase">
         {title}
       </h4>
       {items.length === 0 ? (
@@ -83,24 +83,24 @@ function Group({
             return (
               <li
                 key={task.id}
-                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-body-sm"
+                className="text-body-sm flex items-center gap-2 rounded-md px-2 py-1.5"
               >
                 {task.status === "running" ? (
                   <Loader2
-                    className="size-3.5 shrink-0 animate-spin text-primary"
+                    className="text-primary size-3.5 shrink-0 animate-spin"
                     aria-label="running"
                   />
                 ) : task.status === "completed" ? (
-                  <CheckCircle2 className="size-3.5 shrink-0 text-success" aria-label="completed" />
+                  <CheckCircle2 className="text-success size-3.5 shrink-0" aria-label="completed" />
                 ) : (
-                  <XCircle className="size-3.5 shrink-0 text-destructive" aria-label="failed" />
+                  <XCircle className="text-destructive size-3.5 shrink-0" aria-label="failed" />
                 )}
                 <SourceIcon
-                  className="size-3.5 shrink-0 text-muted-foreground"
+                  className="text-muted-foreground size-3.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span className="min-w-0 flex-1 break-words">{task.label}</span>
-                <span className="font-mono text-label text-muted-foreground uppercase">
+                <span className="text-label text-muted-foreground font-mono uppercase">
                   {sourceLabel[task.source]}
                 </span>
               </li>

@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, ChevronRight, Clock } from "lucide-react";
-import { forwardRef, useState } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface WorkLogProps extends HTMLAttributes<HTMLDivElement> {
@@ -30,7 +30,7 @@ const WorkLog = forwardRef<HTMLDivElement, WorkLogProps>(
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex items-center gap-1 text-muted-foreground text-xs transition-colors hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs transition-colors"
         >
           <Clock className="size-3.5" aria-hidden />
           Worked for {workedFor}
@@ -41,7 +41,7 @@ const WorkLog = forwardRef<HTMLDivElement, WorkLogProps>(
           )}
         </button>
         {open ? (
-          <ul className={cn("mt-2 space-y-1 border-border/40 border-l pl-3")}>
+          <ul className={cn("border-border/40 mt-2 space-y-1 border-l pl-3")}>
             {steps.map((step) => (
               <li key={step} className="text-muted-foreground text-xs">
                 {step}
@@ -55,5 +55,5 @@ const WorkLog = forwardRef<HTMLDivElement, WorkLogProps>(
 );
 WorkLog.displayName = "WorkLog";
 
-export { WorkLog };
 export type { WorkLogProps };
+export { WorkLog };

@@ -48,7 +48,7 @@ export function extractMarpitBackgrounds(tree: Root): {
     // kept as-is — only "image-only" paragraphs are candidates.
     if (p.children.length !== 1) return true;
     const child = p.children[0];
-    if (!child || child.type !== "image") return true;
+    if (child?.type !== "image") return true;
     const img = child as Image;
     const match = BG_ALT_RE.exec(img.alt ?? "");
     if (!match) return true;

@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { LiveRegionProvider } from "../../../lib/live-region-context.js";
 import type { IconComponent } from "../../../lib/types.js";

@@ -20,12 +20,12 @@ export const PaaSDashboard: Story = () => (
   <div className="-m-12 h-[720px] overflow-hidden">
     <Sidebar className="h-full">
       <Sidebar.Header>
-        <span className="grid size-8 place-items-center rounded-lg bg-primary font-black font-display text-primary-foreground">
+        <span className="bg-primary font-display text-primary-foreground grid size-8 place-items-center rounded-lg font-black">
           T
         </span>
         <div className="grid">
           <span className="font-display text-title-md leading-none">acme</span>
-          <span className="font-mono text-label text-muted-foreground">production</span>
+          <span className="text-label text-muted-foreground font-mono">production</span>
         </div>
       </Sidebar.Header>
 
@@ -61,12 +61,12 @@ export const PaaSDashboard: Story = () => (
 
       <Sidebar.Footer>
         <div className="flex items-center gap-3">
-          <span className="grid size-8 place-items-center rounded-full bg-accent font-bold text-accent-foreground text-label-caps">
+          <span className="bg-accent text-accent-foreground text-label-caps grid size-8 place-items-center rounded-full font-bold">
             AA
           </span>
           <div className="grid">
-            <span className="font-medium text-body-sm leading-tight">Alfredo Araujo</span>
-            <span className="font-mono text-label text-muted-foreground">Plano Pro</span>
+            <span className="text-body-sm leading-tight font-medium">Alfredo Araujo</span>
+            <span className="text-label text-muted-foreground font-mono">Plano Pro</span>
           </div>
         </div>
       </Sidebar.Footer>

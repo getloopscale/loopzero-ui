@@ -1,1 +1,1 @@
-export { IntentSelector, type IntentOption } from "./intent-selector.js";
+export { type IntentOption, IntentSelector } from "./intent-selector.js";

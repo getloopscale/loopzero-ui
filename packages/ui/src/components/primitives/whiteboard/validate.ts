@@ -19,8 +19,7 @@ export interface ValidationError {
 }
 
 export type ValidationResult =
-  | { ok: true; scene: WhiteboardScene }
-  | { ok: false; errors: ValidationError[] };
+  { ok: true; scene: WhiteboardScene } | { ok: false; errors: ValidationError[] };
 
 interface ZodLikeIssue {
   path: ReadonlyArray<string | number>;

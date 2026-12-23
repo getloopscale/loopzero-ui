@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Copy, X } from "lucide-react";
-import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -131,7 +131,7 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
         className={cn(
           "inline-flex items-center gap-1.5",
           "font-sans transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+          "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
           VARIANT[variant],
           SIZE[size],
           className,

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import type { FormEvent, HTMLAttributes } from "react";
+import { useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import { ALL_MODES, MODE_LABEL, type Mode } from "../../../types/mode.js";
 import { Button } from "../../primitives/button/index.js";
@@ -122,7 +122,7 @@ export function SkillEditor({
             onChange={(e) => setInstructions(e.target.value)}
             rows={6}
             placeholder="When invoked, read the diff via Read or Grep and produce a concise summary of intent + risk."
-            className="min-h-[10rem] flex-1 font-mono text-code-sm"
+            className="text-code-sm min-h-[10rem] flex-1 font-mono"
           />
         </FormField.Control>
         <FormField.Hint>Sub-prompt loaded when the skill is invoked.</FormField.Hint>
@@ -190,7 +190,7 @@ export function SkillEditor({
                 onClick={() => toggleMode(m)}
                 aria-pressed={on}
                 className={cn(
-                  "inline-flex h-7 items-center rounded-full border px-3 font-mono text-body-sm transition-colors",
+                  "text-body-sm inline-flex h-7 items-center rounded-full border px-3 font-mono transition-colors",
                   on
                     ? "border-primary bg-primary/15 text-primary"
                     : "border-border/60 bg-card text-muted-foreground hover:text-foreground",
@@ -221,7 +221,7 @@ export function SkillEditor({
         </span>
       </div>
 
-      <footer className="flex items-center justify-between gap-2 border-border/40 border-t pt-4">
+      <footer className="border-border/40 flex items-center justify-between gap-2 border-t pt-4">
         <div>
           {onDelete ? (
             <Button type="button" variant="ghost" onClick={onDelete}>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactElement } from "react";
 /**
  * `<ChatMessageResponse>` — markdown text renderer for a chat message body.
  *
@@ -11,7 +12,6 @@
  * `../markdown/markdown.tsx`; this wrapper only adds the chat's slot attributes.
  */
 import { memo } from "react";
-import type { ReactElement } from "react";
 import { Markdown } from "../markdown/markdown.js";
 
 export interface ChatMessageResponseProps {

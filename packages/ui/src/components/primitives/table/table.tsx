@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { createContext, forwardRef, useContext } from "react";
 import type { HTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from "react";
+import { createContext, forwardRef, useContext } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -56,7 +56,7 @@ const Root = forwardRef<HTMLTableElement, TableProps>(
       <table
         data-slot="table"
         ref={ref}
-        className={cn("w-full border-collapse font-sans text-body-sm", className)}
+        className={cn("text-body-sm w-full border-collapse font-sans", className)}
         {...props}
       >
         {children}
@@ -72,7 +72,7 @@ const Header = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSecti
       data-slot="table-header"
       ref={ref}
       className={cn(
-        "border-border/40 border-b text-label-caps text-muted-foreground uppercase tracking-wider",
+        "border-border/40 text-label-caps text-muted-foreground border-b tracking-wider uppercase",
         className,
       )}
       {...props}
@@ -99,7 +99,7 @@ const Row = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTableRowElement>>
       data-slot="table-row"
       ref={ref}
       className={cn(
-        "border-border/20 border-b transition-colors last:border-0 hover:bg-muted/40",
+        "border-border/20 hover:bg-muted/40 border-b transition-colors last:border-0",
         className,
       )}
       {...props}
@@ -189,9 +189,9 @@ const HeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(
             onClick={onSort}
             className={cn(
               "inline-flex items-center gap-1",
-              "text-label-caps uppercase tracking-wider",
-              "transition-colors hover:text-foreground",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "text-label-caps tracking-wider uppercase",
+              "hover:text-foreground transition-colors",
+              "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
             )}
           >
             {children}

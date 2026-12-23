@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Alert } from "../../primitives/alert/index.js";
 import { Button } from "../../primitives/button/index.js";
@@ -94,7 +94,6 @@ const BotRoster = forwardRef<HTMLDivElement, BotRosterProps>(
       );
     } else if (loading) {
       content = (
-        // biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control
         <div role="status" className={LAYOUT[layout]}>
           <span className="sr-only">{text.loading}</span>
           {["a", "b", "c"].map((row) => (

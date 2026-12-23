@@ -29,7 +29,7 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
         <div
           data-slot="file-part"
           className={cn(
-            "my-2 inline-flex items-center gap-2 rounded-md border border-border bg-muted/30 px-3 py-2",
+            "border-border bg-muted/30 my-2 inline-flex items-center gap-2 rounded-md border px-3 py-2",
             "text-body-sm text-muted-foreground",
           )}
         >
@@ -41,12 +41,12 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
     }
     return (
       <figure
-        className="my-3 overflow-hidden rounded-lg border border-border"
+        className="border-border my-3 overflow-hidden rounded-lg border"
         data-loopzero-file="image"
       >
         <img src={safeUrl} alt={label} className="block max-w-full" loading="lazy" />
         {part.filename ? (
-          <figcaption className="border-border border-t bg-muted/30 px-3 py-1.5 font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+          <figcaption className="border-border bg-muted/30 text-label-caps text-muted-foreground border-t px-3 py-1.5 font-mono tracking-wider uppercase">
             {part.filename}
           </figcaption>
         ) : null}
@@ -57,12 +57,12 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
   return (
     <div
       className={cn(
-        "my-2 inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2",
+        "border-border bg-card my-2 inline-flex items-center gap-2 rounded-md border px-3 py-2",
         "text-body-sm",
       )}
       data-loopzero-file="generic"
     >
-      <FileIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+      <FileIcon className="text-muted-foreground size-4" aria-hidden="true" />
       {safeUrl ? (
         <a href={safeUrl} className="text-primary hover:text-primary-deep hover:underline">
           {label}
@@ -70,7 +70,7 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
       ) : (
         <span>{label}</span>
       )}
-      <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+      <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
         {part.mediaType}
       </span>
     </div>

@@ -43,7 +43,7 @@ export const ShapesAndColors: Story = () => (
   <div className="grid gap-6">
     {BOT_FACE_SHAPES.map((shape) => (
       <div key={shape} className="flex flex-wrap items-center gap-4">
-        <span className="w-20 text-body-sm text-muted-foreground">{shape}</span>
+        <span className="text-body-sm text-muted-foreground w-20">{shape}</span>
         {BOT_FACE_COLORS.map((color) => (
           <BotFace key={color} look={{ shape, color }} seed={`${shape}-${color}`} size={48} />
         ))}
@@ -208,7 +208,7 @@ export const Departments: Story = () => (
   <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2">
     {BOT_DEPARTMENTS.map((department) => (
       <div key={department} className="flex flex-wrap items-center gap-4">
-        <span className="w-24 text-body-sm text-foreground capitalize">{department}</span>
+        <span className="text-body-sm text-foreground w-24 capitalize">{department}</span>
         {["scout", "quill", "ringer"].map((handle) => (
           <BotFace
             key={handle}

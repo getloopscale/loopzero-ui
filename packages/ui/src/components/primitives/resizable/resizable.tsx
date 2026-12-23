@@ -45,11 +45,11 @@ function ResizableHandle({ withHandle, className, ...props }: ResizableHandlePro
     <Separator
       data-slot="resizable-handle"
       className={cn(
-        "relative flex w-px shrink-0 items-center justify-center bg-border transition-colors",
+        "bg-border relative flex w-px shrink-0 items-center justify-center transition-colors",
         "data-[separator=active]:bg-primary data-[separator=hover]:bg-primary/60",
-        "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1",
+        "focus-visible:ring-ring focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:outline-none",
         // A wider invisible hit area than the 1px line.
-        "after:-translate-x-1/2 after:absolute after:inset-y-0 after:left-1/2 after:w-1",
+        "after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2",
         "aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full",
         "aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1",
         "aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0",
@@ -61,14 +61,14 @@ function ResizableHandle({ withHandle, className, ...props }: ResizableHandlePro
       {withHandle ? (
         <div
           data-slot="resizable-handle-grip"
-          className="z-10 flex h-4 w-3 items-center justify-center rounded-xs border border-border bg-muted"
+          className="border-border bg-muted z-10 flex h-4 w-3 items-center justify-center rounded-xs border"
         >
-          <GripVertical aria-hidden="true" className="size-2.5 text-muted-foreground" />
+          <GripVertical aria-hidden="true" className="text-muted-foreground size-2.5" />
         </div>
       ) : null}
     </Separator>
   );
 }
 
-export { ResizableHandle, ResizablePanel, ResizablePanelGroup, useDefaultLayout };
 export type { ResizableHandleProps };
+export { ResizableHandle, ResizablePanel, ResizablePanelGroup, useDefaultLayout };

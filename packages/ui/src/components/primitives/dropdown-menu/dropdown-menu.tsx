@@ -1,7 +1,7 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
-import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -44,7 +44,7 @@ const Content = forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 min-w-[12rem] overflow-hidden rounded-lg border bg-popover p-1",
+        "bg-popover z-50 min-w-[12rem] overflow-hidden rounded-lg border p-1",
         "text-popover-foreground shadow-md",
         "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
         "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
@@ -66,8 +66,8 @@ const Item = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Item>, ItemProps
       data-slot="dropdown-menu-item"
       ref={ref}
       className={cn(
-        "relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5",
-        "font-sans text-body-sm text-foreground outline-none",
+        "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 select-none",
+        "text-body-sm text-foreground font-sans outline-none",
         "transition-colors",
         "focus:bg-muted focus:text-foreground",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
@@ -89,9 +89,9 @@ const CheckboxItem = forwardRef<
     ref={ref}
     checked={checked}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-md py-1.5 pr-2 pl-8",
-      "font-sans text-body-sm text-foreground outline-none",
-      "transition-colors focus:bg-muted focus:text-foreground",
+      "relative flex cursor-default items-center rounded-md py-1.5 pr-2 pl-8 select-none",
+      "text-body-sm text-foreground font-sans outline-none",
+      "focus:bg-muted focus:text-foreground transition-colors",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
@@ -115,9 +115,9 @@ const RadioItem = forwardRef<
     data-slot="dropdown-menu-radio-item"
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-md py-1.5 pr-2 pl-8",
-      "font-sans text-body-sm text-foreground outline-none",
-      "transition-colors focus:bg-muted focus:text-foreground",
+      "relative flex cursor-default items-center rounded-md py-1.5 pr-2 pl-8 select-none",
+      "text-body-sm text-foreground font-sans outline-none",
+      "focus:bg-muted focus:text-foreground transition-colors",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
@@ -143,7 +143,7 @@ const Label = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Label>, LabelPr
       data-slot="dropdown-menu-label"
       ref={ref}
       className={cn(
-        "px-2 py-1.5 font-medium font-sans text-label-caps text-muted-foreground uppercase tracking-wider",
+        "text-label-caps text-muted-foreground px-2 py-1.5 font-sans font-medium tracking-wider uppercase",
         inset && "pl-8",
         className,
       )}
@@ -160,7 +160,7 @@ const Separator = forwardRef<
   <DropdownMenuPrimitive.Separator
     data-slot="dropdown-menu-separator"
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-border/40", className)}
+    className={cn("bg-border/40 -mx-1 my-1 h-px", className)}
     {...props}
   />
 ));
@@ -168,7 +168,7 @@ Separator.displayName = "DropdownMenu.Separator";
 
 const Shortcut = ({ className, ...props }: HTMLAttributes<HTMLSpanElement>) => (
   <span
-    className={cn("ml-auto font-mono text-label text-muted-foreground", className)}
+    className={cn("text-label text-muted-foreground ml-auto font-mono", className)}
     {...props}
   />
 );
@@ -182,8 +182,8 @@ const SubTrigger = forwardRef<
     data-slot="dropdown-menu-sub-trigger"
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5",
-      "font-sans text-body-sm text-foreground outline-none",
+      "flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 select-none",
+      "text-body-sm text-foreground font-sans outline-none",
       "focus:bg-muted data-[state=open]:bg-muted",
       inset && "pl-8",
       className,
@@ -204,7 +204,7 @@ const SubContent = forwardRef<
     data-slot="dropdown-menu-sub-content"
     ref={ref}
     className={cn(
-      "z-50 min-w-[12rem] overflow-hidden rounded-lg border bg-popover p-1",
+      "bg-popover z-50 min-w-[12rem] overflow-hidden rounded-lg border p-1",
       "text-popover-foreground shadow-md",
       "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
       "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",

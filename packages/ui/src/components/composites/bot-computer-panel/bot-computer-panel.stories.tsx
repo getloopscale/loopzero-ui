@@ -5,7 +5,7 @@ import { BotComputerPanel, type BotComputerState } from "./bot-computer-panel.js
 export default { title: "Composites / Bot / BotComputerPanel" };
 
 const Screen = () => (
-  <div className="grid place-items-center bg-background text-body-sm text-muted-foreground">
+  <div className="bg-background text-body-sm text-muted-foreground grid place-items-center">
     The app puts the live screen here
   </div>
 );

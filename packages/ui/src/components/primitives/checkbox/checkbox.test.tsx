@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Checkbox } from "./checkbox.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Checkbox", () => {
   it("reflects controlled checked state", () => {
     render(<Checkbox aria-label="On" checked />);

@@ -14,9 +14,9 @@ export default {
 
 export const Default: Story = () => (
   <LoopZeroUIProvider>
-    <div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-      <h2 className="mb-2 font-display text-display-md">Primary entry point</h2>
-      <p className="mb-4 text-body-md text-muted-foreground">
+    <div className="border-border bg-card text-card-foreground rounded-lg border p-6">
+      <h2 className="font-display text-display-md mb-2">Primary entry point</h2>
+      <p className="text-body-md text-muted-foreground mb-4">
         Wrap your app root with the LoopZeroUIProvider component. Theme and toasts are wired with
         sensible defaults (loopscale, dark mode, bottom-right toaster).
       </p>
@@ -27,9 +27,9 @@ export const Default: Story = () => (
 
 export const LightMode: Story = () => (
   <LoopZeroUIProvider theme={{ defaultMode: "light", storageKey: null }}>
-    <div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-      <h2 className="mb-2 font-display text-display-md">Light mode override</h2>
-      <p className="mb-4 text-body-md text-muted-foreground">
+    <div className="border-border bg-card text-card-foreground rounded-lg border p-6">
+      <h2 className="font-display text-display-md mb-2">Light mode override</h2>
+      <p className="text-body-md text-muted-foreground mb-4">
         Pass <code>defaultMode</code> via the <code>theme</code> prop to flip the initial mode
         without leaving the wrapper.
       </p>
@@ -40,9 +40,9 @@ export const LightMode: Story = () => (
 
 export const CustomTheme: Story = () => (
   <LoopZeroUIProvider theme={{ defaultTheme: "classic-paper", storageKey: null }}>
-    <div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-      <h2 className="mb-2 font-display text-display-md">Classic paper</h2>
-      <p className="mb-4 text-body-md text-muted-foreground">
+    <div className="border-border bg-card text-card-foreground rounded-lg border p-6">
+      <h2 className="font-display text-display-md mb-2">Classic paper</h2>
+      <p className="text-body-md text-muted-foreground mb-4">
         Pick any registered theme by name via the <code>theme</code> prop.
       </p>
       <Button>Classic</Button>
@@ -52,9 +52,9 @@ export const CustomTheme: Story = () => (
 
 export const TopLeftToaster: Story = () => (
   <LoopZeroUIProvider toaster={{ position: "top-left" }}>
-    <div className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-      <h2 className="mb-2 font-display text-display-md">Custom toaster position</h2>
-      <p className="mb-4 text-body-md text-muted-foreground">
+    <div className="border-border bg-card text-card-foreground rounded-lg border p-6">
+      <h2 className="font-display text-display-md mb-2">Custom toaster position</h2>
+      <p className="text-body-md text-muted-foreground mb-4">
         Pass <code>position</code> via the <code>toaster</code> prop to move the toast viewport
         without touching the inner Toaster instance.
       </p>

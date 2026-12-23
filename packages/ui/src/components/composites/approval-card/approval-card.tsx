@@ -1,7 +1,7 @@
-import { type VariantProps, cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { AlertTriangle, Lock, ShieldCheck } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
@@ -18,7 +18,7 @@ import { Button } from "../../primitives/button/index.js";
  */
 
 const cardVariants = cva(
-  "grid w-full gap-3 rounded-xl border border-border p-4 transition-colors duration-base ease-out-soft",
+  "border-border duration-base ease-out-soft grid w-full gap-3 rounded-xl border p-4 transition-colors",
   {
     variants: {
       severity: {
@@ -106,7 +106,7 @@ const ApprovalCard = forwardRef<HTMLElement, ApprovalCardProps>(
           </span>
           <div className="grid min-w-0 flex-1 gap-1">
             {requestedBy ? (
-              <p className="flex min-w-0 items-center gap-2 text-body-sm text-muted-foreground">
+              <p className="text-body-sm text-muted-foreground flex min-w-0 items-center gap-2">
                 {requestedBy.face ? (
                   <StillFace look={requestedBy.face} size={24} className="shrink-0" />
                 ) : null}
@@ -114,7 +114,7 @@ const ApprovalCard = forwardRef<HTMLElement, ApprovalCardProps>(
               </p>
             ) : null}
             <h4 className="font-display text-foreground text-title-md tracking-tight">{title}</h4>
-            <code className="overflow-hidden break-words font-mono text-code-md text-muted-foreground">
+            <code className="text-code-md text-muted-foreground overflow-hidden font-mono break-words">
               {request}
             </code>
             {description ? (
@@ -123,8 +123,8 @@ const ApprovalCard = forwardRef<HTMLElement, ApprovalCardProps>(
           </div>
         </header>
         {details ? (
-          <details className="rounded-md border border-border/40 bg-background/40 px-3 py-2 text-body-sm">
-            <summary className="cursor-pointer select-none font-mono text-label text-muted-foreground">
+          <details className="border-border/40 bg-background/40 text-body-sm rounded-md border px-3 py-2">
+            <summary className="text-label text-muted-foreground cursor-pointer font-mono select-none">
               Show details
             </summary>
             <div className="mt-2 break-words">{details}</div>

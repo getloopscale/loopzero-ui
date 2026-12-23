@@ -1,10 +1,10 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Button } from "../button/button.js";
 import { Tooltip } from "./tooltip.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("Tooltip", () => {
   it("does not render content initially", () => {
     render(

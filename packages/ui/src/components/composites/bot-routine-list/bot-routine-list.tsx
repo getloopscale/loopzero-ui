@@ -1,6 +1,6 @@
 import { CalendarClock, Webhook, Zap } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
@@ -93,7 +93,7 @@ const BotRoutineList = forwardRef<HTMLDivElement, BotRoutineListProps>(
             className="border-0 bg-transparent px-4 py-8"
           />
         ) : (
-          <ul aria-label={text.list} className="divide-y divide-border">
+          <ul aria-label={text.list} className="divide-border divide-y">
             {routines.map((routine) => {
               const enabled = routine.enabled !== false;
               const busy = routine.id === pendingId;
@@ -103,11 +103,11 @@ const BotRoutineList = forwardRef<HTMLDivElement, BotRoutineListProps>(
                 <li key={routine.id} className="grid gap-2 py-4" aria-busy={busy || undefined}>
                   <p
                     id={`routine-${routine.id}`}
-                    className="whitespace-pre-wrap break-words text-body-md"
+                    className="text-body-md break-words whitespace-pre-wrap"
                   >
                     {routine.instruction}
                   </p>
-                  <p className="flex min-w-0 items-start gap-1.5 text-body-sm text-muted-foreground">
+                  <p className="text-body-sm text-muted-foreground flex min-w-0 items-start gap-1.5">
                     {StartIcon ? (
                       <StartIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                     ) : null}
@@ -118,8 +118,8 @@ const BotRoutineList = forwardRef<HTMLDivElement, BotRoutineListProps>(
                     </span>
                   </p>
                   {routine.webhookUrl ? (
-                    <div className="flex min-w-0 max-w-md items-center gap-1 rounded-md bg-muted py-1 pr-1 pl-3">
-                      <code className="min-w-0 flex-1 truncate text-code-sm">
+                    <div className="bg-muted flex max-w-md min-w-0 items-center gap-1 rounded-md py-1 pr-1 pl-3">
+                      <code className="text-code-sm min-w-0 flex-1 truncate">
                         {routine.webhookUrl}
                       </code>
                       <CopyButton
@@ -130,13 +130,13 @@ const BotRoutineList = forwardRef<HTMLDivElement, BotRoutineListProps>(
                     </div>
                   ) : null}
                   {lastRun ? (
-                    <div className="flex min-w-0 flex-wrap items-center gap-2 text-body-sm text-muted-foreground">
+                    <div className="text-body-sm text-muted-foreground flex min-w-0 flex-wrap items-center gap-2">
                       <Badge size="sm" variant={STATE_VARIANT[lastRun.state]}>
                         {text.states[lastRun.state]}
                       </Badge>
                       {lastRun.at ? <span>{lastRun.at}</span> : null}
                       {lastRun.error ? (
-                        <span className="min-w-0 break-words text-foreground">{lastRun.error}</span>
+                        <span className="text-foreground min-w-0 break-words">{lastRun.error}</span>
                       ) : null}
                     </div>
                   ) : null}

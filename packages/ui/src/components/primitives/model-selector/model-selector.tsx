@@ -1,7 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export interface ModelOption {
@@ -49,21 +49,21 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
             ref={ref}
             type="button"
             className={cn(
-              "inline-flex items-center whitespace-nowrap transition-colors duration-base ease-out-soft",
+              "duration-base ease-out-soft inline-flex items-center whitespace-nowrap transition-colors",
               isQuiet
-                ? "h-7 min-w-0 gap-1 rounded-md px-2 font-mono text-muted-foreground text-xs hover:bg-muted hover:text-foreground"
-                : "h-8 gap-2 rounded-full border border-border/60 bg-card px-3 font-medium font-sans text-body-sm text-foreground hover:bg-muted",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                ? "text-muted-foreground hover:bg-muted hover:text-foreground h-7 min-w-0 gap-1 rounded-md px-2 font-mono text-xs"
+                : "border-border/60 bg-card text-body-sm text-foreground hover:bg-muted h-8 gap-2 rounded-full border px-3 font-sans font-medium",
+              "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               className,
             )}
             {...props}
           >
             {isQuiet ? null : (
-              <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              <span className="bg-primary size-1.5 shrink-0 rounded-full" aria-hidden="true" />
             )}
             <span className="min-w-0 truncate">{current?.label ?? "Select model"}</span>
             <ChevronDown
-              className={cn("shrink-0", isQuiet ? "size-3.5" : "size-3 text-muted-foreground")}
+              className={cn("shrink-0", isQuiet ? "size-3.5" : "text-muted-foreground size-3")}
               aria-hidden="true"
             />
           </button>
@@ -73,7 +73,7 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
             sideOffset={6}
             align="end"
             className={cn(
-              "z-50 min-w-[14rem] overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[14rem] overflow-hidden rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
@@ -92,17 +92,17 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
                 <span className="flex flex-col">
                   <span className="font-medium">{opt.label}</span>
                   {opt.vendor ? (
-                    <span className="font-mono text-label text-muted-foreground">{opt.vendor}</span>
+                    <span className="text-label text-muted-foreground font-mono">{opt.vendor}</span>
                   ) : null}
                 </span>
                 <span className="flex items-center gap-2">
                   {opt.tag ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-accent-foreground text-label uppercase">
+                    <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
                       {opt.tag === "smart" ? <Sparkles className="size-3" /> : null}
                       {opt.tag}
                     </span>
                   ) : null}
-                  {opt.id === value ? <Check className="size-3.5 text-primary" /> : null}
+                  {opt.id === value ? <Check className="text-primary size-3.5" /> : null}
                 </span>
               </DropdownMenu.Item>
             ))}

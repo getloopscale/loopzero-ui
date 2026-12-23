@@ -12,13 +12,7 @@ function setWindowHeight(px: number) {
   Object.defineProperty(window, "innerHeight", { configurable: true, value: px });
 }
 
-function Harness({
-  onSubmit,
-  initial = "",
-}: {
-  onSubmit?: (v: string) => void;
-  initial?: string;
-}) {
+function Harness({ onSubmit, initial = "" }: { onSubmit?: (v: string) => void; initial?: string }) {
   const [value, setValue] = useState(initial);
   return (
     <ChatComposer

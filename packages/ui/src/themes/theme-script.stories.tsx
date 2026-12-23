@@ -17,7 +17,7 @@ export const Default: Story = () => (
       hydration. Inspect the DOM tree to see it.
     </p>
     <ThemeScript />
-    <p className="font-mono text-code-sm text-muted-foreground">
+    <p className="text-code-sm text-muted-foreground font-mono">
       Default args: defaultTheme="loopscale" · defaultMode="dark" · storageKey="loopzero-ui:theme"
     </p>
   </div>

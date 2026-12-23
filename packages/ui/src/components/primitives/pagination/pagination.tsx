@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
-import { forwardRef } from "react";
 import type { HTMLAttributes, KeyboardEvent } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -127,7 +127,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
     const buttonBase = cn(
       "inline-flex items-center justify-center rounded-md font-mono tabular-nums",
       "transition-colors",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
       sizeClass,
     );
 
@@ -198,7 +198,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 key={item}
                 aria-hidden="true"
                 className={cn(
-                  "inline-flex items-center justify-center text-muted-foreground",
+                  "text-muted-foreground inline-flex items-center justify-center",
                   sizeClass,
                 )}
               >

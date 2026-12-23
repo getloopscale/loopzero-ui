@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 /**
  * KaTeX math rendering — inline and block.
  *
@@ -13,7 +14,6 @@
  * once a math mdast extension is wired in (`mdast-util-math`, peer-dep).
  */
 import { useEffect, useState } from "react";
-import type { JSX } from "react";
 import { cn } from "../cn.js";
 
 interface KatexLib {
@@ -78,8 +78,8 @@ function MathImpl({ tex, inline, className }: MathProps): JSX.Element {
       <Tag
         className={cn(
           inline
-            ? "rounded bg-muted px-1.5 py-0.5 font-mono text-code-sm"
-            : "my-3 overflow-x-auto rounded-lg border border-border bg-muted/30 p-3 font-mono text-code-sm",
+            ? "bg-muted text-code-sm rounded px-1.5 py-0.5 font-mono"
+            : "border-border bg-muted/30 text-code-sm my-3 overflow-x-auto rounded-lg border p-3 font-mono",
           className,
         )}
       >

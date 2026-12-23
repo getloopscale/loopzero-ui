@@ -1,7 +1,7 @@
 import type { Root as HastRoot } from "hast";
 import type { Root as MdastRoot } from "mdast";
 import { describe, expect, it } from "vitest";
-import { type SlidePlugin, composePlugins } from "./plugin.js";
+import { composePlugins, type SlidePlugin } from "./plugin.js";
 import type { SlideValidationError } from "./schema.js";
 
 const emptyMdast = (): MdastRoot => ({ type: "root", children: [] });

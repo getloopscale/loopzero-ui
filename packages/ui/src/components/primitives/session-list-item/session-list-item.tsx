@@ -1,6 +1,6 @@
 import { Pin } from "lucide-react";
-import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -89,18 +89,18 @@ const SessionListItem = forwardRef<HTMLButtonElement, SessionListItemProps>(
       aria-current={active ? "true" : undefined}
       className={cn(
         "group grid w-full grid-cols-[auto_1fr_auto] items-center gap-2 rounded-md px-2 py-2 text-left",
-        "transition-colors duration-base ease-out-soft",
+        "duration-base ease-out-soft transition-colors",
         active
           ? "bg-muted text-foreground"
           : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
     >
       {pinned ? (
-        <Pin className="size-3.5 shrink-0 text-muted-foreground" aria-label="Pinned" role="img" />
+        <Pin className="text-muted-foreground size-3.5 shrink-0" aria-label="Pinned" role="img" />
       ) : status ? (
         <span
           className={cn("size-2 shrink-0 rounded-full", STATUS_CLASS[status])}
@@ -111,13 +111,13 @@ const SessionListItem = forwardRef<HTMLButtonElement, SessionListItemProps>(
         <span aria-hidden="true" />
       )}
       <span className="grid min-w-0">
-        <span className="truncate font-medium text-body-sm">{title}</span>
+        <span className="text-body-sm truncate font-medium">{title}</span>
         {(mode || timestamp) && (
-          <span className="mt-0.5 flex items-center gap-1.5 font-mono text-label text-muted-foreground">
+          <span className="text-label text-muted-foreground mt-0.5 flex items-center gap-1.5 font-mono">
             {mode ? (
               <span
                 className={cn(
-                  "inline-flex h-3.5 items-center rounded px-1 font-medium text-label-caps uppercase tracking-wider",
+                  "text-label-caps inline-flex h-3.5 items-center rounded px-1 font-medium tracking-wider uppercase",
                   MODE_CLASS[mode],
                 )}
               >
@@ -129,7 +129,7 @@ const SessionListItem = forwardRef<HTMLButtonElement, SessionListItemProps>(
         )}
       </span>
       {unread && unread > 0 ? (
-        <span className="inline-flex min-w-[1.25rem] shrink-0 items-center justify-center rounded-full bg-primary px-1.5 font-mono text-label text-primary-foreground tabular-nums">
+        <span className="bg-primary text-label text-primary-foreground inline-flex min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1.5 font-mono tabular-nums">
           {unread > 99 ? "99+" : unread}
         </span>
       ) : null}

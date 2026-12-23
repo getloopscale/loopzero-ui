@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 interface ContextWindowBarProps extends HTMLAttributes<HTMLDivElement> {
@@ -93,10 +93,10 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
       >
         {!compact ? (
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono text-label-caps text-muted-foreground uppercase tracking-wider">
+            <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               {label}
             </span>
-            <span className={cn("font-mono text-body-sm tabular-nums", textColor)}>
+            <span className={cn("text-body-sm font-mono tabular-nums", textColor)}>
               {known ? (
                 <>
                   {usedText} / {formatTokens(total)}{" "}
@@ -109,7 +109,7 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
           </div>
         ) : null}
         <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+          className="bg-muted h-1.5 w-full overflow-hidden rounded-full"
           role="progressbar"
           tabIndex={-1}
           aria-valuenow={known ? used : undefined}
@@ -119,14 +119,14 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
         >
           <div
             className={cn(
-              "h-full rounded-full transition-[width,background-color] duration-base ease-out-soft",
+              "duration-base ease-out-soft h-full rounded-full transition-[width,background-color]",
               barColor,
             )}
             style={{ width: `${percent}%` }}
           />
         </div>
         {trailing ? (
-          <div className="font-mono text-label text-muted-foreground">{trailing}</div>
+          <div className="text-label text-muted-foreground font-mono">{trailing}</div>
         ) : null}
       </div>
     );

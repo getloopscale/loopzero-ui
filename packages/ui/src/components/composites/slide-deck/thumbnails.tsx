@@ -172,6 +172,7 @@ export const Thumbnails: FC<ThumbnailsProps> = ({ className, scale = 0.18 }) => 
       }}
     >
       {slides.map((slide, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: ids may repeat; the position tells two equal slides apart
         <li key={`${slide.id ?? index}-${index}`}>
           <ThumbnailItem
             markdown={slide.markdown}

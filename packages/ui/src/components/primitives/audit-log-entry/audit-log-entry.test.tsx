@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type AuditEntry, AuditLogEntry } from "./audit-log-entry.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const baseEntry: AuditEntry = {
   id: "1",
   actor: { kind: "agent", name: "coder" },

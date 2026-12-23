@@ -6,8 +6,7 @@
  * Uses our `<Card>` primitive (composite-layer dep is allowed).
  */
 import { AlertCircleIcon, CheckCircleIcon, LoaderIcon, ShieldIcon, WrenchIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { ToolUIPart } from "../../../types/chat.js";
 
@@ -95,17 +94,17 @@ export function ToolCallPart({ part }: ToolCallPartProps): JSX.Element {
   return (
     <div
       data-slot="tool-call-part"
-      className={cn("my-3 overflow-hidden rounded-lg border border-border bg-card", "shadow-sm")}
+      className={cn("border-border bg-card my-3 overflow-hidden rounded-lg border", "shadow-sm")}
       data-loopzero-tool-call={part.state}
     >
-      <header className="flex items-center justify-between gap-3 border-border border-b bg-muted/30 px-3 py-1.5">
+      <header className="border-border bg-muted/30 flex items-center justify-between gap-3 border-b px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2">
-          <WrenchIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="truncate font-mono text-foreground text-label">{toolName}</span>
+          <WrenchIcon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
+          <span className="text-foreground text-label truncate font-mono">{toolName}</span>
         </div>
         <span
           className={cn(
-            "inline-flex items-center gap-1 text-label-caps uppercase tracking-wider",
+            "text-label-caps inline-flex items-center gap-1 tracking-wider uppercase",
             badge.tone,
           )}
         >
@@ -116,10 +115,10 @@ export function ToolCallPart({ part }: ToolCallPartProps): JSX.Element {
 
       {inputStr ? (
         <details className="border-border border-b" open={part.state === "input-streaming"}>
-          <summary className="cursor-pointer px-3 py-1.5 font-mono text-label-caps text-muted-foreground uppercase tracking-wider hover:text-foreground">
+          <summary className="text-label-caps text-muted-foreground hover:text-foreground cursor-pointer px-3 py-1.5 font-mono tracking-wider uppercase">
             Input
           </summary>
-          <pre className="overflow-x-auto bg-muted/20 px-3 py-2 text-code-sm">
+          <pre className="bg-muted/20 text-code-sm overflow-x-auto px-3 py-2">
             <code>{inputStr}</code>
           </pre>
         </details>
@@ -129,7 +128,7 @@ export function ToolCallPart({ part }: ToolCallPartProps): JSX.Element {
         <details open={part.state === "output-error" || part.state === "output-available"}>
           <summary
             className={cn(
-              "cursor-pointer px-3 py-1.5 font-mono text-label-caps uppercase tracking-wider hover:text-foreground",
+              "text-label-caps hover:text-foreground cursor-pointer px-3 py-1.5 font-mono tracking-wider uppercase",
               part.state === "output-error" ? "text-destructive" : "text-muted-foreground",
             )}
           >
@@ -137,7 +136,7 @@ export function ToolCallPart({ part }: ToolCallPartProps): JSX.Element {
           </summary>
           <pre
             className={cn(
-              "overflow-x-auto px-3 py-2 text-code-sm",
+              "text-code-sm overflow-x-auto px-3 py-2",
               part.state === "output-error" ? "bg-destructive/5" : "bg-muted/20",
             )}
           >

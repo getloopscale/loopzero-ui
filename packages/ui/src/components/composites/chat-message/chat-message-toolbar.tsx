@@ -2,8 +2,7 @@
  * `<ChatMessageToolbar>` — bottom-of-message bar holding actions + branch nav.
  * Forked from `vercel/ai-elements` `<MessageToolbar>` (Apache-2.0, NOTICE).
  */
-import type { HTMLAttributes } from "react";
-import type { JSX } from "react";
+import type { HTMLAttributes, JSX } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type ChatMessageToolbarProps = HTMLAttributes<HTMLDivElement>;

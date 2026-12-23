@@ -1,7 +1,7 @@
 import { Slot } from "@radix-ui/react-slot";
-import { type VariantProps, cva } from "class-variance-authority";
-import { forwardRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -21,10 +21,10 @@ import { cn } from "../../../lib/cn.js";
  */
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg",
-    "font-medium font-sans tracking-tight",
-    "transition-[box-shadow,background-color,color,transform] duration-base ease-out-soft",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "inline-flex items-center justify-center gap-2 rounded-lg whitespace-nowrap",
+    "font-sans font-medium tracking-tight",
+    "duration-base ease-out-soft transition-[box-shadow,background-color,color,transform]",
+    "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     // Tailwind v4 dropped the `button { cursor: pointer }` preflight rule
     // (https://tailwindcss.com/docs/upgrade-guide#default-button-cursor) so
     // every <button> now shows the default arrow cursor. Restore the
@@ -43,21 +43,21 @@ const buttonVariants = cva(
         primary: [
           "bg-foreground text-background",
           "hover:bg-foreground/90",
-          "active:scale-[0.98] active:bg-foreground/80",
+          "active:bg-foreground/80 active:scale-[0.98]",
         ],
         secondary: [
-          "border border-border bg-secondary text-secondary-foreground",
+          "border-border bg-secondary text-secondary-foreground border",
           "hover:bg-muted",
           "active:scale-[0.98]",
         ],
         accent: ["bg-accent text-accent-foreground", "hover:bg-accent-deep", "active:scale-[0.98]"],
         ghost: [
-          "bg-transparent text-foreground",
+          "text-foreground bg-transparent",
           "hover:bg-muted",
-          "active:scale-[0.98] active:bg-secondary",
+          "active:bg-secondary active:scale-[0.98]",
         ],
         link: [
-          "bg-transparent text-primary underline-offset-4",
+          "text-primary bg-transparent underline-offset-4",
           "hover:text-primary-deep hover:underline",
           "h-auto p-0",
         ],
@@ -68,12 +68,12 @@ const buttonVariants = cva(
         ],
       },
       size: {
-        sm: "h-8 px-3 text-body-sm",
+        sm: "text-body-sm h-8 px-3",
         // md: tier adjustable via density (CSS var on :root). See D3 ADR of
         // faang-density-tightening plan. Default `comfortable` density makes
         // this 36px (--loopscale-control-h: 2.25rem). sm and lg stay hardcoded.
-        md: "h-[var(--loopscale-control-h,2rem)] px-[var(--loopscale-control-px,0.75rem)] text-body-sm",
-        lg: "h-11 px-4 text-body-md",
+        md: "text-body-sm h-[var(--loopscale-control-h,2rem)] px-[var(--loopscale-control-px,0.75rem)]",
+        lg: "text-body-md h-11 px-4",
         icon: "h-[var(--loopscale-control-h,2rem)] w-[var(--loopscale-control-h,2rem)] p-0",
       },
     },

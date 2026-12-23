@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
@@ -28,13 +28,14 @@ const Skeleton = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     // placeholder mount as a separate "loading" event.
     const inLiveRegion = useInLiveRegion();
     return (
+      // biome-ignore lint/a11y/useAriaPropsSupportedByRole: the label is only set together with the role
       <div
         data-slot="skeleton"
         ref={ref}
         role={inLiveRegion ? undefined : "status"}
         aria-live={inLiveRegion ? undefined : "polite"}
         aria-label={inLiveRegion ? undefined : "Loading"}
-        className={cn("animate-pulse rounded-md bg-muted", className)}
+        className={cn("bg-muted animate-pulse rounded-md", className)}
         {...props}
       />
     );

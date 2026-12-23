@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 
 /**
@@ -71,7 +71,6 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
     const fillClass = INTENT_FILL[intent];
 
     return (
-      // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA `progressbar` is a status role (https://www.w3.org/TR/wai-aria-1.2/#progressbar) — NOT supposed to be focusable; screen readers announce updates without keyboard navigation.
       <div
         data-slot="progress"
         ref={ref}
@@ -80,7 +79,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         aria-valuemax={clampedMax}
         aria-valuenow={indeterminate ? undefined : clampedValue}
         aria-busy={indeterminate ? true : undefined}
-        className={cn("relative w-full overflow-hidden rounded-full bg-muted", height, className)}
+        className={cn("bg-muted relative w-full overflow-hidden rounded-full", height, className)}
         {...props}
       >
         {indeterminate ? (
@@ -95,7 +94,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         ) : (
           <div
             className={cn(
-              "h-full rounded-full transition-[width] duration-base ease-out-soft",
+              "duration-base ease-out-soft h-full rounded-full transition-[width]",
               "motion-reduce:transition-none",
               fillClass,
             )}

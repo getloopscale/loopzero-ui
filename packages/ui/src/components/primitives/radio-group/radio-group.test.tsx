@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { RadioGroup } from "./radio-group.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 describe("RadioGroup", () => {
   it("renders each item as a radio with accessible name", () => {
     render(

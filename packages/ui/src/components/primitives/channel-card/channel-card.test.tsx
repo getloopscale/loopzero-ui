@@ -1,9 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { type Channel, ChannelCard } from "./channel-card.js";
-
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { type Channel, ChannelCard } from "./channel-card.js";
 
 const connected: Channel = {
   id: "telegram-support",

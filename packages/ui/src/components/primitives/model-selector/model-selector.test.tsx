@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type ModelOption, ModelSelector } from "./model-selector.js";
 
-import { expectNoA11yViolations } from "../../../test/a11y.js";
 const options: ModelOption[] = [
   { id: "opus", label: "Opus 4.7", vendor: "Anthropic" },
   { id: "sonnet", label: "Sonnet 4.6", vendor: "Anthropic" },

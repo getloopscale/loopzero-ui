@@ -4,7 +4,7 @@ import { SessionListItem } from "./session-list-item.js";
 export default { title: "Primitives / App Chrome / SessionListItem" };
 
 export const States: Story = () => (
-  <div className="grid max-w-xs gap-1 rounded-xl border border-border/40 bg-card p-2">
+  <div className="border-border/40 bg-card grid max-w-xs gap-1 rounded-xl border p-2">
     <SessionListItem
       title="Build the alignment grid demo"
       status="running"

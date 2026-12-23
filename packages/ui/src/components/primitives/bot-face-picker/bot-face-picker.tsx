@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useId } from "react";
 import type { HTMLAttributes } from "react";
+import { forwardRef, useId } from "react";
 import {
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
@@ -168,7 +168,7 @@ function ColorOptions({
             className={cn(
               "relative grid size-8 cursor-pointer place-items-center rounded-full border-2",
               FOCUS,
-              color === selected ? "border-foreground" : "border-transparent hover:border-border",
+              color === selected ? "border-foreground" : "hover:border-border border-transparent",
             )}
           >
             <input
@@ -265,7 +265,7 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
             />
           ) : null}
           <details className="min-w-0">
-            <summary className="w-fit cursor-pointer rounded-sm py-1 text-body-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <summary className="text-body-sm text-foreground focus-visible:ring-ring w-fit cursor-pointer rounded-sm py-1 focus-visible:ring-2 focus-visible:outline-none">
               {text.more}
             </summary>
             <div className="mt-3 grid gap-4">
