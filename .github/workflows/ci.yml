@@ -104,13 +104,14 @@ jobs:
       - run: pnpm --filter=loopzero-ui quality:attw
       # attw resolves the package's own imports and nothing behind them, so types that name a
       # package the consumer does not have pass it. An empty project that checks libraries sees
-      # those too (#45, #46, #47).
-      - name: An app with React 19 type checks against the packed package
+      # those too (#45, #46, #47). It installs without a lockfile because a new app has none, and
+      # without install scripts, so nothing it downloads runs before the compiler does.
+      - name: An app with React 19 type checks against the packed package # zizmor: ignore[adhoc-packages]
         run: |
           pnpm --dir packages/ui pack --pack-destination "$RUNNER_TEMP/pack"
           mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
           npm init --yes > /dev/null
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz react@19 react-dom@19 \
+          npm install --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz react@19 react-dom@19 \
             @types/react@19 @types/react-dom@19 typescript-5@npm:typescript@5.9 typescript-7@npm:typescript@7
           printf '%s\n' 'import * as ui from "loopzero-ui";' \
             'import { SlideDeck } from "loopzero-ui/slide-deck";' \
