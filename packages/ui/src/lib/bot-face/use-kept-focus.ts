@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export const focusIsLost = () =>
   !document.activeElement || document.activeElement === document.body;
@@ -7,10 +7,10 @@ export const focusIsLost = () =>
  * Keeps the focus near a button that its own action takes off the page. Call `watch` when the
  * action starts. Once `gone` is true and the focus has nowhere to be, it moves to the element of
  * the returned ref, which needs `tabIndex={-1}`.
+ *
+ * The return type is inferred: React 18 and 19 type a ref in ways one annotation cannot satisfy.
  */
-export function useKeptFocus<T extends HTMLElement>(
-  gone: boolean,
-): { target: RefObject<T | null>; watch: () => void } {
+export function useKeptFocus<T extends HTMLElement>(gone: boolean) {
   const target = useRef<T>(null);
   const expected = useRef(false);
   useEffect(() => {

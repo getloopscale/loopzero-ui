@@ -9,7 +9,7 @@ import { focusIsLost } from "./use-kept-focus.js";
 export function useBotAction(): AsyncAction {
   const { run: start, ...action } = useAsyncAction();
   const { pending } = action;
-  const from = useRef<Element>(null);
+  const from = useRef<Element | null>(null);
   const run = useCallback(
     (work: () => unknown) => {
       from.current ??= document.activeElement;
