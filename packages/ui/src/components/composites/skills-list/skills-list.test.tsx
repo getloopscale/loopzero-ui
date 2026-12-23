@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { Skill } from "../../primitives/skill-card/index.js";
 import { SkillsList } from "./skills-list.js";
 
@@ -29,5 +30,23 @@ describe("SkillsList", () => {
   it("can hide the search input via searchable=false", () => {
     render(<SkillsList skills={skills} searchable={false} />);
     expect(screen.queryByPlaceholderText(/filter/i)).not.toBeInTheDocument();
+  });
+});
+
+describe("SkillsList empty and Swedish", () => {
+  it("says there are no skills, instead of blaming the filter", () => {
+    render(<SkillsList skills={[]} />);
+    expect(screen.getByText("No skills yet.")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", async () => {
+    const user = userEvent.setup();
+    render(
+      <I18nProvider locale="sv">
+        <SkillsList skills={skills} />
+      </I18nProvider>,
+    );
+    await user.type(screen.getByRole("searchbox", { name: "Filtrera färdigheter" }), "zz");
+    expect(screen.getByText("Inga färdigheter matchar ”zz”.")).toBeInTheDocument();
   });
 });

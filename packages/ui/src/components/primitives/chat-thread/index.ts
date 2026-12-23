@@ -1,1 +1,1 @@
-export { ChatThread } from "./chat-thread.js";
+export { ChatThread, type ChatThreadProps } from "./chat-thread.js";

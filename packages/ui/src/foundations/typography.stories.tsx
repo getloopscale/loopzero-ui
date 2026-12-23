@@ -1,4 +1,5 @@
 import type { Story } from "@ladle/react";
+import { scrollRegion } from "../lib/scroll-region.js";
 
 export default { title: "Foundations / Typography" };
 
@@ -18,7 +19,7 @@ const SCALE = [
 ];
 
 export const Scale: Story = () => (
-  <div className="grid gap-8">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-8 [overflow-wrap:anywhere]">
     <header className="grid gap-1">
       <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
         foundations / typography
@@ -34,11 +35,14 @@ export const Scale: Story = () => (
 
     <section className="divide-border/40 bg-card grid divide-y rounded-2xl border">
       {SCALE.map((s) => (
-        <div key={s.name} className="grid grid-cols-[160px_1fr] items-baseline gap-6 px-5 py-4">
+        <div
+          key={s.name}
+          className="grid items-baseline gap-2 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6"
+        >
           <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
             text-{s.name}
           </code>
-          <p className={s.class}>{s.sample}</p>
+          <p className={`min-w-0 [overflow-wrap:anywhere] ${s.class}`}>{s.sample}</p>
         </div>
       ))}
     </section>
@@ -47,7 +51,10 @@ export const Scale: Story = () => (
       <p className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
         font-mono · code-md / code-sm
       </p>
-      <pre className="bg-muted/40 text-code-md text-foreground overflow-x-auto rounded-lg p-4 font-mono">
+      <pre
+        {...scrollRegion("Code sample")}
+        className="bg-muted/40 text-code-md text-foreground overflow-x-auto rounded-lg p-4 font-mono"
+      >
         {`$ loopzero deploy api web worker
 ✓ Build success (24s, 35.7k tokens)
 ✓ Deploy live → https://acme-api.getloopscale.com`}

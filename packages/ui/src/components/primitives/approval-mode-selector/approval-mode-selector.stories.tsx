@@ -9,7 +9,13 @@ export const Interactive: Story = () => {
   return (
     <div className="max-w-sm">
       <ApprovalModeSelector value={mode} onChange={setMode} />
-      <p className="text-muted-foreground mt-3 font-mono text-xs">value: {mode}</p>
+      <p className="text-muted-foreground mt-3 font-mono text-xs [overflow-wrap:anywhere]">
+        value: {mode}
+      </p>
     </div>
   );
 };
+
+export const Disabled: Story = () => (
+  <ApprovalModeSelector value="readonly" onChange={() => undefined} disabled />
+);

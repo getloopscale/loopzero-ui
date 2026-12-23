@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { AgentEvent } from "../../../types/agent.js";
 import { AgentTimeline } from "./agent-timeline.js";
 
@@ -51,5 +52,19 @@ describe("AgentTimeline", () => {
     expect(screen.getAllByLabelText("running").length).toBe(1);
     expect(screen.getAllByLabelText("pending").length).toBe(1);
     expect(screen.getAllByLabelText("failed").length).toBe(1);
+  });
+
+  it("says so when there are no events", () => {
+    render(<AgentTimeline events={[]} />);
+    expect(screen.getByRole("listitem")).toHaveTextContent("No activity yet.");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AgentTimeline events={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Ingen aktivitet ännu.")).toBeInTheDocument();
   });
 });

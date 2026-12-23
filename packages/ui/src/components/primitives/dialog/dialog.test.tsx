@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Button } from "../button/button.js";
 import { Dialog } from "./dialog.js";
@@ -95,4 +96,17 @@ describe("Dialog", () => {
     await user.click(screen.getByRole("button", { name: "Open" }));
     expect(screen.getByRole("button", { name: "Close" })).toBeDefined();
   });
+});
+
+it("Dialog names its close button in Swedish", () => {
+  render(
+    <I18nProvider locale="sv">
+      <Dialog open>
+        <Dialog.Content aria-describedby={undefined}>
+          <Dialog.Title>Memory</Dialog.Title>
+        </Dialog.Content>
+      </Dialog>
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("button", { name: "Stäng" })).toBeInTheDocument();
 });

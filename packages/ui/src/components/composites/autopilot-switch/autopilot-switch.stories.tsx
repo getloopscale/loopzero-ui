@@ -29,3 +29,26 @@ export const Failed: Story = () => (
     error="Only the owner of the project can change this."
   />
 );
+
+/** The switch waits for the promise and says why it stays where it was. */
+export const Refused: Story = () => (
+  <AutopilotSwitch
+    className="max-w-md"
+    checked={false}
+    onCheckedChange={async () => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      throw new Error("Only the owner of the project can change this.");
+    }}
+    description="Everything waits for your approval."
+  />
+);
+
+export const Disabled: Story = () => (
+  <AutopilotSwitch
+    className="max-w-md"
+    checked={false}
+    disabled
+    onCheckedChange={() => undefined}
+    description="Only the owner of the project can change this."
+  />
+);

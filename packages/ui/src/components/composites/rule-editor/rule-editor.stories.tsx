@@ -38,3 +38,14 @@ export const EditExisting: Story = () => (
     />
   </div>
 );
+
+export const SaveFails: Story = () => (
+  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+    <RuleEditor
+      initial={sample}
+      onSave={() => Promise.reject(new Error("The connection dropped"))}
+      onCancel={() => undefined}
+      onDelete={() => new Promise(() => undefined)}
+    />
+  </div>
+);

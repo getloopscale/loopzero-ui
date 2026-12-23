@@ -178,3 +178,58 @@ describe("FormField", () => {
     expect(screen.getByText("H").className).toContain("text-body-md");
   });
 });
+
+describe("FormField in use", () => {
+  it("describes the control only by what is on the page", () => {
+    const field = (parts: { invalid?: boolean; hint?: string; error?: string }) => (
+      <FormField invalid={parts.invalid}>
+        <FormField.Label>Email</FormField.Label>
+        <FormField.Control>
+          <Input />
+        </FormField.Control>
+        <FormField.Hint>{parts.hint}</FormField.Hint>
+        <FormField.Error>{parts.error}</FormField.Error>
+      </FormField>
+    );
+    const { rerender } = render(field({}));
+    const input = screen.getByRole("textbox", { name: "Email" });
+    expect(input).not.toHaveAttribute("aria-describedby");
+    rerender(field({ hint: "Work address" }));
+    expect(input).toHaveAccessibleDescription("Work address");
+    rerender(field({ invalid: true, hint: "Work address", error: "Required." }));
+    expect(input).toHaveAccessibleDescription("Required.");
+    rerender(field({ invalid: true }));
+    expect(input).not.toHaveAttribute("aria-describedby");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("keeps a description the control already had", () => {
+    render(
+      <>
+        <p id="note">Shown on the invoice.</p>
+        <FormField>
+          <FormField.Label>Name</FormField.Label>
+          <FormField.Control>
+            <Input aria-describedby="note" />
+          </FormField.Control>
+          <FormField.Hint>As in the contract.</FormField.Hint>
+        </FormField>
+      </>,
+    );
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(
+      "Shown on the invoice. As in the contract.",
+    );
+  });
+
+  it("marks the control as required when the label is", () => {
+    render(
+      <FormField>
+        <FormField.Label required>Email</FormField.Label>
+        <FormField.Control>
+          <Input />
+        </FormField.Control>
+      </FormField>,
+    );
+    expect(screen.getByRole("textbox", { name: "Email" })).toBeRequired();
+  });
+});

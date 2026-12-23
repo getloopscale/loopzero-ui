@@ -1,5 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   BOT_DEPARTMENTS,
@@ -17,6 +17,11 @@ import {
 } from "./index.js";
 
 const LOOK = { shape: "round", color: "blue" } as const;
+const movePointer = () =>
+  act(async () => {
+    window.dispatchEvent(new MouseEvent("pointermove", { clientX: 900, clientY: 0 }));
+    await new Promise((resolve) => setTimeout(resolve, 40));
+  });
 const pathsOf = (root: ParentNode) =>
   [...root.querySelectorAll("path")].map((path) => path.getAttribute("d"));
 
@@ -100,19 +105,31 @@ describe("BotFace", () => {
   });
 
   it("turns the eyes toward the pointer only when asked", async () => {
-    const move = async () => {
-      await act(async () => {
-        window.dispatchEvent(new MouseEvent("pointermove", { clientX: 900, clientY: 0 }));
-        await new Promise((resolve) => setTimeout(resolve, 40));
-      });
-    };
     const { container, rerender } = render(<BotFace look={LOOK} />);
     const gaze = () => container.querySelector<SVGGElement>('[data-part="gaze"]')?.style.transform;
-    await move();
+    await movePointer();
     expect(gaze()).toBeFalsy();
     rerender(<BotFace look={LOOK} followPointer />);
-    await move();
+    await movePointer();
     expect(gaze()).toMatch(/^translate\((?!0\.00px)/);
+  });
+
+  it("keeps following the pointer after it springs into a new look", async () => {
+    const { container, rerender } = render(<BotFace look={LOOK} followPointer morph />);
+    rerender(<BotFace look={{ ...LOOK, shape: "heart" }} followPointer morph />);
+    await movePointer();
+    const gaze = container.querySelector<SVGGElement>('[data-part="gaze"]');
+    expect(gaze?.style.transform).toMatch(/^translate\((?!0\.00px)/);
+  });
+
+  it("stops following the pointer when reduced motion is turned on later", async () => {
+    const preference = { matches: false };
+    vi.stubGlobal("matchMedia", () => preference);
+    const { container } = render(<BotFace look={LOOK} followPointer />);
+    preference.matches = true;
+    await movePointer();
+    vi.unstubAllGlobals();
+    expect(container.querySelector<SVGGElement>('[data-part="gaze"]')?.style.transform).toBeFalsy();
   });
 
   it("has no a11y violations", async () => {

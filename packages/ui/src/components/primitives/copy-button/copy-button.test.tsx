@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { CopyButton } from "./copy-button.js";
 
 function stubClipboard(impl: (value: string) => Promise<void>) {
@@ -143,5 +144,21 @@ describe("CopyButton — a11y", () => {
     stubClipboard(() => Promise.resolve());
     const { container } = render(<CopyButton value="x" variant="outline" label="Copy" />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("CopyButton: name", () => {
+  it("has a name when it shows only an icon", () => {
+    render(<CopyButton value="x" />);
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <CopyButton value="x" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Kopiera" })).toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotMessage } from "./bot-message.js";
 
@@ -33,5 +34,27 @@ describe("BotMessage", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<BotMessage name="Gauge" message={message} />);
+  });
+
+  it("draws no empty bubble before the first words arrive", () => {
+    const { container } = render(
+      <BotMessage
+        variant="bubble"
+        name="Gauge"
+        mood="thinking"
+        message={{ ...message, parts: [{ type: "text", text: "" }] }}
+      />,
+    );
+    expect(screen.getByText("Gauge")).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="chat-message"]')).toBeNull();
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotMessage name="Gauge" origin={{ kind: "bot", name: "Scout" }} message={message} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("På uppdrag av Scout")).toBeInTheDocument();
   });
 });

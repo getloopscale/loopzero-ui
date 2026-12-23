@@ -34,3 +34,14 @@ export const Variants: Story = () => (
     />
   </div>
 );
+
+const LONG_NAME = "The Weekly Competitor and Pricing Watcher of the Lisbon Office";
+const PATH = "reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv";
+
+export const LongText: Story = () => (
+  <div className="grid max-w-md grid-cols-1 justify-items-start gap-6">
+    <BotStatus name={LONG_NAME} mood="thinking" detail={`Reading ${PATH}`} />
+    <BotStatus variant="badge" name={LONG_NAME} mood="thinking" detail={`Reading ${PATH}`} />
+    <BotStatus variant="card" name={LONG_NAME} mood="error" detail={`Could not open ${PATH}`} />
+  </div>
+);

@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { ProjectSwitcher } from "./project-switcher.js";
 
 describe("ProjectSwitcher", () => {
@@ -45,5 +46,27 @@ describe("ProjectSwitcher", () => {
     render(<ProjectSwitcher workspace="acme-web" onClick={onClick} disabled />);
     await user.click(screen.getByRole("button"));
     expect(onClick).not.toHaveBeenCalled();
+  });
+});
+
+describe("ProjectSwitcher in use", () => {
+  it("passes attributes on when it is not clickable", () => {
+    render(<ProjectSwitcher workspace="acme-web" data-testid="switcher" id="project" />);
+    expect(screen.getByTestId("switcher")).toHaveAttribute("id", "project");
+  });
+
+  it("keeps a long workspace and branch reachable", () => {
+    render(<ProjectSwitcher workspace="acme-web" branch="feature/long" />);
+    expect(screen.getByTitle("acme-web")).toBeInTheDocument();
+    expect(screen.getByTitle("feature/long")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ProjectSwitcher workspace="acme-web" status="running" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("img", { name: "Agenten arbetar" })).toBeInTheDocument();
   });
 });

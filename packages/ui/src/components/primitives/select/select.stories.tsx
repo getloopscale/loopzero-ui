@@ -9,7 +9,7 @@ export const Grouped: Story = () => {
   return (
     <div className="max-w-xs">
       <Select value={v} onValueChange={setV}>
-        <Select.Trigger>
+        <Select.Trigger aria-label="Region">
           <Select.Value placeholder="Pick a region…" />
         </Select.Trigger>
         <Select.Content>
@@ -38,3 +38,45 @@ export const Grouped: Story = () => {
     </div>
   );
 };
+
+export const States: Story = () => (
+  <div className="grid max-w-xs gap-4">
+    <Select defaultValue="gru1">
+      <Select.Trigger aria-label="Region" size="sm">
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Content>
+        <Select.Item value="gru1">
+          São Paulo, the closest region to most of our customers (gru1)
+        </Select.Item>
+      </Select.Content>
+    </Select>
+    <Select>
+      <Select.Trigger aria-label="Region with a problem" aria-invalid size="lg">
+        <Select.Value placeholder="Pick a region…" />
+      </Select.Trigger>
+    </Select>
+    <Select disabled>
+      <Select.Trigger aria-label="Region that cannot change">
+        <Select.Value placeholder="Pick a region…" />
+      </Select.Trigger>
+    </Select>
+  </div>
+);
+
+export const ManyOptions: Story = () => (
+  <div className="max-w-xs">
+    <Select>
+      <Select.Trigger aria-label="Port">
+        <Select.Value placeholder="Pick a port…" />
+      </Select.Trigger>
+      <Select.Content>
+        {Array.from({ length: 60 }, (_, index) => 3000 + index).map((port) => (
+          <Select.Item key={port} value={String(port)}>
+            {port}
+          </Select.Item>
+        ))}
+      </Select.Content>
+    </Select>
+  </div>
+);

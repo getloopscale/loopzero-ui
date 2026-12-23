@@ -10,6 +10,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { JSX } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { I18nProvider } from "../lib/i18n/i18n.js";
 import { cssColorToHex } from "./contrast.js";
 import { loopscale } from "./loopscale.js";
 import { buildRadius, DEFAULT_LABELS, ThemeEditor } from "./theme-editor.js";
@@ -656,4 +657,51 @@ describe("ThemeEditor custom typeface", () => {
     expect(monoField).toHaveAttribute("aria-invalid", "false");
     expect((onCommit.mock.calls.at(-1)?.[0] as Theme).fonts.mono).toBe('"Mono Bold", monospace');
   });
+});
+
+describe("ThemeEditor when something is wrong", () => {
+  it("survives another change while a typeface cannot be used, and says why it is not applied", () => {
+    const onCommit = vi.fn();
+    mount({ onCommit });
+    const monoField = screen.getByText("Mono").parentElement?.querySelector("input") as HTMLElement;
+    fireEvent.change(monoField, { target: { value: "Mono (Bold)" } });
+    expect(monoField).toHaveAccessibleDescription(/not applied/);
+    expect(() => fireEvent.click(screen.getByRole("radio", { name: "Square" }))).not.toThrow();
+    fireEvent.click(screen.getByRole("button", { name: "Save theme" }));
+    expect((onCommit.mock.calls.at(-1)?.[0] as Theme).fonts.mono).toBe(loopscale.fonts.mono);
+  });
+
+  it("shows why saving failed", async () => {
+    mount({ onCommit: () => Promise.reject(new Error("offline")) });
+    fireEvent.click(screen.getByRole("button", { name: "Save theme" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("offline");
+  });
+
+  it("does not offer to save anyway when that is not allowed", () => {
+    mount({ onCommit: vi.fn() });
+    fireEvent.change(screen.getByLabelText("Text"), { target: { value: "#fefefe" } });
+    const save = screen.getByRole("button", { name: "Save theme" });
+    expect(save).toBeDisabled();
+    expect(save).toHaveAccessibleDescription(/below WCAG AA/);
+  });
+
+  it("says in words which pair fails", () => {
+    mount();
+    expect(screen.queryByRole("img", { name: "Fails" })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Text"), { target: { value: "#fefefe" } });
+    expect(screen.getAllByRole("img", { name: "Fails" }).length).toBeGreaterThan(0);
+  });
+});
+
+it("ThemeEditor speaks Swedish", () => {
+  render(
+    <I18nProvider locale="sv">
+      <ThemeProvider themes={[loopscale]} defaultMode="light" storageKey={null}>
+        <ThemeEditor onCommit={vi.fn()} labels={{ reset: "Börja om" }} />
+      </ThemeProvider>
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("button", { name: "Spara tema" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Börja om" })).toBeInTheDocument();
+  expect(screen.getByLabelText("Bakgrund")).toBeInTheDocument();
 });

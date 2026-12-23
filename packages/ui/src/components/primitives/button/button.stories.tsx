@@ -78,6 +78,9 @@ export const States: Story = () => (
         Cancel
       </Button>
     </Row>
+    <Row label="aria-disabled (keeps focus)">
+      <Button aria-disabled="true">Deploy</Button>
+    </Row>
     <Row label="Loading">
       <Button disabled>
         <Loader2 className="animate-spin" /> Deploying…
@@ -88,9 +91,19 @@ export const States: Story = () => (
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[140px_1fr] items-center gap-6">
-      <span className="text-label-caps text-muted-foreground font-mono uppercase">{label}</span>
-      <div className="flex flex-wrap items-center gap-3">{children}</div>
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-center gap-2 sm:grid-cols-[140px_1fr] sm:gap-6">
+      <span className="text-label-caps text-muted-foreground min-w-0 font-mono [overflow-wrap:anywhere] uppercase">
+        {label}
+      </span>
+      <div className="flex min-w-0 flex-wrap items-center gap-3">{children}</div>
     </div>
   );
 }
+
+export const SentenceLabel: Story = () => (
+  <div className="max-w-60">
+    <Button className="h-auto py-2 whitespace-normal">
+      Deploy the current branch to production and notify the team
+    </Button>
+  </div>
+);

@@ -15,8 +15,8 @@ _The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible
 <!-- BEGIN:counts -->
 [![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)
 [![react](https://img.shields.io/badge/react-18+-556B00?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![tests](https://img.shields.io/badge/tests-2279%20passing-success?style=flat-square)](#development)
-[![components](https://img.shields.io/badge/components-150-556B00?style=flat-square)](#component-catalog)
+[![tests](https://img.shields.io/badge/tests-2737%20passing-success?style=flat-square)](#development)
+[![components](https://img.shields.io/badge/components-153-556B00?style=flat-square)](#component-catalog)
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
@@ -55,7 +55,7 @@ The agent UI gap is real — most teams reach for shadcn for the primitives and 
 | ESM-only, tree-shake via barrel                                       | **Yes**                                                                                 | Yes                   | Yes     | DIY               |
 | a11y enforced as a quality gate                                       | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual  | Often skipped     |
 
-Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 150 components cover what an agent app would otherwise write by hand.
+Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 153 components cover what an agent app would otherwise write by hand.
 
 ## What you'd build
 
@@ -144,6 +144,15 @@ import { ThemeProvider, ThemeScript, builtinThemes } from "loopzero-ui";
 </html>;
 ```
 
+Every component renders on the server, and a Server Component can import from the root or from a
+subpath. A component that needs the browser is marked `"use client"`, so its props have to be
+serializable when a Server Component renders it: pass data and elements, and keep callbacks such as
+`onSelect` in a Client Component of your own.
+
+`<Markdown>` and `<ChatMessageResponse>` load their parser on first use and show plain text until it
+arrives. Call `await preloadMarkdown()` once at startup, on the server and on the client, and a
+complete document is formatted from the first render.
+
 ### Option C — point your AI assistant at `llms.txt`
 
 For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) is the factual ground truth of the library — package name, import paths, component inventory, the taxonomy rule, locked conventions and anti-patterns. It ships inside the npm tarball, so an assistant working in a consumer project can read it from `node_modules/loopzero-ui/llms.txt`.
@@ -228,12 +237,6 @@ Browse them all in **Ladle**:
 
 ```bash
 pnpm dev   # http://localhost:61000
-```
-
-There's also a playground app for full-page demos:
-
-```bash
-pnpm playground   # http://localhost:5180
 ```
 
 ---
@@ -333,7 +336,6 @@ no component changes when you switch.
 ```bash
 pnpm install
 pnpm dev               # Ladle component preview (http://localhost:61000)
-pnpm playground        # Full-page demo app (http://localhost:5180)
 pnpm test              # Vitest (vitest run)
 pnpm test:watch        # Vitest watch mode
 pnpm test:coverage     # Vitest with coverage report
@@ -353,7 +355,7 @@ src/
     primitives/    atomic building blocks (no internal loopzero-ui deps)
     composites/    assembled flows (compose primitives via barrel imports)
   foundations/     Ladle stories for colors, typography, spacing, elevation, motion
-  themes/          ThemeProvider, ThemeScript, ThemeSwitcher, 3 themes
+  themes/          ThemeProvider, ThemeScript, ThemeSwitcher, ten themes
   styles/          tokens.css, fonts.css, global.css
   lib/             cn, types
   test/            Vitest setup (with happy-dom polyfills)
@@ -366,7 +368,7 @@ registry/          index.json and r/, the shadcn-compatible registry items
 ## Bundle & module format
 
 - **ESM-only** — `loopzero-ui` ships a single `dist/index.js` (ESM) plus
-  per-component `dist/components/.../index.d.ts` type declarations. No CJS
+  per-component `dist/primitives/` and `dist/composites/` modules with their type declarations. No CJS
   build. Consumers running on CommonJS Node need to transpile or use a
   bundler. This is intentional: modern ESM-first React toolchains are the
   target.
@@ -375,16 +377,10 @@ registry/          index.json and r/, the shadcn-compatible registry items
   unused components from the barrel import (`import { AgentEvent } from
   "loopzero-ui"` drops every other component from the final bundle). No
   per-component subpath exports are needed for this to work.
-- **Subpath imports are aliases (not separate bundles).** `package.json#exports`
-  publishes 99 component subpaths (`loopzero-ui/agent-event`, `loopzero-ui/tool-call`,
-  …). Every subpath resolves to the same `dist/index.js`. tsup is configured with
-  `splitting: false` deliberately — a 99-entry split would duplicate shared code
-  (cn, types, Radix runtime) into every chunk and inflate the tarball. Subpath
-  imports exist for IDE intellisense and import organization. Modern bundlers
-  tree-shake the same way whether you write `import { AgentEvent } from "loopzero-ui"`
-  or `import { AgentEvent } from "loopzero-ui/agent-event"`. Runtimes that don't tree-shake
-  (Jest classic, Node REPL, raw browser ESM) will load the full barrel either way
-  — accept that cost or pre-bundle with the consumer's tooling.
+- **Subpath imports** resolve to a module and a declaration of their own
+  (`loopzero-ui/agent-event` is `dist/primitives/agent-event/index.js`), and shared code lives in
+  chunks they import. A runtime that does not tree-shake (Jest, the Node REPL, ESM in the browser
+  without a bundler) loads less from a subpath than from the root.
 - **CSS distribution** — `dist/styles.css` is the single import for apps on Tailwind CSS 4
   (combines tokens, fonts self-hosted, Tailwind base/components/utilities) and needs
   `tailwindcss` installed. `dist/components.css` is the precompiled stylesheet for apps
@@ -403,11 +399,34 @@ registry/          index.json and r/, the shadcn-compatible registry items
 Honest claims only.
 
 <!-- BEGIN:production-stats -->
-- **Production.** 150 components, 2080 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
+- **Production.** 153 components, 2737 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
 <!-- END:production-stats -->
 - **Registry distribution.** Served at [`https://getloopscale.github.io/loopzero-ui/r/`](https://getloopscale.github.io/loopzero-ui/r/) (GitHub Pages, auto-deploy on every push to `main`). The branded `https://ui.getloopscale.com/r/` URL is a single DNS CNAME away — point `ui.getloopscale.com` at `getloopscale.github.io` and add it as a custom domain in Pages settings.
 - **ESM-only.** Modern bundlers only. Consumers on CommonJS Node need to transpile or use a bundler.
 - **Component count is the floor, not the ceiling.** New AI-agent surfaces ship through PRs; every addition runs the same quality gates.
+
+## Languages
+
+The built-in words are English. Wrap the app in `<I18nProvider>` to change them, and to change
+language while the app runs, pass another `locale`:
+
+```tsx
+import { I18nProvider } from "loopzero-ui";
+
+<I18nProvider locale={locale} catalogues={{ "pt-BR": { "chatComposer.send": "Enviar" } }}>
+  {children}
+</I18nProvider>;
+```
+
+English and Swedish ship with the package. A key your catalogue leaves out stays in English, counts
+follow the plural rules of the locale, and a `labels` prop still wins over the catalogue.
+
+## Long conversations
+
+`<ChatThread stickToBottom>` follows the end while an answer arrives, stops when the person scrolls
+up and shows a button back to the latest message. Add `virtualized` when a conversation runs to
+hundreds of messages: only the ones near the screen are mounted, and a screen reader still hears the
+new ones.
 
 ## Engines (isolated subpaths)
 

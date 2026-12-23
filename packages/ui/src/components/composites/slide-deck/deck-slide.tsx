@@ -21,13 +21,21 @@ import { useDeckContext } from "./context.js";
 export interface DeckSlideProps {
   /** The slide's markdown source. */
   markdown: string;
+  /** Position in the deck, from zero, for a slide that shows its page number. */
+  index: number;
   /** Accessible label — every site names its own, so it is required rather than defaulted. */
   "aria-label": string;
 }
 
-export const DeckSlide: FC<DeckSlideProps> = ({ markdown, "aria-label": ariaLabel }) => {
+export const DeckSlide: FC<DeckSlideProps> = ({ markdown, index, "aria-label": ariaLabel }) => {
   const { plugins, components } = useDeckContext();
   return (
-    <Slide markdown={markdown} plugins={plugins} components={components} aria-label={ariaLabel} />
+    <Slide
+      markdown={markdown}
+      pageNumber={index + 1}
+      plugins={plugins}
+      components={components}
+      aria-label={ariaLabel}
+    />
   );
 };

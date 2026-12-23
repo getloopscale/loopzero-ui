@@ -24,7 +24,7 @@ const RadioGroupRoot = forwardRef<
   <RadioGroupPrimitive.Root
     data-slot="radio-group"
     ref={ref}
-    className={cn("grid gap-3", className)}
+    className={cn("grid grid-cols-[minmax(0,1fr)] gap-3", className)}
     {...props}
   />
 ));
@@ -38,10 +38,13 @@ const RadioGroupItem = forwardRef<
     data-slot="radio-group-item"
     ref={ref}
     className={cn(
-      "border-border bg-card text-primary aspect-square size-4 rounded-full border",
+      "border-muted-foreground/75 bg-card text-primary peer relative aspect-square size-4 shrink-0 rounded-full border",
       "duration-base ease-out-soft transition-[border-color,box-shadow]",
       "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
       "data-[state=checked]:border-primary",
+      // The circle stays 16px, the area that takes the click is 24x24.
+      "before:absolute before:inset-[-5px] before:content-['']",
+      "aria-[invalid=true]:border-destructive",
       "disabled:cursor-not-allowed disabled:opacity-50",
       className,
     )}

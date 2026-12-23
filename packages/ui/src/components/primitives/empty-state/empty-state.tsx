@@ -33,7 +33,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       data-slot="empty-state"
       ref={ref}
       className={cn(
-        "border-border bg-card grid place-items-center gap-3 rounded-2xl border px-6 py-12 text-center",
+        "border-border bg-card grid grid-cols-1 place-items-center gap-3 rounded-2xl border px-6 py-12 text-center [overflow-wrap:anywhere]",
         dashed ? "border-border/60 border-dashed" : "border-border/40",
         className,
       )}
@@ -51,7 +51,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       {description ? (
         <p className="text-body-sm text-muted-foreground max-w-md">{description}</p>
       ) : null}
-      {action ? <div className="mt-2">{action}</div> : null}
+      {action ? <div className="mt-2 max-w-full">{action}</div> : null}
     </div>
   ),
 );

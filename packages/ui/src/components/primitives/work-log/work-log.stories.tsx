@@ -30,3 +30,5 @@ export const Expanded: Story = () => (
     />
   </div>
 );
+
+export const NoSteps: Story = () => <WorkLog workedFor="3s" steps={[]} />;

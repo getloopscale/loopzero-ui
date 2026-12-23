@@ -185,3 +185,9 @@ export const InvalidJSON: Story = () => (
     onValidationError={(errors) => console.warn("[Whiteboard] invalid data:", errors)}
   />
 );
+
+export const Invalid: Story = () => <Whiteboard data={{ version: 1, elements: "?" }} />;
+
+export const StillPicture: Story = () => (
+  <Whiteboard data={flowchart} interactive={false} aria-label="Login flowchart" />
+);

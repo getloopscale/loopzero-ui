@@ -9,7 +9,7 @@
       "path": "types/task.ts",
       "type": "registry:lib",
       "target": "types/task.ts",
-      "content": "export type TaskStatus =\n  | \"idle\"\n  | \"permission_required\"\n  | \"starting\"\n  | \"running\"\n  | \"verifying\"\n  | \"completed\"\n  | \"failed\";\n\nexport type TaskStepStatus = \"pending\" | \"running\" | \"done\" | \"skipped\";\n\nexport interface TaskStep {\n  id: string;\n  label: string;\n  status: TaskStepStatus;\n  /** 0..1 progress for in-flight steps. */\n  progress?: number;\n}\n"
+      "content": "export type TaskStatus =\n  \"idle\" | \"permission_required\" | \"starting\" | \"running\" | \"verifying\" | \"completed\" | \"failed\";\n\nexport type TaskStepStatus = \"pending\" | \"running\" | \"done\" | \"skipped\";\n\nexport interface TaskStep {\n  id: string;\n  label: string;\n  status: TaskStepStatus;\n  /** 0..1 progress for in-flight steps. */\n  progress?: number;\n}\n"
     }
   ]
 }

@@ -4,12 +4,14 @@
   "type": "registry:ui",
   "title": "Slide plugin · Math",
   "description": "Tier 2 Slide plugin that renders $inline$ and $$block$$ math via KaTeX. Peer-deps katex + hast-util-from-html are opt-in.",
-  "dependencies": [
-    "hast-util-from-html",
-    "katex"
-  ],
   "devDependencies": [
     "@types/hast"
+  ],
+  "dependencies": [
+    "hast",
+    "hast-util-from-html",
+    "katex",
+    "unist-util-visit"
   ],
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/slide.json",

@@ -29,3 +29,14 @@ export const Destructive: Story = () => (
     />
   </div>
 );
+
+export const SendFails: Story = () => (
+  <div className="max-w-xl">
+    <ConfirmPrompt
+      question="Deploy to production?"
+      description="Press Confirm to see a failure, and Cancel to see the prompt wait."
+      onConfirm={() => Promise.reject(new Error("The connection dropped"))}
+      onCancel={() => new Promise(() => undefined)}
+    />
+  </div>
+);

@@ -17,3 +17,9 @@ export const FiveSteps: Story = () => (
     />
   </div>
 );
+
+export const Empty: Story = () => (
+  <div className="flex h-40">
+    <StepsRail title="Steps" steps={[]} />
+  </div>
+);

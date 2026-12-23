@@ -1,7 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { TopNav } from "./topnav.js";
 
 describe("TopNav", () => {
@@ -120,4 +122,60 @@ describe("TopNav", () => {
   });
 
   // HIGH-009 / T6.2: compound displayName chain.
+});
+
+describe("TopNav.ModeSwitcher focus", () => {
+  const options = [
+    { value: "chat", label: "Chat" },
+    { value: "code", label: "Code" },
+  ];
+
+  it("moves focus to the option an arrow key selects", async () => {
+    const user = userEvent.setup();
+    function Modes() {
+      const [mode, setMode] = useState("chat");
+      return <TopNav.ModeSwitcher value={mode} onChange={setMode} options={options} />;
+    }
+    render(<Modes />);
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("radio", { name: "Code" })).toHaveFocus();
+  });
+
+  it("stays reachable with Tab when the value matches no option", async () => {
+    const user = userEvent.setup();
+    render(<TopNav.ModeSwitcher value="none" onChange={() => {}} options={options} />);
+    await user.tab();
+    expect(screen.getByRole("radio", { name: "Chat" })).toHaveFocus();
+  });
+
+  it("renders no empty group without options", () => {
+    render(<TopNav.ModeSwitcher value="" options={[]} />);
+    expect(screen.queryByRole("radiogroup")).toBeNull();
+  });
+});
+
+describe("TopNav.Breadcrumbs with unusual trails", () => {
+  it("accepts two levels with the same label", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<TopNav.Breadcrumbs items={[{ label: "api", href: "/" }, { label: "api" }]} />);
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
+  it("renders no landmark for an empty trail", () => {
+    render(<TopNav.Breadcrumbs items={[]} />);
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+});
+
+it("TopNav names its trail and its switcher in Swedish", () => {
+  render(
+    <I18nProvider locale="sv">
+      <TopNav.Breadcrumbs items={[{ label: "acme" }]} />
+      <TopNav.ModeSwitcher value="a" options={[{ value: "a", label: "A" }]} />
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("navigation", { name: "Sökväg" })).toBeInTheDocument();
+  expect(screen.getByRole("radiogroup", { name: "Läge" })).toBeInTheDocument();
 });

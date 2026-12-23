@@ -3,14 +3,13 @@
  * message (copy, regenerate, thumbs up/down, share, edit, …).
  *
  * Forked from `vercel/ai-elements` `<MessageActions>` + `<MessageAction>`
- * (Apache-2.0, see NOTICE). Adapted to LoopZeroUI primitives: `<Button>` from
- * `loopzero-ui` instead of shadcn, no Tooltip primitive yet (Vercel uses
- * one — we render the `tooltip` prop as a `title` attribute for now; a
- * proper Tooltip primitive lands in a follow-up RFC).
+ * (Apache-2.0, see NOTICE). Adapted to LoopZeroUI primitives: `<Button>` and
+ * `<Tooltip>` from `loopzero-ui` instead of shadcn.
  */
 import type { ComponentProps, HTMLAttributes, JSX, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Button } from "../../primitives/button/index.js";
+import { Tooltip } from "../../primitives/tooltip/index.js";
 
 export type ChatMessageActionsProps = HTMLAttributes<HTMLDivElement>;
 
@@ -32,7 +31,7 @@ export function ChatMessageActions({
 }
 
 export type ChatMessageActionProps = ComponentProps<typeof Button> & {
-  /** Tooltip text — rendered as native `title` for now. */
+  /** Tooltip text, shown on hover and on keyboard focus. */
   tooltip?: string;
   /** Accessible label (used by screen readers when only an icon is visible). */
   label?: string;
@@ -48,13 +47,12 @@ export function ChatMessageAction({
   children,
   ...props
 }: ChatMessageActionProps): JSX.Element {
-  return (
+  const button = (
     <Button
       data-slot="chat-message-action"
       type="button"
       variant={variant}
       size={size}
-      title={tooltip}
       className={cn(className)}
       {...props}
     >
@@ -62,4 +60,5 @@ export function ChatMessageAction({
       <span className="sr-only">{label || tooltip}</span>
     </Button>
   );
+  return tooltip ? <Tooltip label={tooltip}>{button}</Tooltip> : button;
 }

@@ -6,7 +6,7 @@ import { cn } from "../../../lib/cn.js";
 /**
  * Textarea — multi-line input mirror of Input.
  *
- * Matches Input visuals (focus ring, --input border, --card bg).
+ * Matches Input visuals (focus ring, border, --card bg, `aria-invalid`).
  * The `size` prop accepts `"sm" | "md" | "lg"`. Default `md` preserves the
  * 80px (5rem) min-height + body-md text from before this prop existed.
  *
@@ -16,11 +16,12 @@ import { cn } from "../../../lib/cn.js";
  */
 const textareaVariants = cva(
   [
-    "border-input bg-card flex w-full resize-y rounded-lg border",
+    "border-muted-foreground/75 bg-card flex w-full min-w-0 resize-y rounded-lg border",
     "text-foreground placeholder:text-muted-foreground",
     "duration-base ease-out-soft transition-[box-shadow,border-color]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "focus-visible:border-primary",
+    "aria-[invalid=true]:border-destructive",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
   {

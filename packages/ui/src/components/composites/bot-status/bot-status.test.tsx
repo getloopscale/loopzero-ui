@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotStatus } from "./bot-status.js";
 
@@ -24,5 +25,19 @@ describe("BotStatus", () => {
       <BotStatus variant={variant} name="Scout" mood="thinking" detail="Reading 12 sources" />,
     );
     expect(screen.getByRole("status")).toHaveTextContent(/^Scout is thinking.*Reading 12 sources$/);
+  });
+
+  it("keeps the whole text of a badge within reach when it is cut", () => {
+    render(<BotStatus variant="badge" name="Scout" mood="thinking" detail="Reading 12 sources" />);
+    expect(screen.getByTitle("Scout is thinking · Reading 12 sources")).toBeInTheDocument();
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotStatus name="Scout" mood="waiting" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Scout väntar på dig");
   });
 });

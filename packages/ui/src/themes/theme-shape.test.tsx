@@ -83,7 +83,7 @@ describe("ThemeProvider emits shape into the page", () => {
     );
     const css = injectedCss();
 
-    expect(css).toContain("--shadow-sm: none;");
+    expect(css).toContain("--shadow-sm: 0 0 #0000;");
     expect(css).toContain("--duration-fast: 60ms;");
     expect(css).toContain("--ease-out-soft: linear;");
   });

@@ -49,3 +49,26 @@ export const Sides: Story = () => (
     <Demo side="bottom" />
   </div>
 );
+
+export const LongContent: Story = () => (
+  <Sheet defaultOpen>
+    <Sheet.Content>
+      <Sheet.Header>
+        <Sheet.Title>~/memory/averyveryverylongunbrokenidentifier/episode.md</Sheet.Title>
+        <Sheet.Description>The body scrolls. The header and the footer stay.</Sheet.Description>
+      </Sheet.Header>
+      <Sheet.Body tabIndex={0} role="region" aria-label="Episodes">
+        <ul className="grid gap-3">
+          {Array.from({ length: 40 }, (_, i) => `Episode ${i + 1}`).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </Sheet.Body>
+      <Sheet.Footer>
+        <Sheet.Close asChild>
+          <Button>Done</Button>
+        </Sheet.Close>
+      </Sheet.Footer>
+    </Sheet.Content>
+  </Sheet>
+);

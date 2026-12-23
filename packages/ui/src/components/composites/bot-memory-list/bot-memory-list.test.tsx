@@ -1,6 +1,8 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotMemoryList } from "./bot-memory-list.js";
 
@@ -73,5 +75,47 @@ describe("BotMemoryList", () => {
     await expectNoA11yViolations(
       <BotMemoryList memories={MEMORIES} onEdit={() => undefined} onForget={() => undefined} />,
     );
+  });
+
+  it("keeps the focus in the list after a memory is gone", async () => {
+    function Memories() {
+      const [memories, setMemories] = useState(MEMORIES);
+      return (
+        <BotMemoryList
+          data-testid="memories"
+          memories={memories}
+          onForget={async (id) => setMemories((all) => all.filter((one) => one.id !== id))}
+        />
+      );
+    }
+    render(<Memories />);
+    await userEvent.click(button("Forget"));
+    await userEvent.click(screen.getByRole("button", { name: "Forget" }));
+    await waitFor(() => expect(screen.getByTestId("memories")).toHaveFocus());
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotMemoryList memories={MEMORIES} onForget={() => undefined} />
+      </I18nProvider>,
+    );
+    expect(screen.getAllByRole("button", { name: "Glöm" })).toHaveLength(2);
+  });
+});
+
+describe("BotMemoryList before it has anything to show", () => {
+  it("says it is loading, and not that the list is empty", () => {
+    render(<BotMemoryList memories={[]} loading />);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading");
+    expect(screen.queryByRole("heading")).toBeNull();
+  });
+
+  it("shows why it did not load and tries again", () => {
+    const onRetry = vi.fn();
+    render(<BotMemoryList memories={[]} error="The server did not answer" onRetry={onRetry} />);
+    expect(screen.getByText("The server did not answer")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

@@ -13,6 +13,7 @@
  * Click handler dispatches JUMP_TO. Auto-scroll keeps current thumbnail visible.
  */
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useDeckContext } from "./context.js";
 import { DeckSlide } from "./deck-slide.js";
 
@@ -44,6 +45,7 @@ const ThumbnailItem: FC<ThumbnailItemProps> = ({
   onSelect,
   registerRef,
 }) => {
+  const t = useLabels();
   const [revealed, setRevealed] = useState(eager);
 
   const setRef = useCallback(
@@ -76,30 +78,28 @@ const ThumbnailItem: FC<ThumbnailItemProps> = ({
   const w = Math.round(CANVAS_W * scale);
   const h = Math.round(CANVAS_H * scale);
   return (
-    <button
+    <div
       data-slot="thumbnail-item"
       ref={setRef}
-      type="button"
-      onClick={() => onSelect(index)}
       data-loopzero-slide-deck-thumbnail
       data-current={isCurrent || undefined}
-      aria-label={`Slide ${index + 1}`}
-      aria-current={isCurrent ? "page" : undefined}
       className="loopzero-slide-deck-thumbnail"
       style={{
         width: w,
+        maxWidth: "100%",
         height: h,
-        padding: 0,
         border: isCurrent ? "2px solid currentColor" : "1px solid rgba(127,127,127,0.3)",
         borderRadius: 6,
         overflow: "hidden",
         position: "relative",
-        cursor: "pointer",
         flexShrink: 0,
-        background: "transparent",
       }}
     >
       <div
+        // A picture of the slide: its links and headings are not for the keyboard or a screen
+        // reader. Set as an attribute because React 18 and 19 read the `inert` prop differently.
+        ref={(element) => element?.setAttribute("inert", "")}
+        aria-hidden="true"
         style={{
           width: CANVAS_W,
           height: CANVAS_H,
@@ -109,7 +109,11 @@ const ThumbnailItem: FC<ThumbnailItemProps> = ({
         }}
       >
         {revealed ? (
-          <DeckSlide markdown={markdown} aria-label={`Thumbnail ${index + 1}`} />
+          <DeckSlide
+            markdown={markdown}
+            index={index}
+            aria-label={t("slideDeck.slide", { number: index + 1 })}
+          />
         ) : (
           <div
             data-loopzero-slide-deck-thumbnail-placeholder
@@ -121,11 +125,20 @@ const ThumbnailItem: FC<ThumbnailItemProps> = ({
           />
         )}
       </div>
-    </button>
+      {/* Beside the picture and not around it: a button must not hold links and headings. */}
+      <button
+        type="button"
+        onClick={() => onSelect(index)}
+        aria-label={t("slideDeck.slide", { number: index + 1 })}
+        aria-current={isCurrent ? "page" : undefined}
+        className="focus-visible:ring-ring absolute inset-0 cursor-pointer rounded-[4px] focus-visible:ring-3 focus-visible:outline-none focus-visible:ring-inset"
+      />
+    </div>
   );
 };
 
 export const Thumbnails: FC<ThumbnailsProps> = ({ className, scale = 0.18 }) => {
+  const t = useLabels();
   const { state, dispatch, slides } = useDeckContext();
   const refs = useRef<Map<number, HTMLElement>>(new Map());
 
@@ -144,11 +157,20 @@ export const Thumbnails: FC<ThumbnailsProps> = ({ className, scale = 0.18 }) => 
     [dispatch],
   );
 
-  // Auto-scroll current into view.
+  // Auto-scroll current into view. Not for the slide the deck opens on: that would scroll the page
+  // to the deck.
+  const shownIndex = useRef(state.currentIndex);
   useEffect(() => {
+    if (shownIndex.current === state.currentIndex) return;
+    shownIndex.current = state.currentIndex;
     const el = refs.current.get(state.currentIndex);
     if (el && "scrollIntoView" in el) {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({
+        behavior: still ? "auto" : "smooth",
+        block: "nearest",
+        inline: "nearest",
+      });
     }
   }, [state.currentIndex]);
 
@@ -160,7 +182,7 @@ export const Thumbnails: FC<ThumbnailsProps> = ({ className, scale = 0.18 }) => 
       data-slot="thumbnails"
       className={["loopzero-slide-deck-thumbnails", className].filter(Boolean).join(" ")}
       data-loopzero-slide-deck-thumbnails
-      aria-label="Slide thumbnails"
+      aria-label={t("slideDeck.thumbnails")}
       style={{
         display: "flex",
         flexDirection: "column",

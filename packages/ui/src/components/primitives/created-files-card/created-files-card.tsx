@@ -1,7 +1,9 @@
-import { Cloud, FileSpreadsheet, Folder, SquarePen } from "lucide-react";
+import { Cloud, File, Folder, SquarePen } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { LabelText } from "../../../lib/i18n/label-text.client.js";
+import { safeHref } from "../../../lib/safe-href.js";
 import type { IconComponent } from "../../../lib/types.js";
 
 export interface CreatedFile {
@@ -22,6 +24,7 @@ export interface CreatedFile {
 }
 
 interface CreatedFilesCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+  /** Default: "Files created", or "Edited N files" for the `edited` variant. */
   title?: ReactNode;
   files: CreatedFile[];
   /**
@@ -70,7 +73,11 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
     const HeaderIcon = edited ? SquarePen : Cloud;
     const resolvedTitle =
       title ??
-      (edited ? `Edited ${files.length} file${files.length === 1 ? "" : "s"}` : "Files created");
+      (edited ? (
+        <LabelText id="createdFilesCard.edited" params={{ count: files.length }} />
+      ) : (
+        <LabelText id="createdFilesCard.created" />
+      ));
     return (
       <section
         data-slot="created-files-card"
@@ -83,39 +90,60 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
         )}
         {...props}
       >
-        <header className="mb-3 flex items-center gap-2">
-          <HeaderIcon className="text-primary size-4" aria-hidden="true" />
-          <h3 className="font-display text-title-md tracking-tight">{resolvedTitle}</h3>
+        <header className="mb-3 flex flex-wrap items-center gap-2">
+          <HeaderIcon className="text-primary size-4 shrink-0" aria-hidden="true" />
+          <h3 className="font-display text-title-md min-w-0 tracking-tight [overflow-wrap:anywhere]">
+            {resolvedTitle}
+          </h3>
           {headerAggregate ? (
-            <span className="text-code-sm font-mono">
+            <span className="text-code-sm shrink-0 font-mono">
               <span className="text-success">+{headerAggregate.additions}</span>{" "}
               <span className="text-destructive">-{headerAggregate.deletions}</span>
             </span>
           ) : null}
           {cta && ctaPlacement === "header" ? <span className="ml-auto">{cta}</span> : null}
         </header>
+        {files.length === 0 ? (
+          <p className="text-body-sm text-muted-foreground">
+            <LabelText id="createdFilesCard.empty" />
+          </p>
+        ) : null}
         <ul className="grid gap-2">
           {files.map((file) => {
-            const Icon = file.icon ?? FileSpreadsheet;
-            const RowTag = file.href ? "a" : "div";
+            const Icon = file.icon ?? File;
+            const href = safeHref(file.href);
+            const RowTag = href ? "a" : "div";
             return (
-              <li key={file.id}>
+              <li key={file.id} className="min-w-0">
                 <RowTag
-                  href={file.href}
-                  target={file.href ? "_blank" : undefined}
-                  rel={file.href ? "noreferrer" : undefined}
+                  href={href}
+                  target={href ? "_blank" : undefined}
+                  rel={href ? "noreferrer" : undefined}
                   className={cn(
                     "border-border/40 bg-card flex items-center gap-3 rounded-md border px-3 py-2",
-                    file.href &&
+                    href &&
                       "hover:border-primary/40 hover:bg-muted focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   )}
                 >
                   <Icon className="text-primary size-5 shrink-0" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-code-md text-foreground truncate font-mono">{file.name}</p>
+                    <p
+                      className="text-code-md text-foreground truncate font-mono"
+                      title={file.name}
+                    >
+                      {file.name}
+                    </p>
                     {file.destination ? (
-                      <p className="text-body-sm text-muted-foreground flex items-center gap-1 truncate">
-                        <Folder className="size-3 shrink-0" aria-hidden="true" /> {file.destination}
+                      <p className="text-body-sm text-muted-foreground flex items-center gap-1">
+                        <Folder className="size-3 shrink-0" aria-hidden="true" />
+                        <span
+                          className="min-w-0 truncate"
+                          title={
+                            typeof file.destination === "string" ? file.destination : undefined
+                          }
+                        >
+                          {file.destination}
+                        </span>
                       </p>
                     ) : null}
                   </div>
@@ -130,7 +158,10 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
                     </span>
                   ) : null}
                   {file.size ? (
-                    <span className="text-code-sm text-muted-foreground font-mono">
+                    <span
+                      className="text-code-sm text-muted-foreground max-w-[40%] shrink-0 truncate font-mono"
+                      title={file.size}
+                    >
                       {file.size}
                     </span>
                   ) : null}
@@ -140,7 +171,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
           })}
         </ul>
         {cta && ctaPlacement !== "header" ? (
-          <div className="mt-3 flex justify-end">{cta}</div>
+          <div className="mt-3 flex flex-wrap justify-end gap-2">{cta}</div>
         ) : null}
       </section>
     );

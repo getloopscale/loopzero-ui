@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { BrowserControls } from "./browser-controls.js";
 
 describe("BrowserControls", () => {
@@ -37,5 +38,29 @@ describe("BrowserControls", () => {
     const input = screen.getByLabelText("Address");
     await user.type(input, "a");
     expect(onUrlChange).toHaveBeenCalled();
+  });
+});
+
+describe("BrowserControls: failure and words", () => {
+  it("says why a reload failed and keeps the address", async () => {
+    const user = userEvent.setup();
+    render(
+      <BrowserControls
+        url="https://x"
+        onReload={() => Promise.reject(new Error("server is down"))}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Reload" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not reload: server is down");
+    expect(screen.getByLabelText("Address")).toHaveValue("https://x");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BrowserControls url="https://x" />
+      </I18nProvider>,
+    );
+    expect(screen.getByLabelText("Adress")).toBeInTheDocument();
   });
 });

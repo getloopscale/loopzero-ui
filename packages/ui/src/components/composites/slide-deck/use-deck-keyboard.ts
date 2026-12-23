@@ -11,8 +11,8 @@
  *   n / N / p / P               → TOGGLE_PRESENTER
  *   Ctrl+P / Meta+P             → onPrint callback (preventDefault)
  *
- * Guards: ignora events quando target é INPUT, TEXTAREA, ou contentEditable
- * (consumer pode ter inputs em modais sem conflito).
+ * Guards: keys typed in an INPUT, TEXTAREA, SELECT or contentEditable are ignored, and so are keys
+ * something else handled, browser shortcuts (Ctrl+F, Alt+Left) and Space on a focused control.
  */
 import { type Dispatch, useEffect } from "react";
 import type { DeckAction } from "./use-deck-state.js";
@@ -32,6 +32,15 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return false;
 }
 
+/** Space presses the control that has the focus. */
+function pressesControl(event: KeyboardEvent): boolean {
+  return (
+    (event.key === " " || event.key === "Spacebar") &&
+    event.target instanceof Element &&
+    event.target.closest("button, a[href], summary, [role=button]") !== null
+  );
+}
+
 export function useDeckKeyboard(
   dispatch: Dispatch<DeckAction>,
   opts: UseDeckKeyboardOptions,
@@ -40,7 +49,7 @@ export function useDeckKeyboard(
   useEffect(() => {
     if (!enabled) return;
     const handler = (event: KeyboardEvent): void => {
-      if (isEditableTarget(event.target)) return;
+      if (event.defaultPrevented || isEditableTarget(event.target)) return;
 
       const key = event.key;
       const isPrintCombo = (event.ctrlKey || event.metaKey) && (key === "p" || key === "P");
@@ -50,6 +59,8 @@ export function useDeckKeyboard(
         onPrint?.();
         return;
       }
+
+      if (event.ctrlKey || event.metaKey || event.altKey || pressesControl(event)) return;
 
       switch (key) {
         case "ArrowRight":

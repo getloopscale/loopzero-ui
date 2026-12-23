@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { CronJob } from "../../primitives/cron-job-card/index.js";
 import { CronJobsList } from "./cron-jobs-list.js";
 
@@ -40,5 +41,18 @@ describe("CronJobsList", () => {
     render(<CronJobsList jobs={jobs} onAdd={onAdd} />);
     await user.click(screen.getByRole("button", { name: /New job/ }));
     expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("CronJobsList in Swedish", () => {
+  it("translates its name, count and empty text", () => {
+    render(
+      <I18nProvider locale="sv">
+        <CronJobsList jobs={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Agentens schemalagda jobb" })).toBeInTheDocument();
+    expect(screen.getByText("0 jobb")).toBeInTheDocument();
+    expect(screen.getByText("Inga schemalagda jobb än.")).toBeInTheDocument();
   });
 });

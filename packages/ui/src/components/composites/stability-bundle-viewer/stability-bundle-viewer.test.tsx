@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { type StabilityBundle, StabilityBundleViewer } from "./stability-bundle-viewer.js";
 
 const baseBundle: StabilityBundle = {
@@ -56,5 +57,30 @@ describe("StabilityBundleViewer", () => {
     rerender(<StabilityBundleViewer bundle={baseBundle} onCopy={onCopy} />);
     fireEvent.click(screen.getByTestId("stability-copy"));
     expect(onCopy).toHaveBeenCalledOnce();
+  });
+});
+
+describe("StabilityBundleViewer access and failure", () => {
+  it("lets the keyboard reach the stack trace", () => {
+    const error = { name: "X", message: "y", stack: "line1" };
+    render(<StabilityBundleViewer bundle={{ ...baseBundle, error }} />);
+    expect(screen.getByRole("region", { name: "Stack trace" })).toHaveAttribute("tabindex", "0");
+  });
+
+  it("shows why the copy failed", async () => {
+    const onCopy = vi.fn().mockRejectedValue(new Error("clipboard blocked"));
+    render(<StabilityBundleViewer bundle={baseBundle} onCopy={onCopy} />);
+    fireEvent.click(screen.getByTestId("stability-copy"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("clipboard blocked");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <StabilityBundleViewer bundle={{ ...baseBundle, env: { KEY: "value" } }} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Miljö (1)" })).toBeInTheDocument();
+    expect(screen.getByText("Kritiskt fel")).toBeInTheDocument();
   });
 });

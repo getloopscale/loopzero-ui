@@ -2,13 +2,14 @@
 
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Fragment, useMemo, useState } from "react";
-import { cn } from "../../../lib/cn.js";
-import { EmptyState } from "../../primitives/empty-state/index.js";
+import { Fragment, useId, useMemo, useState } from "react";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Pagination } from "../../primitives/pagination/index.js";
 import { Table } from "../../primitives/table/index.js";
+import { DataTableError } from "./data-table-error.js";
 import { DataTableLoading } from "./data-table-loading.js";
 import {
+  DataTableEmpty,
   DataTableHeaderRow,
   DataTableRowActionsCell,
   renderCellContent,
@@ -73,6 +74,9 @@ export interface DataTableBaseProps<T> {
   sort?: DataTableSort | null;
   onSortChange?: (sort: DataTableSort | null) => void;
   loading?: boolean;
+  /** Why the data did not load. Shown in place of the table. */
+  error?: string;
+  onRetry?: () => void;
   emptyState?: ReactNode;
   className?: string;
 }
@@ -90,7 +94,13 @@ export type DataTableProps<T> = DataTableBaseProps<T> &
         expandMode?: "single" | "multiple";
         pagination?: {
           pageSize: number;
+          /** Zero-based. The app moves it from `onPageChange`. */
           controlledPage?: number;
+          /**
+           * Number of pages, for data the app already cut to the controlled page. Without it,
+           * `data` is all the rows and the table cuts them.
+           */
+          pageCount?: number;
           onPageChange?: (page: number) => void;
         } | null;
       }
@@ -104,6 +114,10 @@ export type DataTableProps<T> = DataTableBaseProps<T> &
   );
 
 function DataTable<T>(props: DataTableProps<T>): ReactNode {
+  if (props.error) {
+    const { error, onRetry, className } = props;
+    return <DataTableError error={error} onRetry={onRetry} className={className} />;
+  }
   if (props.virtualized) {
     return <DataTableVirtualizedBody {...props} virtualized={props.virtualized} />;
   }
@@ -128,9 +142,10 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
     className,
   } = props;
 
+  const t = useLabels();
+  const rowId = useId();
   const isControlledPage = pagination?.controlledPage !== undefined;
   const [uncontrolledPage, setUncontrolledPage] = useState(0);
-  const currentPage = isControlledPage ? (pagination?.controlledPage ?? 0) : uncontrolledPage;
 
   // EC-9: clamp pageSize to >= 1 to avoid divide-by-zero / infinite render
   const effectivePageSize = Math.max(1, pagination?.pageSize ?? 10);
@@ -148,6 +163,15 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
       if (!isControlledPage) setUncontrolledPage(0);
     },
   });
+
+  const appCutsPages = isControlledPage && pagination?.pageCount !== undefined;
+  const totalPages = appCutsPages
+    ? (pagination?.pageCount ?? 1)
+    : Math.ceil(sortedData.length / effectivePageSize);
+  // The data can shrink under the page the person is on.
+  const currentPage = isControlledPage
+    ? (pagination?.controlledPage ?? 0)
+    : Math.min(uncontrolledPage, Math.max(0, totalPages - 1));
 
   function handlePageChange(page: number) {
     // Pagination uses 1-indexed; internal state 0-indexed
@@ -175,13 +199,14 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
     }
   }
 
-  // Apply client-side pagination in uncontrolled mode
   const visibleData = useMemo(() => {
     if (!pagination) return sortedData;
-    if (isControlledPage) return sortedData; // consumer pre-sliced
+    // Rows that fit one page are either all there is or already the controlled page.
+    if (appCutsPages || (isControlledPage && sortedData.length <= effectivePageSize))
+      return sortedData;
     const start = currentPage * effectivePageSize;
     return sortedData.slice(start, start + effectivePageSize);
-  }, [sortedData, pagination, isControlledPage, currentPage, effectivePageSize]);
+  }, [sortedData, pagination, appCutsPages, isControlledPage, currentPage, effectivePageSize]);
 
   // EC-1 fix: compute colSpan accounting for chevron + actions columns
   const extraCols = (expandable ? 1 : 0) + (rowActions ? 1 : 0);
@@ -202,17 +227,11 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
 
   // Empty state (after loading check)
   if (sortedData.length === 0) {
-    return (
-      <div data-slot="data-table" className={cn("w-full", className)}>
-        {emptyState ?? <EmptyState title="No data" description="There's nothing here yet." />}
-      </div>
-    );
+    return <DataTableEmpty emptyState={emptyState} className={className} />;
   }
 
-  const totalPages = pagination ? Math.ceil(sortedData.length / effectivePageSize) : 1;
-
   return (
-    // `overflow-x-auto`: a table wider than its container SCROLLS inside it, instead of spilling
+    // `Table.Container` has `overflow-x-auto`: a table wider than its container SCROLLS inside it, instead of spilling
     // over the rest of the page. Measured in the consumer: 11 columns produced 1838 px inside
     // 1486 px, and the root was only `w-full` — so the excess escaped and broke the whole screen.
     // It was not one screen's defect: it was this root's, and it reached any consumer with too
@@ -225,7 +244,7 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
     // sticks to it rather than to the viewport. For the header to actually stick, the consumer has
     // to give the container a max height (`className="max-h-[...]"`), which is what makes the
     // vertical scrolling real.
-    <div data-slot="data-table" className={cn("w-full overflow-x-auto", className)}>
+    <Table.Container data-slot="data-table" className={className}>
       <Table>
         <Table.Header className={stickyHeader ? "bg-card sticky top-0 z-10" : undefined}>
           <DataTableHeaderRow
@@ -252,9 +271,11 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
                           type="button"
                           onClick={() => toggleExpand(key)}
                           aria-expanded={isExpanded}
-                          aria-controls={`expanded-${key}`}
-                          aria-label={isExpanded ? "Collapse row" : "Expand row"}
-                          className="hover:bg-muted inline-flex items-center justify-center rounded-md p-0.5"
+                          aria-controls={isExpanded ? `${rowId}-${key}` : undefined}
+                          aria-label={t(
+                            isExpanded ? "dataTable.collapseRow" : "dataTable.expandRow",
+                          )}
+                          className="hover:bg-muted focus-visible:ring-ring -my-0.5 inline-flex size-6 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
                         >
                           {isExpanded ? (
                             <ChevronDown aria-hidden="true" className="size-4" />
@@ -275,7 +296,7 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
                   ) : null}
                 </Table.Row>
                 {isExpanded && isExpandable ? (
-                  <tr id={`expanded-${key}`}>
+                  <tr id={`${rowId}-${key}`}>
                     <td colSpan={expandedColSpan} className="bg-muted/30 p-4">
                       {expandedContent}
                     </td>
@@ -295,7 +316,7 @@ function DataTableDefaultBody<T>(props: DataTableProps<T>): ReactNode {
           />
         </div>
       ) : null}
-    </div>
+    </Table.Container>
   );
 }
 

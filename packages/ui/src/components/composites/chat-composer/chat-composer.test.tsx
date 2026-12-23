@@ -1,8 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { ChatComposer } from "./chat-composer.js";
 
 function Harness({ onSubmit }: { onSubmit?: (v: string) => void }) {
@@ -107,5 +108,84 @@ describe("ChatComposer", () => {
     );
     render(<ChatComposer value="go" onValueChange={() => undefined} submitIcon={CustomIcon} />);
     expect(screen.getByTestId("custom-submit-icon")).toBeInTheDocument();
+  });
+});
+
+describe("ChatComposer input", () => {
+  it("does not send while a word is being composed with an input method", () => {
+    const onSubmit = vi.fn();
+    render(<ChatComposer value="にほん" onValueChange={() => {}} onSubmit={onSubmit} />);
+    const field = screen.getByRole("textbox");
+    fireEvent.keyDown(field, { key: "Enter", isComposing: true });
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it("still sends on Enter when the app listens to keys, unless the app handled the key", () => {
+    const onSubmit = vi.fn();
+    const onKeyDown = vi.fn();
+    render(
+      <ChatComposer
+        value="go"
+        onValueChange={() => {}}
+        onSubmit={onSubmit}
+        textareaProps={{ onKeyDown }}
+      />,
+    );
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    onKeyDown.mockImplementation((event) => event.preventDefault());
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it("says why a message was not sent and keeps the text", () => {
+    render(<ChatComposer value="deploy it" onValueChange={() => {}} error="You are offline." />);
+    expect(screen.getByRole("alert")).toHaveTextContent("You are offline.");
+    const field = screen.getByRole("textbox");
+    expect(field).toHaveValue("deploy it");
+    expect(field).toHaveAccessibleDescription("You are offline.");
+  });
+
+  it("turns everything off when disabled", () => {
+    const onSubmit = vi.fn();
+    const { container } = render(
+      <ChatComposer
+        value="go"
+        onValueChange={() => {}}
+        onSubmit={onSubmit}
+        onAttach={() => {}}
+        onVoiceInput={() => {}}
+        disabled
+      />,
+    );
+    expect(screen.getByRole("textbox")).toBeDisabled();
+    for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+    fireEvent.submit(container.querySelector("form") as HTMLFormElement);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("hands over pasted and dropped files, and leaves pasted text alone", () => {
+    const onFiles = vi.fn();
+    render(<ChatComposer value="" onValueChange={() => {}} onFiles={onFiles} />);
+    const field = screen.getByRole("textbox");
+    const image = new File(["x"], "screen.png", { type: "image/png" });
+    fireEvent.paste(field, { clipboardData: { files: [] } });
+    expect(onFiles).not.toHaveBeenCalled();
+    fireEvent.paste(field, { clipboardData: { files: [image] } });
+    fireEvent.drop(field, { dataTransfer: { files: [image], types: ["Files"] } });
+    expect(onFiles.mock.calls).toEqual([[[image]], [[image]]]);
+  });
+
+  it("speaks the locale of the app", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ChatComposer value="" onValueChange={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Skicka meddelande" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Chattmeddelande" })).toBeInTheDocument();
   });
 });

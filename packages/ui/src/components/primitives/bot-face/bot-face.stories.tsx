@@ -31,9 +31,11 @@ const MOODS: BotFaceMood[] = [
 export const Moods: Story = () => (
   <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
     {MOODS.map((mood) => (
-      <figure key={mood} className="grid justify-items-center gap-3">
+      <figure key={mood} className="grid min-w-0 grid-cols-1 justify-items-center gap-3">
         <BotFace look={{ shape: "round", color: "blue" }} mood={mood} seed={mood} size={96} />
-        <figcaption className="text-body-sm text-muted-foreground">{mood}</figcaption>
+        <figcaption className="text-body-sm text-muted-foreground max-w-full break-words">
+          {mood}
+        </figcaption>
       </figure>
     ))}
   </div>
@@ -43,7 +45,7 @@ export const ShapesAndColors: Story = () => (
   <div className="grid gap-6">
     {BOT_FACE_SHAPES.map((shape) => (
       <div key={shape} className="flex flex-wrap items-center gap-4">
-        <span className="text-body-sm text-muted-foreground w-20">{shape}</span>
+        <span className="text-body-sm text-muted-foreground w-20 break-words">{shape}</span>
         {BOT_FACE_COLORS.map((color) => (
           <BotFace key={color} look={{ shape, color }} seed={`${shape}-${color}`} size={48} />
         ))}
@@ -82,9 +84,11 @@ const COLOR_OF = (index: number) => BOT_FACE_COLORS[index % BOT_FACE_COLORS.leng
 
 function Named({ name, look, mood }: { name: string; look: BotFaceLook; mood?: BotFaceMood }) {
   return (
-    <figure className="grid w-20 justify-items-center gap-2">
+    <figure className="grid w-20 grid-cols-1 justify-items-center gap-2">
       <BotFace look={look} seed={name} size={64} {...(mood ? { mood } : {})} />
-      <figcaption className="text-body-sm text-muted-foreground">{name}</figcaption>
+      <figcaption className="text-body-sm text-muted-foreground max-w-full break-words">
+        {name}
+      </figcaption>
     </figure>
   );
 }
@@ -205,10 +209,12 @@ export const HairOnEveryShape: Story = () => (
 
 /** The uniform tells the department; color, shape and hair stay the bot's own. */
 export const Departments: Story = () => (
-  <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2">
+  <div className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-2">
     {BOT_DEPARTMENTS.map((department) => (
       <div key={department} className="flex flex-wrap items-center gap-4">
-        <span className="text-body-sm text-foreground w-24 capitalize">{department}</span>
+        <span className="text-body-sm text-foreground w-24 break-words capitalize">
+          {department}
+        </span>
         {["scout", "quill", "ringer"].map((handle) => (
           <BotFace
             key={handle}

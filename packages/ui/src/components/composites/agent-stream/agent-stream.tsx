@@ -1,6 +1,8 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { LabelText } from "../../../lib/i18n/label-text.client.js";
+import { Labelled } from "../../../lib/i18n/labelled.client.js";
 import { LiveRegionProvider } from "../../../lib/live-region-context.js";
 import type { IconComponent } from "../../../lib/types.js";
 import type { UIMessage } from "../../../types/chat.js";
@@ -42,9 +44,9 @@ interface ApprovalStreamItem {
   request: ReactNode;
   description?: ReactNode;
   details?: ReactNode;
-  onApprove?: () => void;
-  onDeny?: () => void;
-  onAlways?: () => void;
+  onApprove?: () => void | Promise<void>;
+  onDeny?: () => void | Promise<void>;
+  onAlways?: () => void | Promise<void>;
 }
 
 interface ErrorStreamItem {
@@ -87,75 +89,93 @@ export type AgentStreamItem =
 
 interface AgentStreamProps extends HTMLAttributes<HTMLDivElement> {
   items: AgentStreamItem[];
+  /** Shown when there are no items. Default "No activity yet."; `null` shows nothing. */
+  emptyLabel?: ReactNode;
 }
 
 const AgentStream = forwardRef<HTMLDivElement, AgentStreamProps>(
-  ({ className, items, ...props }, ref) => (
-    // T4.1 (MF-4): AgentStream is the canonical live region for the stream
-    // surface. Wrap children in LiveRegionProvider so nested AgentStreaming,
-    // AgentErrorCard, AutoCompactNotice, Skeleton, etc. don't declare their
-    // own aria-live (which would cause double announcements).
-    <LiveRegionProvider value={true}>
-      <div
-        data-slot="agent-stream"
-        ref={ref}
-        role="log"
-        aria-live="polite"
-        aria-relevant="additions"
-        // MEDIUM-001: explicit aria-atomic="false" so VoiceOver/macOS doesn't
-        // reannounce the entire stream on each new item.
-        aria-atomic="false"
-        className={cn("flex flex-col gap-3", className)}
-        {...props}
-      >
-        {items.map((item) => {
-          if (item.kind === "message") return <ChatMessage key={item.id} message={item.message} />;
-          if (item.kind === "tool-call")
-            return (
-              <ToolCallCard
-                key={item.id}
-                tool={item.tool}
-                icon={item.icon}
-                target={item.target}
-                status={item.status}
-                output={item.output}
-                defaultExpanded={item.defaultExpanded}
-                timestamp={item.timestamp}
-              />
-            );
-          if (item.kind === "approval")
-            return (
-              <ApprovalCard
-                key={item.id}
-                severity={item.severity}
-                title={item.title}
-                request={item.request}
-                description={item.description}
-                details={item.details}
-                onApprove={item.onApprove}
-                onDeny={item.onDeny}
-                onAlways={item.onAlways}
-              />
-            );
-          if (item.kind === "error")
-            return (
-              <AgentErrorCard
-                key={item.id}
-                kind={item.errorKind}
-                title={item.title}
-                detail={item.detail}
-                actions={item.actions}
-                timestamp={item.timestamp}
-              />
-            );
-          if (item.kind === "streaming")
-            return <AgentStreaming key={item.id} model={item.model} partial={item.partial} />;
-          if (item.kind === "custom") return <div key={item.id}>{item.node}</div>;
-          return null;
-        })}
-      </div>
-    </LiveRegionProvider>
-  ),
+  ({ className, items, emptyLabel, ...props }, ref) => {
+    const empty = emptyLabel === undefined ? <LabelText id="agentStream.empty" /> : emptyLabel;
+    return (
+      // T4.1 (MF-4): AgentStream is the canonical live region for the stream
+      // surface. Wrap children in LiveRegionProvider so nested AgentStreaming,
+      // AgentErrorCard, AutoCompactNotice, Skeleton, etc. don't declare their
+      // own aria-live (which would cause double announcements).
+      <LiveRegionProvider value={true}>
+        <Labelled
+          as="div"
+          labelId="agentStream.name"
+          data-slot="agent-stream"
+          ref={ref}
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          // MEDIUM-001: explicit aria-atomic="false" so VoiceOver/macOS doesn't
+          // reannounce the entire stream on each new item.
+          aria-atomic="false"
+          className={cn("flex flex-col gap-3", className)}
+          {...props}
+        >
+          {items.length === 0 && empty !== null ? (
+            <p className="text-body-sm text-muted-foreground py-8 text-center [overflow-wrap:anywhere]">
+              {empty}
+            </p>
+          ) : null}
+          {items.map((item) => {
+            if (item.kind === "message")
+              return <ChatMessage key={item.id} message={item.message} />;
+            if (item.kind === "tool-call")
+              return (
+                <ToolCallCard
+                  key={item.id}
+                  tool={item.tool}
+                  icon={item.icon}
+                  target={item.target}
+                  status={item.status}
+                  output={item.output}
+                  defaultExpanded={item.defaultExpanded}
+                  timestamp={item.timestamp}
+                />
+              );
+            if (item.kind === "approval")
+              return (
+                <ApprovalCard
+                  key={item.id}
+                  severity={item.severity}
+                  title={item.title}
+                  request={item.request}
+                  description={item.description}
+                  details={item.details}
+                  onApprove={item.onApprove}
+                  onDeny={item.onDeny}
+                  onAlways={item.onAlways}
+                />
+              );
+            if (item.kind === "error")
+              return (
+                <AgentErrorCard
+                  key={item.id}
+                  kind={item.errorKind}
+                  title={item.title}
+                  detail={item.detail}
+                  actions={item.actions}
+                  timestamp={item.timestamp}
+                />
+              );
+            if (item.kind === "streaming")
+              return <AgentStreaming key={item.id} model={item.model} partial={item.partial} />;
+            if (item.kind === "custom")
+              return (
+                <div key={item.id} className="min-w-0">
+                  {item.node}
+                </div>
+              );
+            return null;
+          })}
+        </Labelled>
+      </LiveRegionProvider>
+    );
+  },
 );
 AgentStream.displayName = "AgentStream";
 

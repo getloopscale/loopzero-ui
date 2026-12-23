@@ -23,3 +23,20 @@ export const Triggers: Story = () => (
     ]}
   />
 );
+
+export const AddFails: Story = () => (
+  <BotRoutineForm
+    className="max-w-xl"
+    defaultTimezone="America/Sao_Paulo"
+    onAdd={() => Promise.reject(new Error("A bot can have ten routines, and this one has ten."))}
+  />
+);
+
+export const Disabled: Story = () => (
+  <BotRoutineForm
+    className="max-w-xl"
+    defaultTimezone="America/Sao_Paulo"
+    onAdd={() => undefined}
+    disabled
+  />
+);

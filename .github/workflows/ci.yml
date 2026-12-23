@@ -160,7 +160,7 @@ jobs:
       - run: pnpm --filter=loopzero-ui quality:visual
       - run: pnpm --filter=loopzero-ui ladle:build
 
-  # The locked tree is React 18. The peer range also promises React 18.2, so this job resolves the
+  # The locked tree is React 19. The peer range also promises React 18.2, so this job resolves the
   # tree with React 18 and runs typecheck and tests on it. A failure here does not block a pull
   # request, and the job stays out of `needs` below.
   react-18-compat:

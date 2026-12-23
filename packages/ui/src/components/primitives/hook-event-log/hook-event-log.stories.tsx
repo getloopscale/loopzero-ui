@@ -46,3 +46,5 @@ const EVENTS: HookEventEntry[] = [
 ];
 
 export const Mixed: Story = () => <HookEventLog className="max-w-3xl" events={EVENTS} />;
+
+export const Empty: Story = () => <HookEventLog className="max-w-3xl" events={[]} />;

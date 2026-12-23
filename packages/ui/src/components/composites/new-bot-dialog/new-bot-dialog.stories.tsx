@@ -37,3 +37,26 @@ export const Default: Story = () => {
     </>
   );
 };
+
+export const WithoutTemplates: Story = () => (
+  <NewBotDialog open onOpenChange={() => undefined} onCreate={wait} />
+);
+
+export const CreateFails: Story = () => (
+  <NewBotDialog
+    open
+    onOpenChange={() => undefined}
+    onCreate={() =>
+      Promise.reject(new Error("The plan of this workspace has no seat left for another bot."))
+    }
+    templates={[
+      ...TEMPLATES,
+      {
+        id: "long",
+        name: "The Weekly Competitor and Pricing Watcher of the Lisbon Office",
+        role: "Reads reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv",
+        face: { shape: "cloud", color: "sky" },
+      },
+    ]}
+  />
+);

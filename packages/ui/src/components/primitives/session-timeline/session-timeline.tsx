@@ -1,7 +1,10 @@
+"use client";
+
 import { ChevronRight, Clock, Coins, MessageSquare, Sparkles } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { type MessageKey, useI18n } from "../../../lib/i18n/index.js";
 
 export type SessionStatus = "active" | "completed" | "failed" | "aborted";
 
@@ -25,117 +28,140 @@ export interface SessionSummary {
 
 interface SessionTimelineProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   sessions: SessionSummary[];
-  /** Title above the list. */
+  /** Title above the list. Default "Recent sessions". */
   title?: ReactNode;
   /** Fires when a row is clicked. */
   onOpen?: (id: string) => void;
 }
 
 const STATUS_CLASS: Record<SessionStatus, string> = {
-  active: "border-primary/40 bg-primary/15 text-primary",
-  completed: "border-success/40 bg-success/15 text-success",
-  failed: "border-destructive/40 bg-destructive/15 text-destructive",
+  active: "border-primary/40 bg-card text-primary",
+  completed: "border-success/40 bg-card text-success",
+  failed: "border-destructive/40 bg-card text-destructive",
   aborted: "border-border/40 bg-muted text-muted-foreground",
 };
 
-const STATUS_LABEL: Record<SessionStatus, string> = {
-  active: "Active",
-  completed: "Completed",
-  failed: "Failed",
-  aborted: "Aborted",
-};
+const STATUS_LABEL = {
+  active: "sessionTimeline.active",
+  completed: "sessionTimeline.completed",
+  failed: "sessionTimeline.failed",
+  aborted: "sessionTimeline.aborted",
+} as const satisfies Record<SessionStatus, MessageKey>;
 
 /**
  * SessionTimeline — historical view of past agent sessions with per-row
  * tokens / cost / duration / status. Click a row to open the full session.
  */
 const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
-  ({ className, sessions, title = "Recent sessions", onOpen, ...props }, ref) => (
-    <section
-      data-slot="session-timeline"
-      ref={ref}
-      className={cn("border-border bg-card rounded-xl border", className)}
-      aria-label="Session history"
-      {...props}
-    >
-      {title ? (
-        <header className="border-border/40 flex items-baseline justify-between border-b px-4 py-3">
-          <h3 className="font-display text-title-md tracking-tight">{title}</h3>
-          <span className="text-label text-muted-foreground font-mono">
-            {sessions.length} {sessions.length === 1 ? "session" : "sessions"}
-          </span>
-        </header>
-      ) : null}
-      <ul className="divide-border/30 divide-y">
-        {sessions.map((s) => {
-          const RowTag = onOpen ? "button" : "div";
-          return (
-            <li key={s.id}>
-              <RowTag
-                type={onOpen ? "button" : undefined}
-                onClick={onOpen ? () => onOpen(s.id) : undefined}
-                className={cn(
-                  "grid w-full grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 text-left",
-                  onOpen &&
-                    "hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none",
-                )}
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-body-sm text-foreground truncate font-medium">{s.title}</p>
-                    <span
-                      className={cn(
-                        "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5",
-                        "text-label font-mono tracking-wider uppercase",
-                        STATUS_CLASS[s.status],
-                      )}
-                    >
-                      {STATUS_LABEL[s.status]}
-                    </span>
-                  </div>
-                  <div className="text-label text-muted-foreground mt-1 flex flex-wrap items-center gap-3 font-mono">
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="size-3" aria-hidden="true" /> {s.startedAt}
-                      {s.duration ? <> · {s.duration}</> : null}
-                    </span>
-                    {s.model ? (
-                      <span className="inline-flex items-center gap-1">
-                        <Sparkles className="size-3" aria-hidden="true" /> {s.model}
-                      </span>
-                    ) : null}
-                    {s.tokens ? (
-                      <span className="inline-flex items-center gap-1">
-                        <Coins className="size-3" aria-hidden="true" /> {s.tokens} tok
-                      </span>
-                    ) : null}
-                    {s.cost !== undefined ? (
-                      <span className="tabular-nums">${s.cost.toFixed(2)}</span>
-                    ) : null}
-                    {s.messageCount !== undefined ? (
-                      <span className="inline-flex items-center gap-1">
-                        <MessageSquare className="size-3" aria-hidden="true" /> {s.messageCount}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-                {onOpen ? (
-                  <ChevronRight
-                    className="text-muted-foreground size-4 shrink-0"
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </RowTag>
-            </li>
-          );
-        })}
-        {sessions.length === 0 ? (
-          <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
-            No sessions yet.
-          </li>
+  ({ className, sessions, title, onOpen, ...props }, ref) => {
+    const { t, formatNumber } = useI18n();
+    const heading = title === undefined ? t("sessionTimeline.title") : title;
+    return (
+      <section
+        data-slot="session-timeline"
+        ref={ref}
+        className={cn(
+          "border-border bg-card rounded-xl border [overflow-wrap:anywhere]",
+          className,
+        )}
+        aria-label={t("sessionTimeline.name")}
+        {...props}
+      >
+        {heading ? (
+          <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 border-b px-4 py-3">
+            <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
+            <span className="text-label text-muted-foreground min-w-0 font-mono">
+              {t("sessionTimeline.count", { count: sessions.length })}
+            </span>
+          </header>
         ) : null}
-      </ul>
-    </section>
-  ),
+        <ul className="divide-border/30 divide-y">
+          {sessions.map((s) => {
+            const RowTag = onOpen ? "button" : "div";
+            return (
+              <li key={s.id}>
+                <RowTag
+                  type={onOpen ? "button" : undefined}
+                  onClick={onOpen ? () => onOpen(s.id) : undefined}
+                  className={cn(
+                    "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-left",
+                    onOpen &&
+                      "hover:bg-muted/40 focus-visible:ring-ring cursor-pointer focus-visible:rounded-xl focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
+                  )}
+                >
+                  <span className="block min-w-0">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="text-body-sm text-foreground min-w-0 font-medium">
+                        {s.title}
+                      </span>
+                      <span
+                        className={cn(
+                          "inline-flex max-w-full items-center rounded-full border px-2 py-0.5",
+                          "text-label font-mono tracking-wider uppercase",
+                          STATUS_CLASS[s.status],
+                        )}
+                      >
+                        {t(STATUS_LABEL[s.status])}
+                      </span>
+                    </span>
+                    <span className="text-label text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono">
+                      <span className="inline-flex min-w-0 items-center gap-1">
+                        <Clock className="size-3 shrink-0" aria-hidden="true" />{" "}
+                        <span className="min-w-0">
+                          {s.startedAt}
+                          {s.duration ? <> · {s.duration}</> : null}
+                        </span>
+                      </span>
+                      {s.model ? (
+                        <span className="inline-flex min-w-0 items-center gap-1">
+                          <Sparkles className="size-3 shrink-0" aria-hidden="true" /> {s.model}
+                        </span>
+                      ) : null}
+                      {s.tokens ? (
+                        <span className="inline-flex min-w-0 items-center gap-1">
+                          <Coins className="size-3 shrink-0" aria-hidden="true" />{" "}
+                          {t("sessionTimeline.tokens", { tokens: s.tokens })}
+                        </span>
+                      ) : null}
+                      {s.cost !== undefined ? (
+                        <span className="tabular-nums">
+                          {formatNumber(s.cost, {
+                            style: "currency",
+                            currency: "USD",
+                            useGrouping: false,
+                          })}
+                        </span>
+                      ) : null}
+                      {s.messageCount !== undefined ? (
+                        <span className="inline-flex min-w-0 items-center gap-1">
+                          <MessageSquare className="size-3 shrink-0" aria-hidden="true" />{" "}
+                          <span aria-hidden="true">{s.messageCount}</span>
+                          <span className="sr-only">
+                            {t("sessionTimeline.messages", { count: s.messageCount })}
+                          </span>
+                        </span>
+                      ) : null}
+                    </span>
+                  </span>
+                  {onOpen ? (
+                    <ChevronRight
+                      className="text-muted-foreground size-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </RowTag>
+              </li>
+            );
+          })}
+          {sessions.length === 0 ? (
+            <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
+              {t("sessionTimeline.empty")}
+            </li>
+          ) : null}
+        </ul>
+      </section>
+    );
+  },
 );
 SessionTimeline.displayName = "SessionTimeline";
 

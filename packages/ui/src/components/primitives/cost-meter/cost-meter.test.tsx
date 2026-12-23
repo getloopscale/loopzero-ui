@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { CostMeter } from "./cost-meter.js";
 
 describe("CostMeter", () => {
@@ -24,5 +25,36 @@ describe("CostMeter", () => {
   it("marks over-budget state", () => {
     render(<CostMeter cost={120} budget={100} />);
     expect(screen.getByText(/over!/)).toBeInTheDocument();
+  });
+
+  it("names the budget bar", () => {
+    render(<CostMeter cost={25} budget={100} />);
+    expect(screen.getByRole("progressbar", { name: "Budget used" })).toBeInTheDocument();
+  });
+
+  it("tells how far over the budget the cost is", () => {
+    render(<CostMeter cost={120} budget={100} />);
+    expect(screen.getByText("120% of budget · over!")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+  });
+
+  it("treats any cost as over a budget of zero", () => {
+    const { container } = render(<CostMeter cost={5} budget={0} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+    expect(container).not.toHaveTextContent(/NaN|Infinity|∞/);
+  });
+
+  it("writes the sign of a falling cost", () => {
+    render(<CostMeter cost={5} delta={{ value: -12.5, period: "vs last month" }} />);
+    expect(screen.getByText(/-\$12\.5/)).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <CostMeter cost={25} budget={100} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("progressbar", { name: "Använd budget" })).toBeInTheDocument();
   });
 });

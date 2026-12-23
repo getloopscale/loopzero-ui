@@ -1,7 +1,9 @@
 "use client";
 
 import { forwardRef, useState } from "react";
-import { useAsyncAction } from "../../../lib/use-async-action.js";
+import { ActionError } from "../../../lib/bot-face/action-error.js";
+import { useBotAction } from "../../../lib/bot-face/use-bot-action.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Button, type ButtonProps } from "../../primitives/button/index.js";
 import { Dialog } from "../../primitives/dialog/index.js";
 
@@ -15,15 +17,15 @@ export interface DeleteBotButtonLabels {
   error: string;
 }
 
-const DEFAULT_LABELS: DeleteBotButtonLabels = {
-  trigger: "Delete bot",
-  title: (name) => `Delete ${name}?`,
-  description: "Its conversation and routines go with it. This cannot be undone.",
-  confirm: "Delete",
-  deleting: "Deleting",
-  cancel: "Keep it",
-  error: "The bot was not deleted",
-};
+const defaultLabels = (t: ReturnType<typeof useLabels>): DeleteBotButtonLabels => ({
+  trigger: t("deleteBotButton.trigger"),
+  title: (name) => t("deleteBotButton.title", { name }),
+  description: t("deleteBotButton.description"),
+  confirm: t("deleteBotButton.confirm"),
+  deleting: t("deleteBotButton.deleting"),
+  cancel: t("bot.keep"),
+  error: t("deleteBotButton.error"),
+});
 
 export interface DeleteBotButtonProps
   extends Omit<ButtonProps, "onClick" | "children" | "name" | "asChild"> {
@@ -37,9 +39,9 @@ export interface DeleteBotButtonProps
 /** DeleteBotButton: deletes a bot after asking, and says what is lost. */
 const DeleteBotButton = forwardRef<HTMLButtonElement, DeleteBotButtonProps>(
   ({ botName, onDelete, labels, variant = "ghost", size = "sm", ...props }, ref) => {
-    const text = { ...DEFAULT_LABELS, ...labels };
+    const text = { ...defaultLabels(useLabels()), ...labels };
     const [open, setOpen] = useState(false);
-    const { pending, error, run, clear } = useAsyncAction();
+    const { pending, error, run, clear } = useBotAction();
     const change = (next: boolean) => {
       if (pending) return;
       clear();
@@ -52,16 +54,16 @@ const DeleteBotButton = forwardRef<HTMLButtonElement, DeleteBotButtonProps>(
             {text.trigger}
           </Button>
         </Dialog.Trigger>
-        <Dialog.Content role="alertdialog" hideCloseButton className="w-[calc(100%-2rem)] max-w-md">
+        <Dialog.Content
+          role="alertdialog"
+          hideCloseButton
+          className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto"
+        >
           <Dialog.Header>
-            <Dialog.Title className="break-words">{text.title(botName)}</Dialog.Title>
+            <Dialog.Title className="[overflow-wrap:anywhere]">{text.title(botName)}</Dialog.Title>
             <Dialog.Description>{text.description}</Dialog.Description>
           </Dialog.Header>
-          {error ? (
-            <p role="alert" className="text-body-sm text-destructive px-6 break-words">
-              {text.error}: {error}
-            </p>
-          ) : null}
+          <ActionError what={text.error} reason={error} className="px-6" />
           <Dialog.Footer>
             <Button variant="secondary" disabled={pending} onClick={() => change(false)}>
               {text.cancel}

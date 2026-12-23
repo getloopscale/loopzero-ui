@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type ModelOption, ModelSelector } from "./model-selector.js";
 
@@ -37,5 +38,30 @@ describe("ModelSelector", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<ModelSelector value="opus" options={options} />);
+  });
+});
+
+describe("ModelSelector in use", () => {
+  it("tells which model is in use inside the menu", async () => {
+    const user = userEvent.setup();
+    render(<ModelSelector value="sonnet" options={options} />);
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByRole("menuitemradio", { name: /Sonnet/ })).toBeChecked();
+  });
+
+  it("says that there are no models to choose from", async () => {
+    const user = userEvent.setup();
+    render(<ModelSelector value="" options={[]} />);
+    await user.click(screen.getByRole("button", { name: "Select model" }));
+    expect(screen.getByText("No models to choose from")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ModelSelector value="" options={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Välj modell" })).toBeInTheDocument();
   });
 });

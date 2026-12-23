@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { describe, expect, it } from "vitest";
 import type { SdkStreamMessage } from "./types.js";
-import { useAgentStream } from "./use-agent-stream.js";
+import { useAgentStream } from "./use-agent-stream.client.js";
 
 /** A controllable async iterable that yields queued messages, then hangs until
  * `return()` is called — lets a test assert prompt cancellation on unmount. */

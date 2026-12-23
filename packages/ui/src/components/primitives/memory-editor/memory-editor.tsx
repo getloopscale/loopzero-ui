@@ -1,7 +1,11 @@
+"use client";
+
 import { Brain, Folder, FolderOpen, User } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import type { IconComponent } from "../../../lib/types.js";
 
 export type MemoryScope = "global" | "project" | "session";
@@ -26,14 +30,13 @@ interface MemoryEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   title?: ReactNode;
 }
 
-const SCOPE_META: Record<MemoryScope, { label: string; icon: IconComponent; hint: string }> = {
-  global: { label: "Global", icon: User, hint: "Applies to every project for this user." },
-  project: {
-    label: "Project",
-    icon: FolderOpen,
-    hint: "Versioned with the project. Shared by team.",
-  },
-  session: { label: "Session", icon: Folder, hint: "This session only. Wiped on exit." },
+const SCOPE_META: Record<
+  MemoryScope,
+  { label: MessageKey; icon: IconComponent; hint: MessageKey }
+> = {
+  global: { label: "memoryEditor.global", icon: User, hint: "memoryEditor.globalHint" },
+  project: { label: "memoryEditor.project", icon: FolderOpen, hint: "memoryEditor.projectHint" },
+  session: { label: "memoryEditor.session", icon: Folder, hint: "memoryEditor.sessionHint" },
 };
 
 /**
@@ -45,25 +48,34 @@ const SCOPE_META: Record<MemoryScope, { label: string; icon: IconComponent; hint
  * content lives on disk.
  */
 const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
-  (
-    { className, layers, activeScope, onScopeChange, onContentChange, title = "Memory", ...props },
-    ref,
-  ) => {
+  ({ className, layers, activeScope, onScopeChange, onContentChange, title, ...props }, ref) => {
+    const t = useLabels();
+    const hintId = useId();
     const active = layers.find((l) => l.scope === activeScope);
     const ActiveIcon = active ? SCOPE_META[active.scope].icon : Brain;
     return (
       <section
         data-slot="memory-editor"
         ref={ref}
-        className={cn("border-border bg-card rounded-xl border", className)}
+        className={cn(
+          "border-border bg-card rounded-xl border [overflow-wrap:anywhere]",
+          className,
+        )}
         {...props}
       >
-        <header className="border-border/40 flex items-center justify-between gap-3 border-b px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Brain className="text-primary size-4" aria-hidden="true" />
-            <h3 className="font-display text-title-md tracking-tight">{title}</h3>
+        <header className="border-border/40 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Brain className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <h3 className="font-display text-title-md min-w-0 tracking-tight">
+              {title === undefined ? t("memoryEditor.title") : title}
+            </h3>
           </div>
-          <div className="border-border/60 bg-muted inline-flex items-center rounded-lg border p-0.5">
+          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset brings its own box and legend */}
+          <div
+            role="group"
+            aria-label={t("memoryEditor.scope")}
+            className="border-border/60 bg-muted inline-flex max-w-full flex-wrap items-center rounded-lg border p-0.5"
+          >
             {(["global", "project", "session"] as const).map((scope) => {
               const meta = SCOPE_META[scope];
               const Icon = meta.icon;
@@ -75,16 +87,17 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
                   onClick={() => onScopeChange(scope)}
                   aria-pressed={isActive}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1",
+                    "inline-flex min-h-6 items-center gap-1.5 rounded-md px-2.5 py-1",
                     "text-label font-sans transition-colors",
-                    "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+                    // An outline, since the `none` shadow token voids a ring on the pressed button.
+                    "focus-visible:[outline:2px_solid_var(--ring)]",
                     isActive
                       ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <Icon className="size-3" />
-                  {meta.label}
+                  <Icon className="size-3 shrink-0" aria-hidden="true" />
+                  {t(meta.label)}
                 </button>
               );
             })}
@@ -93,31 +106,39 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
 
         {active ? (
           <>
-            <div className="border-border/40 bg-muted/30 flex items-center justify-between gap-3 border-b px-4 py-2">
+            <div className="border-border/40 bg-muted/30 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-2">
               <div className="flex min-w-0 items-center gap-2">
                 <ActiveIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
-                <span className="text-code-sm text-foreground truncate font-mono">
+                <span className="text-code-sm text-foreground min-w-0 font-mono">
                   {active.path}
                 </span>
                 {active.modifiedAt ? (
-                  <span className="text-label text-muted-foreground shrink-0 font-mono">
+                  <span className="text-label text-muted-foreground min-w-0 font-mono">
                     · {active.modifiedAt}
                   </span>
                 ) : null}
               </div>
-              <span className="text-label text-muted-foreground font-sans italic">
-                {SCOPE_META[active.scope].hint}
+              <span id={hintId} className="text-label text-muted-foreground font-sans italic">
+                {t(SCOPE_META[active.scope].hint)}
               </span>
             </div>
             <textarea
               value={active.content}
               onChange={(e) => onContentChange(active.scope, e.target.value)}
               rows={12}
-              className="text-code-md text-foreground placeholder:text-muted-foreground w-full resize-y bg-transparent px-4 py-3 font-mono focus:outline-none"
-              placeholder={`# ${SCOPE_META[active.scope].label} notes\n\nWrite Markdown the agent should keep in context.`}
+              className="text-code-md text-foreground placeholder:text-muted-foreground focus-visible:ring-ring block w-full resize-y rounded-b-xl bg-transparent px-4 py-3 font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
+              aria-label={t("memoryEditor.name", { scope: t(SCOPE_META[active.scope].label) })}
+              aria-describedby={hintId}
+              placeholder={t("memoryEditor.placeholder", {
+                scope: t(SCOPE_META[active.scope].label),
+              })}
             />
           </>
-        ) : null}
+        ) : (
+          <p className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
+            {t("memoryEditor.empty")}
+          </p>
+        )}
       </section>
     );
   },

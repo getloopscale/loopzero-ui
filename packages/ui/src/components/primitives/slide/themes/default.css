@@ -217,7 +217,7 @@
 .loopzero-slide[data-loopzero-slide-theme="default"]
   aside[data-loopzero-slide-alert-type="note"]::before {
   content: "ⓘ Note";
-  color: #3b82f6;
+  color: color-mix(in srgb, #3b82f6 45%, currentColor);
 }
 
 .loopzero-slide[data-loopzero-slide-theme="default"] aside[data-loopzero-slide-alert-type="tip"] {
@@ -227,7 +227,7 @@
 .loopzero-slide[data-loopzero-slide-theme="default"]
   aside[data-loopzero-slide-alert-type="tip"]::before {
   content: "✓ Tip";
-  color: #10b981;
+  color: color-mix(in srgb, #10b981 45%, currentColor);
 }
 
 .loopzero-slide[data-loopzero-slide-theme="default"]
@@ -238,7 +238,7 @@
 .loopzero-slide[data-loopzero-slide-theme="default"]
   aside[data-loopzero-slide-alert-type="important"]::before {
   content: "! Important";
-  color: var(--primary, #556b00);
+  color: color-mix(in srgb, var(--primary, #556b00) 45%, currentColor);
 }
 
 .loopzero-slide[data-loopzero-slide-theme="default"]
@@ -249,7 +249,7 @@
 .loopzero-slide[data-loopzero-slide-theme="default"]
   aside[data-loopzero-slide-alert-type="warning"]::before {
   content: "⚠ Warning";
-  color: #f59e0b;
+  color: color-mix(in srgb, #f59e0b 45%, currentColor);
 }
 
 .loopzero-slide[data-loopzero-slide-theme="default"]
@@ -260,5 +260,5 @@
 .loopzero-slide[data-loopzero-slide-theme="default"]
   aside[data-loopzero-slide-alert-type="caution"]::before {
   content: "✗ Caution";
-  color: #ef4444;
+  color: color-mix(in srgb, #ef4444 45%, currentColor);
 }

@@ -127,10 +127,94 @@
       "description": "Inline banner warning the user that the agent is"
     },
     {
+      "name": "autopilot-switch",
+      "type": "registry:block",
+      "title": "AutopilotSwitch",
+      "description": "Lets the bots pass their gates without a person."
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
       "description": "Small status / tag indicator with semantic variants (default, primary, success, warning, destructive, info)."
+    },
+    {
+      "name": "bot-computer-panel",
+      "type": "registry:block",
+      "title": "BotComputerPanel",
+      "description": "The frame around a bot's live screen, with who is in control."
+    },
+    {
+      "name": "bot-face",
+      "type": "registry:ui",
+      "title": "BotFace",
+      "description": "The face of a bot, moved by what the bot is doing."
+    },
+    {
+      "name": "bot-face-drawing",
+      "type": "registry:lib",
+      "title": "Bot face drawing",
+      "description": "Shapes, colors, hair, headwear, eyes, items, finishes and moods of a bot's face, `botFaceSvg` for a picture of it, and the still face."
+    },
+    {
+      "name": "bot-face-picker",
+      "type": "registry:ui",
+      "title": "BotFacePicker",
+      "description": "Chooses the shape, color, hair, headwear, eyes, item and finish of a bot's face."
+    },
+    {
+      "name": "bot-gallery",
+      "type": "registry:block",
+      "title": "BotGallery",
+      "description": "Ready-made bots to add to the team, found by category or by search."
+    },
+    {
+      "name": "bot-memory-list",
+      "type": "registry:block",
+      "title": "BotMemoryList",
+      "description": "What a bot remembers, for the person to correct or make it forget."
+    },
+    {
+      "name": "bot-message",
+      "type": "registry:block",
+      "title": "BotMessage",
+      "description": "A ChatMessage signed by the bot that wrote it."
+    },
+    {
+      "name": "bot-profile-form",
+      "type": "registry:block",
+      "title": "BotProfileForm",
+      "description": "Edits who a bot is, from its face to its instructions."
+    },
+    {
+      "name": "bot-roster",
+      "type": "registry:block",
+      "title": "BotRoster",
+      "description": "The team of bots as a list, a grid or a rail of faces, with its loading, error and empty states."
+    },
+    {
+      "name": "bot-routine-form",
+      "type": "registry:block",
+      "title": "BotRoutineForm",
+      "description": "Gives a bot something to do on a schedule, on a call or on an event."
+    },
+    {
+      "name": "bot-routine-list",
+      "type": "registry:block",
+      "title": "BotRoutineList",
+      "description": "What a bot does by itself, when, and how the last run went."
+    },
+    {
+      "name": "bot-status",
+      "type": "registry:block",
+      "title": "BotStatus",
+      "description": "A bot's face with a sentence saying what it is doing."
+    },
+    {
+      "name": "bot-work-receipt",
+      "type": "registry:block",
+      "title": "BotWorkReceipt",
+      "description": "What a bot did, item by item, with a way to take it back."
     },
     {
       "name": "branch-indicator",
@@ -283,6 +367,12 @@
       "description": "Generic, sortable, expandable composite over <Table>. Operator-grade entity-list patterns: sortable headers (controlled OR uncontrolled), sticky header, expandable rows (multi default + expandMode='single' opt-in), row action menus via DropdownMenu, client-side pagination, loading skeleton, empty state. Generic over T (e.g. DataTable<Domain>). Virtualized mode (10K+ rows over @tanstack/react-virtual): fixed row heights, sticky header, mutually exclusive with pagination/expandable at the type level."
     },
     {
+      "name": "delete-bot-button",
+      "type": "registry:block",
+      "title": "DeleteBotButton",
+      "description": "Deletes a bot after asking, and says what is lost."
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -353,6 +443,12 @@
       "type": "registry:ui",
       "title": "HookEventLog",
       "description": "Chronological list of hook firings, with result tone, the"
+    },
+    {
+      "name": "i18n",
+      "type": "registry:lib",
+      "title": "i18n",
+      "description": "The built-in words in English and Swedish, `I18nProvider` and the hooks that read them."
     },
     {
       "name": "input",
@@ -451,6 +547,18 @@
       "description": "Multi-select ask-the-user card with number-key toggles, an Other free-text option, and a side-by-side preview pane."
     },
     {
+      "name": "new-bot-dialog",
+      "type": "registry:block",
+      "title": "NewBotDialog",
+      "description": "Creates a bot from a template or from a description."
+    },
+    {
+      "name": "page-range",
+      "type": "registry:lib",
+      "title": "Page range",
+      "description": "`computePageRange`, the page numbers and gaps `Pagination` shows."
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -481,16 +589,16 @@
       "description": "Browser preview with controls + integrated logs slot."
     },
     {
-      "name": "progress-checklist",
-      "type": "registry:ui",
-      "title": "ProgressChecklist",
-      "description": "Right-inspector checklist tracking subtask completion with success / running / pending tones."
-    },
-    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
       "description": "Accessible progress bar primitive with intent variants (default, success, warning, destructive), 4 heights (h-1 / h-1.5 / h-2 / h-3), and an indeterminate animated state. Built on role=\"progressbar\" + ARIA semantics."
+    },
+    {
+      "name": "progress-checklist",
+      "type": "registry:ui",
+      "title": "ProgressChecklist",
+      "description": "Right-inspector checklist tracking subtask completion with success / running / pending tones."
     },
     {
       "name": "project-switcher",
@@ -571,6 +679,12 @@
       "description": "Defang javascript:/vbscript:/data:text/html URIs before rendering as <a href>. Returns undefined for dangerous protocols so the caller can render a non-link fallback."
     },
     {
+      "name": "scroll-region",
+      "type": "registry:lib",
+      "title": "Scroll region",
+      "description": "Props that let the keyboard reach a box that scrolls, and give it a name."
+    },
+    {
       "name": "sdk-tools-adapters",
       "type": "registry:lib",
       "title": "sdk-tools adapters",
@@ -631,6 +745,12 @@
       "description": "Grid of SkillCards with optional search + source filter chips."
     },
     {
+      "name": "slide",
+      "type": "registry:ui",
+      "title": "Slide",
+      "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in loopzero-ui."
+    },
+    {
       "name": "slide-deck",
       "type": "registry:block",
       "title": "SlideDeck",
@@ -659,12 +779,6 @@
       "type": "registry:ui",
       "title": "Slide plugin · Shiki",
       "description": "Tier 2 Slide plugin that pre-renders fenced code blocks with Shiki's dual-theme highlighter. Peer-dep shiki is opt-in."
-    },
-    {
-      "name": "slide",
-      "type": "registry:ui",
-      "title": "Slide",
-      "description": "View-only primitive that renders Markdown + YAML frontmatter as a themed slide surface (Marp-inspired). Sanitized hast pipeline, two built-in themes, opt-in plugin system. Subpath-isolated bundle in loopzero-ui."
     },
     {
       "name": "stability-bundle-viewer",
@@ -727,6 +841,12 @@
       "description": "Shared TypeScript types for task plans, steps, and progress state."
     },
     {
+      "name": "team-rules-dialog",
+      "type": "registry:block",
+      "title": "TeamRulesDialog",
+      "description": "Edits the rules every bot of the team follows."
+    },
+    {
       "name": "terminal-panel",
       "type": "registry:ui",
       "title": "TerminalPanel",
@@ -781,16 +901,16 @@
       "description": "Design system CSS variables (light + dark) for the LoopScale brand, the default LoopZero UI theme. Mirrors src/styles/tokens.css verbatim — the embedded files content is the single source of truth."
     },
     {
-      "name": "tool-call-card",
-      "type": "registry:ui",
-      "title": "ToolCallCard",
-      "description": "Single agent tool invocation rendered inside the stream."
-    },
-    {
       "name": "tool-call",
       "type": "registry:ui",
       "title": "ToolCall",
       "description": "Collapsible row representing an agent tool invocation."
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "ToolCallCard",
+      "description": "Single agent tool invocation rendered inside the stream."
     },
     {
       "name": "tool-result",
@@ -823,10 +943,28 @@
       "description": "Shared TypeScript helper types (IconComponent, etc.) used across LoopZero UI."
     },
     {
+      "name": "unified-diff",
+      "type": "registry:lib",
+      "title": "Unified diff",
+      "description": "`parseUnifiedDiffToHunks`, which turns a unified diff into the hunks `DiffViewer` draws."
+    },
+    {
       "name": "usage-meter",
       "type": "registry:ui",
       "title": "UsageMeter",
       "description": "Multi-metric stacked usage card for PaaS dashboards. Renders N metrics (data transfer, requests, build minutes, seats, …) each with label + value/max + Progress bar. Supports custom per-metric formatter, over-quota warning, and a compact bars-only mode. PaaS-shape sibling of CostMeter."
+    },
+    {
+      "name": "use-async-action",
+      "type": "registry:lib",
+      "title": "useAsyncAction",
+      "description": "Pending state and error message of a callback that may return a promise."
+    },
+    {
+      "name": "use-stick-to-bottom",
+      "type": "registry:lib",
+      "title": "useStickToBottom",
+      "description": "Keeps a scroll area at its end while its content grows, until the person scrolls up."
     },
     {
       "name": "whiteboard",
@@ -839,114 +977,6 @@
       "type": "registry:ui",
       "title": "WorkLog",
       "description": "Collapsible \"Worked for {duration}\" summary revealing the ordered steps an agent took."
-    },
-    {
-      "name": "bot-face-drawing",
-      "type": "registry:lib",
-      "title": "Bot face drawing",
-      "description": "Shapes, colors, hair, headwear, eyes, items, finishes and moods of a bot's face, `botFaceSvg` for a picture of it, and the still face."
-    },
-    {
-      "name": "use-async-action",
-      "type": "registry:lib",
-      "title": "useAsyncAction",
-      "description": "Pending state and error message of a callback that may return a promise."
-    },
-    {
-      "name": "bot-face",
-      "type": "registry:ui",
-      "title": "BotFace",
-      "description": "The face of a bot, moved by what the bot is doing."
-    },
-    {
-      "name": "bot-face-picker",
-      "type": "registry:ui",
-      "title": "BotFacePicker",
-      "description": "Chooses the shape, color, hair, headwear, eyes, item and finish of a bot's face."
-    },
-    {
-      "name": "bot-status",
-      "type": "registry:block",
-      "title": "BotStatus",
-      "description": "A bot's face with a sentence saying what it is doing."
-    },
-    {
-      "name": "bot-message",
-      "type": "registry:block",
-      "title": "BotMessage",
-      "description": "A ChatMessage signed by the bot that wrote it."
-    },
-    {
-      "name": "autopilot-switch",
-      "type": "registry:block",
-      "title": "AutopilotSwitch",
-      "description": "Lets the bots pass their gates without a person."
-    },
-    {
-      "name": "bot-profile-form",
-      "type": "registry:block",
-      "title": "BotProfileForm",
-      "description": "Edits who a bot is, from its face to its instructions."
-    },
-    {
-      "name": "new-bot-dialog",
-      "type": "registry:block",
-      "title": "NewBotDialog",
-      "description": "Creates a bot from a template or from a description."
-    },
-    {
-      "name": "team-rules-dialog",
-      "type": "registry:block",
-      "title": "TeamRulesDialog",
-      "description": "Edits the rules every bot of the team follows."
-    },
-    {
-      "name": "delete-bot-button",
-      "type": "registry:block",
-      "title": "DeleteBotButton",
-      "description": "Deletes a bot after asking, and says what is lost."
-    },
-    {
-      "name": "bot-routine-list",
-      "type": "registry:block",
-      "title": "BotRoutineList",
-      "description": "What a bot does by itself, when, and how the last run went."
-    },
-    {
-      "name": "bot-routine-form",
-      "type": "registry:block",
-      "title": "BotRoutineForm",
-      "description": "Gives a bot something to do on a schedule, on a call or on an event."
-    },
-    {
-      "name": "bot-computer-panel",
-      "type": "registry:block",
-      "title": "BotComputerPanel",
-      "description": "The frame around a bot's live screen, with who is in control."
-    },
-    {
-      "name": "bot-roster",
-      "type": "registry:block",
-      "title": "BotRoster",
-      "description": "The team of bots as a list, a grid or a rail of faces, with its loading, error and empty states."
-    },
-    {
-      "name": "bot-gallery",
-      "type": "registry:block",
-      "title": "BotGallery",
-      "description": "Ready-made bots to add to the team, found by category or by search."
-    },
-    {
-      "name": "bot-work-receipt",
-      "type": "registry:block",
-      "title": "BotWorkReceipt",
-      "description": "What a bot did, item by item, with a way to take it back."
-    },
-    {
-      "name": "bot-memory-list",
-      "type": "registry:block",
-      "title": "BotMemoryList",
-      "description": "What a bot remembers, for the person to correct or make it forget."
     }
   ]
 }

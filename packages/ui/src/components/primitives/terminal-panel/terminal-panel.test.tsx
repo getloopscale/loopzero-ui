@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { type TerminalLine, TerminalPanel } from "./terminal-panel.js";
 
 const lines: TerminalLine[] = [
@@ -27,5 +28,23 @@ describe("TerminalPanel", () => {
   it("supports a custom title", () => {
     render(<TerminalPanel title="Build output" lines={[]} />);
     expect(screen.getByText("Build output")).toBeInTheDocument();
+  });
+});
+
+describe("TerminalPanel: states and access", () => {
+  it("names stderr lines, not only by color", () => {
+    render(<TerminalPanel lines={lines} />);
+    expect(screen.getByText("stderr:")).toBeInTheDocument();
+  });
+
+  it("says when there is no output, in the locale of the page", () => {
+    const { rerender } = render(<TerminalPanel lines={[]} />);
+    expect(screen.getByText("No output.")).toBeInTheDocument();
+    rerender(
+      <I18nProvider locale="sv">
+        <TerminalPanel lines={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Ingen utdata.")).toBeInTheDocument();
   });
 });

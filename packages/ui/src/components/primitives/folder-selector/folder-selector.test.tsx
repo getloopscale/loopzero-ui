@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { FolderSelector } from "./folder-selector.js";
 
 describe("FolderSelector", () => {
@@ -20,5 +21,26 @@ describe("FolderSelector", () => {
   it("applies compact sizing when prop set", () => {
     render(<FolderSelector path="/x" compact />);
     expect(screen.getByRole("button").className).toContain("h-8");
+  });
+});
+
+describe("FolderSelector in use", () => {
+  it("asks for a folder when there is no path", () => {
+    render(<FolderSelector path="" />);
+    expect(screen.getByRole("button", { name: "Select a folder" })).toBeInTheDocument();
+  });
+
+  it("keeps the whole path reachable when it is cut", () => {
+    render(<FolderSelector path="/home/me/project" />);
+    expect(screen.getByTitle("/home/me/project")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <FolderSelector path="" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Välj en mapp" })).toBeInTheDocument();
   });
 });

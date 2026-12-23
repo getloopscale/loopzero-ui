@@ -51,3 +51,16 @@ export const States: Story = () => (
     />
   </div>
 );
+
+export const Starting: Story = () => (
+  <MCPServerCard
+    className="max-w-xl"
+    server={{
+      id: "s5",
+      name: "vault",
+      endpoint: "https://vault.internal.example.com:8200/v1/mcp/transport/streamable-http",
+      status: "starting",
+      tools: ["read_secret"],
+    }}
+  />
+);

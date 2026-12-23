@@ -1,7 +1,10 @@
+"use client";
+
 import { Terminal as TerminalIcon } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
 export interface TerminalLine {
@@ -14,6 +17,7 @@ export interface TerminalLine {
 }
 
 interface TerminalPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Default: "Terminal". */
   title?: ReactNode;
   lines: TerminalLine[];
   /**
@@ -40,11 +44,12 @@ const kindColor: Record<NonNullable<TerminalLine["kind"]>, string> = {
  * TerminalPanel — minimal terminal output viewer.
  *
  * Visual: dark card with mono font, "$ " prefix on command lines, color-coded
- * stdout/stderr/success. No interactivity (read-only) — pair with your own
+ * stdout/stderr/success; stderr lines also carry a side bar. No interactivity (read-only) — pair with your own
  * pty/xterm for live shells if needed.
  */
 const TerminalPanel = forwardRef<HTMLDivElement, TerminalPanelProps>(
-  ({ className, title = "Terminal", lines, promptPrefix = "$", live = "off", ...props }, ref) => {
+  ({ className, title, lines, promptPrefix = "$", live = "off", ...props }, ref) => {
+    const t = useLabels();
     // T4.1 (MF-4): suppress own aria-live when nested in container live region.
     const inLiveRegion = useInLiveRegion();
     const effectiveLive = inLiveRegion ? "off" : live;
@@ -56,20 +61,35 @@ const TerminalPanel = forwardRef<HTMLDivElement, TerminalPanelProps>(
         {...props}
       >
         <header className="border-border/40 flex items-center gap-2 border-b px-3 py-2">
-          <TerminalIcon className="text-muted-foreground size-3.5" aria-hidden="true" />
-          <span className="text-label-caps text-muted-foreground font-sans tracking-wider uppercase">
-            {title}
+          <TerminalIcon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
+          <span className="text-label-caps text-muted-foreground min-w-0 font-sans tracking-wider [overflow-wrap:anywhere] uppercase">
+            {title === undefined ? t("terminalPanel.title") : title}
           </span>
         </header>
+        {lines.length === 0 ? (
+          <p className="text-code-sm text-muted-foreground px-3 py-2 font-mono">
+            {t("terminalPanel.empty")}
+          </p>
+        ) : null}
         <ol
-          className="text-code-sm grid gap-0.5 px-3 py-2 font-mono"
+          className={cn(
+            "text-code-sm grid gap-0.5 px-3 py-2 font-mono",
+            lines.length === 0 && "sr-only",
+          )}
           aria-live={effectiveLive}
           aria-atomic="false"
         >
           {lines.map((line) => {
             const kind = line.kind ?? "stdout";
             return (
-              <li key={line.id} className={cn("break-words whitespace-pre-wrap", kindColor[kind])}>
+              <li
+                key={line.id}
+                className={cn(
+                  "min-w-0 [overflow-wrap:anywhere] whitespace-pre-wrap",
+                  kindColor[kind],
+                  kind === "stderr" && "border-destructive -ml-2 border-l-2 pl-1.5",
+                )}
+              >
                 {kind === "command" ? (
                   <>
                     <span className="text-primary select-none">{promptPrefix} </span>
@@ -77,6 +97,11 @@ const TerminalPanel = forwardRef<HTMLDivElement, TerminalPanelProps>(
                   </>
                 ) : kind === "prompt" ? (
                   <span className="motion-safe:animate-pulse">{line.content}</span>
+                ) : kind === "stderr" ? (
+                  <>
+                    <span className="sr-only select-none">stderr:</span>
+                    {line.content}
+                  </>
                 ) : (
                   line.content
                 )}

@@ -150,9 +150,9 @@ lands. Read it from:
 - `/README.md` — catalog section, grouped by primitive/composite
 - `/package.json#exports` — the authoritative subpath list
 - `/src/index.ts` — the barrel; every public component appears here
-- `/registry/index.json` — the 153 registry-published items
+- `/registry/index.json` — the 161 registry-published items
 
-Current census: **153 components (94 primitives + 59 composites)**, 153 registry
+Current census: **153 components (94 primitives + 59 composites)**, 161 registry
 items, 6 screens.
 
 ## Recent deliveries (PaaS shape)

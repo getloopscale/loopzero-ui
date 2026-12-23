@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { AgentProfile, type AgentProfileDescriptor } from "./agent-profile.js";
 
 const agents: AgentProfileDescriptor[] = [
@@ -53,5 +54,31 @@ describe("AgentProfile tones in the dark theme", () => {
     );
     expect(container).not.toHaveTextContent("SC");
     expect(container.querySelector('svg[viewBox="-4 -8 72 72"]')).toBeInTheDocument();
+  });
+});
+
+describe("AgentProfile menu", () => {
+  it("says which agent is the current one", async () => {
+    const user = userEvent.setup();
+    render(<AgentProfile agents={agents} activeId="coder" />);
+    await user.click(screen.getByRole("button", { name: /Coder/ }));
+    expect(screen.getByRole("menuitem", { name: /Coder/ })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("menuitem", { name: /Reviewer/ })).not.toHaveAttribute("aria-current");
+  });
+
+  it("renders nothing when there are no agents", () => {
+    const { container } = render(<AgentProfile agents={[]} activeId="coder" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("speaks Swedish", async () => {
+    const user = userEvent.setup();
+    render(
+      <I18nProvider locale="sv">
+        <AgentProfile agents={agents} activeId="coder" />
+      </I18nProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: /Coder/ }));
+    expect(screen.getByText("Byt agent")).toBeInTheDocument();
   });
 });

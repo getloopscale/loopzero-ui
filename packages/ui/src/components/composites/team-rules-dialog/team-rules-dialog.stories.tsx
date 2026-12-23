@@ -31,3 +31,12 @@ export const Default: Story = () => {
     </>
   );
 };
+
+export const SaveFails: Story = () => (
+  <TeamRulesDialog
+    open
+    onOpenChange={() => undefined}
+    rules={ORIGINAL}
+    onSave={() => Promise.reject(new Error("Only the owner of the team can change this."))}
+  />
+);

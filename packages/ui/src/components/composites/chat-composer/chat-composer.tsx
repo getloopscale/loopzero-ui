@@ -1,13 +1,17 @@
 import { ArrowUp, Mic, Paperclip, Square } from "lucide-react";
 import type {
+  ClipboardEvent,
+  DragEvent,
   FormEvent,
   HTMLAttributes,
   KeyboardEvent,
   ReactNode,
   TextareaHTMLAttributes,
 } from "react";
-import { forwardRef, useEffect, useLayoutEffect, useRef } from "react";
+import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import type { IconComponent } from "../../../lib/types.js";
 import { Button } from "../../primitives/button/index.js";
 
@@ -97,19 +101,31 @@ interface ChatComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, "onSub
    * Host apps with a domain verb (e.g. "Start build session") pass it here.
    */
   submitLabel?: string;
+  /** Turns the text field and the built-in buttons off. */
+  disabled?: boolean;
+  /**
+   * Why the last message was not sent. Shown under the text and read out. Keep `value` as it was,
+   * so the person can try again.
+   */
+  error?: ReactNode;
+  /**
+   * Receives files pasted into the text or dropped on the composer. Show them in
+   * `attachmentsSlot`. Without it the composer takes text only.
+   */
+  onFiles?: (files: File[]) => void;
 }
 
-const defaultPlaceholder: Record<ComposerMode, string> = {
-  chat: "How can I help you today?",
-  code: "Type / for commands",
-  infra: "Ask about deploys, metrics, env, or rollback…",
-};
+const defaultPlaceholder = {
+  chat: "chatComposer.chatPlaceholder",
+  code: "chatComposer.codePlaceholder",
+  infra: "chatComposer.infraPlaceholder",
+} as const satisfies Record<ComposerMode, MessageKey>;
 
-const defaultTextareaLabel: Record<ComposerMode, string> = {
-  chat: "Chat message",
-  code: "Code prompt",
-  infra: "Infra command",
-};
+const defaultTextareaLabel = {
+  chat: "chatComposer.chatLabel",
+  code: "chatComposer.codeLabel",
+  infra: "chatComposer.infraLabel",
+} as const satisfies Record<ComposerMode, MessageKey>;
 
 /** Icon buttons of the action row. */
 const QUIET_ACTION = "size-7 rounded-md text-muted-foreground hover:text-foreground";
@@ -133,7 +149,8 @@ function fitToContent(box: HTMLTextAreaElement): void {
  * send button that turns into Stop. `mode="code"` sets the text in mono.
  *
  * Stateless: caller controls `value` + handles `onSubmit`. Submit fires on Enter
- * (without Shift). Shift+Enter inserts a newline.
+ * (without Shift). Shift+Enter inserts a newline. `textareaProps.onKeyDown` runs first, and can
+ * take a key for itself with `preventDefault()`.
  *
  * Optional affordances (mic, attach) are opt-in via `onVoiceInput` / `onAttach`
  * — Quality Gate §7 forbids rendering fake controls without behavior.
@@ -160,10 +177,16 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
       textareaProps,
       submitIcon,
       submitLabel,
+      disabled = false,
+      error,
+      onFiles,
       ...props
     },
     ref,
   ) => {
+    const t = useLabels();
+    const errorId = useId();
+    const [dropping, setDropping] = useState(false);
     const isCompact = variant === "compact";
     const SubmitIcon = submitIcon ?? ArrowUp;
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -195,21 +218,57 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
       return () => observer.disconnect();
     }, []);
 
-    const handleSubmit = (e: FormEvent) => {
-      e.preventDefault();
-      if (running) return;
-      if (!value.trim()) return;
+    const submit = () => {
+      if (running || disabled || !value.trim()) return;
       onSubmit?.(value);
     };
 
+    const handleSubmit = (e: FormEvent) => {
+      e.preventDefault();
+      submit();
+    };
+
     const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-      if (e.key === "Enter" && !e.shiftKey) {
+      textareaProps?.onKeyDown?.(e);
+      if (e.defaultPrevented) return;
+      // Enter that ends a word in an input method (Japanese, Chinese, Korean) is not a send.
+      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
         e.preventDefault();
-        if (running) return;
-        if (!value.trim()) return;
-        onSubmit?.(value);
+        submit();
       }
     };
+
+    const onPaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
+      textareaProps?.onPaste?.(e);
+      const files = [...(e.clipboardData?.files ?? [])];
+      if (!onFiles || e.defaultPrevented || files.length === 0) return;
+      e.preventDefault();
+      onFiles(files);
+    };
+
+    const takesDrop = (e: DragEvent) =>
+      onFiles !== undefined && !disabled && [...e.dataTransfer.types].includes("Files");
+    const dropProps = onFiles
+      ? {
+          onDragOver: (e: DragEvent<HTMLFormElement>) => {
+            props.onDragOver?.(e);
+            if (!takesDrop(e)) return;
+            e.preventDefault();
+            setDropping(true);
+          },
+          onDragLeave: (e: DragEvent<HTMLFormElement>) => {
+            props.onDragLeave?.(e);
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false);
+          },
+          onDrop: (e: DragEvent<HTMLFormElement>) => {
+            props.onDrop?.(e);
+            setDropping(false);
+            if (!takesDrop(e)) return;
+            e.preventDefault();
+            onFiles([...e.dataTransfer.files]);
+          },
+        }
+      : undefined;
 
     const isCode = mode === "code";
 
@@ -220,10 +279,12 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
         ref={ref}
         onSubmit={handleSubmit}
         className={cn(
-          "border-border bg-card text-card-foreground focus-within:border-foreground/40 rounded-xl border transition-colors",
+          "border-border bg-card text-card-foreground focus-within:border-foreground/40 rounded-xl border [overflow-wrap:anywhere] transition-colors",
+          dropping && "border-primary bg-muted",
           className,
         )}
         {...props}
+        {...dropProps}
       >
         {contextSlot ? <div className="px-2 pt-2">{contextSlot}</div> : null}
 
@@ -235,21 +296,35 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
           ref={textareaRef}
           value={value}
           onChange={(e) => onValueChange(e.target.value)}
-          onKeyDown={onKeyDown}
-          placeholder={placeholder ?? defaultPlaceholder[mode]}
-          aria-label={textareaLabel ?? defaultTextareaLabel[mode]}
+          placeholder={placeholder ?? t(defaultPlaceholder[mode])}
+          aria-label={textareaLabel ?? t(defaultTextareaLabel[mode])}
+          aria-describedby={error ? errorId : undefined}
           rows={isCompact ? 1 : 2}
+          disabled={disabled}
           {...textareaProps}
+          onKeyDown={onKeyDown}
+          onPaste={onPaste}
           className={cn(
             "block min-h-6 w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-sm leading-6",
             "placeholder:text-muted-foreground [scrollbar-width:thin] focus:outline-none",
+            "disabled:cursor-not-allowed disabled:opacity-60",
             isCode && "font-mono",
             textareaProps?.className,
           )}
         />
 
-        <div className="flex items-center justify-between gap-2 px-2 pb-2">
-          <div className="flex items-center gap-1">
+        {error ? (
+          <p
+            id={errorId}
+            role="alert"
+            className="text-destructive text-label px-3 py-1 [overflow-wrap:anywhere]"
+          >
+            {error}
+          </p>
+        ) : null}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-1">
             {leadingActions !== undefined ? (
               leadingActions
             ) : onAttach ? (
@@ -258,14 +333,15 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 variant="ghost"
                 type="button"
                 onClick={onAttach}
-                aria-label="Attach file"
+                disabled={disabled}
+                aria-label={t("chatComposer.attach")}
                 className={QUIET_ACTION}
               >
                 <Paperclip />
               </Button>
             ) : null}
           </div>
-          <div className="flex min-w-0 items-center gap-1.5">
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5">
             {trailingActions}
             {onVoiceInput ? (
               <Button
@@ -273,7 +349,8 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 variant="ghost"
                 type="button"
                 onClick={onVoiceInput}
-                aria-label="Voice input"
+                disabled={disabled}
+                aria-label={t("chatComposer.voice")}
                 className={QUIET_ACTION}
               >
                 <Mic />
@@ -285,7 +362,7 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 onClick={onStop}
                 size="icon"
                 variant="primary"
-                aria-label="Stop generation"
+                aria-label={t("chatComposer.stop")}
                 className="size-8 shrink-0 rounded-full"
               >
                 <Square className="!size-3 fill-current" aria-hidden="true" />
@@ -294,8 +371,8 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
               <Button
                 type="submit"
                 size="icon"
-                disabled={!value.trim()}
-                aria-label={submitLabel ?? "Send message"}
+                disabled={disabled || !value.trim()}
+                aria-label={submitLabel ?? t("chatComposer.send")}
                 className="size-8 shrink-0 rounded-full"
               >
                 <SubmitIcon className="size-4" aria-hidden={true} />

@@ -5,7 +5,7 @@ export default { title: "Primitives / Foundations / Skeleton" };
 
 export const Shapes: Story = () => (
   <div className="grid max-w-md gap-6">
-    <section>
+    <section className="min-w-0 [overflow-wrap:anywhere]">
       <p className="text-label-caps text-muted-foreground mb-2 font-mono uppercase">Lines</p>
       <div className="grid gap-2">
         <Skeleton className="h-4 w-3/4" />
@@ -13,7 +13,7 @@ export const Shapes: Story = () => (
         <Skeleton className="h-4 w-1/2" />
       </div>
     </section>
-    <section>
+    <section className="min-w-0 [overflow-wrap:anywhere]">
       <p className="text-label-caps text-muted-foreground mb-2 font-mono uppercase">Card</p>
       <div className="bg-card rounded-xl border p-4">
         <div className="flex items-center gap-3">

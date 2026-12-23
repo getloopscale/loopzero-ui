@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { ModelEffortPicker } from "./model-effort-picker.js";
 
@@ -72,5 +73,49 @@ describe("ModelEffortPicker", () => {
         onEffortChange={() => {}}
       />,
     );
+  });
+});
+
+describe("ModelEffortPicker in use", () => {
+  it("says that there are no models", async () => {
+    const user = userEvent.setup();
+    setup({ models: [], model: "" });
+    await user.click(screen.getByRole("button", { name: /No model/ }));
+    expect(screen.getByText("No models to choose from")).toBeInTheDocument();
+  });
+
+  it("names both groups of the menu", async () => {
+    const user = userEvent.setup();
+    setup();
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByRole("group", { name: "Model" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Reasoning effort" })).toBeInTheDocument();
+  });
+
+  it("shows the efforts of the caller as they came", async () => {
+    const user = userEvent.setup();
+    setup({ effortOptions: ["Low", "Turbo"], effort: "Turbo" });
+    await user.click(screen.getByRole("button", { name: /Turbo effort/ }));
+    expect(screen.getByRole("menuitemradio", { name: "Turbo" })).toBeChecked();
+  });
+
+  it("speaks Swedish inside a Swedish provider", async () => {
+    const user = userEvent.setup();
+    const onEffortChange = vi.fn();
+    render(
+      <I18nProvider locale="sv">
+        <ModelEffortPicker
+          models={models}
+          model="claude-fable-5"
+          onModelChange={() => {}}
+          effort="Low"
+          onEffortChange={onEffortChange}
+        />
+      </I18nProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: /Fable 5, resonemangsnivå Låg/ }));
+    await user.click(screen.getByRole("menuitemradio", { name: "Hög" }));
+    // The value stays the one the app knows.
+    expect(onEffortChange).toHaveBeenCalledWith("High");
   });
 });

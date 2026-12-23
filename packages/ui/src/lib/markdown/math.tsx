@@ -15,6 +15,8 @@ import type { JSX } from "react";
  */
 import { useEffect, useState } from "react";
 import { cn } from "../cn.js";
+import { useLabels } from "../i18n/use-labels.js";
+import { SCROLL_REGION_FOCUS, scrollRegion } from "../scroll-region.js";
 
 interface KatexLib {
   renderToString: (
@@ -50,6 +52,7 @@ interface MathProps {
 }
 
 function MathImpl({ tex, inline, className }: MathProps): JSX.Element {
+  const t = useLabels();
   const [html, setHtml] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,29 +75,41 @@ function MathImpl({ tex, inline, className }: MathProps): JSX.Element {
     };
   }, [tex, inline]);
 
-  if (!html) {
-    const Tag = inline ? "code" : "pre";
-    return (
-      <Tag
+  // KaTeX hides the letters it draws from assistive technology, so the source is the name.
+  const drawn = html
+    ? { role: "math", "aria-label": tex, dangerouslySetInnerHTML: { __html: html } }
+    : undefined;
+
+  if (inline) {
+    return drawn ? (
+      <span className={cn("katex-inline", className)} {...drawn} />
+    ) : (
+      <code
         className={cn(
-          inline
-            ? "bg-muted text-code-sm rounded px-1.5 py-0.5 font-mono"
-            : "border-border bg-muted/30 text-code-sm my-3 overflow-x-auto rounded-lg border p-3 font-mono",
+          "bg-muted text-code-sm rounded px-1.5 py-0.5 font-mono [overflow-wrap:anywhere]",
           className,
         )}
       >
         {tex}
-      </Tag>
+      </code>
     );
   }
 
-  const Tag = inline ? "span" : "div";
+  const Region = drawn ? "div" : "pre";
   return (
-    <Tag
-      className={cn(inline ? "katex-inline" : "katex-block my-3 overflow-x-auto", className)}
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: KaTeX renderToString output is sanitized HTML it produced itself; only `tex` (already-sanitized markdown content) flows in
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <Region
+      {...scrollRegion(t("math.formula"))}
+      className={cn(
+        SCROLL_REGION_FOCUS,
+        "my-3 overflow-x-auto",
+        drawn
+          ? "katex-block"
+          : "border-border bg-muted/30 text-code-sm rounded-lg border p-3 font-mono",
+        className,
+      )}
+    >
+      {drawn ? <div {...drawn} /> : tex}
+    </Region>
   );
 }
 

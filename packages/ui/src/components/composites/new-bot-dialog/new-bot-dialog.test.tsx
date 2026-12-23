@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { NewBotDialog } from "./new-bot-dialog.js";
 
 const TEMPLATES = [
@@ -79,5 +80,23 @@ describe("NewBotDialog", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("No credit left");
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(screen.getByRole("textbox", { name: /Name/ })).toHaveValue("Quill");
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <NewBotDialog open onOpenChange={() => undefined} onCreate={() => undefined} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("dialog", { name: "Ny bot" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Stäng" })).toBeInTheDocument();
+  });
+
+  it("offers no way to close while the bot is being created", async () => {
+    setup(() => new Promise(() => undefined));
+    expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("radio", { name: /Quill/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Create bot" }));
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
   });
 });

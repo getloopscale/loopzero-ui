@@ -35,3 +35,14 @@ export const Multiline: Story = () => (
     />
   </div>
 );
+
+export const SendFails: Story = () => (
+  <div className="max-w-xl">
+    <TextPrompt
+      question="What should we name the service?"
+      defaultValue="payments-api"
+      onConfirm={() => Promise.reject(new Error("The connection dropped"))}
+      onCancel={() => new Promise(() => undefined)}
+    />
+  </div>
+);

@@ -4,11 +4,12 @@ import type { ReactNode } from "react";
 import { useRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { isDev } from "../../../lib/env.js";
-import { EmptyState } from "../../primitives/empty-state/index.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Table } from "../../primitives/table/index.js";
 import type { DataTableBaseProps } from "./data-table.js";
 import { DataTableLoading } from "./data-table-loading.js";
 import {
+  DataTableEmpty,
   DataTableHeaderRow,
   DataTableRowActionsCell,
   renderCellContent,
@@ -93,6 +94,7 @@ export function DataTableVirtualizedBody<T>(props: DataTableVirtualizedBodyProps
   // EC-2: guard against divide-by-zero window math from untyped consumers
   const rowHeight = Math.max(1, virtualized.rowHeight);
 
+  const t = useLabels();
   const parentRef = useRef<HTMLElement>(null);
   const { sort, handleSort, sortedData } = useDataTableSort({
     data,
@@ -125,11 +127,7 @@ export function DataTableVirtualizedBody<T>(props: DataTableVirtualizedBodyProps
   }
 
   if (sortedData.length === 0) {
-    return (
-      <div className={cn("w-full", className)}>
-        {emptyState ?? <EmptyState title="No data" description="There's nothing here yet." />}
-      </div>
-    );
+    return <DataTableEmpty emptyState={emptyState} className={className} />;
   }
 
   const items = virtualizer.getVirtualItems();
@@ -146,10 +144,10 @@ export function DataTableVirtualizedBody<T>(props: DataTableVirtualizedBodyProps
         ref={parentRef}
         // WCAG 2.1.1 (review F-dom-5): a scrollable region must be reachable
         // and operable by keyboard; <section> + aria-label = implicit region role.
-        aria-label="Table scroll area"
+        aria-label={t("table.scrollArea")}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: WCAG 2.1.1 / axe scrollable-region-focusable — a keyboard user must be able to focus and scroll the region
         tabIndex={0}
-        className="focus-visible:ring-ring overflow-auto focus-visible:ring-2 focus-visible:outline-none"
+        className="focus-visible:ring-ring relative overflow-auto focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
         style={{ height: virtualized.height }}
         data-slot="data-table-virtual-scroll"
       >

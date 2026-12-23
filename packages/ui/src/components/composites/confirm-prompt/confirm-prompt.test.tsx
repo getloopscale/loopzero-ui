@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { ConfirmPrompt } from "./confirm-prompt.js";
 
@@ -55,5 +56,44 @@ describe("ConfirmPrompt", () => {
         onCancel={() => undefined}
       />,
     );
+  });
+});
+
+describe("ConfirmPrompt in use", () => {
+  it("waits for the answer and says why it failed", async () => {
+    const user = userEvent.setup();
+    let fail: (cause: Error) => void = () => undefined;
+    const onConfirm = vi.fn(
+      () =>
+        new Promise<void>((_, reject) => {
+          fail = reject;
+        }),
+    );
+    const onCancel = vi.fn();
+    render(<ConfirmPrompt question="q" onConfirm={onConfirm} onCancel={onCancel} />);
+    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Sending your answer");
+    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onCancel).not.toHaveBeenCalled();
+    fail(new Error("offline"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your answer was not sent: offline");
+  });
+
+  it("is described by its second line", () => {
+    render(
+      <ConfirmPrompt question="Delete?" variant="destructive" description="There is no undo." />,
+    );
+    expect(screen.getByRole("alertdialog")).toHaveAccessibleDescription("There is no undo.");
+  });
+
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ConfirmPrompt question="q" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Bekräfta" })).toBeInTheDocument();
   });
 });

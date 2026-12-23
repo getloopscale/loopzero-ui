@@ -18,19 +18,22 @@ export const Default: Story = () => (
     <Field id="disabled" label="Disabled">
       <Input id="disabled" placeholder="read-only" disabled />
     </Field>
+    <Field id="invalid" label="Invalid">
+      <Input id="invalid" defaultValue="not-an-address" aria-invalid />
+    </Field>
   </div>
 );
 
 export const Sizes: Story = () => (
   <div className="grid max-w-md gap-4">
     <Field id="sm" label="Small (sm)">
-      <Input id="sm" size="sm" placeholder="32px tall, body-sm text" />
+      <Input id="sm" size="sm" placeholder="32px tall" />
     </Field>
     <Field id="md" label="Medium (md, default)">
-      <Input id="md" size="md" placeholder="40px tall, body-md text" />
+      <Input id="md" size="md" placeholder="32px tall, follows the density" />
     </Field>
     <Field id="lg" label="Large (lg)">
-      <Input id="lg" size="lg" placeholder="48px tall, body-lg text" />
+      <Input id="lg" size="lg" placeholder="44px tall" />
     </Field>
   </div>
 );

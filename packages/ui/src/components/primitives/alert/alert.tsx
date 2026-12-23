@@ -2,6 +2,7 @@ import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from "lucide-react"
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * Alert — persistent inline notice. Distinct from `Toast` (transient,
@@ -69,6 +70,7 @@ const INTENT: Record<
 
 const Alert = forwardRef<HTMLDivElement, AlertProps>(
   ({ className, intent = "info", title, description, action, onDismiss, ...props }, ref) => {
+    const t = useLabels();
     const config = INTENT[intent];
     const Icon = config.icon;
     const hasTitle = title !== undefined && title !== null;
@@ -84,6 +86,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
           "rounded-lg border",
           config.border,
           config.bg,
+          "[overflow-wrap:anywhere]",
           hasTitle && hasDescription ? "p-4" : "p-3",
           className,
         )}
@@ -91,26 +94,33 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
       >
         <div className="flex items-start gap-3">
           <Icon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", config.iconColor)} />
-          <div className="min-w-0 flex-1">
-            {hasTitle ? (
-              <div className="text-body-sm text-foreground font-sans font-medium">{title}</div>
-            ) : null}
-            {hasDescription ? (
-              <div
-                className={cn("text-body-sm text-muted-foreground font-sans", hasTitle && "mt-0.5")}
-              >
-                {description}
-              </div>
+          <div className="flex min-w-0 flex-1 flex-wrap items-start gap-x-3 gap-y-2">
+            <div className="min-w-0 flex-1 basis-40">
+              {hasTitle ? (
+                <div className="text-body-sm text-foreground font-sans font-medium">{title}</div>
+              ) : null}
+              {hasDescription ? (
+                <div
+                  className={cn(
+                    "text-body-sm text-muted-foreground font-sans",
+                    hasTitle && "mt-0.5",
+                  )}
+                >
+                  {description}
+                </div>
+              ) : null}
+            </div>
+            {action !== undefined && action !== null && action !== false ? (
+              <div className="ml-auto max-w-full shrink-0">{action}</div>
             ) : null}
           </div>
-          {action !== undefined ? <div className="ml-auto shrink-0">{action}</div> : null}
           {onDismiss !== undefined ? (
             <button
               type="button"
               onClick={onDismiss}
-              aria-label="Dismiss"
+              aria-label={t("alert.dismiss")}
               className={cn(
-                "text-muted-foreground shrink-0 rounded p-0.5 transition-colors",
+                "text-muted-foreground -my-0.5 grid size-6 shrink-0 place-items-center rounded transition-colors",
                 "hover:text-foreground",
                 "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               )}

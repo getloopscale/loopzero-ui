@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
 /**
@@ -27,6 +28,7 @@ const Skeleton = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     // ChatThread, etc.), omit role/aria-live so AT doesn't announce every
     // placeholder mount as a separate "loading" event.
     const inLiveRegion = useInLiveRegion();
+    const t = useLabels();
     return (
       // biome-ignore lint/a11y/useAriaPropsSupportedByRole: the label is only set together with the role
       <div
@@ -34,7 +36,7 @@ const Skeleton = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
         ref={ref}
         role={inLiveRegion ? undefined : "status"}
         aria-live={inLiveRegion ? undefined : "polite"}
-        aria-label={inLiveRegion ? undefined : "Loading"}
+        aria-label={inLiveRegion ? undefined : t("skeleton.loading")}
         className={cn("bg-muted animate-pulse rounded-md", className)}
         {...props}
       />

@@ -1,9 +1,11 @@
 "use client";
 
-import { Hash, type LucideIcon, Slash } from "lucide-react";
+import { AtSign, Hash, type LucideIcon, Slash } from "lucide-react";
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import type { IconComponent } from "../../../lib/types.js";
 
 export interface MentionItem {
@@ -26,7 +28,7 @@ interface MentionMenuProps {
   trigger: MentionTrigger;
   /** Items to display (already filtered by the consumer). */
   items: MentionItem[];
-  /** Fires when the user selects an item via click or Enter. */
+  /** Fires when the user selects an item via click, Enter or Tab. */
   onSelect: (item: MentionItem) => void;
   /** Fires when the user dismisses (Esc, click outside). */
   onClose: () => void;
@@ -36,17 +38,24 @@ interface MentionMenuProps {
   emptyLabel?: ReactNode;
   /** Override the alignment relative to its anchor. Default: above-left. */
   className?: string;
+  /** Id of the list, for `aria-controls` on the text field that opened it. */
+  id?: string;
+  /**
+   * Tells the id of the highlighted option, or null without one. Focus stays in the text field, so
+   * the field needs it as `aria-activedescendant` for a screen reader to say the option.
+   */
+  onActiveChange?: (optionId: string | null) => void;
 }
 
-const DEFAULT_TITLE: Record<MentionTrigger, string> = {
-  "/": "Commands",
-  "@": "Files",
-  "#": "Memories",
-};
+const DEFAULT_TITLE = {
+  "/": "mentionMenu.commands",
+  "@": "mentionMenu.files",
+  "#": "mentionMenu.memories",
+} as const satisfies Record<MentionTrigger, MessageKey>;
 
 const DEFAULT_ICON: Record<MentionTrigger, LucideIcon> = {
   "/": Slash,
-  "@": Slash,
+  "@": AtSign,
   "#": Hash,
 };
 
@@ -68,14 +77,19 @@ export function MentionMenu({
   onSelect,
   onClose,
   title,
-  emptyLabel = "No matches",
+  emptyLabel,
   className,
+  id,
+  onActiveChange,
 }: MentionMenuProps) {
+  const t = useLabels();
+  const generatedId = useId();
+  const listId = id ?? generatedId;
   const [activeIndex, setActiveIndex] = useState(0);
-  const listRef = useRef<HTMLUListElement>(null);
+  const activeRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const resolvedTitle = title ?? DEFAULT_TITLE[trigger];
+  const resolvedTitle = title ?? t(DEFAULT_TITLE[trigger]);
   const TriggerIcon = DEFAULT_ICON[trigger];
 
   // Clamp the highlighted index whenever items change.
@@ -93,13 +107,16 @@ export function MentionMenu({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
+      // While a word is being composed (Japanese, Chinese, accents), these keys belong to the
+      // input method.
+      if (e.isComposing) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
         setActiveIndex((i) => Math.min(items.length - 1, i + 1));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setActiveIndex((i) => Math.max(0, i - 1));
-      } else if (e.key === "Enter") {
+      } else if (e.key === "Enter" || (e.key === "Tab" && !e.shiftKey)) {
         if (items.length === 0) return;
         e.preventDefault();
         const item = items[activeIndex];
@@ -125,16 +142,18 @@ export function MentionMenu({
     return () => document.removeEventListener("pointerdown", onPointerDown, true);
   }, [open, onClose]);
 
+  const activeId = open && items[activeIndex] ? `${listId}-${activeIndex}` : null;
+  useLayoutEffect(() => {
+    onActiveChange?.(activeId);
+    if (activeId) activeRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [activeId, onActiveChange]);
+
   if (!open) return null;
 
   return (
     <div
       ref={rootRef}
       data-slot="mention-menu"
-      role="menu"
-      aria-orientation="vertical"
-      aria-label={typeof resolvedTitle === "string" ? resolvedTitle : "Mention menu"}
-      tabIndex={-1}
       className={cn(
         "absolute bottom-full left-0 z-40 mb-2 w-[22rem] max-w-full",
         "bg-popover text-popover-foreground overflow-hidden rounded-lg border shadow-md",
@@ -143,10 +162,7 @@ export function MentionMenu({
       )}
       data-state="open"
     >
-      <div
-        role="presentation"
-        className="border-border/40 bg-muted/30 flex items-center justify-between gap-2 border-b px-3 py-2"
-      >
+      <div className="border-border/40 bg-muted/30 flex items-center justify-between gap-2 border-b px-3 py-2">
         <span className="text-label text-muted-foreground inline-flex items-center gap-1.5 font-mono tracking-wider uppercase">
           <TriggerIcon className="size-3" aria-hidden="true" />
           {resolvedTitle}
@@ -156,51 +172,66 @@ export function MentionMenu({
         </span>
       </div>
       {items.length === 0 ? (
-        <div role="presentation" className="text-body-sm text-muted-foreground px-3 py-4">
-          {emptyLabel}
+        <div role="status" className="text-body-sm text-muted-foreground px-3 py-4">
+          {emptyLabel ?? t("mentionMenu.empty")}
         </div>
       ) : (
-        <ul ref={listRef} role="presentation" className="max-h-[18rem] overflow-y-auto py-1">
+        <div
+          role="listbox"
+          id={listId}
+          aria-label={typeof resolvedTitle === "string" ? resolvedTitle : t("mentionMenu.label")}
+          tabIndex={-1}
+          className="max-h-[18rem] overflow-y-auto py-1"
+        >
           {items.map((item, idx) => {
             const Icon = item.icon;
             const active = idx === activeIndex;
             return (
-              <li key={item.id} role="presentation">
-                <button
-                  type="button"
-                  role="menuitem"
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  // Prevent textarea from losing focus on click so the caret stays put.
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => onSelect(item)}
-                  className={cn(
-                    "flex w-full items-start gap-3 px-3 py-2 text-left",
-                    "duration-base ease-out-soft transition-colors",
-                    active ? "bg-muted" : "hover:bg-muted/60",
-                  )}
-                  data-active={active || undefined}
-                >
-                  {Icon ? (
-                    <Icon
-                      className="text-muted-foreground mt-0.5 size-4 shrink-0"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <span className="grid min-w-0 flex-1 gap-0.5">
-                    <span className="text-code-md truncate font-mono font-medium">
-                      {item.label}
-                    </span>
-                    {item.description ? (
-                      <span className="text-label text-muted-foreground truncate font-sans">
-                        {item.description}
-                      </span>
-                    ) : null}
+              <button
+                key={item.id}
+                ref={active ? activeRef : undefined}
+                id={`${listId}-${idx}`}
+                type="button"
+                role="option"
+                aria-selected={active}
+                tabIndex={-1}
+                onMouseEnter={() => setActiveIndex(idx)}
+                // Prevent textarea from losing focus on click so the caret stays put.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => onSelect(item)}
+                className={cn(
+                  "flex w-full items-start gap-3 px-3 py-2 text-left",
+                  "duration-base ease-out-soft transition-colors",
+                  active ? "bg-muted" : "hover:bg-muted/60",
+                )}
+                data-active={active || undefined}
+              >
+                {Icon ? (
+                  <Icon
+                    className="text-muted-foreground mt-0.5 size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span className="grid min-w-0 flex-1 gap-0.5">
+                  <span
+                    title={typeof item.label === "string" ? item.label : undefined}
+                    className="text-code-md truncate font-mono font-medium"
+                  >
+                    {item.label}
                   </span>
-                </button>
-              </li>
+                  {item.description ? (
+                    <span
+                      title={typeof item.description === "string" ? item.description : undefined}
+                      className="text-label text-muted-foreground truncate font-sans"
+                    >
+                      {item.description}
+                    </span>
+                  ) : null}
+                </span>
+              </button>
             );
           })}
-        </ul>
+        </div>
       )}
     </div>
   );

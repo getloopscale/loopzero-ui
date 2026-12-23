@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { TaskStep } from "../../../types/task.js";
 import { ProgressChecklist } from "./progress-checklist.js";
@@ -51,5 +52,26 @@ describe("ProgressChecklist", () => {
     const [done, running] = screen.getAllByRole("listitem");
     expect(done).toHaveTextContent("Fertig: Read files");
     expect(running).toHaveTextContent("In progress: Apply diff");
+  });
+
+  it("keeps the progress of a step between 0 and 100", () => {
+    render(
+      <ProgressChecklist steps={[{ id: "1", label: "Copy", status: "running", progress: 1.4 }]} />,
+    );
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+  });
+
+  it("says so when there are no steps", () => {
+    render(<ProgressChecklist title="Progress" steps={[]} />);
+    expect(screen.getByText("No steps yet.")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ProgressChecklist steps={steps} />
+      </I18nProvider>,
+    );
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("Klar: Read files");
   });
 });

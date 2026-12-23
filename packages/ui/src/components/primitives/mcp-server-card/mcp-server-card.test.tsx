@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type MCPServer, MCPServerCard } from "./mcp-server-card.js";
 
@@ -47,5 +48,31 @@ describe("MCPServerCard", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<MCPServerCard server={server} />);
+  });
+});
+
+describe("MCPServerCard details", () => {
+  it("counts a single tool in the singular", () => {
+    render(<MCPServerCard server={{ ...server, tools: ["query"] }} />);
+    expect(screen.getByText("1 tool")).toBeInTheDocument();
+  });
+
+  it("shows why a restart failed", async () => {
+    const user = userEvent.setup();
+    const onRestart = vi.fn().mockRejectedValue(new Error("the process did not exit"));
+    render(<MCPServerCard server={server} onRestart={onRestart} />);
+    const restart = screen.getByRole("button", { name: "Restart" });
+    expect(restart).toHaveAccessibleDescription("postgres");
+    await user.click(restart);
+    expect(await screen.findByRole("alert")).toHaveTextContent("the process did not exit");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <MCPServerCard server={server} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Ansluten")).toBeInTheDocument();
   });
 });

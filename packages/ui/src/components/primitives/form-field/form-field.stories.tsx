@@ -32,3 +32,20 @@ export const Variants: Story = () => (
     </FormField>
   </div>
 );
+
+export const LongText: Story = () => (
+  <div className="max-w-xs">
+    <FormField invalid>
+      <FormField.Label>
+        Path of the configuration file that the agent reads when it starts
+      </FormField.Label>
+      <FormField.Control>
+        <Input defaultValue="/etc/agent.yml" />
+      </FormField.Control>
+      <FormField.Error>
+        Nothing was found at
+        /home/dev/projects/company/platform/services/payments/internal/configuration/agent.yml
+      </FormField.Error>
+    </FormField>
+  </div>
+);

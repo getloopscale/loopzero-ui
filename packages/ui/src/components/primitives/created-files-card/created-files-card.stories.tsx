@@ -28,3 +28,28 @@ export const Default: Story = () => (
     cta={<Button size="sm">Open all</Button>}
   />
 );
+
+export const Edited: Story = () => (
+  <CreatedFilesCard
+    className="max-w-xl"
+    variant="edited"
+    headerAggregate={{ additions: 34, deletions: 3 }}
+    ctaPlacement="header"
+    cta={
+      <Button size="sm" variant="secondary">
+        Review
+      </Button>
+    }
+    files={[
+      { id: "1", name: "agents/support-agent.ts", additions: 12, deletions: 3 },
+      {
+        id: "2",
+        name: "agents/tools/a-very-long-directory-name/lookup-customer-by-phone.ts",
+        additions: 22,
+        deletions: 0,
+      },
+    ]}
+  />
+);
+
+export const Empty: Story = () => <CreatedFilesCard className="max-w-xl" files={[]} />;

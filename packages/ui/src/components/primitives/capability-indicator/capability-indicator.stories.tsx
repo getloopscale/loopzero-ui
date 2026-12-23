@@ -18,3 +18,5 @@ export const AgentBar: Story = () => (
     />
   </div>
 );
+
+export const Empty: Story = () => <CapabilityIndicator capabilities={[]} />;

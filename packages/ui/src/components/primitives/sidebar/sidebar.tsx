@@ -34,7 +34,9 @@ const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       data-slot="sidebar"
       ref={ref}
       className={cn(
-        "border-border/40 bg-card text-card-foreground flex h-full w-64 flex-col overflow-y-auto border-r",
+        "border-border/40 bg-card text-card-foreground flex h-full w-64 max-w-full flex-col overflow-y-auto border-r",
+        // Keeps a focused item clear of the sticky header and footer.
+        "scroll-pt-16 scroll-pb-20",
         className,
       )}
       {...props}
@@ -50,6 +52,7 @@ const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       ref={ref}
       className={cn(
         "border-border/40 sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b bg-inherit px-5",
+        "[overflow-wrap:anywhere]",
         className,
       )}
       {...props}
@@ -71,7 +74,7 @@ const Section = forwardRef<HTMLDivElement, SectionProps>(
       {...props}
     >
       {title ? (
-        <p className="text-label-caps text-muted-foreground px-2 pb-1 font-sans uppercase">
+        <p className="text-label-caps text-muted-foreground px-2 pb-1 font-sans [overflow-wrap:anywhere] uppercase">
           {title}
         </p>
       ) : null}
@@ -166,10 +169,11 @@ const Item = forwardRef<HTMLElement, ItemProps>(
     ref,
   ) => {
     const classes = cn(
-      "group flex w-full items-center gap-3 rounded-lg px-2 py-2",
+      "group flex w-full min-w-0 items-center gap-3 rounded-lg px-2 py-2 [overflow-wrap:anywhere]",
       "text-body-sm font-sans font-medium",
       "duration-base ease-out-soft transition-colors",
       "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+      "disabled:pointer-events-none disabled:opacity-50",
       active
         ? "bg-primary/10 text-primary"
         : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -180,13 +184,19 @@ const Item = forwardRef<HTMLElement, ItemProps>(
       <>
         {Icon ? (
           <Icon
+            aria-hidden="true"
             className={cn(
               "size-4 shrink-0",
               active ? "text-primary" : "text-muted-foreground group-hover:text-foreground",
             )}
           />
         ) : null}
-        <span className="flex-1 truncate text-left">{children}</span>
+        <span
+          className="flex-1 truncate text-left"
+          title={typeof children === "string" ? children : undefined}
+        >
+          {children}
+        </span>
         {count !== undefined ? (
           <span
             className={cn(
@@ -214,6 +224,7 @@ const Item = forwardRef<HTMLElement, ItemProps>(
         >
           {Icon ? (
             <Icon
+              aria-hidden="true"
               className={cn(
                 "size-4 shrink-0",
                 active ? "text-primary" : "text-muted-foreground group-hover:text-foreground",
@@ -276,6 +287,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       ref={ref}
       className={cn(
         "border-border/40 sticky bottom-0 z-10 mt-auto shrink-0 border-t bg-inherit px-5 py-4",
+        "[overflow-wrap:anywhere]",
         className,
       )}
       {...props}

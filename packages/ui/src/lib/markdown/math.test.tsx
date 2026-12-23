@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n/i18n.js";
 import { MathBlock, MathInline } from "./math.js";
 
 describe("MathInline", () => {
@@ -62,5 +63,21 @@ describe("MathBlock", () => {
       }, 1500);
     });
     expect(wrapper).not.toBeNull();
+  });
+});
+
+describe("math: names and access", () => {
+  it("reads a drawn formula as its source", async () => {
+    render(<MathInline tex="x + y" />);
+    expect(await screen.findByRole("math", { name: "x + y" })).toBeInTheDocument();
+  });
+
+  it("scrolls a formula from the keyboard, in a named region", () => {
+    render(
+      <I18nProvider locale="sv">
+        <MathBlock tex="x" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Formel" })).toHaveAttribute("tabindex", "0");
   });
 });

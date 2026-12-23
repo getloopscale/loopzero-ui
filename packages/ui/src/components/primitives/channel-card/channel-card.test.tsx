@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type Channel, ChannelCard } from "./channel-card.js";
 
@@ -61,5 +62,30 @@ describe("ChannelCard", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<ChannelCard channel={connected} />);
+  });
+});
+
+describe("ChannelCard toggle", () => {
+  it("is a plain action, since a pressed Disconnect button contradicts itself", () => {
+    render(<ChannelCard channel={connected} onToggle={() => undefined} />);
+    expect(screen.getByRole("button", { name: "Disconnect" })).not.toHaveAttribute("aria-pressed");
+  });
+
+  it("shows why a connection failed", async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn().mockRejectedValue(new Error("the token expired"));
+    render(<ChannelCard channel={{ ...connected, status: "disconnected" }} onToggle={onToggle} />);
+    await user.click(screen.getByRole("button", { name: "Connect" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("the token expired");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ChannelCard channel={connected} onConfigure={() => undefined} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("article", { name: "Kanal support-bot" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Konfigurera" })).toBeInTheDocument();
   });
 });

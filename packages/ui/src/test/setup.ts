@@ -76,3 +76,14 @@ if (typeof Element !== "undefined") {
   if (!proto.releasePointerCapture) proto.releasePointerCapture = () => {};
   if (!proto.scrollIntoView) proto.scrollIntoView = () => {};
 }
+
+// happy-dom's `Response` has no `bytes()`, which browsers and Node have. Shiki 4 reads its
+// engine through it, so without this no code block is ever highlighted under tests.
+if (!("bytes" in Response.prototype)) {
+  Object.defineProperty(Response.prototype, "bytes", {
+    configurable: true,
+    async value(this: Response) {
+      return new Uint8Array(await this.arrayBuffer());
+    },
+  });
+}

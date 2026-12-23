@@ -1,7 +1,11 @@
+"use client";
+
 import { CheckCircle2, Circle, CircleDashed, CircleX, Loader2 } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/index.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 export type PlanNodeStatus = "pending" | "running" | "done" | "skipped" | "failed";
 
@@ -27,9 +31,17 @@ const STATUS_COLOR: Record<PlanNodeStatus, string> = {
   pending: "text-muted-foreground",
   running: "text-primary",
   done: "text-success",
-  skipped: "text-muted-foreground/60",
+  skipped: "text-muted-foreground",
   failed: "text-destructive",
 };
+
+const STATUS_LABEL = {
+  pending: "steps.pending",
+  running: "steps.running",
+  done: "steps.done",
+  skipped: "steps.skipped",
+  failed: "steps.failed",
+} as const satisfies Record<PlanNodeStatus, MessageKey>;
 
 const LABEL_STYLE: Record<PlanNodeStatus, string> = {
   pending: "text-foreground",
@@ -50,16 +62,17 @@ interface TaskNodeProps extends HTMLAttributes<HTMLLIElement> {
  */
 const TaskNode = forwardRef<HTMLLIElement, TaskNodeProps>(
   ({ className, node, depth = 0, ...props }, ref) => {
+    const t = useLabels();
     const Icon = STATUS_ICON[node.status];
     return (
       <li
         data-slot="task-node"
         ref={ref}
-        className={cn("grid gap-1", className)}
+        className={cn("grid grid-cols-[minmax(0,1fr)] gap-1 [overflow-wrap:anywhere]", className)}
         style={{ marginLeft: `${depth * 1.25}rem` }}
         {...props}
       >
-        <div className="grid grid-cols-[auto_1fr] items-baseline gap-2">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-2">
           <Icon
             aria-hidden="true"
             className={cn(
@@ -69,16 +82,25 @@ const TaskNode = forwardRef<HTMLLIElement, TaskNodeProps>(
             )}
           />
           <div className="min-w-0">
-            <p className={cn("text-body-sm", LABEL_STYLE[node.status])}>{node.label}</p>
+            <p className={cn("text-body-sm", LABEL_STYLE[node.status])}>
+              <span className="sr-only">{t(STATUS_LABEL[node.status])}: </span>
+              {node.label}
+            </p>
             {node.detail ? (
               <p className="text-body-sm text-muted-foreground">{node.detail}</p>
             ) : null}
           </div>
         </div>
         {node.children && node.children.length > 0 ? (
-          <ul className="border-border/30 grid gap-1 border-l pl-2">
+          <ul className="border-border/30 grid grid-cols-[minmax(0,1fr)] gap-1 border-l pl-2">
             {node.children.map((child) => (
-              <TaskNode key={child.id} node={child} depth={depth + 1} />
+              // The parent already carries its own indent, so a child adds one step, not `depth` steps.
+              <TaskNode
+                key={child.id}
+                node={child}
+                depth={depth + 1}
+                style={{ marginLeft: "1.25rem" }}
+              />
             ))}
           </ul>
         ) : null}
@@ -90,7 +112,7 @@ TaskNode.displayName = "TaskNode";
 
 interface TaskPlanProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   nodes: PlanNode[];
-  /** Header title. */
+  /** Header title. Default "Plan". */
   title?: ReactNode;
   /** Summary line shown next to the title (e.g. "3 of 7 done"). */
   summary?: ReactNode;
@@ -104,32 +126,45 @@ interface TaskPlanProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
  * extra indent level and a left border to suggest hierarchy.
  */
 const TaskPlan = forwardRef<HTMLElement, TaskPlanProps>(
-  ({ className, nodes, title = "Plan", summary, ...props }, ref) => {
-    const auto = nodes.length;
+  ({ className, nodes, title, summary, ...props }, ref) => {
+    const t = useLabels();
+    const heading = title === undefined ? t("taskPlan.title") : title;
+    const total = nodes.length;
     const done = nodes.filter((n) => n.status === "done").length;
-    const computedSummary = summary ?? (auto > 0 ? `${done} of ${auto} done` : "no steps");
+    const computedSummary =
+      summary ?? (total > 0 ? t("taskPlan.summary", { done, total }) : t("taskPlan.empty"));
     return (
       <section
         data-slot="task-plan"
         ref={ref}
-        className={cn("border-border bg-card rounded-xl border p-4", className)}
+        className={cn(
+          "border-border bg-card rounded-xl border p-4 [overflow-wrap:anywhere]",
+          className,
+        )}
         {...props}
       >
-        <header className="mb-3 flex items-baseline justify-between gap-3">
-          {title ? (
-            <h3 className="font-display text-title-md tracking-tight">{title}</h3>
+        <header
+          className={cn(
+            "flex flex-wrap items-baseline justify-between gap-x-3",
+            total > 0 && "mb-3",
+          )}
+        >
+          {heading ? (
+            <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
           ) : (
             <span />
           )}
-          <span className="text-label text-muted-foreground font-mono tabular-nums">
+          <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
             {computedSummary}
           </span>
         </header>
-        <ul className="grid gap-1.5">
-          {nodes.map((node) => (
-            <TaskNode key={node.id} node={node} />
-          ))}
-        </ul>
+        {total > 0 ? (
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
+            {nodes.map((node) => (
+              <TaskNode key={node.id} node={node} />
+            ))}
+          </ul>
+        ) : null}
       </section>
     );
   },

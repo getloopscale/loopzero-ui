@@ -1,7 +1,10 @@
+"use client";
+
 /**
  * `<SlideDeck.ProgressBar>` — horizontal HTML5 progress element.
  */
 import type { FC } from "react";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useDeckContext } from "./context.js";
 
 export interface ProgressBarProps {
@@ -9,6 +12,7 @@ export interface ProgressBarProps {
 }
 
 export const ProgressBar: FC<ProgressBarProps> = ({ className }) => {
+  const t = useLabels();
   const { state } = useDeckContext();
   // Edge case: totalSlides=0 → 0% safely.
   const value = state.totalSlides === 0 ? 0 : state.currentIndex + 1;
@@ -20,7 +24,7 @@ export const ProgressBar: FC<ProgressBarProps> = ({ className }) => {
       data-loopzero-slide-deck-progress
       value={value}
       max={max}
-      aria-label="Slide progress"
+      aria-label={t("slideDeck.progress")}
     />
   );
 };

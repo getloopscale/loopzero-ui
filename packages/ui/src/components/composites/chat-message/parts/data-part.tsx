@@ -8,6 +8,7 @@
 import { CodeIcon } from "lucide-react";
 import type { JSX } from "react";
 import { cn } from "../../../../lib/cn.js";
+import { SCROLL_REGION_FOCUS, scrollRegion } from "../../../../lib/scroll-region.js";
 import type { DataUIPart } from "../../../../types/chat.js";
 
 export type DataRenderer = (data: unknown, part: DataUIPart) => JSX.Element;
@@ -33,11 +34,17 @@ export function DataPart({ part, renderers }: DataPartProps): JSX.Element {
       className={cn("border-border bg-muted/20 text-body-sm my-2 rounded-md border px-3 py-1.5")}
       data-loopzero-data={name}
     >
-      <summary className="text-label-caps text-muted-foreground flex cursor-pointer items-center gap-1.5 font-mono tracking-wider uppercase">
+      <summary className="text-label-caps text-muted-foreground focus-visible:ring-ring flex cursor-pointer items-center gap-1.5 rounded-sm font-mono tracking-wider uppercase focus-visible:ring-2 focus-visible:outline-none">
         <CodeIcon className="size-3" aria-hidden="true" />
         <span>data-{name}</span>
       </summary>
-      <pre className="border-border text-code-sm mt-2 overflow-x-auto border-t pt-2">
+      <pre
+        {...scrollRegion(`data-${name}`)}
+        className={cn(
+          "border-border text-code-sm mt-2 max-h-96 overflow-auto border-t pt-2",
+          SCROLL_REGION_FOCUS,
+        )}
+      >
         <code>{safeStringify(part.data)}</code>
       </pre>
     </details>

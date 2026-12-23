@@ -6,18 +6,15 @@ export default { title: "Primitives / Files / ContextCard" };
 
 export const Default: Story = () => (
   <div className="grid max-w-sm gap-3">
-    <ContextCard
-      title="Contexto"
-      description="Acompanhe ferramentas e arquivos referenciados nesta tarefa."
-    />
+    <ContextCard title="Context" description="The tools and files this task refers to." />
     <ContextCard
       icon={Wrench}
-      title="Ferramentas utilizadas"
+      title="Tools used"
       description="bash · read_file · edit_file · search"
     />
     <ContextCard
       icon={BookOpen}
-      title="Documentação"
+      title="Documentation"
       description="Project rules and conventions loaded into context."
     />
   </div>

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { PreviewPanel } from "./preview-panel.js";
 
 describe("PreviewPanel", () => {
@@ -23,5 +24,21 @@ describe("PreviewPanel", () => {
       />,
     );
     expect(screen.getByTestId("logs")).toBeInTheDocument();
+  });
+});
+
+describe("PreviewPanel: access", () => {
+  it("scrolls the logs from the keyboard, in a named region", () => {
+    render(<PreviewPanel url="x" content="page" logsSlot="hmr update" />);
+    expect(screen.getByRole("region", { name: "Logs" })).toHaveAttribute("tabindex", "0");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <PreviewPanel url="x" content="page" logsSlot="hmr" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Loggar" })).toBeInTheDocument();
   });
 });

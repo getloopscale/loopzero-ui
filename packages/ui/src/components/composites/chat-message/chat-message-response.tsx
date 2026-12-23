@@ -43,6 +43,10 @@ function ChatMessageResponseImpl({
 }
 
 export const ChatMessageResponse = memo(ChatMessageResponseImpl, (prev, next) => {
-  return prev.text === next.text && prev.isStreaming === next.isStreaming;
+  return (
+    prev.text === next.text &&
+    prev.isStreaming === next.isStreaming &&
+    prev.className === next.className
+  );
 });
 ChatMessageResponse.displayName = "ChatMessageResponse";

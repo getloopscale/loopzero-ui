@@ -71,3 +71,7 @@ export const Interactive: Story = () => {
     />
   );
 };
+
+export const ReadOnly: Story = () => <ToolsList className="max-w-xl" tools={INITIAL} />;
+
+export const Empty: Story = () => <ToolsList className="max-w-xl" tools={[]} />;

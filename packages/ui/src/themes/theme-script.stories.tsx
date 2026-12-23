@@ -11,7 +11,7 @@ export default {
  * the API and show that it doesn't render visible UI.
  */
 export const Default: Story = () => (
-  <div className="space-y-3 p-6">
+  <div className="space-y-3 [overflow-wrap:anywhere]">
     <p className="text-body-md text-muted-foreground">
       ThemeScript is invisible. It renders a `&lt;script&gt;` tag in the DOM that runs before
       hydration. Inspect the DOM tree to see it.
@@ -24,7 +24,7 @@ export const Default: Story = () => (
 );
 
 export const WithCustomDefaults: Story = () => (
-  <div className="space-y-3 p-6">
+  <div className="space-y-3 [overflow-wrap:anywhere]">
     <p className="text-body-md text-muted-foreground">
       Customized for a consumer that wants to default to the aurora terminal in light mode.
     </p>

@@ -106,9 +106,14 @@ function validatedLength(token: string, value: string): string {
   return rejectOrFallback(`length "${token}"`, value, "0px");
 }
 
+// Tailwind lists the shadow beside the focus ring in one `box-shadow`, where `none` is not valid and
+// voids the whole list.
+const NO_SHADOW = "0 0 #0000";
+
 function validatedShadow(token: string, value: string): string {
-  if (value === "none" || SHADOW_PATTERN.test(value)) return value;
-  return rejectOrFallback(`shadow "${token}"`, value, "none");
+  if (value.trim() === "none") return NO_SHADOW;
+  if (SHADOW_PATTERN.test(value)) return value;
+  return rejectOrFallback(`shadow "${token}"`, value, NO_SHADOW);
 }
 
 function validatedEasing(token: string, value: string): string {

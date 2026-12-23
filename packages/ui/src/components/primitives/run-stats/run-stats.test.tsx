@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { RunStats } from "./run-stats.js";
 
 describe("RunStats", () => {
@@ -20,5 +21,19 @@ describe("RunStats", () => {
     render(<RunStats tokens="1.2k" />);
     expect(screen.getByText(/1\.2k tokens/)).toBeInTheDocument();
     expect(screen.queryByText(/files/)).not.toBeInTheDocument();
+  });
+
+  it("writes a single file in the singular", () => {
+    render(<RunStats filesChanged={1} />);
+    expect(screen.getByText("1 file")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <RunStats filesChanged={2} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("2 filer")).toBeInTheDocument();
   });
 });

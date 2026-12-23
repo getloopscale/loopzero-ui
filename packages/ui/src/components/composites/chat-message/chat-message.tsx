@@ -33,6 +33,8 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import {
   type DataUIPart,
   type FileUIPart,
@@ -75,11 +77,21 @@ export type ChatMessageRootProps = HTMLAttributes<HTMLDivElement> & {
   from: MessageRole;
 };
 
+const AUTHOR = {
+  user: "chatMessage.user",
+  assistant: "chatMessage.assistant",
+  system: "chatMessage.system",
+} as const satisfies Record<MessageRole, MessageKey>;
+
 export const ChatMessageRoot = forwardRef<HTMLDivElement, ChatMessageRootProps>(
   ({ className, from, children, ...props }, ref) => (
+    // biome-ignore lint/a11y/useSemanticElements: the published ref and props are those of a div
     <div
       data-slot="chat-message-root"
       ref={ref}
+      // Who wrote it is otherwise only in the side and color of the bubble.
+      role="article"
+      aria-label={useLabels()(AUTHOR[from])}
       className={cn(
         "group flex w-full max-w-[95%] flex-col gap-2",
         from === "user"
@@ -118,7 +130,7 @@ export const ChatMessageContent = forwardRef<HTMLDivElement, ChatMessageContentP
       data-slot="chat-message-content"
       ref={ref}
       className={cn(
-        "text-body-md flex w-fit max-w-full min-w-0 flex-col gap-2 overflow-hidden",
+        "text-body-md flex w-fit max-w-full min-w-0 flex-col gap-2 overflow-hidden [overflow-wrap:anywhere]",
         // User bubble — secondary surface, right-aligned (within the `is-user` group)
         "group-[.is-user]:ml-auto",
         variant !== "flat" &&
@@ -201,11 +213,7 @@ export function renderPart(part: UIMessagePart, opts: RenderPartOptions = {}): R
     return overrides.data?.(part) ?? <DataPart part={part} renderers={opts.dataRenderers} />;
   }
   if (isStepStartUIPart(part)) {
-    return (
-      overrides["step-start"]?.() ?? (
-        <hr className="border-border my-3" aria-label="Step boundary" />
-      )
-    );
+    return overrides["step-start"]?.() ?? <StepBoundary />;
   }
   if (isSteeringMessageUIPart(part)) {
     if (overrides["steering-message"]) return overrides["steering-message"](part);
@@ -220,6 +228,15 @@ export function renderPart(part: UIMessagePart, opts: RenderPartOptions = {}): R
   }
   // CustomContentUIPart, or any unhandled future kind — render nothing.
   return null;
+}
+
+function StepBoundary() {
+  return <hr className="border-border my-3" aria-label={useLabels()("chatMessage.step")} />;
+}
+
+/** Whether a part draws nothing yet: a message starts with no part, or with an empty one. */
+function isBlank(part: UIMessagePart): boolean {
+  return isTextUIPart(part) && part.text === "";
 }
 
 /* ─── <ChatMessage> convenience ──────────────────────────────────────── */
@@ -259,19 +276,20 @@ export const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
     },
     ref,
   ) => {
-    const inner = (
-      <ChatMessageContent
-        variant={variant ?? (message.role === "assistant" ? "contained" : undefined)}
-      >
-        {message.parts.map((part, idx) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: parts only append, so the index is stable
-          <div key={`${part.type}-${idx}`}>
-            {renderPart(part, { dataRenderers, partRenderers, toolRenderers, classifyTool })}
-          </div>
-        ))}
-        {actions}
-      </ChatMessageContent>
-    );
+    const inner =
+      message.parts.every(isBlank) && !actions ? null : (
+        <ChatMessageContent
+          variant={variant ?? (message.role === "assistant" ? "contained" : undefined)}
+        >
+          {message.parts.map((part, idx) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: parts only append, so the index is stable
+            <div key={`${part.type}-${idx}`}>
+              {renderPart(part, { dataRenderers, partRenderers, toolRenderers, classifyTool })}
+            </div>
+          ))}
+          {actions}
+        </ChatMessageContent>
+      );
 
     if (message.role === "user") {
       return (

@@ -1,4 +1,5 @@
 import type { Story } from "@ladle/react";
+import { useState } from "react";
 import { DropdownMenu } from "../../primitives/dropdown-menu/index.js";
 import { DataTable, type DataTableColumn } from "./data-table.js";
 
@@ -170,3 +171,22 @@ export const VirtualizedCompact: Story = () => (
     virtualized={{ height: 320, rowHeight: 32, overscan: 10 }}
   />
 );
+
+/** The app holds the page and hands over only the rows of that page. */
+export const PagesFromTheServer: Story = () => {
+  const [page, setPage] = useState(0);
+  const rows = Array.from({ length: 5 }, (_, i) => ({
+    id: `p-${page}-${i}`,
+    name: `averyveryverylongsubdomain-${page * 5 + i}.preview.getloopscale.com`,
+    status: "active" as const,
+    lastVerified: "2026-05-20",
+  }));
+  return (
+    <DataTable
+      columns={columns}
+      data={rows}
+      rowKey={(r) => r.id}
+      pagination={{ pageSize: 5, pageCount: 9, controlledPage: page, onPageChange: setPage }}
+    />
+  );
+};

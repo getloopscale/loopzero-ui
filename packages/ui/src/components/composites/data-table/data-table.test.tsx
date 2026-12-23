@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { DropdownMenu } from "../../primitives/dropdown-menu/index.js";
 import { DataTable, type DataTableColumn } from "./data-table.js";
 
@@ -124,10 +125,10 @@ describe("DataTable — sort", () => {
         onSortChange={() => undefined}
       />,
     );
-    // All sort chevrons should be dimmed (opacity-30)
+    // All sort chevrons should be dimmed (opacity-50)
     const svgs = container.querySelectorAll("button[aria-sort] svg");
     for (const svg of svgs) {
-      expect(svg.getAttribute("class")).toContain("opacity-30");
+      expect(svg.getAttribute("class")).toContain("opacity-50");
     }
   });
 });
@@ -301,5 +302,156 @@ describe("DataTable — a11y", () => {
   it("has no axe violations", async () => {
     const { container } = render(<DataTable columns={columns} data={rows} rowKey={(r) => r.id} />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+const manyRows = (length: number) =>
+  Array.from({ length }, (_, i) => ({ id: `r-${i}`, name: `row-${i}`, value: i }));
+const firstCells = () =>
+  screen
+    .getAllByRole("row")
+    .slice(1)
+    .map((row) => row.querySelector("td")?.textContent);
+
+describe("DataTable pages", () => {
+  it("falls back to the last page when the data shrinks", async () => {
+    const user = userEvent.setup();
+    const table = (length: number) => (
+      <DataTable
+        columns={columns}
+        data={manyRows(length)}
+        rowKey={(r) => r.id}
+        pagination={{ pageSize: 5 }}
+      />
+    );
+    const { rerender } = render(table(20));
+    await user.click(screen.getByRole("button", { name: "Go to last page" }));
+    rerender(table(7));
+    expect(firstCells()).toEqual(["row-5", "row-6"]);
+  });
+
+  it("shows only the controlled page of a full data set", () => {
+    render(
+      <DataTable
+        columns={columns}
+        data={manyRows(12)}
+        rowKey={(r) => r.id}
+        pagination={{ pageSize: 5, controlledPage: 2, onPageChange: () => {} }}
+      />,
+    );
+    expect(firstCells()).toEqual(["row-10", "row-11"]);
+  });
+
+  it("pages through data the app already cut when it says how many pages there are", async () => {
+    const user = userEvent.setup();
+    const onPageChange = vi.fn();
+    render(
+      <DataTable
+        columns={columns}
+        data={manyRows(5)}
+        rowKey={(r) => r.id}
+        pagination={{ pageSize: 5, controlledPage: 0, pageCount: 4, onPageChange }}
+      />,
+    );
+    expect(firstCells()).toHaveLength(5);
+    await user.click(screen.getByRole("button", { name: "Go to page 3" }));
+    expect(onPageChange).toHaveBeenCalledWith(2);
+  });
+});
+
+describe("DataTable sorting by value", () => {
+  it("sorts a column that has its own render", async () => {
+    const user = userEvent.setup();
+    render(
+      <DataTable
+        columns={[{ key: "name", label: "Name", sortable: true, render: (r) => <b>{r.name}</b> }]}
+        data={rows}
+        rowKey={(r) => r.id}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Name" }));
+    expect(firstCells()).toEqual(["Apple", "Banana", "Cherry"]);
+  });
+
+  it("sorts dates by time, not by the name of the weekday", async () => {
+    const user = userEvent.setup();
+    const days = [
+      { id: "tue", at: new Date(2026, 4, 5) },
+      { id: "mon", at: new Date(2026, 4, 4) },
+      { id: "fri", at: new Date(2026, 4, 8) },
+    ];
+    render(
+      <DataTable
+        columns={[{ key: "at", label: "At", sortable: true, render: (r) => r.id }]}
+        data={days}
+        rowKey={(r) => r.id}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "At" }));
+    expect(firstCells()).toEqual(["mon", "tue", "fri"]);
+  });
+});
+
+it("two tables with the same rows expand under different ids", async () => {
+  const user = userEvent.setup();
+  const table = (
+    <DataTable
+      columns={columns}
+      data={rows.slice(0, 1)}
+      rowKey={(r) => r.id}
+      expandable={() => "details"}
+    />
+  );
+  render(
+    <>
+      {table}
+      {table}
+    </>,
+  );
+  for (const button of screen.getAllByRole("button", { name: "Expand row" })) {
+    await user.click(button);
+  }
+  const ids = screen
+    .getAllByRole("button", { name: "Collapse row" })
+    .map((button) => button.getAttribute("aria-controls"));
+  expect(new Set(ids).size).toBe(2);
+  for (const id of ids) expect(document.getElementById(id ?? "")).toHaveTextContent("details");
+});
+
+it("announces loading once, not once per cell", () => {
+  render(<DataTable columns={columns} data={[]} rowKey={(r) => r.id} loading />);
+  expect(screen.getAllByRole("status")).toHaveLength(1);
+});
+
+it("DataTable speaks Swedish", () => {
+  const { rerender } = render(
+    <I18nProvider locale="sv">
+      <DataTable columns={columns} data={[]} rowKey={(r) => r.id} />
+    </I18nProvider>,
+  );
+  expect(screen.getByText("Inga data")).toBeInTheDocument();
+  rerender(
+    <I18nProvider locale="sv">
+      <DataTable columns={columns} data={rows} rowKey={(r) => r.id} rowActions={() => null} />
+    </I18nProvider>,
+  );
+  expect(screen.getAllByRole("button", { name: "Radåtgärder" })).toHaveLength(3);
+});
+
+describe("DataTable that did not load", () => {
+  it("says why in place of the rows and tries again", () => {
+    const onRetry = vi.fn();
+    render(
+      <DataTable
+        data={[]}
+        columns={[{ key: "name", label: "Name" }]}
+        rowKey={(row: { name: string }) => row.name}
+        error="The server did not answer"
+        onRetry={onRetry}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("The server did not answer");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

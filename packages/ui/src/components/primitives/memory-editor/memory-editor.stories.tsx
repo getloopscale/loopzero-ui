@@ -43,3 +43,13 @@ export const Interactive: Story = () => {
     />
   );
 };
+
+export const NoFileForScope: Story = () => (
+  <MemoryEditor
+    className="max-w-2xl"
+    layers={INITIAL.slice(0, 1)}
+    activeScope="session"
+    onScopeChange={() => undefined}
+    onContentChange={() => undefined}
+  />
+);

@@ -2,10 +2,13 @@
 
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId, useState } from "react";
+import { ActionError } from "../../../lib/bot-face/action-error.js";
 import { type BotFaceLook, botFaceFor } from "../../../lib/bot-face/drawing.js";
+import { useBotAction } from "../../../lib/bot-face/use-bot-action.js";
+import { useKeptFocus } from "../../../lib/bot-face/use-kept-focus.js";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { safeHref } from "../../../lib/safe-href.js";
-import { useAsyncAction } from "../../../lib/use-async-action.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
 import { Button } from "../../primitives/button/index.js";
 
@@ -28,14 +31,14 @@ export interface BotWorkReceiptLabels {
   undoError: string;
 }
 
-const DEFAULT_LABELS: BotWorkReceiptLabels = {
-  showAll: (count) => `Show all ${count}`,
-  showLess: "Show less",
-  undo: "Undo",
-  undoing: "Undoing",
-  undone: "Undone",
-  undoError: "It was not undone",
-};
+const defaultLabels = (t: ReturnType<typeof useLabels>): BotWorkReceiptLabels => ({
+  showAll: (count) => t("botWorkReceipt.showAll", { count }),
+  showLess: t("botWorkReceipt.showLess"),
+  undo: t("botWorkReceipt.undo"),
+  undoing: t("botWorkReceipt.undoing"),
+  undone: t("botWorkReceipt.undone"),
+  undoError: t("botWorkReceipt.undoError"),
+});
 
 /** How many items show before the person asks for the rest. */
 const FIRST_ITEMS = 3;
@@ -74,10 +77,11 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
     },
     ref,
   ) => {
-    const text = { ...DEFAULT_LABELS, ...labels };
+    const text = { ...defaultLabels(useLabels()), ...labels };
     const id = useId();
     const [open, setOpen] = useState(false);
-    const { pending, error, run } = useAsyncAction();
+    const { pending, error, run } = useBotAction();
+    const { target, watch } = useKeptFocus<HTMLDivElement>(undone);
     const shown = open ? items : items.slice(0, FIRST_ITEMS);
     return (
       <article
@@ -85,29 +89,34 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
         ref={ref}
         aria-labelledby={`${id}-summary`}
         className={cn(
-          "border-border bg-card text-body-sm grid min-w-0 gap-3 rounded-lg border p-4",
+          "border-border bg-card text-body-sm grid min-w-0 grid-cols-1 gap-3 rounded-lg border p-4 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
       >
         <header className="flex min-w-0 items-start gap-3">
           <BotFace look={face ?? botFaceFor(botName)} size={36} still className="shrink-0" />
-          <div className="grid min-w-0 flex-1 gap-0.5">
+          <div className="grid min-w-0 flex-1 grid-cols-1 gap-0.5">
             <h3
               id={`${id}-summary`}
               className={cn(
-                "text-body-md font-medium break-words",
+                "text-body-md font-medium",
                 undone && "text-muted-foreground line-through",
               )}
             >
               {summary}
             </h3>
-            <p className="text-muted-foreground break-words">
+            <p className="text-muted-foreground">
               {botName}
               {time ? <> · {time}</> : null}
             </p>
           </div>
-          <div role="status" className="text-muted-foreground shrink-0">
+          <div
+            ref={target}
+            tabIndex={-1}
+            role="status"
+            className="text-muted-foreground focus-visible:ring-ring max-w-[40%] shrink-0 rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+          >
             {undone ? text.undone : null}
           </div>
           {onUndo && !undone ? (
@@ -116,22 +125,21 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
               variant="ghost"
               disabled={pending}
               aria-describedby={`${id}-summary`}
-              onClick={() => run(onUndo)}
+              onClick={() => {
+                watch();
+                run(onUndo);
+              }}
             >
               {pending ? text.undoing : text.undo}
             </Button>
           ) : null}
         </header>
-        {error ? (
-          <p role="alert" className="text-destructive break-words">
-            {text.undoError}: {error}
-          </p>
-        ) : null}
+        <ActionError what={text.undoError} reason={error} />
         {items.length > 0 ? (
           <ul
             id={`${id}-items`}
             aria-labelledby={`${id}-summary`}
-            className="divide-border border-border grid divide-y border-t"
+            className="divide-border border-border grid grid-cols-1 divide-y border-t"
           >
             {shown.map((item) => {
               const href = safeHref(item.href);
@@ -142,15 +150,15 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="focus-visible:ring-ring min-w-0 flex-1 basis-40 break-words underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
+                      className="focus-visible:ring-ring -my-1 min-w-0 flex-1 basis-40 rounded-sm py-1 underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
                     >
                       {item.label}
                     </a>
                   ) : (
-                    <span className="min-w-0 flex-1 basis-40 break-words">{item.label}</span>
+                    <span className="min-w-0 flex-1 basis-40">{item.label}</span>
                   )}
                   {item.detail ? (
-                    <span className="text-muted-foreground min-w-0 break-words">{item.detail}</span>
+                    <span className="text-muted-foreground min-w-0">{item.detail}</span>
                   ) : null}
                 </li>
               );

@@ -1,6 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Toast } from "./toast.js";
 import { Toaster, useToast } from "./toaster.js";
@@ -109,5 +110,55 @@ describe("Toast", () => {
     );
     const root = screen.getByText("oops").closest("[role=status],[role=alert],li");
     expect(root?.className ?? "").toMatch(/border-destructive\/50/);
+  });
+});
+
+function FireAction() {
+  const { toast } = useToast();
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        toast({
+          title: "Deleted",
+          duration: null,
+          action: { label: <b>Undo</b>, altText: "Undo the deletion", onClick: () => {} },
+        })
+      }
+    >
+      fire
+    </button>
+  );
+}
+
+describe("Toaster words", () => {
+  it("announces an action whose label is not text by its altText", async () => {
+    const user = userEvent.setup();
+    render(
+      <Toaster>
+        <FireAction />
+      </Toaster>,
+    );
+    await user.click(screen.getByRole("button", { name: "fire" }));
+    const action = await screen.findByRole("button", { name: "Undo" });
+    // Radix reads this attribute aloud in place of the button.
+    expect(action.closest("[data-radix-toast-announce-alt]")).toHaveAttribute(
+      "data-radix-toast-announce-alt",
+      "Undo the deletion",
+    );
+  });
+
+  it("names the region and the close button in Swedish", async () => {
+    const user = userEvent.setup();
+    render(
+      <I18nProvider locale="sv">
+        <Toaster>
+          <FireToast title="Klar" />
+        </Toaster>
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Aviseringar (F8)" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "fire" }));
+    expect(await screen.findByRole("button", { name: "Stäng" })).toBeInTheDocument();
   });
 });

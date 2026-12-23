@@ -1,7 +1,10 @@
-import { Bot, ShieldAlert, User } from "lucide-react";
+"use client";
+
+import { Bot, CircleX, ShieldAlert, TriangleAlert, User } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import type { IconComponent } from "../../../lib/types.js";
 
 export type AuditActorKind = "user" | "agent" | "system";
@@ -41,18 +44,21 @@ const SEVERITY_CLASS: Record<AuditSeverity, string> = {
 
 /**
  * AuditLogEntry — one row in the agent audit log. Tells the user exactly
- * who did what and when. Severity colors the timestamp and target.
+ * who did what and when. Severity colors the action and
+ * puts an icon before it.
  */
 const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
   ({ className, entry, ...props }, ref) => {
+    const t = useLabels();
     const Icon = ACTOR_ICON[entry.actor.kind];
     const sev = entry.severity ?? "info";
+    const SeverityIcon = sev === "error" ? CircleX : TriangleAlert;
     return (
       <article
         data-slot="audit-log-entry"
         ref={ref}
         className={cn(
-          "border-border/30 grid grid-cols-[auto_1fr_auto] items-start gap-3 border-b px-3 py-2",
+          "border-border/30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b px-3 py-2 [overflow-wrap:anywhere]",
           "last:border-b-0",
           className,
         )}
@@ -66,18 +72,27 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
           )}
           aria-hidden="true"
         >
-          <Icon className="size-3.5" />
+          <Icon className="size-3.5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <p className="text-body-sm flex flex-wrap items-baseline gap-2">
-            <span className="text-code-sm text-foreground font-mono font-medium">
+          <p className="text-body-sm flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-code-sm text-foreground min-w-0 font-mono font-medium">
               {entry.actor.name}
             </span>
-            <span className={cn("text-code-sm font-mono", SEVERITY_CLASS[sev])}>
+            <span className={cn("text-code-sm min-w-0 font-mono", SEVERITY_CLASS[sev])}>
+              {sev === "info" ? null : (
+                <span
+                  role="img"
+                  aria-label={t(sev === "error" ? "auditLogEntry.error" : "auditLogEntry.warning")}
+                  className="mr-1 inline-flex align-[-0.125em]"
+                >
+                  <SeverityIcon className="size-3.5" aria-hidden="true" />
+                </span>
+              )}
               {entry.action}
             </span>
             {entry.target ? (
-              <span className="text-code-sm text-foreground/80 truncate font-mono">
+              <span className="text-code-sm text-foreground/80 min-w-0 font-mono">
                 {entry.target}
               </span>
             ) : null}
@@ -88,7 +103,7 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
             </div>
           ) : null}
         </div>
-        <span className="text-label text-muted-foreground shrink-0 font-mono tabular-nums">
+        <span className="text-label text-muted-foreground max-w-28 text-right font-mono tabular-nums">
           {entry.timestamp}
         </span>
       </article>

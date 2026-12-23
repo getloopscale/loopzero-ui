@@ -391,7 +391,9 @@ export const Default: Story = () => {
                 <ArrowLeft />
               </Button>
               <BotFace look={current.face} seed={current.handle} size={32} still />
-              <h2 className="text-body-md min-w-0 flex-1 truncate font-medium">{current.name}</h2>
+              <h2 title={current.name} className="text-body-md min-w-0 flex-1 truncate font-medium">
+                {current.name}
+              </h2>
               <TopNav.ModeSwitcher
                 ariaLabel="View"
                 value={view}
@@ -400,7 +402,13 @@ export const Default: Story = () => {
               />
             </header>
 
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            {/* A named region that takes the focus, so the keyboard can scroll a long conversation. */}
+            <section
+              aria-label={VIEWS.find((one) => one.value === view)?.label}
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region is reached by keyboard
+              tabIndex={0}
+              className="focus-visible:ring-ring min-h-0 flex-1 overflow-y-auto focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+            >
               <div className="mx-auto grid w-full max-w-3xl gap-8 px-4 py-6 sm:px-6">
                 {view === "chat" ? (
                   <>
@@ -569,7 +577,7 @@ export const Default: Story = () => {
                   </>
                 ) : null}
               </div>
-            </div>
+            </section>
 
             {view === "chat" ? (
               <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-2 pb-4 sm:px-6">

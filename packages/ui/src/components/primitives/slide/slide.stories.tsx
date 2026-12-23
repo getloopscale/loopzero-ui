@@ -9,10 +9,12 @@ export default {
 
 const hostStyle: React.CSSProperties = {
   width: 800,
+  maxWidth: "100%",
   height: 450,
-  border: "1px solid #e5e7eb",
+  border: "1px solid var(--border)",
   borderRadius: 8,
-  background: "#f8fafc",
+  background: "var(--card)",
+  color: "var(--card-foreground)",
 };
 
 const smallHost: React.CSSProperties = { ...hostStyle, width: 320, height: 180 };
@@ -114,7 +116,11 @@ This is dropped — onValidationError fires with MULTIPLE_SLIDES.`;
       <div style={hostStyle}>
         <Slide markdown={md} onValidationError={setErrors} />
       </div>
-      <pre style={{ marginTop: 12, fontSize: 12 }}>{JSON.stringify(errors, null, 2)}</pre>
+      <pre
+        style={{ marginTop: 12, fontSize: 12, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+      >
+        {JSON.stringify(errors, null, 2)}
+      </pre>
     </div>
   );
 };
@@ -132,7 +138,11 @@ theme: : :
       <div style={hostStyle}>
         <Slide markdown={md} onValidationError={setErrors} />
       </div>
-      <pre style={{ marginTop: 12, fontSize: 12 }}>{JSON.stringify(errors, null, 2)}</pre>
+      <pre
+        style={{ marginTop: 12, fontSize: 12, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+      >
+        {JSON.stringify(errors, null, 2)}
+      </pre>
     </div>
   );
 };

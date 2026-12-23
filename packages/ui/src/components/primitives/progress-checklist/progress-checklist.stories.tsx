@@ -6,17 +6,21 @@ export default { title: "Primitives / Files / ProgressChecklist" };
 export const Default: Story = () => (
   <ProgressChecklist
     className="max-w-sm"
-    title="Progresso"
+    title="Progress"
     steps={[
-      { id: "1", label: "Criar subpastas na pasta capturas", status: "done" },
+      { id: "1", label: "Create subfolders in the screenshots folder", status: "done" },
       {
         id: "2",
-        label: "Mover imagens para subpastas corretas",
+        label: "Move the images to the right subfolders",
         status: "running",
         progress: 0.4,
       },
-      { id: "3", label: "Verificar resultado final", status: "pending" },
-      { id: "4", label: "Limpeza opcional", status: "skipped" },
+      { id: "3", label: "Check the final result", status: "pending" },
+      { id: "4", label: "Optional cleanup", status: "skipped" },
     ]}
   />
+);
+
+export const Empty: Story = () => (
+  <ProgressChecklist className="max-w-sm" title="Progress" steps={[]} />
 );

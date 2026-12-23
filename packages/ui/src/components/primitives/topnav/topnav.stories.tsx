@@ -10,7 +10,7 @@ export default { title: "Primitives / Layout / TopNav" };
 export const Default: Story = () => {
   const [mode, setMode] = useState("infra");
   return (
-    <div className="-m-12 overflow-hidden">
+    <div>
       <TopNav>
         <TopNav.Left>
           <TopNav.Breadcrumbs
@@ -33,7 +33,7 @@ export const Default: Story = () => {
           />
         </TopNav.Center>
         <TopNav.Right>
-          <Badge variant="success">
+          <Badge variant="success" className="hidden sm:inline-flex">
             <Badge.Dot tone="success" pulse /> production · main
           </Badge>
           <Button size="icon" variant="ghost" aria-label="Branch">
@@ -50,3 +50,17 @@ export const Default: Story = () => {
     </div>
   );
 };
+
+export const LongTrail: Story = () => (
+  <TopNav>
+    <TopNav.Left>
+      <TopNav.Breadcrumbs
+        items={[
+          { label: "acme-organisation-with-a-long-name", href: "#" },
+          { label: "acme-api-production-europe", href: "#" },
+          { label: "dep_01hv9x3k2m7q8r5t6w0y1z4a5b" },
+        ]}
+      />
+    </TopNav.Left>
+  </TopNav>
+);

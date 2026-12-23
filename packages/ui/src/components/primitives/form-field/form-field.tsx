@@ -3,6 +3,7 @@
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { AlertCircle } from "lucide-react";
 import type {
+  AriaAttributes,
   ComponentPropsWithoutRef,
   ElementRef,
   HTMLAttributes,
@@ -15,8 +16,12 @@ import {
   createContext,
   forwardRef,
   isValidElement,
+  useCallback,
   useContext,
+  useEffect,
   useId,
+  useMemo,
+  useState,
 } from "react";
 import { cn } from "../../../lib/cn.js";
 
@@ -38,9 +43,11 @@ import { cn } from "../../../lib/cn.js";
  *   </FormField>
  *
  * Errors take precedence over hints (only one of them shows at once).
+ * `required` on the label also marks the control as required for screen readers.
  */
 
 type FormFieldSize = "sm" | "md" | "lg";
+type FormFieldPart = "hint" | "error" | "required";
 
 interface FormFieldContextValue {
   fieldId: string;
@@ -48,6 +55,10 @@ interface FormFieldContextValue {
   errorId: string;
   hasError: boolean;
   size: FormFieldSize;
+  /** Parts on the page, so the control never points at an id that is not there. */
+  parts: ReadonlySet<FormFieldPart>;
+  /** Adds a part while it is mounted. Returns what removes it. */
+  register: (part: FormFieldPart) => () => void;
 }
 
 const FormFieldContext = createContext<FormFieldContextValue | null>(null);
@@ -57,6 +68,13 @@ function useFormField(): FormFieldContextValue {
   if (!ctx) throw new Error("FormField subcomponents must be inside <FormField>.");
   return ctx;
 }
+
+function useFormFieldPart(part: FormFieldPart, present: boolean) {
+  const { register } = useFormField();
+  useEffect(() => (present ? register(part) : undefined), [register, part, present]);
+}
+
+const isEmpty = (children: ReactNode) => Children.toArray(children).length === 0;
 
 interface FormFieldProps extends HTMLAttributes<HTMLDivElement> {
   /** Optional explicit id override. */
@@ -81,19 +99,34 @@ const FormFieldRoot = forwardRef<HTMLDivElement, FormFieldProps>(
   ({ className, id: idProp, invalid, size = "md", ...props }, ref) => {
     const auto = useId();
     const fieldId = idProp ?? `field-${auto}`;
-    const ctx: FormFieldContextValue = {
-      fieldId,
-      hintId: `${fieldId}-hint`,
-      errorId: `${fieldId}-error`,
-      hasError: !!invalid,
-      size,
-    };
+    const [parts, setParts] = useState<ReadonlySet<FormFieldPart>>(() => new Set());
+    const register = useCallback((part: FormFieldPart) => {
+      setParts((current) => new Set(current).add(part));
+      return () =>
+        setParts((current) => {
+          const next = new Set(current);
+          next.delete(part);
+          return next;
+        });
+    }, []);
+    const ctx = useMemo<FormFieldContextValue>(
+      () => ({
+        fieldId,
+        hintId: `${fieldId}-hint`,
+        errorId: `${fieldId}-error`,
+        hasError: !!invalid,
+        size,
+        parts,
+        register,
+      }),
+      [fieldId, invalid, size, parts, register],
+    );
     return (
       <FormFieldContext.Provider value={ctx}>
         <div
           data-slot="form-field"
           ref={ref}
-          className={cn("grid", rootGapBySize[size], className)}
+          className={cn("grid grid-cols-[minmax(0,1fr)]", rootGapBySize[size], className)}
           {...props}
         />
       </FormFieldContext.Provider>
@@ -125,13 +158,14 @@ interface FormFieldLabelProps extends ComponentPropsWithoutRef<typeof LabelPrimi
 const FormFieldLabel = forwardRef<ElementRef<typeof LabelPrimitive.Root>, FormFieldLabelProps>(
   ({ className, required, children, ...props }, ref) => {
     const { fieldId, size } = useFormField();
+    useFormFieldPart("required", !!required);
     return (
       <LabelPrimitive.Root
         data-slot="form-field-label"
         ref={ref}
         htmlFor={fieldId}
         className={cn(
-          "text-foreground inline-flex items-center gap-1 font-sans font-medium",
+          "text-foreground inline-flex min-w-0 items-center gap-1 font-sans font-medium [overflow-wrap:anywhere]",
           labelFontBySize[size],
           "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
           className,
@@ -152,19 +186,22 @@ FormFieldLabel.displayName = "FormField.Label";
 
 const FormFieldControl = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ children, ...props }, ref) => {
-    const { fieldId, hintId, errorId, hasError } = useFormField();
-    const described = hasError ? errorId : hintId;
+    const { fieldId, hintId, errorId, hasError, parts } = useFormField();
+    const part = hasError ? "error" : "hint";
+    const partId = parts.has(part) ? (hasError ? errorId : hintId) : undefined;
     // Children.only enforces exactly one child element (the form control) so we
     // can safely clone it with the wiring props (id + aria-describedby + aria-invalid).
     // The previous implementation spread the element object directly which relied
     // on React's internal `$$typeof` invariant and silently dropped `ref` — the
     // cloneElement path preserves both `ref` and `key`.
-    const only = Children.only(children) as ReactElement;
+    const only = Children.only(children) as ReactElement<AriaAttributes>;
+    const described = [only.props?.["aria-describedby"], partId].filter(Boolean).join(" ");
     const cloned = isValidElement(only)
       ? cloneElement(only, {
           id: fieldId,
-          "aria-describedby": described,
-          "aria-invalid": hasError || undefined,
+          "aria-describedby": described || undefined,
+          "aria-invalid": hasError || only.props["aria-invalid"],
+          "aria-required": parts.has("required") || only.props["aria-required"],
         } as Partial<typeof only.props>)
       : only;
     return (
@@ -179,13 +216,19 @@ FormFieldControl.displayName = "FormField.Control";
 const FormFieldHint = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   ({ className, children, ...props }, ref) => {
     const { hintId, hasError, size } = useFormField();
-    if (hasError) return null;
+    const shown = !hasError && !isEmpty(children);
+    useFormFieldPart("hint", shown);
+    if (!shown) return null;
     return (
       <p
         data-slot="form-field-hint"
         ref={ref}
         id={hintId}
-        className={cn("text-muted-foreground", hintFontBySize[size], className)}
+        className={cn(
+          "text-muted-foreground [overflow-wrap:anywhere]",
+          hintFontBySize[size],
+          className,
+        )}
         {...props}
       >
         {children}
@@ -198,18 +241,20 @@ FormFieldHint.displayName = "FormField.Hint";
 const FormFieldError = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   ({ className, children, ...props }, ref) => {
     const { errorId, hasError, size } = useFormField();
-    if (!hasError) return null;
+    const shown = hasError && !isEmpty(children);
+    useFormFieldPart("error", shown);
+    if (!shown) return null;
     return (
       <p
         data-slot="form-field-error"
         ref={ref}
         id={errorId}
         role="alert"
-        className={cn("text-destructive flex items-center gap-1", hintFontBySize[size], className)}
+        className={cn("text-destructive flex items-start gap-1", hintFontBySize[size], className)}
         {...props}
       >
-        <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-        {children as ReactNode}
+        <AlertCircle className="mt-[calc((1lh-0.875rem)/2)] size-3.5 shrink-0" aria-hidden="true" />
+        <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
       </p>
     );
   },

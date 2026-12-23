@@ -25,7 +25,8 @@ import type { Element, Root as HastRoot } from "hast";
 import type { SlidePlugin } from "../../plugin.js";
 
 export interface ShikiPluginOptions {
-  /** Dual-theme map — light/dark Shiki theme names. Defaults to `github-light` / `github-dark`. */
+  /** Dual-theme map — light/dark Shiki theme names. Defaults to
+   * `github-light-high-contrast` / `github-dark-default`, whose every color reaches AA. */
   themes?: { light: string; dark: string };
   /** Languages to pre-load. Unknown languages pass-through. Defaults to a tech-stack baseline. */
   langs?: string[];
@@ -51,7 +52,10 @@ const DEFAULT_LANGS = [
 ];
 
 export function shikiPlugin(opts: ShikiPluginOptions = {}): SlidePlugin {
-  const themes = opts.themes ?? { light: "github-light", dark: "github-dark" };
+  const themes = opts.themes ?? {
+    light: "github-light-high-contrast",
+    dark: "github-dark-default",
+  };
   const langs = opts.langs ?? DEFAULT_LANGS;
   // biome-ignore lint/suspicious/noExplicitAny: shiki has no exported type for `Highlighter` at the top level
   let highlighter: any = null;

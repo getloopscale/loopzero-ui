@@ -53,3 +53,5 @@ const SESSIONS: SessionSummary[] = [
 export const Default: Story = () => (
   <SessionTimeline className="max-w-3xl" sessions={SESSIONS} onOpen={() => undefined} />
 );
+
+export const Empty: Story = () => <SessionTimeline className="max-w-3xl" sessions={[]} />;

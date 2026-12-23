@@ -47,3 +47,12 @@ export const Switcher: Story = () => {
   const [active, setActive] = useState("coder");
   return <AgentProfile agents={AGENTS} activeId={active} onChange={setActive} />;
 };
+
+export const LongName: Story = () => (
+  <div className="max-w-60">
+    <AgentProfile
+      agents={[{ id: "long", name: "Release notes and changelog reviewer for the platform team" }]}
+      activeId="long"
+    />
+  </div>
+);

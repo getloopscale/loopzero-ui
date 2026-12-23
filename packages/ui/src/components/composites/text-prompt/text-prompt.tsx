@@ -3,6 +3,9 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { onEnter } from "../../../lib/prompt.js";
+import { useAsyncAction } from "../../../lib/use-async-action.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
 import { Input } from "../../primitives/input/index.js";
@@ -51,10 +54,13 @@ export interface TextPromptProps extends Omit<HTMLAttributes<HTMLElement>, "onSe
   confirmLabel?: ReactNode;
   /** Cancel button label. Defaults to "Cancel". Omit `onCancel` to hide it. */
   cancelLabel?: ReactNode;
-  /** Pressing Confirm. Receives the typed text. */
-  onConfirm?: (result: TextPromptResult) => void;
+  /**
+   * Pressing Confirm. Receives the typed text. While a returned promise is pending the
+   * prompt waits, and a rejection shows its message and keeps the text.
+   */
+  onConfirm?: (result: TextPromptResult) => unknown;
   /** Pressing Cancel. */
-  onCancel?: () => void;
+  onCancel?: () => unknown;
 }
 
 const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
@@ -71,16 +77,19 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
       multiline = false,
       rows = 3,
       required = false,
-      confirmLabel = "Confirm",
-      cancelLabel = "Cancel",
+      confirmLabel,
+      cancelLabel,
       onConfirm,
       onCancel,
       ...props
     },
     ref,
   ) => {
+    const t = useLabels();
+    const { pending, error, run } = useAsyncAction();
     const baseId = useId();
     const questionId = `${baseId}-question`;
+    const descriptionId = description != null ? `${baseId}-description` : undefined;
     const fieldId = `${baseId}-field`;
 
     const [internalValue, setInternalValue] = useState(defaultValue ?? "");
@@ -94,8 +103,8 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
     const confirmDisabled = required && text.trim().length === 0;
 
     const confirm = (): void => {
-      if (confirmDisabled) return;
-      onConfirm?.({ text });
+      if (confirmDisabled || !onConfirm) return;
+      run(() => onConfirm({ text }));
     };
 
     return (
@@ -104,7 +113,7 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
         ref={ref}
         aria-labelledby={questionId}
         className={cn(
-          "border-border bg-card text-card-foreground grid w-full gap-4 rounded-xl border p-5 shadow-md",
+          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-5 shadow-md",
           "duration-base ease-out-soft transition-shadow",
           className,
         )}
@@ -115,23 +124,36 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
             htmlFor={fieldId}
             id={questionId}
             required={required}
-            className="font-display text-foreground text-title-md tracking-tight"
+            // Block, so that the required mark follows the last word when the question wraps.
+            className="font-display text-foreground text-title-md block tracking-tight [&>[aria-hidden]:last-child]:ml-1"
           >
             {question}
           </Label>
           {badge != null ? (
-            <Badge variant="primary" size="sm" className="shrink-0">
+            <Badge
+              variant="primary"
+              size="sm"
+              className="max-w-[50%] shrink-0 [overflow-wrap:anywhere] whitespace-normal"
+            >
               {badge}
             </Badge>
           ) : null}
         </header>
         {description != null ? (
-          <p className="text-body-sm text-muted-foreground">{description}</p>
+          <p
+            id={descriptionId}
+            className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]"
+          >
+            {description}
+          </p>
         ) : null}
 
         {multiline ? (
           <Textarea
             id={fieldId}
+            aria-describedby={descriptionId}
+            aria-required={required || undefined}
+            readOnly={pending}
             rows={rows}
             placeholder={placeholder}
             value={text}
@@ -140,22 +162,49 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
         ) : (
           <Input
             id={fieldId}
+            aria-describedby={descriptionId}
+            aria-required={required || undefined}
+            readOnly={pending}
             placeholder={placeholder}
             value={text}
             onChange={(event) => setText(event.target.value)}
+            onKeyDown={onEnter(confirm)}
           />
         )}
 
+        {error !== undefined ? (
+          <p role="alert" className="text-body-sm text-destructive [overflow-wrap:anywhere]">
+            {t("prompt.failed", { reason: error })}
+          </p>
+        ) : null}
         {onConfirm || onCancel ? (
-          <footer className="flex items-center justify-end gap-2">
+          <footer className="flex flex-wrap items-center justify-end gap-2">
+            {pending ? (
+              <p role="status" className="text-body-sm text-muted-foreground mr-auto">
+                {t("prompt.sending")}
+              </p>
+            ) : null}
             {onCancel ? (
-              <Button size="sm" variant="secondary" onClick={onCancel}>
-                {cancelLabel}
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => run(onCancel)}
+                aria-disabled={pending || undefined}
+                className="aria-disabled:opacity-50"
+              >
+                {cancelLabel ?? t("prompt.cancel")}
               </Button>
             ) : null}
             {onConfirm ? (
-              <Button size="sm" variant="primary" disabled={confirmDisabled} onClick={confirm}>
-                {confirmLabel}
+              <Button
+                size="sm"
+                variant="primary"
+                disabled={confirmDisabled}
+                onClick={confirm}
+                aria-disabled={pending || undefined}
+                className="aria-disabled:opacity-50"
+              >
+                {confirmLabel ?? t("prompt.confirm")}
               </Button>
             ) : null}
           </footer>

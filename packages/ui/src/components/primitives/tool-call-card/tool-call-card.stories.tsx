@@ -55,3 +55,21 @@ export const Statuses: Story = () => (
     <ToolCallCard tool="Read" icon={FileText} target="src/lib/cn.ts" status="queued" />
   </div>
 );
+
+export const LongContent: Story = () => (
+  <div className="grid max-w-2xl gap-2">
+    <ToolCallCard
+      tool="mcp__project_tracker__search_issues_by_label"
+      icon={Search}
+      target="label:needs-review repository:loopzero-ui state:open"
+      status="skipped"
+      timestamp="9:58 PM"
+      defaultExpanded
+      output={
+        <pre>
+          {`{"issues":[],"query":"label:needs-review repository:loopzero-ui state:open","total":0,"page":1,"next":null}`}
+        </pre>
+      }
+    />
+  </div>
+);

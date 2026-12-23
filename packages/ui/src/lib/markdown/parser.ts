@@ -8,14 +8,15 @@
  *     ├─ sanitizeHast(hastTree)                → hast Root via hast-util-sanitize
  *     └─ hastToReact(hastTree)                 → React tree (jsx-runtime)
  *
- * Every transform lazily imports its peer-dep so the barrel never vendors the
- * markdown stack. Consumers that install the optional peer-deps (already
- * declared by the Slide engine) get rich rendering; consumers that don't get
- * a plain-text fallback via `parseMarkdownToReactSafe`.
+ * The packages load on first use, with dynamic imports, so an app that never renders Markdown
+ * does not carry them. They are optional peers: without them the text shows as it was written.
+ * Once loaded, everything after the import is synchronous, which is what lets `<Markdown>` parse
+ * during render (see `blocks.ts`).
  */
 import type { Root as HastRoot } from "hast";
 import type { Root as MdastRoot } from "mdast";
-import { createElement, type ReactElement } from "react";
+import { createElement, Fragment, type ReactElement } from "react";
+import { jsx, jsxs } from "react/jsx-runtime";
 import { isDev } from "../env.js";
 import { preprocessStreaming } from "./streaming-preprocess.js";
 
@@ -37,20 +38,60 @@ export interface ParseMarkdownOptions {
   allowedProtocols?: readonly string[];
 }
 
-export async function parseBody(body: string): Promise<MdastRoot> {
-  const [{ fromMarkdown }, { gfmFromMarkdown }, { gfm }] = await Promise.all([
+/** The packages of the pipeline, loaded. */
+interface MarkdownPackages {
+  fromMarkdown: typeof import("mdast-util-from-markdown").fromMarkdown;
+  gfmFromMarkdown: typeof import("mdast-util-gfm").gfmFromMarkdown;
+  gfm: typeof import("micromark-extension-gfm").gfm;
+  toHast: typeof import("mdast-util-to-hast").toHast;
+  sanitize: typeof import("hast-util-sanitize").sanitize;
+  defaultSchema: typeof import("hast-util-sanitize").defaultSchema;
+  toJsxRuntime: typeof import("hast-util-to-jsx-runtime").toJsxRuntime;
+}
+
+let loadedPackages: MarkdownPackages | undefined;
+let loadingPackages: Promise<MarkdownPackages> | undefined;
+
+/** The packages if they are already loaded, so a caller can parse during render. */
+export function loadedMarkdownPackages(): MarkdownPackages | undefined {
+  return loadedPackages;
+}
+
+/**
+ * Load the optional packages once per page. Rejects, for every caller, when one is missing: a
+ * module that did not resolve does not start resolving later.
+ */
+export function loadMarkdownPackages(): Promise<MarkdownPackages> {
+  loadingPackages ??= Promise.all([
     import("mdast-util-from-markdown"),
     import("mdast-util-gfm"),
     import("micromark-extension-gfm"),
-  ]);
-  return fromMarkdown(body, {
-    extensions: [gfm()],
-    mdastExtensions: [gfmFromMarkdown()],
+    import("mdast-util-to-hast"),
+    import("hast-util-sanitize"),
+    import("hast-util-to-jsx-runtime"),
+  ]).then(([from, mdastGfm, gfm, toHast, sanitize, toJsx]) => {
+    loadedPackages = {
+      fromMarkdown: from.fromMarkdown,
+      gfmFromMarkdown: mdastGfm.gfmFromMarkdown,
+      gfm: gfm.gfm,
+      toHast: toHast.toHast,
+      sanitize: sanitize.sanitize,
+      defaultSchema: sanitize.defaultSchema,
+      toJsxRuntime: toJsx.toJsxRuntime,
+    };
+    return loadedPackages;
+  });
+  return loadingPackages;
+}
+
+export function parseBody(packages: MarkdownPackages, body: string): MdastRoot {
+  return packages.fromMarkdown(body, {
+    extensions: [packages.gfm()],
+    mdastExtensions: [packages.gfmFromMarkdown()],
   });
 }
 
-export async function mdastToHast(tree: MdastRoot): Promise<HastRoot> {
-  const { toHast } = await import("mdast-util-to-hast");
+function mdastToHast({ toHast }: MarkdownPackages, tree: MdastRoot): HastRoot {
   const hast = toHast(tree, { allowDangerousHtml: false });
   if (hast?.type !== "root") {
     return { type: "root", children: hast ? [hast] : [] } as HastRoot;
@@ -58,11 +99,11 @@ export async function mdastToHast(tree: MdastRoot): Promise<HastRoot> {
   return hast as HastRoot;
 }
 
-export async function sanitizeHast(
+function sanitizeHast(
+  { sanitize, defaultSchema }: MarkdownPackages,
   tree: HastRoot,
   allowedProtocols?: readonly string[],
-): Promise<HastRoot> {
-  const { sanitize, defaultSchema } = await import("hast-util-sanitize");
+): HastRoot {
   // Allow class names on `pre`/`code` so syntax-highlight passes survive.
   // `defaultSchema.attributes` uses a wider union than hast-util-sanitize's
   // PropertyDefinition; cast to satisfy the parameter type while preserving
@@ -91,12 +132,11 @@ export async function sanitizeHast(
     : ({ type: "root", children: [safe] } as HastRoot);
 }
 
-export async function hastToReact(
+function hastToReact(
+  { toJsxRuntime }: MarkdownPackages,
   tree: HastRoot,
   components?: Record<string, unknown>,
-): Promise<ReactElement> {
-  const { Fragment, jsx, jsxs } = await import("react/jsx-runtime");
-  const { toJsxRuntime } = await import("hast-util-to-jsx-runtime");
+): ReactElement {
   return toJsxRuntime(tree, {
     Fragment,
     jsx,
@@ -104,12 +144,20 @@ export async function hastToReact(
     // `components` is `Record<string, unknown>` on our public surface and
     // `Partial<Components>` here. It cannot be typed as the latter: `hast-util-to-jsx-runtime`
     // is an OPTIONAL peer, so naming its types in our published API would make them a hard
-    // requirement for every consumer, including the ones who never render markdown. Under
-    // React 18's types the two were structurally compatible and this went unnoticed; React
-    // 19 tightened the value union and they no longer are. The cast is the adapter at that
-    // boundary — the runtime contract is unchanged, and toJsxRuntime validates what it gets.
+    // requirement for every consumer, including the ones who never render markdown. The cast is
+    // the adapter at that boundary, and toJsxRuntime validates what it gets.
     components: components as Parameters<typeof toJsxRuntime>[1]["components"],
   }) as ReactElement;
+}
+
+/** Sanitize a Markdown tree and turn it into React elements. The only way out of the pipeline. */
+export function renderTree(
+  packages: MarkdownPackages,
+  tree: MdastRoot,
+  opts: Pick<ParseMarkdownOptions, "components" | "allowedProtocols">,
+): ReactElement {
+  const safe = sanitizeHast(packages, mdastToHast(packages, tree), opts.allowedProtocols);
+  return hastToReact(packages, safe, opts.components);
 }
 
 /**
@@ -121,11 +169,9 @@ export async function parseMarkdownToReact(
   markdown: string,
   opts: ParseMarkdownOptions = {},
 ): Promise<ReactElement> {
+  const packages = await loadMarkdownPackages();
   const preprocessed = preprocessStreaming(markdown, opts.isStreaming ?? false);
-  const mdast = await parseBody(preprocessed);
-  const hast = await mdastToHast(mdast);
-  const safe = await sanitizeHast(hast, opts.allowedProtocols);
-  return hastToReact(safe, opts.components);
+  return renderTree(packages, parseBody(packages, preprocessed), opts);
 }
 
 /**
@@ -141,12 +187,7 @@ export async function parseMarkdownToReactSafe(
   try {
     return await parseMarkdownToReact(markdown, opts);
   } catch {
-    if (isDev() && !missingPackagesReported) {
-      missingPackagesReported = true;
-      // Awaited so the warning is out before the fallback renders. It runs once, and the
-      // imports it repeats are already settled in the module cache.
-      await reportMissingParserPackages();
-    }
+    await reportMissingParserPackages();
     return createElement("span", { className: "whitespace-pre-wrap" }, markdown);
   }
 }
@@ -175,7 +216,9 @@ let missingPackagesReported = false;
  * that do not resolve, whatever error text the bundler produces. When all of them load, the
  * failure was something else and nothing is reported.
  */
-async function reportMissingParserPackages(): Promise<void> {
+export async function reportMissingParserPackages(): Promise<void> {
+  if (!isDev() || missingPackagesReported) return;
+  missingPackagesReported = true;
   const results = await Promise.allSettled(PARSER_PACKAGES.map(([, load]) => load()));
   const missing = PARSER_PACKAGES.filter((_, i) => results[i]?.status === "rejected").map(
     ([name]) => name,

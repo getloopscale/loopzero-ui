@@ -8,6 +8,7 @@
 import { FileIcon, ImageIcon } from "lucide-react";
 import type { JSX } from "react";
 import { cn } from "../../../../lib/cn.js";
+import { useLabels } from "../../../../lib/i18n/use-labels.js";
 import { safeHref } from "../../../../lib/safe-href.js";
 import type { FileUIPart } from "../../../../types/chat.js";
 
@@ -20,6 +21,7 @@ function isImage(mediaType: string): boolean {
 }
 
 export function FilePart({ part }: FilePartProps): JSX.Element {
+  const t = useLabels();
   const safeUrl = safeHref(part.url);
   const label = part.filename ?? part.url.split("/").pop() ?? "file";
 
@@ -29,13 +31,13 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
         <div
           data-slot="file-part"
           className={cn(
-            "border-border bg-muted/30 my-2 inline-flex items-center gap-2 rounded-md border px-3 py-2",
+            "border-border bg-muted/30 my-2 inline-flex max-w-full items-center gap-2 rounded-md border px-3 py-2",
             "text-body-sm text-muted-foreground",
           )}
         >
-          <ImageIcon className="size-4" aria-hidden="true" />
-          <span>{label}</span>
-          <span className="text-destructive">(blocked)</span>
+          <ImageIcon className="size-4 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+          <span className="text-destructive shrink-0">({t("chatMessage.blocked")})</span>
         </div>
       );
     }
@@ -46,7 +48,7 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
       >
         <img src={safeUrl} alt={label} className="block max-w-full" loading="lazy" />
         {part.filename ? (
-          <figcaption className="border-border bg-muted/30 text-label-caps text-muted-foreground border-t px-3 py-1.5 font-mono tracking-wider uppercase">
+          <figcaption className="border-border bg-muted/30 text-label-caps text-muted-foreground border-t px-3 py-1.5 font-mono [overflow-wrap:anywhere]">
             {part.filename}
           </figcaption>
         ) : null}
@@ -57,22 +59,23 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
   return (
     <div
       className={cn(
-        "border-border bg-card my-2 inline-flex items-center gap-2 rounded-md border px-3 py-2",
+        "border-border bg-card my-2 inline-flex max-w-full items-center gap-2 rounded-md border px-3 py-2",
         "text-body-sm",
       )}
       data-loopzero-file="generic"
     >
-      <FileIcon className="text-muted-foreground size-4" aria-hidden="true" />
+      <FileIcon className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
       {safeUrl ? (
-        <a href={safeUrl} className="text-primary hover:text-primary-deep hover:underline">
+        <a
+          href={safeUrl}
+          className="text-primary hover:text-primary-deep focus-visible:ring-ring min-w-0 rounded-sm py-0.5 [overflow-wrap:anywhere] hover:underline focus-visible:ring-2 focus-visible:outline-none"
+        >
           {label}
         </a>
       ) : (
-        <span>{label}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
       )}
-      <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
-        {part.mediaType}
-      </span>
+      <span className="text-label text-muted-foreground shrink-0 font-mono">{part.mediaType}</span>
     </div>
   );
 }

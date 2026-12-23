@@ -23,7 +23,7 @@ export const Spreadsheet: Story = () => (
       </>
     }
   >
-    <div className="text-code-sm p-4 font-mono">
+    <div className="text-code-sm min-w-[32rem] p-4 font-mono">
       <header className="border-border/40 mb-2 grid grid-cols-5 gap-3 border-b pb-1 font-bold">
         <span>Date</span>
         <span>Vendor</span>
@@ -48,4 +48,18 @@ export const Spreadsheet: Story = () => (
       ))}
     </div>
   </ArtifactPreview>
+);
+
+export const States: Story = () => (
+  <div className="grid max-w-3xl gap-4">
+    <ArtifactPreview className="h-40" title="Nothing generated yet" />
+    <ArtifactPreview
+      className="h-48"
+      title="quarterly-report-with-a-long-name-that-has-to-be-cut-somewhere.pdf"
+      source="Press Refresh to see a failure"
+      onRefresh={() => Promise.reject(new Error("The file was moved or deleted."))}
+    >
+      <p className="p-4">Last version</p>
+    </ArtifactPreview>
+  </div>
 );

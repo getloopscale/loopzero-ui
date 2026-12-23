@@ -88,3 +88,26 @@ export const Disabled: Story = () => (
     />
   </div>
 );
+
+export const OtherSelected: Story = () => (
+  <div className="max-w-xl">
+    <ChoicePrompt
+      question="Which region should we deploy to?"
+      options={[{ value: "us-east-1", label: "us-east-1", description: "N. Virginia" }]}
+      allowOther
+      defaultValue="__loopzero_other__"
+      onConfirm={() => Promise.reject(new Error("The connection dropped"))}
+      onCancel={() => undefined}
+    />
+  </div>
+);
+
+export const Empty: Story = () => (
+  <div className="max-w-xl">
+    <ChoicePrompt
+      question="Which region should we deploy to?"
+      options={[]}
+      onConfirm={() => undefined}
+    />
+  </div>
+);

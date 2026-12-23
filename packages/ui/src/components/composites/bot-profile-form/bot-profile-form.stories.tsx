@@ -28,3 +28,11 @@ export const SaveFails: Story = () => (
     }}
   />
 );
+
+export const TurnedOff: Story = () => (
+  <BotProfileForm
+    className="max-w-xl"
+    defaultValue={{ ...PROFILE, enabled: false }}
+    onSave={wait}
+  />
+);

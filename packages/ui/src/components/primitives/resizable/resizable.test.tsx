@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -90,4 +91,18 @@ describe("Resizable panel group", () => {
     const { container } = render(<Workbench />);
     expect(await axe(container)).toHaveNoViolations();
   });
+});
+
+it("names a handle the app left without a name", () => {
+  const group = (
+    <ResizablePanelGroup>
+      <ResizablePanel>a</ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel>b</ResizablePanel>
+    </ResizablePanelGroup>
+  );
+  const { rerender } = render(group);
+  expect(screen.getByRole("separator", { name: "Resize panels" })).toBeInTheDocument();
+  rerender(<I18nProvider locale="sv">{group}</I18nProvider>);
+  expect(screen.getByRole("separator", { name: "Ändra panelstorlek" })).toBeInTheDocument();
 });

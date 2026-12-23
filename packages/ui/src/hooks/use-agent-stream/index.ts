@@ -4,4 +4,4 @@ export {
   initialAgentStreamState,
 } from "./agent-stream-reducer.js";
 export type { AgentStreamStatus, SdkStreamMessage } from "./types.js";
-export { useAgentStream } from "./use-agent-stream.js";
+export { useAgentStream } from "./use-agent-stream.client.js";

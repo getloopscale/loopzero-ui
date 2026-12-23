@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { UsageMeter, type UsageMetric } from "./usage-meter.js";
 
 const baseMetrics: UsageMetric[] = [
@@ -41,6 +42,20 @@ describe("UsageMeter — layout", () => {
     const { container } = render(<UsageMeter title="Last 30 days" metrics={[]} />);
     expect(screen.getByText("Last 30 days")).toBeInTheDocument();
     expect(container.querySelector('[role="progressbar"]')).toBeNull();
+  });
+
+  it("says so when there are no metrics", () => {
+    render(<UsageMeter title="Last 30 days" metrics={[]} />);
+    expect(screen.getByText("No usage yet.")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <UsageMeter metrics={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Ingen användning ännu.")).toBeInTheDocument();
   });
 });
 

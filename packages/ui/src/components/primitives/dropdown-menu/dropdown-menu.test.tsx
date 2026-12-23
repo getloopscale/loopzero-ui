@@ -1,3 +1,4 @@
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
@@ -75,4 +76,10 @@ describe("DropdownMenu", () => {
       }),
     ).toHaveNoViolations();
   });
+});
+
+it("leaves the shared Radix root untouched", () => {
+  // The parts used to be assigned onto the Radix object, which every other user of Radix shares.
+  expect("Content" in DropdownMenuPrimitive.Root).toBe(false);
+  expect(DropdownMenu.Content).toBeDefined();
 });

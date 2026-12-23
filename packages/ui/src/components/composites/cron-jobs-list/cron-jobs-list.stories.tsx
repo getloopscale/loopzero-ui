@@ -53,3 +53,7 @@ export const Default: Story = () => (
     onRemove={() => undefined}
   />
 );
+
+export const Empty: Story = () => (
+  <CronJobsList className="max-w-4xl" jobs={[]} onAdd={() => undefined} />
+);

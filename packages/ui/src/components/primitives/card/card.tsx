@@ -67,8 +67,9 @@ const Root = forwardRef<HTMLDivElement, CardRootProps>(
           data-slot="card"
           ref={ref}
           className={cn(
-            "border-border bg-card text-card-foreground rounded-xl border shadow-md",
+            "border-border bg-card text-card-foreground min-w-0 rounded-xl border [overflow-wrap:anywhere] shadow-md",
             "duration-base ease-out-soft transition-shadow",
+            "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
             className,
           )}
           {...props}
@@ -124,7 +125,7 @@ const Title = forwardRef<HTMLHeadingElement, TitleProps>(
         data-slot="card-title"
         ref={ref}
         className={cn(
-          "font-display text-foreground tracking-tight",
+          "font-display text-foreground min-w-0 tracking-tight",
           titleFontBySize[size],
           className,
         )}
@@ -182,7 +183,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
         data-slot="card-footer"
         ref={ref}
         className={cn(
-          "border-border/40 flex items-center border-t",
+          "border-border/40 flex flex-wrap items-center border-t",
           footerPadBySize[size],
           className,
         )}

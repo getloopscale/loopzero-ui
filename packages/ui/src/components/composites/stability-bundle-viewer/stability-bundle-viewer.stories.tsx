@@ -35,3 +35,10 @@ export const Fatal: Story = () => (
 );
 
 export const MinimalWarning: Story = () => <StabilityBundleViewer bundle={minimalBundle} />;
+
+export const CopyFails: Story = () => (
+  <StabilityBundleViewer
+    bundle={minimalBundle}
+    onCopy={() => Promise.reject(new Error("the browser blocked the clipboard"))}
+  />
+);

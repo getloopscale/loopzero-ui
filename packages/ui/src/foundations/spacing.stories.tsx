@@ -29,7 +29,7 @@ const RADII = [
 ];
 
 export const Scale: Story = () => (
-  <div className="grid gap-10">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-10 [overflow-wrap:anywhere]">
     <header className="grid gap-1">
       <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
         foundations / spacing
@@ -47,13 +47,13 @@ export const Scale: Story = () => (
         {SPACES.map((s) => (
           <div
             key={s.token}
-            className="grid grid-cols-[180px_80px_1fr] items-center gap-6 px-5 py-3"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 px-5 py-3 sm:grid-cols-[180px_80px_1fr]"
           >
             <code className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               --{s.token}
             </code>
             <span className="text-body-sm text-muted-foreground font-mono">{s.px}px</span>
-            <div className="flex h-6 items-center">
+            <div className="col-span-2 flex h-6 items-center sm:col-span-1">
               <span className="bg-primary h-4 rounded-sm" style={{ width: `${s.px}px` }} />
             </div>
           </div>
@@ -67,7 +67,7 @@ export const Scale: Story = () => (
         {RADII.map((r) => (
           <div
             key={r.token}
-            className="bg-card flex flex-col items-center gap-2 rounded-2xl border p-5"
+            className="bg-card flex min-w-0 flex-col items-center gap-2 rounded-2xl border p-3 sm:p-5"
           >
             <span
               className="border-primary bg-primary/20 h-16 w-16 border"

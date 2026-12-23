@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from "lucide-react"
 import type { ComponentPropsWithoutRef, ElementRef, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * Toast — transient notification built on Radix Toast.
@@ -27,6 +28,7 @@ const toastVariants = cva(
     "data-[state=open]:slide-in-from-top-full data-[state=open]:fade-in-0 data-[state=open]:animate-in",
     "data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=closed]:animate-out",
     "data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)]",
+    "focus-visible:ring-ring [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
     "data-[swipe=end]:animate-out data-[swipe=cancel]:transition-[transform_var(--duration-base)] data-[swipe=move]:transition-none",
   ],
   {
@@ -108,22 +110,25 @@ ToastDescription.displayName = "Toast.Description";
 const ToastClose = forwardRef<
   ElementRef<typeof ToastPrimitive.Close>,
   ComponentPropsWithoutRef<typeof ToastPrimitive.Close>
->(({ className, ...props }, ref) => (
-  <ToastPrimitive.Close
-    data-slot="toast-close"
-    ref={ref}
-    className={cn(
-      "text-muted-foreground absolute top-2 right-2 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100",
-      "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
-      className,
-    )}
-    toast-close=""
-    {...props}
-  >
-    <X className="size-3.5" />
-    <span className="sr-only">Close</span>
-  </ToastPrimitive.Close>
-));
+>(({ className, ...props }, ref) => {
+  const t = useLabels();
+  return (
+    <ToastPrimitive.Close
+      data-slot="toast-close"
+      ref={ref}
+      className={cn(
+        "text-muted-foreground absolute top-2 right-2 grid size-6 place-items-center rounded-md opacity-70 transition-opacity hover:opacity-100",
+        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+        className,
+      )}
+      toast-close=""
+      {...props}
+    >
+      <X aria-hidden="true" className="size-3.5" />
+      <span className="sr-only">{t("toast.close")}</span>
+    </ToastPrimitive.Close>
+  );
+});
 ToastClose.displayName = "Toast.Close";
 
 const ToastAction = forwardRef<

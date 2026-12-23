@@ -10,3 +10,11 @@ export const Sizes: Story = () => (
     <FolderSelector compact path="~/Downloads" />
   </div>
 );
+
+export const EmptyDisabledAndLong: Story = () => (
+  <div className="grid max-w-sm justify-items-start gap-3">
+    <FolderSelector path="" />
+    <FolderSelector path="~/Downloads" disabled />
+    <FolderSelector path="/home/dev/projects/company/platform/services/payments/internal/reconciliation" />
+  </div>
+);

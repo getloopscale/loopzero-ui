@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { LiveRegionProvider } from "../../../lib/live-region-context.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { AgentStreaming } from "./agent-streaming.js";
@@ -45,5 +46,19 @@ describe("AgentStreaming", () => {
     expect(wrapper).toHaveTextContent("Agent is responding");
     expect(wrapper.getAttribute("role")).toBeNull();
     expect(wrapper.getAttribute("aria-live")).toBeNull();
+  });
+
+  it("does not ask for the whole text to be read again on every token", () => {
+    render(<AgentStreaming partial="On it" />);
+    expect(screen.getByRole("status")).toHaveAttribute("aria-atomic", "false");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AgentStreaming />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Agenten svarar")).toBeInTheDocument();
   });
 });

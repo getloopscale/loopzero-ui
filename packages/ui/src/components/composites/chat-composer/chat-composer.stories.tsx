@@ -110,3 +110,26 @@ export const Compact: Story = () => {
     </div>
   );
 };
+
+export const SendFailed: Story = () => {
+  const [v, setV] = useState("Compare last week's deploys with this week's and tell me what broke");
+  return (
+    <ChatComposer
+      className="max-w-2xl"
+      value={v}
+      onValueChange={setV}
+      error="The message was not sent: you are offline. Your text is still here."
+    />
+  );
+};
+
+export const Disabled: Story = () => (
+  <ChatComposer
+    className="max-w-2xl"
+    value=""
+    onValueChange={() => undefined}
+    onAttach={() => undefined}
+    placeholder="Choose a project to start"
+    disabled
+  />
+);

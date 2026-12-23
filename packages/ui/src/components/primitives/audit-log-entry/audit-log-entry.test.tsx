@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type AuditEntry, AuditLogEntry } from "./audit-log-entry.js";
 
@@ -33,5 +34,19 @@ describe("AuditLogEntry", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<AuditLogEntry entry={baseEntry} />);
+  });
+
+  it("names the severity instead of leaving it to the color", () => {
+    render(<AuditLogEntry entry={{ ...baseEntry, severity: "error" }} />);
+    expect(screen.getByRole("img", { name: "Error" })).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AuditLogEntry entry={{ ...baseEntry, severity: "warning" }} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("img", { name: "Varning" })).toBeInTheDocument();
   });
 });

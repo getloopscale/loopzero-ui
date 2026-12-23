@@ -9,3 +9,10 @@ export const Default: Story = () => (
     onDelete={() => new Promise((resolve) => setTimeout(resolve, 900))}
   />
 );
+
+export const DeleteFails: Story = () => (
+  <DeleteBotButton
+    botName="The Weekly Competitor and Pricing Watcher of the Lisbon Office"
+    onDelete={() => Promise.reject(new Error("The bot is in the middle of a run."))}
+  />
+);

@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * `useAgentStream` (M5 UI ↔ Harness) — consume an SDK agent stream and expose
  * render state for `<AgentStream items={…} />`. Transport-agnostic: pass a

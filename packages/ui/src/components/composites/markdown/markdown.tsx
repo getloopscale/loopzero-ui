@@ -10,15 +10,22 @@ import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
  * Fenced code renders through `<CodeBlock>`, inline code through `<InlineCode>`, on top of this
  * package's own `a`/`img` defaults (`slideMarkdownComponents`).
  *
+ * A complete document is there on the first render, on the server too, once the parser packages
+ * have loaded; until then the text shows unformatted. While streaming, a block that is finished is
+ * not parsed again (`lib/markdown/blocks.ts`).
+ *
  * Component override pattern is forked from `vercel/ai-elements`
  * `<MessageResponse>` (Apache-2.0, see NOTICE).
  */
-import { useEffect, useState } from "react";
+import { isValidElement, Suspense, useState } from "react";
 import { cn } from "../../../lib/cn.js";
+import { createMarkdownBlocks, renderMarkdownBlocks } from "../../../lib/markdown/blocks.js";
 import { CodeBlock } from "../../../lib/markdown/code-block.js";
 import { InlineCode } from "../../../lib/markdown/inline-code.js";
-import { parseMarkdownToReactSafe } from "../../../lib/markdown/parser.js";
+import { loadedMarkdownPackages } from "../../../lib/markdown/parser.js";
+import { preloadMarkdown } from "../../../lib/markdown/preload.js";
 import { slideMarkdownComponents } from "../../primitives/slide/index.js";
+import { Table } from "../../primitives/table/index.js";
 
 export interface MarkdownProps
   extends Omit<ComponentPropsWithoutRef<"div">, "children" | "className"> {
@@ -36,21 +43,6 @@ export interface MarkdownProps
   allowedProtocols?: readonly string[];
   /** Extra className on the prose wrapper. */
   className?: string;
-}
-
-/**
- * Decide whether a hast `code` element is inline (single-backtick) or a
- * fenced block. Heuristic: presence of `language-X` className on `<code>`,
- * or being wrapped in `<pre>` (the runtime sees that as parent). We can't
- * see the parent here, so we use the className signal — fenced code from
- * mdast-util-from-markdown always carries `language-*`.
- */
-function isFenced(props: Record<string, unknown>): boolean {
-  const cls = props.className as unknown as string | string[] | undefined;
-  if (typeof cls === "string") return cls.startsWith("language-");
-  if (Array.isArray(cls))
-    return cls.some((c) => typeof c === "string" && c.startsWith("language-"));
-  return false;
 }
 
 function extractLanguage(props: Record<string, unknown>): string | undefined {
@@ -101,20 +93,54 @@ const MARKDOWN_COMPONENTS: Record<string, unknown> = {
   // every markdown surface in this package wants. Reused rather than copied — a second definition
   // would be two places to fix the next time a default changes.
   ...slideMarkdownComponents,
-  code: (props: Record<string, unknown> & { children?: ReactNode }) => {
-    if (isFenced(props)) {
-      const language = extractLanguage(props);
-      const code = extractText(props.children);
-      return <CodeBlock code={code} language={language} />;
-    }
-    return <InlineCode {...props}>{props.children}</InlineCode>;
-  },
-  // Strip the default `<pre>` since `<CodeBlock>` ships its own wrapper.
-  // Inline `<pre>` still works for raw whitespace-preserving text.
+  // Read cell by cell, a wide table is only useful with its columns intact, so it scrolls.
+  table: ({ children }: { children?: ReactNode }) => (
+    <Table.Container className="my-3">
+      <table>{children}</table>
+    </Table.Container>
+  ),
+  code: (props: Record<string, unknown> & { children?: ReactNode }) => (
+    <InlineCode {...props}>{props.children}</InlineCode>
+  ),
+  // A `pre` always wraps a code block, with or without a language. `<CodeBlock>` brings its own
+  // wrapper, so the `<code>` inside is read here and not rendered.
   pre: ({ children }: { children?: ReactNode }) => {
-    return <>{children}</>;
+    const code = isValidElement<Record<string, unknown>>(children) ? children.props : {};
+    return <CodeBlock code={extractText(children)} language={extractLanguage(code)} />;
   },
 };
+
+type ContentProps = Pick<MarkdownProps, "source" | "allowedProtocols"> & { isStreaming: boolean };
+
+function PlainText({ source }: { source: string }) {
+  return <span className="whitespace-pre-wrap">{source}</span>;
+}
+
+let ready: Promise<boolean> | undefined;
+let available: boolean | undefined;
+
+/** The parsed document. Suspends once per page, while the parser packages load. */
+function MarkdownContent({ source, isStreaming, allowedProtocols }: ContentProps): ReactNode {
+  const [blocks] = useState(createMarkdownBlocks);
+  const packages = loadedMarkdownPackages();
+  if (!packages) {
+    if (available === false) return <PlainText source={source} />;
+    ready ??= preloadMarkdown().then((loaded) => {
+      available = loaded;
+      return loaded;
+    });
+    throw ready;
+  }
+  try {
+    return renderMarkdownBlocks(packages, blocks, source, {
+      isStreaming,
+      allowedProtocols,
+      components: MARKDOWN_COMPONENTS,
+    });
+  } catch {
+    return <PlainText source={source} />;
+  }
+}
 
 export function Markdown({
   source,
@@ -123,38 +149,15 @@ export function Markdown({
   className,
   ...rest
 }: MarkdownProps): ReactElement {
-  const [tree, setTree] = useState<ReactElement | null>(null);
-  // Key the effect on the schemes' content, not the array identity, so an inline array
-  // does not re-parse on every render.
-  const protocolsKey = allowedProtocols ? allowedProtocols.join(",") : undefined;
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `protocolsKey` stands in for `allowedProtocols`
-  useEffect(() => {
-    let cancelled = false;
-    parseMarkdownToReactSafe(source, {
-      isStreaming,
-      components: MARKDOWN_COMPONENTS,
-      allowedProtocols,
-    }).then(
-      (next) => {
-        if (!cancelled) setTree(next);
-      },
-      () => {
-        // The safe parser already catches parse errors; this covers an unexpected rejection.
-        if (!cancelled) setTree(<p>{source}</p>);
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [source, isStreaming, protocolsKey]);
-
   return (
     <div
       data-slot="markdown"
       {...rest}
       className={cn(
-        "prose-loopzero text-body-md text-foreground max-w-none leading-relaxed",
+        "prose-loopzero text-body-md text-foreground max-w-none min-w-0 leading-relaxed",
+        // Models write long links and identifiers. `break-word` and not `anywhere`: the second one
+        // lets a table column shrink to one letter.
+        "[overflow-wrap:break-word]",
         // First/last child margin reset — fork from vercel/ai-elements
         "[&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
         // Heading sizes use our typescale, not browser defaults
@@ -167,14 +170,20 @@ export function Markdown({
         "[&_li]:my-0.5",
         "[&_blockquote]:border-primary/40 [&_blockquote]:text-muted-foreground [&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:pl-3",
         "[&_a:hover]:text-primary-deep [&_a]:text-primary [&_a]:underline",
-        "[&_table]:my-3 [&_table]:w-full [&_table]:border-collapse",
+        "[&_table]:w-full [&_table]:border-collapse",
         "[&_th]:border-border [&_th]:bg-muted/40 [&_th]:border [&_th]:px-3 [&_th]:py-1.5 [&_th]:text-left",
         "[&_td]:border-border [&_td]:border [&_td]:px-3 [&_td]:py-1.5",
         "[&_hr]:border-border [&_hr]:my-4",
         className,
       )}
     >
-      {tree}
+      <Suspense fallback={<PlainText source={source} />}>
+        <MarkdownContent
+          source={source}
+          isStreaming={isStreaming}
+          allowedProtocols={allowedProtocols}
+        />
+      </Suspense>
     </div>
   );
 }

@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { type DiffHunk, DiffViewer, parseUnifiedDiffToHunks } from "./diff-viewer.js";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { type DiffHunk, DiffViewer, parseUnifiedDiffToHunks } from "./index.js";
 
 const hunks: DiffHunk[] = [
   {
@@ -105,5 +106,55 @@ index 1111..2222 100644
     const out = parseUnifiedDiffToHunks("@@ -1,1 +1,1 @@\n a\n@@ -10,1 +12,1 @@\n b");
     expect(out[0]?.lines[0]).toMatchObject({ oldNumber: 1, newNumber: 1 });
     expect(out[1]?.lines[0]).toMatchObject({ oldNumber: 10, newNumber: 12 });
+  });
+});
+
+describe("DiffViewer: states and access", () => {
+  it("scrolls from the keyboard, in a named region", () => {
+    render(<DiffViewer path="src/app.ts" hunks={hunks} />);
+    expect(screen.getByRole("region", { name: "Changes in src/app.ts" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+  });
+
+  it("says when there are no changes", () => {
+    render(<DiffViewer path="x" diff="" />);
+    expect(screen.getByText("No changes.")).toBeInTheDocument();
+  });
+
+  it("counts one unmodified line in the singular", () => {
+    render(
+      <DiffViewer
+        path="x"
+        hunks={[{ id: "h", collapsed: true, lines: [{ kind: "unchanged", content: "" }] }]}
+      />,
+    );
+    expect(screen.getByText("1 unmodified line")).toBeInTheDocument();
+  });
+
+  it("opens and closes the lines of a collapsed hunk", () => {
+    const kept: DiffHunk = {
+      id: "h",
+      collapsed: true,
+      lines: [{ kind: "unchanged", content: "const kept = true;" }],
+    };
+    render(<DiffViewer path="x" hunks={[kept]} />);
+    const row = screen.getByRole("button", { name: "1 unmodified line" });
+    expect(screen.queryByText("const kept = true;")).toBeNull();
+    fireEvent.click(row);
+    expect(row).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("const kept = true;")).toBeInTheDocument();
+    fireEvent.click(row);
+    expect(screen.queryByText("const kept = true;")).toBeNull();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <DiffViewer path="x" hunks={hunks} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("2 oförändrade rader")).toBeInTheDocument();
   });
 });

@@ -1,21 +1,13 @@
+"use client";
+
 import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { type BotFaceLook, type BotFaceMood, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
 
 export type BotStatusLabels = Record<BotFaceMood, (name: string) => string>;
-
-const DEFAULT_LABELS: BotStatusLabels = {
-  idle: (name) => `${name} is ready`,
-  listening: (name) => `${name} is listening`,
-  thinking: (name) => `${name} is thinking`,
-  writing: (name) => `${name} is writing`,
-  waiting: (name) => `${name} is waiting for you`,
-  happy: (name) => `${name} is done`,
-  error: (name) => `${name} ran into a problem`,
-  asleep: (name) => `${name} is off`,
-};
 
 /** `badge` fits a header or a table cell, `card` stands on its own in a page. */
 export type BotStatusVariant = "line" | "badge" | "card";
@@ -44,33 +36,41 @@ export interface BotStatusProps extends Omit<HTMLAttributes<HTMLDivElement>, "ch
 
 /** BotStatus: a bot's face with a sentence saying what it is doing, announced when it changes. */
 const BotStatus = forwardRef<HTMLDivElement, BotStatusProps>(
-  ({ className, name, face, mood, detail, variant = "line", labels, ...props }, ref) => (
-    <div
-      data-slot="bot-status"
-      ref={ref}
-      role="status"
-      className={cn("text-body-sm min-w-0 items-center", VARIANT[variant].root, className)}
-      {...props}
-    >
-      <BotFace
-        look={face ?? botFaceFor(name)}
-        mood={mood}
-        seed={name}
-        size={VARIANT[variant].face}
-        className="shrink-0"
-      />
-      <p className={cn("min-w-0", variant === "badge" ? "truncate" : "break-words")}>
-        <span className={cn("font-medium", mood === "error" && "text-destructive")}>
-          {(labels?.[mood] ?? DEFAULT_LABELS[mood])(name)}
-        </span>
-        {detail ? (
-          <span className={cn("text-muted-foreground", variant !== "badge" && "block")}>
-            {variant === "badge" ? ` · ${detail}` : detail}
+  ({ className, name, face, mood, detail, variant = "line", labels, ...props }, ref) => {
+    const t = useLabels();
+    const sentence = labels?.[mood]?.(name) ?? t(`botStatus.${mood}`, { name });
+    const badge = variant === "badge";
+    return (
+      <div
+        data-slot="bot-status"
+        ref={ref}
+        role="status"
+        className={cn("text-body-sm min-w-0 items-center", VARIANT[variant].root, className)}
+        {...props}
+      >
+        <BotFace
+          look={face ?? botFaceFor(name)}
+          mood={mood}
+          seed={name}
+          size={VARIANT[variant].face}
+          className="shrink-0"
+        />
+        <p
+          className={cn("min-w-0", badge ? "truncate" : "[overflow-wrap:anywhere]")}
+          title={badge ? [sentence, detail].filter(Boolean).join(" · ") : undefined}
+        >
+          <span className={cn("font-medium", mood === "error" && "text-destructive")}>
+            {sentence}
           </span>
-        ) : null}
-      </p>
-    </div>
-  ),
+          {detail ? (
+            <span className={cn("text-muted-foreground", !badge && "block")}>
+              {badge ? ` · ${detail}` : detail}
+            </span>
+          ) : null}
+        </p>
+      </div>
+    );
+  },
 );
 BotStatus.displayName = "BotStatus";
 

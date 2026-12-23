@@ -38,3 +38,22 @@ export const Statuses: Story = () => (
     />
   </div>
 );
+
+export const LongTextOpen: Story = () => (
+  <div className="max-w-2xl">
+    <AgentEvent
+      collapsible
+      defaultOpen
+      event={{
+        id: "1",
+        type: "edit",
+        label:
+          "Rewrite the onboarding component so that it loads the account before the first paint",
+        path: "src/features/onboarding/components/averyveryverylongunbrokencomponentfilename.tsx",
+        status: "failed",
+        detail:
+          "ENOENT: no such file or directory '/home/me/src/features/onboarding/components/averyveryverylongunbrokencomponentfilename.tsx'",
+      }}
+    />
+  </div>
+);

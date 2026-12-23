@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { MCPServer } from "../../primitives/mcp-server-card/index.js";
 import { MCPServerList } from "./mcp-server-list.js";
 
@@ -48,5 +49,23 @@ describe("MCPServerList", () => {
     } else {
       expect(onAdd).not.toHaveBeenCalled();
     }
+  });
+});
+
+describe("MCPServerList empty and Swedish", () => {
+  it("says there are no servers, instead of blaming the filter", () => {
+    render(<MCPServerList servers={[]} />);
+    expect(screen.getByText("No MCP servers yet.")).toBeInTheDocument();
+    expect(screen.queryByText(/in this state/)).toBeNull();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <MCPServerList servers={servers} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("group", { name: "Filtrera efter status" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "anslutna · 1" })).toBeInTheDocument();
   });
 });

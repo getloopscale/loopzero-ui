@@ -1,7 +1,9 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
-import type { HTMLAttributes, KeyboardEvent } from "react";
-import { forwardRef } from "react";
+import type { HTMLAttributes, KeyboardEvent, MouseEvent } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { computePageRange } from "../../../lib/page-range.js";
 
 /**
  * Pagination — accessible page-number navigation primitive.
@@ -9,7 +11,8 @@ import { cn } from "../../../lib/cn.js";
  * Renders a `<nav aria-label="Pagination">` containing a button group:
  * `[<<] [<] 1 ... 5 6 [7] 8 9 ... 42 [>] [>>]`. The active page carries
  * `aria-current="page"`. Keyboard navigation (ArrowLeft / ArrowRight /
- * Home / End) is wired on the nav. Ellipses are rendered as
+ * Home / End) is wired on the nav. Focus moves to the current page when the
+ * focused button leaves the range or becomes disabled. Ellipses are rendered as
  * non-interactive `<span>` elements with `aria-hidden`.
  *
  * Renders nothing when `totalPages <= 1` (the page is the whole list).
@@ -40,65 +43,18 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onCh
   size?: "sm" | "md";
 }
 
-/**
- * Pure helper: compute the visible page-range with ellipses.
- * Exported for unit testing — most pagination bugs live here.
- */
-export function computePageRange(
-  currentPage: number,
-  totalPages: number,
-  siblingCount = 1,
-): Array<number | "ellipsis-start" | "ellipsis-end"> {
-  if (totalPages <= 1) return [];
-
-  // Always keep first + last + siblings around current.
-  // Total "core" buttons: 1 + (siblingCount * 2 + 1) + 1 = siblingCount * 2 + 3.
-  // Plus possibly 2 ellipsis placeholders → max visible = siblingCount * 2 + 5.
-  const totalNumbers = siblingCount * 2 + 3;
-  const totalWithEdges = totalNumbers + 2;
-
-  if (totalPages <= totalWithEdges) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-
-  const leftSibling = Math.max(currentPage - siblingCount, 1);
-  const rightSibling = Math.min(currentPage + siblingCount, totalPages);
-
-  const showLeftEllipsis = leftSibling > 2;
-  const showRightEllipsis = rightSibling < totalPages - 1;
-
-  if (!showLeftEllipsis && showRightEllipsis) {
-    const leftRangeEnd = 1 + (siblingCount * 2 + 2);
-    const leftRange = Array.from({ length: leftRangeEnd }, (_, i) => i + 1);
-    return [...leftRange, "ellipsis-end", totalPages];
-  }
-
-  if (showLeftEllipsis && !showRightEllipsis) {
-    const rightStart = totalPages - (siblingCount * 2 + 2);
-    const rightRange = Array.from(
-      { length: totalPages - rightStart + 1 },
-      (_, i) => rightStart + i,
-    );
-    return [1, "ellipsis-start", ...rightRange];
-  }
-
-  // Both sides need ellipsis.
-  const middleRange = Array.from(
-    { length: rightSibling - leftSibling + 1 },
-    (_, i) => leftSibling + i,
-  );
-  return [1, "ellipsis-start", ...middleRange, "ellipsis-end", totalPages];
-}
-
 const SIZE: Record<NonNullable<PaginationProps["size"]>, string> = {
-  sm: "size-7 text-label",
-  md: "size-8 text-body-sm",
+  sm: "h-7 min-w-7 px-1 text-label",
+  md: "h-8 min-w-8 px-1 text-body-sm",
 };
 
 const ICON_SIZE: Record<NonNullable<PaginationProps["size"]>, string> = {
   sm: "size-3",
   md: "size-3.5",
 };
+
+/** On a phone the row has no room for these two, and the first and last page are in it already. */
+const JUMP = "hidden sm:inline-flex";
 
 const Pagination = forwardRef<HTMLElement, PaginationProps>(
   (
@@ -114,6 +70,18 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
     },
     ref,
   ) => {
+    const t = useLabels();
+    // The nav to bring focus back into after the page changes.
+    const refocus = useRef<HTMLElement | null>(null);
+    // biome-ignore lint/correctness/useExhaustiveDependencies: it runs after the page has changed
+    useEffect(() => {
+      const nav = refocus.current;
+      refocus.current = null;
+      const focused = document.activeElement;
+      if (nav && (focused === document.body || nav.contains(focused)))
+        nav.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+    }, [currentPage]);
+
     if (totalPages <= 1) {
       return null;
     }
@@ -136,19 +104,28 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
       if (clamped !== currentPage) onPageChange(clamped);
     }
 
+    /** For the buttons that are disabled once their target page is reached. */
+    function step(e: MouseEvent<HTMLElement>, page: number) {
+      if (page <= 1 || page >= totalPages) refocus.current = e.currentTarget.closest("nav");
+      go(page);
+    }
+
+    function move(e: KeyboardEvent<HTMLElement>, page: number) {
+      e.preventDefault();
+      if (Math.max(1, Math.min(totalPages, page)) !== currentPage)
+        refocus.current = e.currentTarget;
+      go(page);
+    }
+
     function handleKeyDown(e: KeyboardEvent<HTMLElement>) {
       if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        go(currentPage - 1);
+        move(e, currentPage - 1);
       } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        go(currentPage + 1);
+        move(e, currentPage + 1);
       } else if (e.key === "Home") {
-        e.preventDefault();
-        go(1);
+        move(e, 1);
       } else if (e.key === "End") {
-        e.preventDefault();
-        go(totalPages);
+        move(e, totalPages);
       }
     }
 
@@ -156,20 +133,21 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
       <nav
         data-slot="pagination"
         ref={ref}
-        aria-label="Pagination"
+        aria-label={t("pagination.label")}
         onKeyDown={handleKeyDown}
-        className={cn("flex items-center gap-1", className)}
+        className={cn("flex flex-wrap items-center gap-1", className)}
         {...props}
       >
         {showJumpButtons ? (
           <button
             type="button"
-            onClick={() => go(1)}
+            onClick={(e) => step(e, 1)}
             disabled={prevDisabled}
-            aria-label="Go to first page"
+            aria-label={t("pagination.first")}
             aria-disabled={prevDisabled || undefined}
             className={cn(
               buttonBase,
+              JUMP,
               "text-foreground hover:bg-muted",
               prevDisabled && "cursor-not-allowed opacity-40 hover:bg-transparent",
             )}
@@ -179,9 +157,9 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
         ) : null}
         <button
           type="button"
-          onClick={() => go(currentPage - 1)}
+          onClick={(e) => step(e, currentPage - 1)}
           disabled={prevDisabled}
-          aria-label="Go to previous page"
+          aria-label={t("pagination.previous")}
           aria-disabled={prevDisabled || undefined}
           className={cn(
             buttonBase,
@@ -212,7 +190,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
               key={item}
               type="button"
               onClick={() => go(item)}
-              aria-label={`Go to page ${item}`}
+              aria-label={t("pagination.page", { page: item })}
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 buttonBase,
@@ -227,9 +205,9 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
         })}
         <button
           type="button"
-          onClick={() => go(currentPage + 1)}
+          onClick={(e) => step(e, currentPage + 1)}
           disabled={nextDisabled}
-          aria-label="Go to next page"
+          aria-label={t("pagination.next")}
           aria-disabled={nextDisabled || undefined}
           className={cn(
             buttonBase,
@@ -242,12 +220,13 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
         {showJumpButtons ? (
           <button
             type="button"
-            onClick={() => go(totalPages)}
+            onClick={(e) => step(e, totalPages)}
             disabled={nextDisabled}
-            aria-label="Go to last page"
+            aria-label={t("pagination.last")}
             aria-disabled={nextDisabled || undefined}
             className={cn(
               buttonBase,
+              JUMP,
               "text-foreground hover:bg-muted",
               nextDisabled && "cursor-not-allowed opacity-40 hover:bg-transparent",
             )}

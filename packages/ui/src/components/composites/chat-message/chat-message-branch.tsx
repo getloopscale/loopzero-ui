@@ -38,6 +38,7 @@ import {
   useState,
 } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Button } from "../../primitives/button/index.js";
 
 interface MessageBranchContextValue {
@@ -130,7 +131,10 @@ export function ChatMessageBranchContent({
     <>
       {childrenArray.map((branch, idx) => (
         <div
-          className={cn("grid gap-2 overflow-hidden", idx === currentBranch ? "block" : "hidden")}
+          className={cn(
+            "grid min-w-0 gap-2 overflow-hidden [overflow-wrap:anywhere]",
+            idx === currentBranch ? "block" : "hidden",
+          )}
           key={
             // Prefer a stable element key; fall back to index
             (branch as ReactElement)?.key ?? `branch-${idx}`
@@ -151,13 +155,17 @@ export function ChatMessageBranchSelector({
   ...props
 }: ChatMessageBranchSelectorProps): JSX.Element | null {
   const { totalBranches } = useMessageBranch();
+  const t = useLabels();
   if (totalBranches <= 1) return null;
   return (
     // biome-ignore lint/a11y/useSemanticElements: a <fieldset> brings its own border and legend layout into a message toolbar
     <div
-      className={cn("border-border inline-flex items-center gap-0.5 rounded-md border", className)}
+      className={cn(
+        "border-border inline-flex w-fit items-center gap-0.5 rounded-md border",
+        className,
+      )}
       role="group"
-      aria-label="Branch selector"
+      aria-label={t("chatMessage.branches")}
       {...props}
     />
   );
@@ -170,13 +178,14 @@ export function ChatMessageBranchPrevious({
   ...props
 }: ChatMessageBranchPreviousProps): JSX.Element {
   const { goToPrevious, totalBranches } = useMessageBranch();
+  const t = useLabels();
   return (
     <Button
       data-slot="chat-message-branch-previous"
       type="button"
       variant="ghost"
       size="icon"
-      aria-label="Previous branch"
+      aria-label={t("chatMessage.previousBranch")}
       disabled={totalBranches <= 1}
       onClick={goToPrevious}
       {...props}
@@ -193,13 +202,14 @@ export function ChatMessageBranchNext({
   ...props
 }: ChatMessageBranchNextProps): JSX.Element {
   const { goToNext, totalBranches } = useMessageBranch();
+  const t = useLabels();
   return (
     <Button
       data-slot="chat-message-branch-next"
       type="button"
       variant="ghost"
       size="icon"
-      aria-label="Next branch"
+      aria-label={t("chatMessage.nextBranch")}
       disabled={totalBranches <= 1}
       onClick={goToNext}
       {...props}
@@ -216,16 +226,18 @@ export function ChatMessageBranchPage({
   ...props
 }: ChatMessageBranchPageProps): JSX.Element {
   const { currentBranch, totalBranches } = useMessageBranch();
+  const t = useLabels();
   return (
     <span
       data-slot="chat-message-branch-page"
+      aria-live="polite"
       className={cn(
         "text-label-caps text-muted-foreground inline-flex items-center px-2 font-mono",
         className,
       )}
       {...props}
     >
-      {currentBranch + 1} of {totalBranches}
+      {t("chatMessage.branchPage", { page: currentBranch + 1, total: totalBranches })}
     </span>
   );
 }

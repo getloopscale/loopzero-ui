@@ -36,3 +36,15 @@ describe("Tooltip", () => {
     );
   });
 });
+
+it("shows no empty bubble when the label is empty", async () => {
+  const user = userEvent.setup();
+  render(
+    <Tooltip label="" defaultOpen>
+      <Button>Deploy</Button>
+    </Tooltip>,
+  );
+  await user.tab();
+  expect(screen.getByRole("button", { name: "Deploy" })).toHaveFocus();
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});

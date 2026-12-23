@@ -9,7 +9,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { SdkStreamMessage } from "./types.js";
-import { useAgentStream } from "./use-agent-stream.js";
+import { useAgentStream } from "./use-agent-stream.client.js";
 
 /**
  * A stream that mimics `subscribe()`'s reconnect: it emits ids 0..N-1, but the

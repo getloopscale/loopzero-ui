@@ -42,16 +42,12 @@ export function useDataTableSort<T>(opts: {
 
   const sortedData = useMemo(() => {
     if (isControlledSort || sort === null) return data;
-    const col = columns.find((c) => c.key === sort.key);
-    if (!col) return data;
+    if (!columns.some((c) => c.key === sort.key)) return data;
     const sorted = [...data].sort((a, b) => {
-      const aVal = col.render
-        ? null
-        : (a as Record<string, unknown>)[sort.key as keyof T as string];
-      const bVal = col.render
-        ? null
-        : (b as Record<string, unknown>)[sort.key as keyof T as string];
-      const cmp = compareValues(aVal, bVal);
+      const cmp = compareValues(
+        (a as Record<string, unknown>)[sort.key],
+        (b as Record<string, unknown>)[sort.key],
+      );
       return sort.direction === "asc" ? cmp : -cmp;
     });
     return sorted;

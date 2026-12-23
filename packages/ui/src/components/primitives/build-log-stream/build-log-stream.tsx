@@ -2,9 +2,13 @@
 
 import type { HTMLAttributes } from "react";
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+import { useStickToBottom } from "../../../hooks/use-stick-to-bottom/index.js";
 import { cn } from "../../../lib/cn.js";
 import { isDev } from "../../../lib/env.js";
+import { type MessageKey, useI18n } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
+import { SCROLL_REGION_FOCUS, scrollRegion } from "../../../lib/scroll-region.js";
 
 export type LogLevel = "info" | "warn" | "error" | "success" | "debug";
 
@@ -24,13 +28,21 @@ const levelClasses: Record<LogLevel, string> = {
   debug: "text-muted-foreground",
 };
 
-const levelLabels: Record<LogLevel, string> = {
-  info: "INFO",
-  warn: "WARN",
-  error: "ERROR",
-  success: " OK ",
-  debug: "DBG ",
-};
+const levelTagKeys = {
+  info: "buildLogStream.tag.info",
+  warn: "buildLogStream.tag.warn",
+  error: "buildLogStream.tag.error",
+  success: "buildLogStream.tag.success",
+  debug: "buildLogStream.tag.debug",
+} as const satisfies Record<LogLevel, MessageKey>;
+
+const levelNameKeys = {
+  info: "buildLogStream.level.info",
+  warn: "buildLogStream.level.warn",
+  error: "buildLogStream.level.error",
+  success: "buildLogStream.level.success",
+  debug: "buildLogStream.level.debug",
+} as const satisfies Record<LogLevel, MessageKey>;
 
 interface BuildLogStreamProps extends HTMLAttributes<HTMLDivElement> {
   lines: LogLine[];
@@ -63,6 +75,10 @@ interface BuildLogStreamProps extends HTMLAttributes<HTMLDivElement> {
    * `"polite"` only when running the build in the foreground.
    */
   live?: "off" | "polite";
+  /**
+   * Keep the last line in view as lines arrive, until the person scrolls up. Default false.
+   */
+  follow?: boolean;
 }
 
 const ALL_LEVELS: LogLevel[] = ["info", "warn", "error", "success", "debug"];
@@ -70,10 +86,8 @@ const ALL_LEVELS: LogLevel[] = ["info", "warn", "error", "success", "debug"];
 /**
  * BuildLogStream — terminal-like log viewer with timestamps + level coloring.
  *
- * Used in Code workspace and PaaS deployment views. JetBrains Mono throughout.
- * Lines fade in via animate-fade-in-up on mount; new lines (when prepended/appended)
- * are not animated to avoid feedback noise (consumer's responsibility to render
- * incrementally if needed).
+ * Used in Code workspace and PaaS deployment views. JetBrains Mono throughout. Lines are not
+ * animated, and the region follows the tail only with `follow`.
  */
 const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
   (
@@ -86,10 +100,14 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
       height = "320px",
       maxLines = 2000,
       live = "off",
+      follow = false,
       ...props
     },
     ref,
   ) => {
+    const t = useLabels();
+    const tail = useStickToBottom<HTMLElement, HTMLOListElement>({ follow });
+    const { formatNumber } = useI18n();
     // T4.1 (MF-4): suppress own aria-live when nested in container live region.
     const inLiveRegion = useInLiveRegion();
     const effectiveLive = inLiveRegion ? "off" : live;
@@ -139,11 +157,16 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
       <div
         data-slot="build-log-stream"
         ref={ref}
-        className={cn("flex flex-col gap-2", className)}
+        className={cn("flex min-w-0 flex-col gap-2", className)}
         {...props}
       >
         {filterable ? (
-          <div className="flex flex-wrap gap-1.5">
+          // biome-ignore lint/a11y/useSemanticElements: a fieldset would bring form semantics and its own box
+          <div
+            role="group"
+            aria-label={t("buildLogStream.filter")}
+            className="flex flex-wrap gap-1.5"
+          >
             {ALL_LEVELS.map((level) => {
               const active = levels.size === 0 || levels.has(level);
               return (
@@ -153,47 +176,70 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
                   onClick={() => toggle(level)}
                   aria-pressed={active}
                   className={cn(
-                    "text-label rounded-md border px-2 py-1 font-mono tracking-wider uppercase",
+                    "text-label inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 font-mono tracking-wider uppercase",
                     "duration-base ease-out-soft transition-colors",
                     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
                     active
-                      ? cn("border-border/60 bg-muted", levelClasses[level])
-                      : "border-border/30 text-muted-foreground/50 hover:text-muted-foreground",
+                      ? "border-border bg-muted text-foreground"
+                      : "border-border/40 text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {level}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "size-1.5 rounded-full border border-current",
+                      levelClasses[level],
+                      active && "bg-current",
+                    )}
+                  />
+                  {t(levelNameKeys[level])}
                 </button>
               );
             })}
           </div>
         ) : null}
         <div
+          {...scrollRegion(t("buildLogStream.label"))}
+          ref={follow ? tail.scrollRef : undefined}
           className={cn(
             "border-border bg-card overflow-y-auto rounded-lg border",
+            SCROLL_REGION_FOCUS,
             "text-code-sm font-mono",
           )}
           style={{ height }}
         >
           {truncated ? (
-            <output className="border-border/30 bg-muted/40 text-label text-muted-foreground block border-b px-4 py-1.5">
-              Showing last {maxLines.toLocaleString()} of {filtered.length.toLocaleString()} lines (
-              {hiddenCount.toLocaleString()} earlier lines hidden)
-            </output>
+            // Not a status: it changes with every new line, and a build log is quiet by default.
+            <p className="border-border/30 bg-muted/40 text-label text-muted-foreground border-b px-4 py-1.5">
+              {t("buildLogStream.truncated", {
+                count: hiddenCount,
+                shown: formatNumber(maxLines),
+                total: formatNumber(filtered.length),
+                hidden: formatNumber(hiddenCount),
+              })}
+            </p>
           ) : null}
           {visible.length === 0 ? (
-            <p className="text-muted-foreground px-4 py-3">No log lines.</p>
+            <p className="text-muted-foreground px-4 py-3">
+              {t(lines.length === 0 ? "buildLogStream.empty" : "buildLogStream.emptyFilter")}
+            </p>
           ) : (
-            <ol className="divide-border/30 divide-y" aria-live={effectiveLive} aria-atomic="false">
+            <ol
+              ref={follow ? tail.contentRef : undefined}
+              className="divide-border/30 divide-y"
+              aria-live={effectiveLive}
+              aria-atomic="false"
+            >
               {visible.map((line) => (
                 <li
                   key={line.id}
-                  className="hover:bg-muted/30 grid grid-cols-[auto_auto_1fr] gap-3 px-4 py-1.5 leading-relaxed"
+                  className="hover:bg-muted/30 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-3 px-4 py-1.5 leading-relaxed"
                 >
                   <span className="text-muted-foreground select-none">{line.timestamp}</span>
                   <span className={cn("font-bold select-none", levelClasses[line.level])}>
-                    [{levelLabels[line.level]}]
+                    [{t(levelTagKeys[line.level])}]
                   </span>
-                  <span className={levelClasses[line.level]}>
+                  <span className={cn("[overflow-wrap:anywhere]", levelClasses[line.level])}>
                     {line.source ? (
                       <span className="text-muted-foreground mr-2">{line.source}:</span>
                     ) : null}

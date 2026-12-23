@@ -30,3 +30,14 @@ export const Interactive: Story = () => {
     />
   );
 };
+
+export const ReadOnly: Story = () => <PermissionMatrix className="max-w-2xl" rules={INITIAL} />;
+
+export const EmptyAndFails: Story = () => (
+  <PermissionMatrix
+    className="max-w-2xl"
+    rules={[]}
+    toolOptions={["Read", "Write"]}
+    onAdd={() => Promise.reject(new Error("the policy is managed by the admin"))}
+  />
+);

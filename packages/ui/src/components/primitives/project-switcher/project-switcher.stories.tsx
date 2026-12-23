@@ -28,3 +28,15 @@ export const Interactive: Story = () => (
     />
   </div>
 );
+
+export const DisabledAndLong: Story = () => (
+  <div className="border-border/40 bg-card grid max-w-xs gap-2 rounded-xl border p-2">
+    <ProjectSwitcher workspace="acme-web" branch="main" onClick={() => undefined} disabled />
+    <ProjectSwitcher
+      workspace="company-platform-payments-reconciliation"
+      branch="claude/long-branch-name-that-does-not-fit-in-the-sidebar"
+      status="error"
+      onClick={() => undefined}
+    />
+  </div>
+);

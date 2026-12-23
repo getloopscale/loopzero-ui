@@ -17,7 +17,7 @@ const EASINGS = [
 export const Tokens: Story = () => {
   const [tick, setTick] = useState(0);
   return (
-    <div className="grid gap-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 [overflow-wrap:anywhere]">
       <header className="grid gap-1">
         <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
           foundations / motion

@@ -4,13 +4,13 @@ import { CodeBlock } from "./code-block.js";
 export default { title: "Composites / Display / CodeBlock" };
 
 export const SingleCommand: Story = () => (
-  <div className="w-96">
+  <div className="w-full max-w-96">
     <CodeBlock code="loopzero deploy" terminal copyable />
   </div>
 );
 
 export const MultiLine: Story = () => (
-  <div className="w-96">
+  <div className="w-full max-w-96">
     <CodeBlock
       code={`# Install loopzero CLI
 brew install getloopscale/tap/loopzero
@@ -24,7 +24,7 @@ loopzero deploy`}
 );
 
 export const WithCaption: Story = () => (
-  <div className="w-96">
+  <div className="w-full max-w-96">
     <CodeBlock
       caption=".env.local"
       copyable
@@ -36,11 +36,17 @@ API_KEY=sk_test_abc123`}
 );
 
 export const LongLineScroll: Story = () => (
-  <div className="w-96">
+  <div className="w-full max-w-96">
     <CodeBlock
       caption="DNS TXT record"
       copyable
       code={`v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA${"x".repeat(160)}`}
     />
+  </div>
+);
+
+export const Empty: Story = () => (
+  <div className="w-full max-w-96">
+    <CodeBlock caption="empty.txt" copyable code="" />
   </div>
 );

@@ -11,7 +11,7 @@ const invoices = [
 ];
 
 export const Default: Story = () => (
-  <div className="w-full max-w-2xl">
+  <Table.Container className="max-w-2xl">
     <Table>
       <Table.Header>
         <Table.Row>
@@ -34,11 +34,11 @@ export const Default: Story = () => (
         ))}
       </Table.Body>
     </Table>
-  </div>
+  </Table.Container>
 );
 
 export const Compact: Story = () => (
-  <div className="w-full max-w-2xl">
+  <Table.Container className="max-w-2xl">
     <Table density="compact">
       <Table.Header>
         <Table.Row>
@@ -59,7 +59,7 @@ export const Compact: Story = () => (
         ))}
       </Table.Body>
     </Table>
-  </div>
+  </Table.Container>
 );
 
 export const Sortable: Story = () => {
@@ -74,7 +74,7 @@ export const Sortable: Story = () => {
     }
   };
   return (
-    <div className="w-full max-w-2xl">
+    <Table.Container className="max-w-2xl">
       <Table>
         <Table.Header>
           <Table.Row>
@@ -106,12 +106,12 @@ export const Sortable: Story = () => {
           ))}
         </Table.Body>
       </Table>
-    </div>
+    </Table.Container>
   );
 };
 
 export const NumericAlignment: Story = () => (
-  <div className="w-full max-w-md">
+  <Table.Container className="max-w-md">
     <Table>
       <Table.Header>
         <Table.Row>
@@ -140,5 +140,28 @@ export const NumericAlignment: Story = () => (
         </Table.Row>
       </Table.Body>
     </Table>
-  </div>
+  </Table.Container>
+);
+
+export const Wide: Story = () => (
+  <Table.Container className="max-w-md">
+    <Table>
+      <Table.Header>
+        <Table.Row>
+          {["Commit", "Branch", "Environment", "Author", "Duration"].map((name) => (
+            <Table.HeaderCell key={name}>{name}</Table.HeaderCell>
+          ))}
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>9f86d081884c7d659a2feaa0c55ad015a3bf4f1b</Table.Cell>
+          <Table.Cell>feature/averyverylongbranchname</Table.Cell>
+          <Table.Cell>production</Table.Cell>
+          <Table.Cell>alfredo.araujo</Table.Cell>
+          <Table.Cell numeric>24s</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  </Table.Container>
 );

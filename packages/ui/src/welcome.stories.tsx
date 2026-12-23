@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { STATS as RAW_STATS } from "../.ladle/generated/welcome.stats.js";
+import { scrollRegion } from "./lib/scroll-region.js";
 
 export default { title: "Welcome" };
 
@@ -173,7 +174,10 @@ export const Default: Story = () => (
     {/* Quickstart */}
     <section className="grid gap-3">
       <h2 className="font-display text-headline tracking-tight">Quickstart</h2>
-      <pre className="bg-card text-code-md overflow-x-auto rounded-2xl border p-5 font-mono">
+      <pre
+        {...scrollRegion("Quick start")}
+        className="bg-card text-code-md overflow-x-auto rounded-2xl border p-5 font-mono"
+      >
         {`pnpm add loopzero-ui
 
 # in your app root

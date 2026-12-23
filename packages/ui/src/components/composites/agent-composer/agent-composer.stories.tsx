@@ -146,3 +146,17 @@ export const Default: Story = () => <EmptyChat variant="compact" />;
 
 /** Starts at two rows of text, for a page where longer messages are expected. */
 export const TwoRowCard: Story = () => <EmptyChat variant="default" />;
+
+export const NoMatches: Story = () => {
+  const [value, setValue] = useState("Look at @report");
+  return (
+    <div className="max-w-2xl pt-28">
+      <AgentComposer
+        value={value}
+        onValueChange={setValue}
+        files={[]}
+        emptyLabels={{ "@": "No file with that name in this project" }}
+      />
+    </div>
+  );
+};

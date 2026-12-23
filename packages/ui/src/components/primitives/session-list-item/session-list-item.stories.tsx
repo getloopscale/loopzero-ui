@@ -43,5 +43,8 @@ export const States: Story = () => (
       mode="infra"
       timestamp="3d ago"
     />
+    <SessionListItem title="Release checklist" pinned status="failed" timestamp="1w ago" />
+    <SessionListItem title="Imported session" timestamp="2w ago" unread={250} />
+    <SessionListItem title="Archived by another person" status="completed" disabled />
   </div>
 );

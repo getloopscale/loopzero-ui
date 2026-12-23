@@ -26,6 +26,8 @@ import {
 } from "../../../lib/bot-face/headwear.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 export interface BotFacePickerLabels {
   shape: string;
@@ -41,7 +43,7 @@ export interface BotFacePickerLabels {
   item: string;
   finish: string;
   noItem: string;
-  /** Names of the options. One left out keeps its English name. */
+  /** Names of the options. One left out keeps the name of the `I18nProvider`, English without one. */
   shapes: Partial<Record<BotFaceShape, string>>;
   colors: Partial<Record<BotFaceColor, string>>;
   hairs: Partial<Record<BotFaceHair, string>>;
@@ -51,32 +53,38 @@ export interface BotFacePickerLabels {
   finishes: Partial<Record<BotFaceFinish, string>>;
 }
 
-const capitalized = <T extends string>(names: readonly T[]) =>
-  Object.fromEntries(names.map((name) => [name, name.charAt(0).toUpperCase() + name.slice(1)])) as {
-    [Name in T]: string;
-  };
+type Translate = ReturnType<typeof useLabels>;
 
-const DEFAULT_LABELS = {
-  shape: "Shape",
-  color: "Color",
-  hair: "Hair",
-  noHair: "None",
-  hairColor: "Hair color",
-  headwear: "Wearing",
-  noHeadwear: "Nothing on the head",
-  more: "More options",
-  eyes: "Eyes",
-  item: "Holding",
-  finish: "Finish",
-  noItem: "Nothing",
-  shapes: capitalized(BOT_FACE_SHAPES),
-  colors: capitalized(BOT_FACE_COLORS),
-  hairs: capitalized(BOT_FACE_HAIRS),
-  headwears: { ...capitalized(BOT_FACE_HEADWEAR), hardhat: "Hard hat" },
-  eyeStyles: capitalized(BOT_FACE_EYES),
-  items: capitalized(BOT_FACE_ITEMS),
-  finishes: capitalized(BOT_FACE_FINISHES),
-};
+const EYES_KEY = {
+  oval: "botFacePicker.eyes.oval",
+  bar: "botFacePicker.eyes.bar",
+  wide: "botFacePicker.eyes.wide",
+  one: "botFacePicker.eyes.single",
+  visor: "botFacePicker.eyes.visor",
+  glasses: "botFacePicker.eyes.glasses",
+} as const satisfies Record<BotFaceEyes, MessageKey>;
+
+/** The name of each option: the app's own, or the one of the catalogue. */
+const namesOf = <T extends string>(
+  ids: readonly T[],
+  nameOf: (id: T) => string,
+  own: Partial<Record<T, string>> | undefined,
+) => Object.fromEntries(ids.map((id) => [id, own?.[id] ?? nameOf(id)])) as Record<T, string>;
+
+const defaultLabels = (t: Translate) => ({
+  shape: t("botFacePicker.shape"),
+  color: t("botFacePicker.color"),
+  hair: t("botFacePicker.hair"),
+  noHair: t("botFacePicker.noHair"),
+  hairColor: t("botFacePicker.hairColor"),
+  headwear: t("botFacePicker.headwear"),
+  noHeadwear: t("botFacePicker.noHeadwear"),
+  more: t("botFacePicker.more"),
+  eyes: t("botFacePicker.eyes"),
+  item: t("botFacePicker.item"),
+  finish: t("botFacePicker.finish"),
+  noItem: t("botFacePicker.noItem"),
+});
 
 export interface BotFacePickerProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
@@ -90,6 +98,8 @@ export interface BotFacePickerProps
 const LEGEND = "mb-2 text-body-sm text-muted-foreground";
 const FOCUS =
   "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background";
+
+const ENABLED = "has-[:enabled]:cursor-pointer has-[:disabled]:cursor-not-allowed";
 
 interface FaceOption {
   id: string;
@@ -122,9 +132,12 @@ function FaceOptions({
             key={id}
             title={label}
             className={cn(
-              "relative grid size-11 cursor-pointer place-items-center rounded-lg border transition-colors",
+              "relative grid size-11 place-items-center rounded-lg border transition-colors",
+              ENABLED,
               FOCUS,
-              id === selected ? "border-foreground bg-muted" : "border-border hover:bg-muted",
+              id === selected
+                ? "border-foreground bg-muted"
+                : "border-border has-[:enabled]:hover:bg-muted",
             )}
           >
             <input
@@ -166,9 +179,12 @@ function ColorOptions({
             key={color}
             title={names[color]}
             className={cn(
-              "relative grid size-8 cursor-pointer place-items-center rounded-full border-2",
+              "relative grid size-8 place-items-center rounded-full border-2",
+              ENABLED,
               FOCUS,
-              color === selected ? "border-foreground" : "hover:border-border border-transparent",
+              color === selected
+                ? "border-foreground"
+                : "has-[:enabled]:hover:border-border border-transparent",
             )}
           >
             <input
@@ -199,14 +215,23 @@ function ColorOptions({
 const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
   ({ className, value, onChange, disabled = false, labels, ...props }, ref) => {
     const name = useId();
-    const text = { ...DEFAULT_LABELS, ...labels };
-    const shapes = { ...DEFAULT_LABELS.shapes, ...labels?.shapes };
-    const colors = { ...DEFAULT_LABELS.colors, ...labels?.colors };
-    const eyeStyles = { ...DEFAULT_LABELS.eyeStyles, ...labels?.eyeStyles };
-    const items = { ...DEFAULT_LABELS.items, ...labels?.items };
-    const finishes = { ...DEFAULT_LABELS.finishes, ...labels?.finishes };
-    const hairs = { ...DEFAULT_LABELS.hairs, ...labels?.hairs };
-    const headwears = { ...DEFAULT_LABELS.headwears, ...labels?.headwears };
+    const t = useLabels();
+    const text = { ...defaultLabels(t), ...labels };
+    const shapes = namesOf(BOT_FACE_SHAPES, (id) => t(`botFacePicker.shape.${id}`), labels?.shapes);
+    const colors = namesOf(BOT_FACE_COLORS, (id) => t(`botFacePicker.color.${id}`), labels?.colors);
+    const hairs = namesOf(BOT_FACE_HAIRS, (id) => t(`botFacePicker.hair.${id}`), labels?.hairs);
+    const headwears = namesOf(
+      BOT_FACE_HEADWEAR,
+      (id) => t(`botFacePicker.headwear.${id}`),
+      labels?.headwears,
+    );
+    const eyeStyles = namesOf(BOT_FACE_EYES, (id) => t(EYES_KEY[id]), labels?.eyeStyles);
+    const items = namesOf(BOT_FACE_ITEMS, (id) => t(`botFacePicker.item.${id}`), labels?.items);
+    const finishes = namesOf(
+      BOT_FACE_FINISHES,
+      (id) => t(`botFacePicker.finish.${id}`),
+      labels?.finishes,
+    );
     const { item: _held, ...emptyHanded } = value;
     const { hair: _hair, hairColor: _hairColor, ...bald } = value;
     const { item: _item, headwear: _headwear, ...plain } = bald;
@@ -217,10 +242,10 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
       <div
         data-slot="bot-face-picker"
         ref={ref}
-        className={cn("min-w-0", disabled && "opacity-60", className)}
+        className={cn("min-w-0 [overflow-wrap:anywhere]", disabled && "opacity-60", className)}
         {...props}
       >
-        <fieldset disabled={disabled} className="grid min-w-0 gap-4">
+        <fieldset disabled={disabled} className="grid min-w-0 grid-cols-1 gap-4">
           <FaceOptions
             legend={text.shape}
             name={`${name}-shape`}
@@ -268,7 +293,7 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
             <summary className="text-body-sm text-foreground focus-visible:ring-ring w-fit cursor-pointer rounded-sm py-1 focus-visible:ring-2 focus-visible:outline-none">
               {text.more}
             </summary>
-            <div className="mt-3 grid gap-4">
+            <div className="mt-3 grid grid-cols-1 gap-4">
               <FaceOptions
                 legend={text.headwear}
                 name={`${name}-headwear`}

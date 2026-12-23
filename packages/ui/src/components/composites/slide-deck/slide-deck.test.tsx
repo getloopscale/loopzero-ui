@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { SlidePlugin } from "../../primitives/slide/index.js";
 import type { SlideDeckSlide } from "./schema.js";
 import { SlideDeck } from "./slide-deck.js";
@@ -427,5 +428,46 @@ describe("<SlideDeck> markdown slots the framework fills (B-271)", () => {
       "a partial components map kept this package's image defaults. That is a behaviour change for " +
         "every published consumer passing one — intended or not, it may not arrive unannounced.",
     ).toBeNull();
+  });
+});
+
+describe("SlideDeck states and words", () => {
+  it("does not call a deck empty while its Markdown is being read", async () => {
+    const { container } = render(<SlideDeck slides="# One" enableHashRouting={false} />);
+    expect(container).not.toHaveTextContent("Empty deck");
+    expect(container).toHaveTextContent("Loading slides");
+    await waitFor(() => expect(container).toHaveTextContent("Slide 1 of 1"));
+    expect(container).not.toHaveTextContent("Loading slides");
+  });
+
+  it("numbers each slide that asks for its page number", async () => {
+    const page = "---\npaginate: true\n---\n\n# Slide";
+    const { container } = render(
+      <SlideDeck
+        slides={[{ markdown: page }, { markdown: page }]}
+        initialIndex={1}
+        enableHashRouting={false}
+      />,
+    );
+    await waitFor(() =>
+      expect(
+        container.querySelector("[data-slot=slides-view] .loopzero-slide-paginate"),
+      ).toHaveTextContent("2"),
+    );
+  });
+
+  it("speaks the locale of the app", async () => {
+    render(
+      <I18nProvider locale="sv">
+        <SlideDeck slides="# One" enableHashRouting={false} />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText("Bild 1 av 1")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Nästa bild" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Bildspel" })).toBeInTheDocument();
+    const names = [...document.querySelectorAll("[aria-label]")].map((e) =>
+      e.getAttribute("aria-label"),
+    );
+    expect(names.filter((name) => /slide/i.test(name ?? ""))).toEqual([]);
   });
 });

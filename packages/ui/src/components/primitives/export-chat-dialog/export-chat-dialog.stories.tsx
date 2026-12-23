@@ -31,3 +31,20 @@ export const SubsetFormats: Story = () => {
     />
   );
 };
+
+export const ExportFails: Story = () => (
+  <ExportChatDialog
+    open
+    onOpenChange={() => undefined}
+    onExport={() => Promise.reject(new Error("There is no space left on the disk."))}
+  />
+);
+
+export const NoFormats: Story = () => (
+  <ExportChatDialog
+    open
+    availableFormats={[]}
+    onOpenChange={() => undefined}
+    onExport={() => undefined}
+  />
+);

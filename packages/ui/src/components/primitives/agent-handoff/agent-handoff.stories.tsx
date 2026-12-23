@@ -25,3 +25,13 @@ export const Chain: Story = () => (
     />
   </div>
 );
+
+export const LongNames: Story = () => (
+  <div className="max-w-2xl">
+    <AgentHandoff
+      from={{ name: "quarterly-financial-planning-agent", tone: "accent" }}
+      to={{ name: "accounts-receivable-reconciliation-agent", tone: "info" }}
+      reason="Start from src/features/onboarding/components/averyveryverylongunbrokencomponentfilename.tsx."
+    />
+  </div>
+);

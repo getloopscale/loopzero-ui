@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { UIMessage } from "../../../types/chat.js";
 import { ChatMessage } from "./chat-message.js";
+import { ChatMessageAction } from "./chat-message-actions.js";
 
 describe("ChatMessage — role-based layout", () => {
   it("renders a user message with 'is-user' marker class", () => {
@@ -249,5 +252,44 @@ describe("ChatMessage — composable API", () => {
     expect(container.querySelector("details")).toBeInTheDocument(); // reasoning
     expect(await screen.findByText("world")).toBeInTheDocument(); // text
     expect(container.querySelector("[data-loopzero-tool-call]")).toBeInTheDocument(); // tool
+  });
+});
+
+describe("ChatMessage for someone who cannot see the layout", () => {
+  const message = (role: UIMessage["role"], parts: UIMessage["parts"]): UIMessage => ({
+    id: "1",
+    role,
+    parts,
+  });
+
+  it("says who wrote each message, in the locale of the app", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ChatMessage message={message("user", [{ type: "text", text: "hej" }])} />
+        <ChatMessage message={message("assistant", [{ type: "text", text: "hallå" }])} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("article", { name: "Ditt meddelande" })).toHaveTextContent("hej");
+    expect(screen.getByRole("article", { name: "Assistentens svar" })).toHaveTextContent("hallå");
+  });
+
+  it("draws no empty bubble before the first word arrives", () => {
+    const { container, rerender } = render(<ChatMessage message={message("assistant", [])} />);
+    expect(container.querySelector("[data-slot=chat-message-content]")).toBeNull();
+    rerender(<ChatMessage message={message("assistant", [{ type: "text", text: "" }])} />);
+    expect(container.querySelector("[data-slot=chat-message-content]")).toBeNull();
+    rerender(<ChatMessage message={message("assistant", [{ type: "text", text: "Hi" }])} />);
+    expect(container.querySelector("[data-slot=chat-message-content]")).not.toBeNull();
+  });
+
+  it("shows the tooltip of an action on keyboard focus", async () => {
+    render(
+      <ChatMessageAction tooltip="Copy answer">
+        <svg aria-hidden="true" />
+      </ChatMessageAction>,
+    );
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Copy answer" })).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Copy answer");
   });
 });

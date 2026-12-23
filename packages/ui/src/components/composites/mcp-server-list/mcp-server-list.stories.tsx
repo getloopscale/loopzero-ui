@@ -54,3 +54,7 @@ export const Default: Story = () => (
     onDisconnect={() => undefined}
   />
 );
+
+export const Empty: Story = () => (
+  <MCPServerList className="max-w-4xl" servers={[]} onAdd={() => undefined} />
+);

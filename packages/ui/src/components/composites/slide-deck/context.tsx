@@ -13,6 +13,8 @@ export interface DeckContextValue {
   state: DeckState;
   dispatch: Dispatch<DeckAction>;
   slides: SlideDeckSlide[];
+  /** True while a deck given as Markdown is being split into slides. */
+  loading?: boolean;
   transition: SlideDeckTransition;
   deckId: string;
   /** Rich-content plugins relayed to every inner `<Slide>` (D15). */

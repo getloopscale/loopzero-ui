@@ -5,7 +5,7 @@ import { MentionMenu } from "./mention-menu.js";
 export default { title: "Primitives / Agent / MentionMenu" };
 
 export const Commands: Story = () => (
-  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono">
+  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono [overflow-wrap:anywhere]">
     <span>{"agent> /"}</span>
     <MentionMenu
       open
@@ -23,7 +23,7 @@ export const Commands: Story = () => (
 );
 
 export const Files: Story = () => (
-  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono">
+  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono [overflow-wrap:anywhere]">
     <span>{"agent> @"}</span>
     <MentionMenu
       open
@@ -55,7 +55,7 @@ export const Files: Story = () => (
 );
 
 export const Memories: Story = () => (
-  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono">
+  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono [overflow-wrap:anywhere]">
     <span>{"agent> #"}</span>
     <MentionMenu
       open
@@ -82,7 +82,7 @@ export const Memories: Story = () => (
 );
 
 export const Empty: Story = () => (
-  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono">
+  <div className="border-border/40 bg-card text-body-sm text-muted-foreground relative h-72 max-w-xl rounded-xl border p-4 font-mono [overflow-wrap:anywhere]">
     <span>{"agent> @unknown"}</span>
     <MentionMenu
       open

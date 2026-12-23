@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { type CreatedFile, CreatedFilesCard } from "./created-files-card.js";
 
 const files: CreatedFile[] = [
@@ -88,5 +89,32 @@ describe("CreatedFilesCard", () => {
     const header = container.querySelector("header");
     expect(within(header as HTMLElement).queryByRole("button", { name: "Move" })).toBeNull();
     expect(screen.getByRole("button", { name: "Move" })).toBeInTheDocument();
+  });
+});
+
+describe("CreatedFilesCard: states and safety", () => {
+  it("does not link a file to a script URL", () => {
+    render(<CreatedFilesCard files={[{ id: "1", name: "a.ts", href: "javascript:alert(1)" }]} />);
+    expect(screen.getByText("a.ts")).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("says when there are no files", () => {
+    render(<CreatedFilesCard files={[]} />);
+    expect(screen.getByText("No files.")).toBeInTheDocument();
+  });
+
+  it("gives the full name of a cut file name", () => {
+    render(<CreatedFilesCard files={files} />);
+    expect(screen.getByText("report.pdf")).toHaveAttribute("title", "report.pdf");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <CreatedFilesCard variant="edited" files={files} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "2 filer redigerade" })).toBeInTheDocument();
   });
 });

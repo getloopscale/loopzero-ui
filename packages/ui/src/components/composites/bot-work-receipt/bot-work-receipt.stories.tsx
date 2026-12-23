@@ -46,3 +46,30 @@ export const UndoFails: Story = () => (
     onUndo={() => Promise.reject(new Error("The post already has replies."))}
   />
 );
+
+export const LongText: Story = () => (
+  <BotWorkReceipt
+    className="max-w-xl"
+    botName="The Weekly Competitor and Pricing Watcher of the Lisbon Office"
+    summary="Moved 2 files to reports/2026/12/a-very-long-folder-name-that-never-breaks-anywhere"
+    time="Yesterday, 18:40"
+    items={[
+      {
+        id: "a",
+        label: "reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv",
+        href: "https://example.com/a",
+        detail: "Moved",
+      },
+      {
+        id: "b",
+        label: "Notes",
+        detail: "Moved to archive/2026/12/another-long-folder-name-that-never-breaks-anywhere",
+      },
+    ]}
+    onUndo={() => undefined}
+  />
+);
+
+export const Undone: Story = () => (
+  <BotWorkReceipt className="max-w-xl" botName="Quill" summary="Published 1 post" undone />
+);

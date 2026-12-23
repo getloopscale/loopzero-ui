@@ -1,5 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { TokenUsageChart, type TokenUsagePoint } from "./token-usage-chart.js";
 
@@ -49,6 +51,43 @@ describe("TokenUsageChart", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<TokenUsageChart points={points} />);
+  });
+
+  it("draws bars in colors the browser can resolve", () => {
+    const { container } = render(<TokenUsageChart points={points} />);
+    for (const bar of container.querySelectorAll("rect")) {
+      expect(bar.getAttribute("fill")).toMatch(/^var\(--[a-z-]+\)$/);
+    }
+  });
+
+  it("says so when there are no points", () => {
+    render(<TokenUsageChart points={[]} />);
+    expect(screen.getByText("No usage yet.")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("lets the keyboard reach the exact values", async () => {
+    const user = userEvent.setup();
+    render(<TokenUsageChart points={points} />);
+    await user.tab();
+    const region = screen.getByRole("region", { name: "Token usage by period" });
+    expect(region).toHaveFocus();
+    expect(within(region).getByRole("table")).toBeInTheDocument();
+  });
+
+  it("writes a single period in the singular", () => {
+    render(<TokenUsageChart points={points.slice(0, 1)} />);
+    expect(screen.getByRole("img", { name: "Token usage across 1 period" })).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <TokenUsageChart points={points} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "Tokenanvändning" })).toBeInTheDocument();
   });
 });
 
@@ -112,5 +151,11 @@ describe("TokenUsageChart props (M5-7)", () => {
       <TokenUsageChart points={[{ label: "a", input: 1000, output: 5000 }]} maxScale={1000} />,
     );
     expect(screen.getByText("5000")).toBeInTheDocument();
+  });
+
+  it("shows the numbers when the chart is tapped or clicked", () => {
+    render(<TokenUsageChart points={[{ label: "Mon", input: 10, output: 5 }]} />);
+    fireEvent.click(screen.getByRole("img"));
+    expect(screen.getByRole("region", { name: "Token usage by period" })).toHaveFocus();
   });
 });

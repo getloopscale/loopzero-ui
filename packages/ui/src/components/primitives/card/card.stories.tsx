@@ -36,7 +36,7 @@ export const ProjectListing: Story = () => (
     ].map((p) => (
       <Card key={p.name} className="hover:shadow-glow transition-shadow">
         <Card.Header>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <Card.Title>{p.name}</Card.Title>
             <Badge variant={p.status as never}>
               <Badge.Dot
@@ -53,7 +53,7 @@ export const ProjectListing: Story = () => (
             </Badge>
           </div>
           <Card.Description className="flex items-center gap-2 font-mono">
-            <GitBranch className="size-3" /> {p.branch}
+            <GitBranch className="size-3 shrink-0" /> {p.branch}
           </Card.Description>
         </Card.Header>
         <Card.Body className="text-code-sm text-muted-foreground font-mono">{p.version}</Card.Body>
@@ -68,4 +68,30 @@ export const ProjectListing: Story = () => (
       </Card>
     ))}
   </div>
+);
+
+export const LongText: Story = () => (
+  <Card className="max-w-sm">
+    <Card.Header>
+      <Card.Title>averyveryverylongunbrokenidentifier/with/a/path/that/does/not/wrap</Card.Title>
+      <Card.Description>
+        feature/averyveryverylongunbrokenbranchname-that-does-not-wrap
+      </Card.Description>
+    </Card.Header>
+    <Card.Body>sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</Card.Body>
+    <Card.Footer>
+      <Button variant="ghost" size="sm">
+        View the deployment logs
+      </Button>
+      <Button size="sm">Roll back to this version</Button>
+    </Card.Footer>
+  </Card>
+);
+
+export const Selectable: Story = () => (
+  <Card asChild size="sm">
+    <button type="button" className="w-full max-w-sm p-4 text-left">
+      The whole card is a button
+    </button>
+  </Card>
 );

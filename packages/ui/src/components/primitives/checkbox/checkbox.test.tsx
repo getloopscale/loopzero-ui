@@ -39,7 +39,7 @@ describe("Checkbox", () => {
     render(<Checkbox aria-label="sm" size="sm" />);
     const box = screen.getByRole("checkbox", { name: "sm" });
     expect(box.className).toContain("size-3.5");
-    expect(box.className).toContain("before:inset-[-5px]");
+    expect(box.className).toContain("before:inset-[-6px]");
   });
 
   it("applies size-4 (16px) when size omitted (default md)", () => {

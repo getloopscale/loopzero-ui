@@ -74,7 +74,8 @@ describe("shapeToCss accepts the CSS these fields exist to carry", () => {
     expect(css).toContain("--radius-full: 9999px;");
     expect(css).toContain("--spacing: clamp(2px, 0.25vw, 6px);");
     expect(css).toContain("--shadow-md: 0 2px 8px -2px rgb(0 0 0 / 0.2);");
-    expect(css).toContain("--shadow-sm: none;");
+    // `none` is not valid beside a focus ring in one `box-shadow` list, and would void the ring.
+    expect(css).toContain("--shadow-sm: 0 0 #0000;");
     expect(css).toContain("--duration-base: 200ms;");
     expect(css).toContain("--ease-snap: cubic-bezier(0.2, 0, 0, 1);");
   });

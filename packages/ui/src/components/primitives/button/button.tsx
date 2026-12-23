@@ -15,7 +15,9 @@ import { cn } from "../../../lib/cn.js";
  *   - link       text-only, brand color, underline on hover
  *   - destructive  for irreversible actions
  *
- * Sizes: sm (32px) · md (40px, default) · lg (48px) · icon (square 40px)
+ * Sizes: sm (32px) · md (32 to 40px with the density, default) · lg (44px) · icon (square, as md)
+ *
+ * The label stays on one line. For a sentence, pass `className="h-auto whitespace-normal py-2"`.
  *
  * `asChild` swaps the root for the consumer's element (Radix Slot pattern).
  */
@@ -34,7 +36,7 @@ const buttonVariants = cva(
     // `aria-disabled:cursor-default` is a belt-and-suspenders override
     // for paths where pointer-events still flow.
     "cursor-pointer disabled:cursor-default aria-disabled:cursor-default",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   ],
   {

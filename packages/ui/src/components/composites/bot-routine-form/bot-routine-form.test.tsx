@@ -1,6 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotRoutineForm } from "./bot-routine-form.js";
 
@@ -108,5 +111,53 @@ describe("BotRoutineForm", () => {
   it("asks what starts the routine only when the app can answer", () => {
     render(<BotRoutineForm defaultTimezone="UTC" onAdd={() => undefined} />);
     expect(screen.queryByRole("combobox", { name: "When should it run?" })).toBeNull();
+  });
+
+  it("ties the hint about the link to the choice it explains", async () => {
+    render(<BotRoutineForm defaultTimezone="UTC" onAdd={vi.fn()} onAddTriggered={vi.fn()} />);
+    await pick("When should it run?", "When a link is called");
+    expect(
+      screen.getByRole("combobox", { name: "When should it run?" }),
+    ).toHaveAccessibleDescription("You get the link once the routine is added.");
+  });
+
+  it("says that the routine was added until the next one is written", async () => {
+    render(<BotRoutineForm defaultTimezone="UTC" onAdd={() => undefined} />);
+    await userEvent.type(instruction(), "Check mail");
+    await userEvent.click(add());
+    expect(await screen.findByText("Routine added")).toBeInTheDocument();
+    await userEvent.type(instruction(), "x");
+    expect(screen.queryByText("Routine added")).toBeNull();
+  });
+
+  it("speaks the language of the provider, down to the days", async () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotRoutineForm defaultTimezone="UTC" onAdd={() => undefined} />
+      </I18nProvider>,
+    );
+    await pick("Hur ofta", "Varje vecka");
+    expect(screen.getByRole("combobox", { name: "Dag" })).toHaveTextContent("måndag");
+  });
+});
+
+describe("BotRoutineForm on a server in another time zone", () => {
+  it("hydrates without a mismatch and shows the zone of the person", async () => {
+    const zone = vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions");
+    const at = (timeZone: string) =>
+      zone.mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
+    const app = <BotRoutineForm onAdd={() => {}} />;
+    at("Etc/UTC");
+    const host = document.createElement("div");
+    document.body.append(host);
+    host.innerHTML = renderToString(app);
+    at("America/Sao_Paulo");
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(host, app));
+    expect(errors).not.toHaveBeenCalled();
+    expect(within(host).getByDisplayValue("America/Sao_Paulo")).toBeInTheDocument();
+    act(() => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
   });
 });

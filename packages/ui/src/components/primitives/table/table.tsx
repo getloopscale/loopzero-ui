@@ -2,8 +2,16 @@
 
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { HTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from "react";
-import { createContext, forwardRef, useContext } from "react";
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useState,
+} from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * Table — semantic data table primitive with sub-components.
@@ -27,6 +35,9 @@ import { cn } from "../../../lib/cn.js";
  * density propagates via Context so Cells pick up vertical padding without
  * prop drilling. Sub-components are attached as static properties on the
  * root (`Table.Header`, etc.) — single import surface.
+ *
+ * A table wider than its page goes inside `Table.Container`, which scrolls it sideways. The table
+ * does not bring one along because a sticky header sticks to the nearest scrolling ancestor.
  *
  * Sortable header: pass `onSort` + `sortDirection`. The HeaderCell renders
  * the sort affordance (ChevronUp/ChevronDown) and triggers the consumer
@@ -65,6 +76,49 @@ const Root = forwardRef<HTMLTableElement, TableProps>(
   ),
 );
 Root.displayName = "Table";
+
+/**
+ * Table.Container — scrolls a table that is wider or taller than it. Only while there is something
+ * to scroll it is a named region that takes focus, so the arrow keys reach every column.
+ */
+const Container = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
+  ({ className, ...props }, ref) => {
+    const t = useLabels();
+    const [region, setRegion] = useState<HTMLElement | null>(null);
+    const [scrolls, setScrolls] = useState(false);
+    useImperativeHandle(ref, () => region as HTMLElement, [region]);
+
+    // No dependencies: new rows or columns change the size of the content, not of the region.
+    useEffect(() => {
+      if (!region) return;
+      const measure = () =>
+        setScrolls(
+          region.scrollWidth > region.clientWidth + 1 ||
+            region.scrollHeight > region.clientHeight + 1,
+        );
+      measure();
+      if (typeof ResizeObserver === "undefined") return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(region);
+      return () => observer.disconnect();
+    });
+
+    return (
+      <div
+        data-slot="table-container"
+        ref={setRegion}
+        {...(scrolls ? { role: "region", tabIndex: 0, "aria-label": t("table.scrollArea") } : null)}
+        className={cn(
+          "relative w-full overflow-x-auto",
+          "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
+Container.displayName = "Table.Container";
 
 const Header = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(
   ({ className, ...props }, ref) => (
@@ -148,14 +202,14 @@ const HeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(
   ({ className, align = "left", onSort, sortDirection = "none", children, ...props }, ref) => {
     const sortAffordance =
       onSort !== undefined ? (
-        <span className="ml-1 inline-flex flex-col">
+        <span className="text-foreground ml-1 inline-flex shrink-0 flex-col">
           <ChevronUp
             aria-hidden="true"
-            className={cn("-mb-1 size-3", sortDirection === "asc" ? "opacity-100" : "opacity-30")}
+            className={cn("-mb-1 size-3", sortDirection === "asc" ? "opacity-100" : "opacity-50")}
           />
           <ChevronDown
             aria-hidden="true"
-            className={cn("size-3", sortDirection === "desc" ? "opacity-100" : "opacity-30")}
+            className={cn("size-3", sortDirection === "desc" ? "opacity-100" : "opacity-50")}
           />
         </span>
       ) : null;
@@ -188,7 +242,7 @@ const HeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(
             type="button"
             onClick={onSort}
             className={cn(
-              "inline-flex items-center gap-1",
+              "-my-0.5 inline-flex min-h-6 items-center gap-1 rounded-sm",
               "text-label-caps tracking-wider uppercase",
               "hover:text-foreground transition-colors",
               "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
@@ -207,6 +261,7 @@ const HeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(
 HeaderCell.displayName = "Table.HeaderCell";
 
 type TableRoot = typeof Root & {
+  Container: typeof Container;
   Header: typeof Header;
   Body: typeof Body;
   Row: typeof Row;
@@ -214,6 +269,6 @@ type TableRoot = typeof Root & {
   HeaderCell: typeof HeaderCell;
 };
 
-const Table: TableRoot = Object.assign(Root, { Header, Body, Row, Cell, HeaderCell });
+const Table: TableRoot = Object.assign(Root, { Container, Header, Body, Row, Cell, HeaderCell });
 
 export { Table };

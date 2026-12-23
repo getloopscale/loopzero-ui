@@ -46,3 +46,14 @@ export const Kinds: Story = () => (
     />
   </div>
 );
+
+export const LongText: Story = () => (
+  <div className="max-w-2xl">
+    <AgentErrorCard
+      title="The tool could not read one of the files it was asked for"
+      detail="ENOENT: no such file or directory '/home/me/src/features/onboarding/components/averyveryverylongunbrokencomponentfilename.tsx'"
+      timestamp="Yesterday at 9:59 PM"
+      actions={<Button size="sm">Retry</Button>}
+    />
+  </div>
+);

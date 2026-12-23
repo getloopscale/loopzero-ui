@@ -1,8 +1,10 @@
-import { Eye, Lock, Settings2 } from "lucide-react";
+import { Settings2 } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { LabelText } from "../../../lib/i18n/label-text.client.js";
 import type { IconComponent } from "../../../lib/types.js";
+import { ToolRow } from "./tool-row.client.js";
 
 export type ToolEnablement = "enabled" | "ask" | "denied";
 
@@ -22,117 +24,58 @@ export interface ToolEntry {
 
 interface ToolsListProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "onChange"> {
   tools: ToolEntry[];
-  /** Title above the list. */
+  /** Title above the list. `null` hides it. @default "Tools" */
   title?: ReactNode;
   /**
    * Fires when the consumer toggles a tool's enablement state.
-   * Cycle: enabled → ask → denied → enabled.
+   * Cycle: enabled → ask → denied → enabled. Without it the state is plain text.
    */
-  onEnablementChange?: (id: string, next: ToolEnablement) => void;
+  onEnablementChange?: (id: string, next: ToolEnablement) => void | Promise<void>;
 }
-
-const ENABLEMENT_LABEL: Record<ToolEnablement, string> = {
-  enabled: "Allowed",
-  ask: "Ask before use",
-  denied: "Denied",
-};
-
-const ENABLEMENT_CLASS: Record<ToolEnablement, string> = {
-  enabled: "bg-success/15 text-success border-success/40",
-  ask: "bg-warning/15 text-warning border-warning/40",
-  denied: "bg-destructive/15 text-destructive border-destructive/40",
-};
-
-const cycle = (cur: ToolEnablement): ToolEnablement =>
-  cur === "enabled" ? "ask" : cur === "ask" ? "denied" : "enabled";
 
 /**
  * ToolsList — surface every tool the agent could call, with its enablement
  * state. Click the chip to cycle: Allowed → Ask → Denied.
  */
 const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
-  ({ className, tools, title = "Tools", onEnablementChange, ...props }, ref) => (
-    <section
-      data-slot="tools-list"
-      ref={ref}
-      className={cn("border-border bg-card rounded-xl border", className)}
-      {...props}
-    >
-      {title ? (
-        <header className="border-border/40 flex items-center justify-between border-b px-4 py-3">
-          <h3 className="font-display text-title-md tracking-tight">{title}</h3>
-          <span className="text-label text-muted-foreground font-mono">
-            {tools.length} {tools.length === 1 ? "tool" : "tools"}
-          </span>
-        </header>
-      ) : null}
-      <ul className="divide-border/30 divide-y">
-        {tools.map((tool) => {
-          const Icon = tool.icon ?? Settings2;
-          const state = tool.enablement ?? "enabled";
-          return (
-            <li
+  ({ className, tools, title, onEnablementChange, ...props }, ref) => {
+    const heading = title === undefined ? <LabelText id="toolsList.title" /> : title;
+    return (
+      <section
+        data-slot="tools-list"
+        ref={ref}
+        className={cn(
+          "border-border bg-card rounded-xl border [overflow-wrap:anywhere]",
+          className,
+        )}
+        {...props}
+      >
+        {heading ? (
+          <header className="border-border/40 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
+            <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
+            <span className="text-label text-muted-foreground font-mono">
+              <LabelText id="toolsList.count" params={{ count: tools.length }} />
+            </span>
+          </header>
+        ) : null}
+        <ul className="divide-border/30 divide-y">
+          {tools.map(({ icon: Icon = Settings2, ...tool }) => (
+            <ToolRow
               key={tool.id}
-              className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 px-4 py-3"
-            >
-              <span className="bg-muted text-muted-foreground mt-0.5 grid size-8 place-items-center rounded-md">
-                <Icon className="size-4" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                {/*
-                  The enablement chip lives in this wrapping row rather than in a third grid
-                  column. As its own `auto` column it never yielded width: in a 300px panel it
-                  held 104px while the tool name and description shared 63px, so the name
-                  overlapped the chip and the description wrapped a word per line. Here it takes
-                  the line when there is room and drops to the next one when there is not, and
-                  the description always spans the full content column.
-                */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-body-sm text-foreground min-w-0 font-mono font-medium break-all">
-                    {tool.name}
-                  </span>
-                  {tool.source ? (
-                    <span className="text-label text-muted-foreground font-mono tracking-wider uppercase">
-                      {tool.source}
-                    </span>
-                  ) : null}
-                  {tool.badge ? (
-                    <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
-                      {tool.badge}
-                    </span>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() => onEnablementChange?.(tool.id, cycle(state))}
-                    className={cn(
-                      "ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1",
-                      "text-label font-mono tracking-wider uppercase transition-colors",
-                      "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
-                      ENABLEMENT_CLASS[state],
-                      !onEnablementChange && "pointer-events-none",
-                    )}
-                    aria-label={`Cycle enablement for ${tool.name}`}
-                  >
-                    {state === "enabled" ? (
-                      <Eye className="size-3" aria-hidden="true" />
-                    ) : state === "ask" ? (
-                      <Settings2 className="size-3" aria-hidden="true" />
-                    ) : (
-                      <Lock className="size-3" aria-hidden="true" />
-                    )}
-                    {ENABLEMENT_LABEL[state]}
-                  </button>
-                </div>
-                {tool.description ? (
-                  <p className="text-body-sm text-muted-foreground mt-0.5">{tool.description}</p>
-                ) : null}
-              </div>
+              tool={tool}
+              icon={<Icon className="size-4" aria-hidden="true" />}
+              {...(onEnablementChange ? { onEnablementChange } : {})}
+            />
+          ))}
+          {tools.length === 0 ? (
+            <li className="text-body-sm text-muted-foreground px-4 py-8 text-center font-sans">
+              <LabelText id="toolsList.empty" />
             </li>
-          );
-        })}
-      </ul>
-    </section>
-  ),
+          ) : null}
+        </ul>
+      </section>
+    );
+  },
 );
 ToolsList.displayName = "ToolsList";
 

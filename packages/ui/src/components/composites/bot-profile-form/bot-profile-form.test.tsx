@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotProfileForm } from "./bot-profile-form.js";
 
@@ -61,5 +62,35 @@ describe("BotProfileForm", () => {
     await expectNoA11yViolations(
       <BotProfileForm defaultValue={PROFILE} onSave={() => undefined} />,
     );
+  });
+
+  it("holds the fields while it saves, so nothing typed is taken for saved", async () => {
+    let finish = () => {};
+    render(
+      <BotProfileForm
+        defaultValue={PROFILE}
+        onSave={() =>
+          new Promise<void>((resolve) => {
+            finish = resolve;
+          })
+        }
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    for (const field of screen.getAllByRole("textbox")) expect(field).toBeDisabled();
+    expect(screen.getByRole("switch")).toBeDisabled();
+    finish();
+    expect(await screen.findByText("Saved")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Role" })).toBeEnabled();
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotProfileForm defaultValue={PROFILE} onSave={() => undefined} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("textbox", { name: "Roll" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Spara" })).toBeInTheDocument();
   });
 });

@@ -17,7 +17,7 @@ import { Sidebar } from "./sidebar.js";
 export default { title: "Primitives / Layout / Sidebar" };
 
 export const PaaSDashboard: Story = () => (
-  <div className="-m-12 h-[720px] overflow-hidden">
+  <div className="h-[720px]">
     <Sidebar className="h-full">
       <Sidebar.Header>
         <span className="bg-primary font-display text-primary-foreground grid size-8 place-items-center rounded-lg font-black">
@@ -56,7 +56,9 @@ export const PaaSDashboard: Story = () => (
       <Sidebar.Section title="Settings">
         <Sidebar.Item icon={Globe}>Domains</Sidebar.Item>
         <Sidebar.Item icon={KeyRound}>Secrets</Sidebar.Item>
-        <Sidebar.Item icon={Cog}>Team</Sidebar.Item>
+        <Sidebar.Item icon={Cog} disabled>
+          Team
+        </Sidebar.Item>
       </Sidebar.Section>
 
       <Sidebar.Footer>
@@ -69,6 +71,29 @@ export const PaaSDashboard: Story = () => (
             <span className="text-label text-muted-foreground font-mono">Plano Pro</span>
           </div>
         </div>
+      </Sidebar.Footer>
+    </Sidebar>
+  </div>
+);
+
+export const LongText: Story = () => (
+  <div className="h-80">
+    <Sidebar className="h-full">
+      <Sidebar.Header>
+        <span className="font-display text-title-md truncate">averyveryverylongworkspacename</span>
+      </Sidebar.Header>
+      <Sidebar.Section title="A section with a title longer than the column">
+        <Sidebar.Item icon={FileCode} count="1,204" active>
+          acme-api-with-a-name-that-does-not-fit
+        </Sidebar.Item>
+        <Sidebar.Item asChild icon={Globe}>
+          <a href="/domains">docs.a-very-long-subdomain-name.getloopscale.com</a>
+        </Sidebar.Item>
+      </Sidebar.Section>
+      <Sidebar.Footer>
+        <span className="text-label text-muted-foreground font-mono">
+          alfredo.araujo+production@getloopscale.com
+        </span>
       </Sidebar.Footer>
     </Sidebar>
   </div>

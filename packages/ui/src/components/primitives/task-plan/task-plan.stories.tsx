@@ -45,3 +45,41 @@ const NODES: PlanNode[] = [
 export const Default: Story = () => (
   <TaskPlan className="max-w-xl" title="Build plan" nodes={NODES} />
 );
+
+export const Empty: Story = () => <TaskPlan className="max-w-xl" nodes={[]} />;
+
+export const DeepAndFailed: Story = () => (
+  <TaskPlan
+    className="max-w-xl"
+    nodes={[
+      {
+        id: "1",
+        label: "Migrate the billing service",
+        status: "failed",
+        children: [
+          {
+            id: "2",
+            label: "Move the invoices",
+            status: "failed",
+            children: [
+              {
+                id: "3",
+                label: "Copy the open invoices",
+                status: "done",
+                children: [
+                  {
+                    id: "4",
+                    label:
+                      "Write src/features/onboarding/components/averyveryverylongunbrokencomponentfilename.tsx",
+                    status: "failed",
+                    detail: "The disk is full.",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+);

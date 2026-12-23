@@ -1,8 +1,11 @@
+"use client";
+
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 export interface ModelOption {
   id: string;
@@ -38,6 +41,7 @@ interface ModelSelectorProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
  */
 const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
   ({ className, value, options, onChange, variant = "pill", ...props }, ref) => {
+    const t = useLabels();
     const current = options.find((o) => o.id === value) ?? options[0];
     const isQuiet = variant === "quiet";
     return (
@@ -49,11 +53,12 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
             ref={ref}
             type="button"
             className={cn(
-              "duration-base ease-out-soft inline-flex items-center whitespace-nowrap transition-colors",
+              "duration-base ease-out-soft inline-flex max-w-full min-w-0 items-center whitespace-nowrap transition-colors",
               isQuiet
-                ? "text-muted-foreground hover:bg-muted hover:text-foreground h-7 min-w-0 gap-1 rounded-md px-2 font-mono text-xs"
+                ? "text-muted-foreground hover:bg-muted hover:text-foreground h-7 gap-1 rounded-md px-2 font-mono text-xs"
                 : "border-border/60 bg-card text-body-sm text-foreground hover:bg-muted h-8 gap-2 rounded-full border px-3 font-sans font-medium",
               "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+              "disabled:cursor-not-allowed disabled:opacity-50",
               className,
             )}
             {...props}
@@ -61,7 +66,9 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
             {isQuiet ? null : (
               <span className="bg-primary size-1.5 shrink-0 rounded-full" aria-hidden="true" />
             )}
-            <span className="min-w-0 truncate">{current?.label ?? "Select model"}</span>
+            <span className="min-w-0 truncate" title={current?.label}>
+              {current?.label ?? t("modelSelector.placeholder")}
+            </span>
             <ChevronDown
               className={cn("shrink-0", isQuiet ? "size-3.5" : "text-muted-foreground size-3")}
               aria-hidden="true"
@@ -71,41 +78,56 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
         <DropdownMenu.Portal>
           <DropdownMenu.Content
             sideOffset={6}
+            collisionPadding={8}
             align="end"
             className={cn(
-              "bg-popover text-popover-foreground z-50 min-w-[14rem] overflow-hidden rounded-lg border p-1 shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[14rem] overflow-x-hidden overflow-y-auto rounded-lg border p-1 shadow-md",
+              "max-h-[var(--radix-dropdown-menu-content-available-height)] max-w-[var(--radix-dropdown-menu-content-available-width)]",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
           >
-            {options.map((opt) => (
-              <DropdownMenu.Item
-                key={opt.id}
-                onSelect={() => onChange?.(opt.id)}
-                className={cn(
-                  "flex cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2",
-                  "text-body-sm",
-                  "focus:bg-muted focus:outline-none",
-                  "data-[highlighted]:bg-muted",
-                )}
-              >
-                <span className="flex flex-col">
-                  <span className="font-medium">{opt.label}</span>
-                  {opt.vendor ? (
-                    <span className="text-label text-muted-foreground font-mono">{opt.vendor}</span>
-                  ) : null}
-                </span>
-                <span className="flex items-center gap-2">
-                  {opt.tag ? (
-                    <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
-                      {opt.tag === "smart" ? <Sparkles className="size-3" /> : null}
-                      {opt.tag}
-                    </span>
-                  ) : null}
-                  {opt.id === value ? <Check className="text-primary size-3.5" /> : null}
-                </span>
+            {options.length === 0 ? (
+              <DropdownMenu.Item disabled className="text-body-sm text-muted-foreground px-2 py-2">
+                {t("modelSelector.empty")}
               </DropdownMenu.Item>
-            ))}
+            ) : null}
+            <DropdownMenu.RadioGroup value={value} onValueChange={(next) => onChange?.(next)}>
+              {options.map((opt) => (
+                <DropdownMenu.RadioItem
+                  key={opt.id}
+                  value={opt.id}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2",
+                    "text-body-sm",
+                    "focus:bg-muted focus:outline-none",
+                    "data-[highlighted]:bg-muted",
+                  )}
+                >
+                  <span className="flex min-w-0 flex-col [overflow-wrap:anywhere]">
+                    <span className="font-medium">{opt.label}</span>
+                    {opt.vendor ? (
+                      <span className="text-label text-muted-foreground font-mono">
+                        {opt.vendor}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    {opt.tag ? (
+                      <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
+                        {opt.tag === "smart" ? (
+                          <Sparkles className="size-3" aria-hidden="true" />
+                        ) : null}
+                        {opt.tag}
+                      </span>
+                    ) : null}
+                    <DropdownMenu.ItemIndicator>
+                      <Check className="text-primary size-3.5" aria-hidden="true" />
+                    </DropdownMenu.ItemIndicator>
+                  </span>
+                </DropdownMenu.RadioItem>
+              ))}
+            </DropdownMenu.RadioGroup>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>

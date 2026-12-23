@@ -28,7 +28,7 @@ import { type DiffHunk, DiffViewer } from "../../primitives/diff-viewer/index.js
 import { type TerminalLine, TerminalPanel } from "../../primitives/terminal-panel/index.js";
 import { CodeBlock } from "../code-block/index.js";
 import { DataTable } from "../data-table/index.js";
-import { ToolCallPart } from "./tool-call-part.js";
+import { ToolCallPart } from "./tool-call-part.client.js";
 
 /** The rich surfaces a tool invocation can be dispatched to. */
 export type ToolRendererKind = "diff" | "terminal" | "code" | "created-files" | "data-table";
@@ -147,13 +147,17 @@ function isObjectRows(o: unknown): o is Array<Record<string, unknown>> {
 }
 
 function toTerminalLines(output: unknown): TerminalLine[] {
-  return stringify(output)
+  const text = stringify(output);
+  if (text === "") return [];
+  return text
     .split(/\r?\n/)
     .map((content, i) => ({ id: `line-${i}`, kind: "stdout" as const, content }));
 }
 
 function renderDataTable(rows: Array<Record<string, unknown>>): JSX.Element {
-  const columns = Object.keys(rows[0] ?? {}).map((key) => ({
+  // Rows may differ: a directory has no size, and the first row alone would hide that column.
+  const keys = [...new Set(rows.flatMap((row) => Object.keys(row)))];
+  const columns = keys.map((key) => ({
     key,
     label: key,
     render: (row: Record<string, unknown>) => stringify(row[key]),

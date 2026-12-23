@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import type { Rule } from "../../../types/rule.js";
 import { RuleCard } from "./rule-card.js";
 
@@ -45,7 +46,9 @@ describe("RuleCard", () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     render(<RuleCard rule={rule} onToggle={onToggle} />);
-    await user.click(screen.getByRole("button", { name: "Disable rule" }));
+    const toggle = screen.getByRole("button", { name: "Enabled", pressed: true });
+    expect(toggle).toHaveAccessibleDescription(rule.title);
+    await user.click(toggle);
     expect(onToggle).toHaveBeenCalledWith("r1", "disabled");
   });
 
@@ -54,5 +57,44 @@ describe("RuleCard", () => {
     expect(screen.queryByRole("button", { name: "Delete rule" })).toBeNull();
     rerender(<RuleCard rule={rule} onDelete={() => undefined} />);
     expect(screen.getByRole("button", { name: "Delete rule" })).toBeInTheDocument();
+  });
+});
+
+describe("RuleCard access and state", () => {
+  it("opens the rule from the keyboard", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(<RuleCard rule={rule} onSelect={onSelect} />);
+    await user.tab();
+    expect(screen.getByRole("button", { name: rule.title })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith("r1");
+  });
+
+  it("has no edit button when nothing handles it", () => {
+    render(<RuleCard rule={rule} />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("says that a rule is disabled when it cannot be toggled", () => {
+    render(<RuleCard rule={{ ...rule, state: "disabled" }} />);
+    expect(screen.getByText("Disabled")).toBeInTheDocument();
+  });
+
+  it("shows why a rule could not be deleted", async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn().mockRejectedValue(new Error("the file is locked"));
+    render(<RuleCard rule={rule} onDelete={onDelete} />);
+    await user.click(screen.getByRole("button", { name: "Delete rule" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("the file is locked");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <RuleCard rule={rule} onToggle={vi.fn()} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Aktiverad" })).toBeInTheDocument();
   });
 });

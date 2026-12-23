@@ -1,6 +1,9 @@
+"use client";
+
 import { forwardRef, type HTMLAttributes } from "react";
 
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * BranchIndicator — small "×N" pill that shows when a run was retried/branched.
@@ -11,13 +14,16 @@ import { cn } from "../../../lib/cn.js";
 
 export interface BranchIndicatorProps extends HTMLAttributes<HTMLSpanElement> {
   branchCount: number;
+  /** What the pill stands for: its tooltip and its accessible name. Default: "Run branched N times". */
   tooltipText?: string;
   "data-testid"?: string;
 }
 
 export const BranchIndicator = forwardRef<HTMLSpanElement, BranchIndicatorProps>(
   ({ branchCount, tooltipText, className, "data-testid": dataTestId, ...rest }, ref) => {
+    const t = useLabels();
     if (!Number.isInteger(branchCount) || branchCount < 2) return null;
+    const meaning = tooltipText ?? t("branchIndicator.branched", { count: branchCount - 1 });
     return (
       <span
         data-slot="branch-indicator"
@@ -27,7 +33,9 @@ export const BranchIndicator = forwardRef<HTMLSpanElement, BranchIndicatorProps>
           "text-muted-foreground px-1.5 py-0.5 text-xs font-medium",
           className,
         )}
-        title={tooltipText ?? `Run branched ${branchCount - 1} time${branchCount > 2 ? "s" : ""}`}
+        role="img"
+        aria-label={meaning}
+        title={meaning}
         data-testid={dataTestId ?? "branch-indicator"}
         data-branch-count={branchCount}
         {...rest}

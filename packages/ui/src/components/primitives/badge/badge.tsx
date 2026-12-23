@@ -23,7 +23,7 @@ import { cn } from "../../../lib/cn.js";
  */
 const badgeVariants = cva(
   [
-    "inline-flex items-center gap-1.5 rounded-full border whitespace-nowrap",
+    "inline-flex max-w-full items-center gap-1.5 overflow-clip rounded-full border whitespace-nowrap",
     "font-sans tracking-wider uppercase",
     "transition-colors",
   ],
@@ -55,11 +55,18 @@ export interface BadgeProps
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   ({ className, variant, size, ...props }, ref) => (
     <span
+      // A badge never grows past its container, so the full text of a very long one stays readable.
+      title={typeof props.children === "string" ? props.children : undefined}
       data-slot="badge"
       data-variant={variant}
       data-size={size}
       ref={ref}
-      className={cn(badgeVariants({ variant, size }), className)}
+      className={cn(
+        badgeVariants({ variant, size }),
+        // An ellipsis needs a block; a flex box cuts the text without one.
+        typeof props.children === "string" && "inline-block text-ellipsis",
+        className,
+      )}
       {...props}
     />
   ),

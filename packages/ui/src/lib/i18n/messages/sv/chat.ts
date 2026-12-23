@@ -1,5 +1,33 @@
 import type { chat as en } from "../en/chat.js";
 
 export const chat: Record<keyof typeof en, string> = {
+  "chatThread.label": "Konversation",
+  "chatThread.jumpToLatest": "Till det senaste",
   "chat.send": "Skicka",
+  "chatComposer.chatPlaceholder": "Vad kan jag hjälpa dig med i dag?",
+  "chatComposer.codePlaceholder": "Skriv / för kommandon",
+  "chatComposer.infraPlaceholder":
+    "Fråga om driftsättningar, mätvärden, miljövariabler eller återställning…",
+  "chatComposer.chatLabel": "Chattmeddelande",
+  "chatComposer.codeLabel": "Kodprompt",
+  "chatComposer.infraLabel": "Infrakommando",
+  "chatComposer.attach": "Bifoga fil",
+  "chatComposer.voice": "Röstinmatning",
+  "chatComposer.stop": "Stoppa genereringen",
+  "chatComposer.send": "Skicka meddelande",
+  "chatMessage.user": "Ditt meddelande",
+  "chatMessage.assistant": "Assistentens svar",
+  "chatMessage.system": "Systemmeddelande",
+  "chatMessage.step": "Ny etapp",
+  "chatMessage.reasoning": "Resonemang",
+  "chatMessage.blocked": "blockerad",
+  "chatMessage.branches": "Välj svarsversion",
+  "chatMessage.previousBranch": "Föregående version",
+  "chatMessage.nextBranch": "Nästa version",
+  "chatMessage.branchPage": "{page} av {total}",
+  "mentionMenu.label": "Omnämnanden",
+  "mentionMenu.commands": "Kommandon",
+  "mentionMenu.files": "Filer",
+  "mentionMenu.memories": "Minnen",
+  "mentionMenu.empty": "Inga träffar",
 };

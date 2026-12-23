@@ -6,10 +6,10 @@ export default { title: "Primitives / Agent / ToolCall" };
 
 export const Variants: Story = () => (
   <div className="grid max-w-2xl gap-3">
-    <ToolCall name="bash" summary="Executou 2 comandos" />
+    <ToolCall name="bash" summary="Ran 2 commands" />
     <ToolCall
       name="read_file"
-      summary="Leu 18 arquivos"
+      summary="Read 18 files"
       detail={
         <ToolResult variant="code">
           {`README.md

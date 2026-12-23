@@ -667,6 +667,11 @@
 
 ### Added
 
+- `stickToBottom` on `ChatThread`: the conversation follows its end, stops when the person scrolls up and offers a way back to the latest message. `virtualized` mounts only the messages near the screen (#50)
+- `locale` on `I18nProvider` reaches components that are already on the page. The built-in words of every component are in its catalogue, in English and Swedish, with plural forms (#51)
+- `preloadMarkdown()`, so a complete document is formatted on the first render (#49)
+- `loading`, `error` and `onRetry` on `BotMemoryList` and `BotRoutineList`; `error`, `onRetry` and `pagination.pageCount` on `DataTable`; `follow` on `BuildLogStream`; `closeLabel` on `Sheet.Content`; `altText` on a toast's `action`; `Table.Container`
+- A callback that saves, deletes or sends may return a promise. The control is busy while it runs, and a rejection shows its message and keeps the typed text
 - `BotGallery`: ready-made bots to add to the team, with search, categories and the author of each
 - `BotWorkReceipt`: what a bot did, item by item, with a way to undo it
 - `BotMemoryList`: what a bot remembers, for a person to correct or make it forget
@@ -688,6 +693,11 @@
 
 ### Changed
 
+- The menus of approval mode, intent, model and theme use `menuitemradio`, and a row without a handler is text and not a disabled button
+- `MentionMenu` is a `listbox` with `option`s that the text field points at, and Tab picks the highlighted item
+- Removing a routine asks first
+- Field borders are darker, to reach 3:1 against the page
+- `katex` 0.17 to 0.19, `mermaid` 12 and 13, `shiki` 2 to 4 and `vite` 8 are accepted as peers (#14)
 - `BotRoster` moves only the faces of bots that are working or waiting for an answer; an idle or turned off one keeps still
 - `ChatComposer` and `AgentComposer` have one look: no divider, a round send button that turns into a neutral Stop, and a box that grows with its text. `variant` only sets how tall it starts, two rows with `"default"` or one with `"compact"`
 - `AgentComposer` starts at one row of text; `variant="default"` starts at two
@@ -695,6 +705,12 @@
 
 ### Fixed
 
+- The published declarations resolve in a project with React 19 that checks its libraries, on TypeScript 5.9 and 7 (#45, #46, #47)
+- The package root can be imported from a React Server Component; it failed with "react does not provide an export named 'useEffect'"
+- `Markdown` parses a finished block once while text streams in, where it parsed the whole answer again for each token (#49)
+- Long links and words in `Markdown` and `ChatMessageResponse` break, and a wide table scrolls inside the answer and not the page
+- `CreatedFilesCard` drops a link with an unsafe URL
+- Controls without a name, with low contrast, without a visible focus or cut on a 390 px screen, across the catalog
 - `safeHref`, which guards the links of `ChatMessage` sources and files and of slides, blocks `javascript:` with a tab, a line break or a control character in it; a browser drops those and runs the script
 - `ChatComposer` and `AgentComposer` fit their text again when a hidden composer is shown or its width changes
 - Enter on an open `AgentComposer` menu picks the item without also sending the message

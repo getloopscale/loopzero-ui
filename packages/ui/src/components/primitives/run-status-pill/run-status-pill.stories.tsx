@@ -24,3 +24,10 @@ export const AllStates: Story = () => (
 export const WithDetail: Story = () => (
   <RunStatusPill status="finished" detail="3.2s · 1.4k tokens" />
 );
+
+export const LongDetail: Story = () => (
+  <RunStatusPill
+    status="error"
+    detail="the worker at runner-17.internal.eu-north-1.example.com stopped answering after 3 tries"
+  />
+);

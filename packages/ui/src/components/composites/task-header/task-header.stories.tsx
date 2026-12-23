@@ -14,12 +14,14 @@ export const Statuses: Story = () => (
       title="Organise the screenshots"
       status="running"
       onToggle={() => undefined}
+      expanded
       actions={
         <Button size="icon" variant="ghost" aria-label="Close">
           <X />
         </Button>
       }
     />
+    <TaskHeader title="Check the result" status="verifying" />
     <TaskHeader title="Create expense report" status="completed" />
     <TaskHeader title="Deploy failed" status="failed" />
   </div>

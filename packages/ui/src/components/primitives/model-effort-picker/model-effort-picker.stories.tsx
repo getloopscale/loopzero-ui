@@ -26,3 +26,27 @@ export const Interactive: Story = () => {
 };
 
 export default { title: "Primitives / Agent / ModelEffortPicker" };
+
+export const DisabledEmptyAndLong: Story = () => {
+  const shared = {
+    onModelChange: () => undefined,
+    effort: "Medium",
+    onEffortChange: () => undefined,
+  };
+  return (
+    <div className="grid max-w-sm justify-items-start gap-4">
+      <ModelEffortPicker models={MODELS} model="claude-fable-5" disabled {...shared} />
+      <ModelEffortPicker models={[]} model="" {...shared} />
+      <ModelEffortPicker
+        models={[
+          {
+            id: "long",
+            name: "claude-experimental-reasoning-preview-2026-12-01-with-a-very-long-identifier-that-does-not-wrap",
+          },
+        ]}
+        model="long"
+        {...shared}
+      />
+    </div>
+  );
+};

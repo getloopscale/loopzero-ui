@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FileSearch, ListChecks, Pencil } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { IntentSelector } from "./intent-selector.js";
 
 const OPTIONS = [
@@ -30,7 +31,7 @@ describe("IntentSelector", () => {
     const onChange = vi.fn();
     render(<IntentSelector value="edit" options={OPTIONS} onChange={onChange} />);
     await user.click(screen.getByRole("button", { name: /edit/i }));
-    await user.click(screen.getByRole("menuitem", { name: /review/i }));
+    await user.click(screen.getByRole("menuitemradio", { name: /review/i }));
     expect(onChange).toHaveBeenCalledWith("review");
   });
 
@@ -78,5 +79,52 @@ describe("IntentSelector", () => {
     expect(chip).toHaveClass("text-sky-400");
     // an option without an override keeps the default primary chip
     expect(container.querySelector(".bg-primary\\/15")).not.toBeNull();
+  });
+});
+
+describe("IntentSelector in use", () => {
+  it("tells which intent is in use inside the menu", async () => {
+    const user = userEvent.setup();
+    render(<IntentSelector value="plan" options={OPTIONS} />);
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByRole("menuitemradio", { name: /Plan/ })).toBeChecked();
+  });
+
+  it("says that there is nothing to choose from", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<IntentSelector value="" options={[]} />);
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByText("No intents to choose from")).toBeInTheDocument();
+    rerender(<IntentSelector layout="tiles" value="" options={[]} />);
+    expect(screen.getByRole("group", { name: "Intent" })).toHaveTextContent(
+      "No intents to choose from",
+    );
+  });
+
+  it("disables every tile and names the group", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <IntentSelector
+        layout="tiles"
+        value="edit"
+        options={OPTIONS}
+        onChange={onChange}
+        aria-label="What to build"
+        disabled
+      />,
+    );
+    expect(screen.getByRole("group", { name: "What to build" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Plan" }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <IntentSelector value="" options={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Välj avsikt" })).toBeInTheDocument();
   });
 });

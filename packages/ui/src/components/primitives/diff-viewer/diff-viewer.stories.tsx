@@ -1,5 +1,5 @@
 import type { Story } from "@ladle/react";
-import { DiffViewer } from "./diff-viewer.js";
+import { DiffViewer } from "./index.js";
 
 export default { title: "Primitives / Code / DiffViewer" };
 
@@ -52,3 +52,15 @@ export const FromUnifiedString: Story = () => (
     />
   </div>
 );
+
+export const LongLine: Story = () => (
+  <DiffViewer
+    className="max-w-xl"
+    path="src/components/primitives/alignment-grid/alignment-grid-with-a-long-name.tsx"
+    diff={`@@ -8,1 +8,1 @@
+-export const grid = createAlignmentGrid({ columns: 12, gutter: 16, snap: false, bounce: true });
++export const grid = createAlignmentGrid({ columns: 12, gutter: 16, snap: true, bounce: false });`}
+  />
+);
+
+export const Empty: Story = () => <DiffViewer className="max-w-xl" path="README.md" diff="" />;

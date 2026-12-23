@@ -3,8 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * Playwright config for visual regression — Phase 0 T0.1 / D9.
  *
- * Chromium-only baseline (one renderer is enough for OKLCH theme switch
- * smoke; matrix expansion deferred until consumer demand warrants it).
+ * Screenshots have a Chromium baseline only. The behavior specs run in Firefox too.
  *
  * EC-1 absorbed: spec files explicitly `await page.evaluate(() => document.fonts.ready)`
  * before each toHaveScreenshot: the brand font loads async and otherwise renders
@@ -61,6 +60,12 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Behavior only: the screenshots have one baseline, made in Chromium.
+      name: "firefox",
+      testMatch: /-behavior\.spec\.ts$/,
+      use: { ...devices["Desktop Firefox"] },
     },
   ],
 });

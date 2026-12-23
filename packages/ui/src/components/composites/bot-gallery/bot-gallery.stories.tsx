@@ -61,3 +61,29 @@ export const Failed: Story = () => (
     onRetry={() => undefined}
   />
 );
+
+export const LongText: Story = () => (
+  <BotGallery
+    className="max-w-5xl"
+    bots={[
+      {
+        id: "watcher",
+        name: "The Weekly Competitor and Pricing Watcher of the Lisbon Office",
+        role: "Reads reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv",
+        author: "The Operations Team of the Lisbon Office",
+        category: "Competitive intelligence and pricing",
+      },
+      {
+        id: "unbroken",
+        name: "AVeryLongNameThatNeverBreaksBecauseItHasNoSpaces",
+        role: "Checks one thing",
+        author: "Acme",
+        category: "Averylongcategorythatneverbreaksbecauseithasnospaces",
+        added: true,
+      },
+    ]}
+    onAdd={() =>
+      Promise.reject(new Error("The plan of this workspace has no seat left for another bot."))
+    }
+  />
+);

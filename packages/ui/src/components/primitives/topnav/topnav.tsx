@@ -1,7 +1,8 @@
 import { ChevronRight } from "lucide-react";
-import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
+import type { HTMLAttributes, KeyboardEvent, ReactNode, Ref } from "react";
 import { Fragment, forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { Labelled } from "../../../lib/i18n/labelled.client.js";
 
 /**
  * TopNav — horizontal app bar (64px).
@@ -16,6 +17,9 @@ import { cn } from "../../../lib/cn.js";
  *   </TopNav>
  *
  * Variant — hairline bottom border. No glass/blur (anti-glass guideline).
+ *
+ * `TopNav.Center` is hidden below the `md` breakpoint. An app whose switcher sits there offers the
+ * same choice somewhere else on a phone, or shows it with `className="flex"`.
  */
 
 const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
@@ -62,7 +66,7 @@ const Right = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       data-slot="top-nav-right"
       ref={ref}
-      className={cn("flex flex-1 items-center justify-end gap-2", className)}
+      className={cn("flex flex-1 items-center justify-end gap-2 max-md:flex-initial", className)}
       {...props}
     />
   ),
@@ -89,50 +93,56 @@ interface BreadcrumbsProps extends HTMLAttributes<HTMLElement> {
  * primitive in a future minor without API change.
  */
 const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
-  ({ className, items, ...props }, ref) => (
-    <nav
-      data-slot="top-nav-breadcrumbs"
-      ref={ref}
-      aria-label="Breadcrumb"
-      className={cn("text-body-sm flex min-w-0 items-center gap-1.5", className)}
-      {...props}
-    >
-      {items.map((item, idx) => {
-        const isLast = idx === items.length - 1;
-        const key = typeof item.label === "string" ? item.label : idx;
-        return (
-          <Fragment key={key}>
-            {item.href && !isLast ? (
-              <a
-                href={item.href}
-                className="text-muted-foreground hover:text-foreground shrink-0 font-sans transition-colors"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <span
-                className={cn(
-                  "font-sans",
-                  isLast
-                    ? "text-foreground min-w-0 truncate font-medium"
-                    : "text-muted-foreground shrink-0",
-                )}
-                aria-current={isLast ? "page" : undefined}
-              >
-                {item.label}
-              </span>
-            )}
-            {!isLast ? (
-              <ChevronRight
-                className="text-muted-foreground size-3.5 shrink-0"
-                aria-hidden="true"
-              />
-            ) : null}
-          </Fragment>
-        );
-      })}
-    </nav>
-  ),
+  ({ className, items, ...props }, ref) =>
+    items.length === 0 ? null : (
+      <Labelled
+        as="nav"
+        labelId="topNav.breadcrumbs"
+        data-slot="top-nav-breadcrumbs"
+        ref={ref}
+        className={cn("text-body-sm flex min-w-0 items-center gap-1.5", className)}
+        {...props}
+      >
+        {items.map((item, idx) => {
+          const isLast = idx === items.length - 1;
+          const title = typeof item.label === "string" ? item.label : undefined;
+          return (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a level is its position, and two levels may share a label
+            <Fragment key={idx}>
+              {item.href && !isLast ? (
+                <a
+                  href={item.href}
+                  title={title}
+                  className={cn(
+                    "text-muted-foreground hover:text-foreground min-w-6 truncate rounded-sm py-1 font-sans transition-colors",
+                    "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+                  )}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <span
+                  title={title}
+                  className={cn(
+                    "min-w-6 truncate font-sans",
+                    isLast ? "text-foreground font-medium" : "text-muted-foreground",
+                  )}
+                  aria-current={isLast ? "page" : undefined}
+                >
+                  {item.label}
+                </span>
+              )}
+              {!isLast ? (
+                <ChevronRight
+                  className="text-muted-foreground size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+              ) : null}
+            </Fragment>
+          );
+        })}
+      </Labelled>
+    ),
 );
 Breadcrumbs.displayName = "TopNav.Breadcrumbs";
 
@@ -145,9 +155,7 @@ interface ModeSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChan
   value: string;
   options: ModeSwitcherOption[];
   onChange?: (value: string) => void;
-  /**
-   * Accessible label for the radiogroup. Defaults to "Mode".
-   */
+  /** Accessible label for the radiogroup. @default "Mode" */
   ariaLabel?: string;
 }
 
@@ -162,11 +170,16 @@ interface ModeSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChan
  * Stateless: pass `value` + `onChange`.
  */
 const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
-  ({ className, value, options, onChange, ariaLabel = "Mode", ...props }, ref) => {
-    const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-      if (!onChange || options.length === 0) return;
-      const idx = options.findIndex((o) => o.value === value);
-      const current = Math.max(idx, 0);
+  ({ className, value, options, onChange, ariaLabel, onKeyDown, ...props }, ref) => {
+    if (options.length === 0) return null;
+    // One option always takes Tab, also when `value` matches none of them.
+    const current = Math.max(
+      options.findIndex((o) => o.value === value),
+      0,
+    );
+    const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+      onKeyDown?.(e as KeyboardEvent<HTMLDivElement>);
+      if (!onChange || e.defaultPrevented) return;
       let nextIdx: number | null = null;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         nextIdx = (current + 1) % options.length;
@@ -180,13 +193,17 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
       if (nextIdx === null) return;
       e.preventDefault();
       const target = options[nextIdx];
-      if (target) onChange(target.value);
+      if (!target) return;
+      onChange(target.value);
+      e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]')[nextIdx]?.focus();
     };
 
     return (
-      <div
+      <Labelled
+        as="div"
+        labelId="topNav.mode"
         data-slot="top-nav-mode-switcher"
-        ref={ref}
+        ref={ref as Ref<HTMLElement>}
         role="radiogroup"
         aria-label={ariaLabel}
         onKeyDown={handleKeyDown}
@@ -196,7 +213,7 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
         )}
         {...props}
       >
-        {options.map((opt) => {
+        {options.map((opt, idx) => {
           const isActive = opt.value === value;
           return (
             // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA radiogroup pattern requires role="radio" on buttons for segmented controls
@@ -205,7 +222,7 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
               type="button"
               role="radio"
               aria-checked={isActive}
-              tabIndex={isActive ? 0 : -1}
+              tabIndex={idx === current ? 0 : -1}
               onClick={() => onChange?.(opt.value)}
               className={cn(
                 "text-body-sm rounded-md px-3 py-1.5 font-sans font-medium",
@@ -220,7 +237,7 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
             </button>
           );
         })}
-      </div>
+      </Labelled>
     );
   },
 );

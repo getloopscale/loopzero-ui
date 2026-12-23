@@ -2,9 +2,12 @@
 
 import type { FormEvent } from "react";
 import { useId, useState } from "react";
+import { ActionError } from "../../../lib/bot-face/action-error.js";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
+import { useBotAction } from "../../../lib/bot-face/use-bot-action.js";
 import { cn } from "../../../lib/cn.js";
-import { type AsyncAction, useAsyncAction } from "../../../lib/use-async-action.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import type { AsyncAction } from "../../../lib/use-async-action.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
 import { BotFacePicker, type BotFacePickerLabels } from "../../primitives/bot-face-picker/index.js";
 import { Button } from "../../primitives/button/index.js";
@@ -43,21 +46,21 @@ export interface NewBotDialogLabels {
   error: string;
 }
 
-const DEFAULT_LABELS: NewBotDialogLabels = {
-  title: "New bot",
-  description: "Start from a ready-made bot or describe the one you need.",
-  name: "Name",
-  start: "Start from",
-  custom: "Describe your own",
-  customHint: "Say what it should do",
-  job: "What should it do?",
-  jobHint: "Plain words are enough. You can change the details later.",
-  create: "Create bot",
-  creating: "Creating",
-  cancel: "Cancel",
-  close: "Close",
-  error: "The bot was not created",
-};
+const defaultLabels = (t: ReturnType<typeof useLabels>): NewBotDialogLabels => ({
+  title: t("newBotDialog.title"),
+  description: t("newBotDialog.description"),
+  name: t("bot.name"),
+  start: t("newBotDialog.start"),
+  custom: t("newBotDialog.custom"),
+  customHint: t("newBotDialog.customHint"),
+  job: t("newBotDialog.job"),
+  jobHint: t("newBotDialog.jobHint"),
+  create: t("newBotDialog.create"),
+  creating: t("newBotDialog.creating"),
+  cancel: t("bot.cancel"),
+  close: t("bot.close"),
+  error: t("newBotDialog.error"),
+});
 
 const FIRST_FACE: BotFaceLook = { shape: "round", color: "blue" };
 
@@ -116,9 +119,10 @@ function NewBotForm({
 
   const choice = (picked: boolean) =>
     cn(
-      "relative flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors",
+      "relative flex min-w-0 items-center gap-3 rounded-lg border p-3 transition-colors",
+      "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 has-[:enabled]:cursor-pointer",
       "has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2",
-      picked ? "border-foreground bg-muted" : "border-border hover:bg-muted",
+      picked ? "border-foreground bg-muted" : "border-border has-[:enabled]:hover:bg-muted",
     );
 
   return (
@@ -127,11 +131,11 @@ function NewBotForm({
         <Dialog.Title>{text.title}</Dialog.Title>
         <Dialog.Description>{text.description}</Dialog.Description>
       </Dialog.Header>
-      <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto px-6 py-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto px-6 py-3 [overflow-wrap:anywhere]">
         {templates.length > 0 ? (
           <fieldset disabled={action.pending} className="min-w-0">
             <legend className="text-body-sm mb-2 font-medium">{text.start}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {templates.map((option) => (
                 <label key={option.id} className={choice(option.id === templateId)}>
                   <input
@@ -143,7 +147,7 @@ function NewBotForm({
                     className="sr-only"
                   />
                   <BotFace look={option.face} size={36} still />
-                  <span className="grid min-w-0">
+                  <span className="grid min-w-0 grid-cols-1">
                     <span className="text-body-md font-medium">{option.name}</span>
                     <span className="text-body-sm text-muted-foreground">{option.role}</span>
                   </span>
@@ -158,7 +162,7 @@ function NewBotForm({
                   onChange={() => pick(undefined)}
                   className="sr-only"
                 />
-                <span className="grid min-w-0">
+                <span className="grid min-w-0 grid-cols-1">
                   <span className="text-body-md font-medium">{text.custom}</span>
                   <span className="text-body-sm text-muted-foreground">{text.customHint}</span>
                 </span>
@@ -210,11 +214,7 @@ function NewBotForm({
           />
         </div>
       </div>
-      {action.error ? (
-        <p role="alert" className="text-body-sm text-destructive px-6 pt-3 break-words">
-          {text.error}: {action.error}
-        </p>
-      ) : null}
+      <ActionError what={text.error} reason={action.error} className="px-6 pt-3" />
       <Dialog.Footer>
         <Button
           type="button"
@@ -237,8 +237,8 @@ function NewBotForm({
  * dialog stays open; what was typed survives a failure.
  */
 function NewBotDialog({ open, onOpenChange, labels, ...props }: NewBotDialogProps) {
-  const text = { ...DEFAULT_LABELS, ...labels };
-  const action = useAsyncAction();
+  const text = { ...defaultLabels(useLabels()), ...labels };
+  const action = useBotAction();
   return (
     <Dialog
       open={open}
@@ -250,6 +250,7 @@ function NewBotDialog({ open, onOpenChange, labels, ...props }: NewBotDialogProp
     >
       <Dialog.Content
         closeLabel={text.close}
+        hideCloseButton={action.pending}
         onOpenAutoFocus={(event) => {
           // The first radio would take the focus even when another one is checked.
           const dialog = event.currentTarget as HTMLElement;

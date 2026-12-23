@@ -8,16 +8,16 @@
     "src/test/**/*.{ts,tsx}",
     "src/**/*.test.{ts,tsx}",
     "src/**/*.test-d.{ts,tsx}",
-    "src/**/*.stories.{ts,tsx}"
+    "src/**/*.stories.{ts,tsx}",
+    "tests/**/*.{ts,mjs}"
   ],
-  "project": ["src/**/*.{ts,tsx}", ".ladle/**/*.{ts,tsx}"],
+  "project": ["src/**/*.{ts,tsx}", ".ladle/**/*.{ts,tsx}", "tests/**/*.{ts,mjs}"],
   "ignore": [
     "src/components/primitives/whiteboard/schema.ts",
     "src/components/primitives/slide/schema.ts",
-    "src/components/primitives/whiteboard/render/rough-paths.ts",
-    "src/lib/markdown/mermaid.tsx"
+    "src/components/primitives/whiteboard/render/rough-paths.ts"
   ],
-  "ignoreDependencies": ["katex", "mermaid", "shiki", "@tailwindcss/cli"],
+  "ignoreDependencies": ["@tailwindcss/cli"],
   "ignoreExportsUsedInFile": true,
   "rules": {
     "files": "warn",

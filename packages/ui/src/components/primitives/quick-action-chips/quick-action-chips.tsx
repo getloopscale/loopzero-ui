@@ -64,7 +64,7 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
                     )}
                   >
                     {Icon ? <Icon className="size-[18px] shrink-0" aria-hidden /> : null}
-                    <span className="min-w-0">{a.label}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{a.label}</span>
                   </button>
                 </li>
               );
@@ -90,7 +90,7 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
               type="button"
               onClick={() => onSelect?.(a.id)}
               className={cn(
-                "inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-2 rounded-full border px-4",
+                "inline-flex min-h-[var(--loopscale-control-h,2.25rem)] max-w-full items-center gap-2 rounded-full border px-4 py-1.5 text-left",
                 "text-body-sm font-sans font-medium",
                 "duration-base ease-out-soft transition-[box-shadow,background-color,border-color,color]",
                 focusRing,
@@ -99,8 +99,8 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
                   : "border-border/60 bg-card text-foreground hover:border-primary/40 hover:bg-muted",
               )}
             >
-              {Icon ? <Icon className="size-4" /> : null}
-              {a.label}
+              {Icon ? <Icon className="size-4 shrink-0" aria-hidden /> : null}
+              <span className="min-w-0 [overflow-wrap:anywhere]">{a.label}</span>
             </button>
           );
         })}

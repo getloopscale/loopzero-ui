@@ -6,15 +6,9 @@ export default {
   title: "Composites / Engines / SlideDeck",
 };
 
-const hostStyle: React.CSSProperties = {
-  width: 900,
-  height: 540,
-  border: "1px solid #e5e7eb",
-  borderRadius: 8,
-  background: "#f8fafc",
-  padding: 16,
-  boxSizing: "border-box",
-};
+const HOST =
+  "border-border bg-card text-card-foreground h-[540px] w-full max-w-[900px] rounded-lg border p-4";
+const WIDE_HOST = HOST.replace("max-w-[900px]", "max-w-[1100px]");
 
 const defaultDeck = `# Welcome to LoopZeroUI
 
@@ -33,7 +27,7 @@ Use ← / → / Space / Home / End or swipe on mobile.
 Press F to enter fullscreen, P or N to open presenter view.`;
 
 export const DefaultDeck: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck slides={defaultDeck} enableHashRouting={false} />
   </div>
 );
@@ -52,7 +46,7 @@ export const WithGfmTable: Story = () => {
 
 Revenue grew **50%** quarter-over-quarter.`;
   return (
-    <div style={hostStyle}>
+    <div className={HOST}>
       <SlideDeck slides={md} enableHashRouting={false} />
     </div>
   );
@@ -61,7 +55,7 @@ Revenue grew **50%** quarter-over-quarter.`;
 export const WithSpeakerNotes: Story = () => {
   const md = `# Pull Request #142
 
-<!-- notes: lembrar de mencionar a queda no p99 -->
+<!-- notes: mention the drop in p99 -->
 
 Adds rate limiting to the public API.
 
@@ -69,11 +63,11 @@ Adds rate limiting to the public API.
 
 # Implementation
 
-<!-- notes: explicar o trade-off entre token-bucket vs leaky-bucket -->
+<!-- notes: explain token bucket against leaky bucket -->
 
 Token-bucket algorithm with sliding-window guard.`;
   return (
-    <div style={hostStyle}>
+    <div className={HOST}>
       <SlideDeck slides={md} enableHashRouting={false} />
     </div>
   );
@@ -98,32 +92,32 @@ Regular lists (with \`-\`) reveal all at once.
 - Always visible
 - Always visible`;
   return (
-    <div style={hostStyle}>
+    <div className={HOST}>
       <SlideDeck slides={md} enableHashRouting={false} />
     </div>
   );
 };
 
 export const WithFadeTransition: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck slides={defaultDeck} transition="fade" enableHashRouting={false} />
   </div>
 );
 
 export const WithSlideTransition: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck slides={defaultDeck} transition="slide" enableHashRouting={false} />
   </div>
 );
 
 export const HashRouting: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck slides={defaultDeck} initialIndex={1} />
   </div>
 );
 
 export const HeadlessLayout: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck slides={defaultDeck} enableHashRouting={false}>
       <div
         style={{
@@ -143,18 +137,18 @@ export const HeadlessLayout: Story = () => (
 );
 
 export const WithThumbnails: Story = () => (
-  <div style={{ ...hostStyle, width: 1100 }}>
+  <div className={WIDE_HOST}>
     <SlideDeck slides={defaultDeck} enableHashRouting={false}>
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "240px 1fr",
+          gridTemplateColumns: "minmax(0, min(35%, 250px)) minmax(0, 1fr)",
           gap: 12,
           height: "100%",
         }}
       >
         <SlideDeck.Thumbnails />
-        <div style={{ display: "grid", gridTemplateRows: "1fr auto", gap: 8 }}>
+        <div style={{ display: "grid", gridTemplateRows: "1fr auto", gap: 8, minWidth: 0 }}>
           <SlideDeck.Slides />
           <SlideDeck.Controls />
         </div>
@@ -164,7 +158,7 @@ export const WithThumbnails: Story = () => (
 );
 
 export const PresenterModeOn: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck
       slides={
         "# Slide 1\n\n<!-- notes: speaker note 1 -->\n\n---\n\n# Slide 2\n\n<!-- notes: speaker note 2 -->"
@@ -186,11 +180,18 @@ export const LargeDeck: Story = () => {
     (_, i) => `# Slide ${i + 1}\n\nContent for slide ${i + 1}.`,
   ).join("\n\n---\n\n");
   return (
-    <div style={{ ...hostStyle, width: 1100 }}>
+    <div className={WIDE_HOST}>
       <SlideDeck slides={md} enableHashRouting={false}>
-        <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 12, height: "100%" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, min(35%, 250px)) minmax(0, 1fr)",
+            gap: 12,
+            height: "100%",
+          }}
+        >
           <SlideDeck.Thumbnails />
-          <div style={{ display: "grid", gridTemplateRows: "1fr auto", gap: 8 }}>
+          <div style={{ display: "grid", gridTemplateRows: "1fr auto", gap: 8, minWidth: 0 }}>
             <SlideDeck.Slides />
             <SlideDeck.Controls />
           </div>
@@ -201,25 +202,36 @@ export const LargeDeck: Story = () => {
 };
 
 export const EmptyDeck: Story = () => (
-  <div style={hostStyle}>
+  <div className={HOST}>
     <SlideDeck slides={[]} enableHashRouting={false} />
   </div>
 );
 
 export const SingleSlideDeck: Story = () => (
-  <div style={hostStyle}>
-    <SlideDeck slides="# Only one slide\n\nNo nav needed." enableHashRouting={false} />
+  <div className={HOST}>
+    <SlideDeck slides={"# Only one slide\n\nNo nav needed."} enableHashRouting={false} />
   </div>
 );
 
 export const ControlledNavigation: Story = () => {
   const [index, setIndex] = useState(0);
   return (
-    <div style={hostStyle}>
-      <p style={{ margin: "0 0 8px", fontSize: 12, opacity: 0.7 }}>
+    <div className={HOST}>
+      <p style={{ margin: "0 0 8px", fontSize: 12, opacity: 0.8 }}>
         Current index: {index} (controlled via onIndexChange callback)
       </p>
       <SlideDeck slides={defaultDeck} enableHashRouting={false} onIndexChange={setIndex} />
     </div>
   );
 };
+
+export const LongText: Story = () => (
+  <div className={HOST}>
+    <SlideDeck
+      slides={`# A title long enough to need more than one line on a slide of this size
+
+${"This paragraph has more words than a slide should have, so the text gets smaller. ".repeat(14)}`}
+      enableHashRouting={false}
+    />
+  </div>
+);

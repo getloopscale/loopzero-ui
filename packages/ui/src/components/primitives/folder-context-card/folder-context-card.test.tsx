@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { FolderContextCard, type FolderEntry } from "./folder-context-card.js";
 
 const entries: FolderEntry[] = [
@@ -40,5 +41,23 @@ describe("FolderContextCard", () => {
     expect(screen.getByRole("button", { name: "README.md" })).not.toHaveAttribute("aria-expanded");
     rerender(<FolderContextCard entries={entries.map((entry) => ({ ...entry, open: false }))} />);
     expect(screen.getByRole("button", { name: "src" })).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+describe("FolderContextCard: states and access", () => {
+  it("keeps rows out of the tab order when nothing handles a click", () => {
+    render(<FolderContextCard entries={entries} />);
+    expect(screen.getByRole("button", { name: "README.md" })).toBeDisabled();
+  });
+
+  it("says when there are no entries, in the locale of the page", () => {
+    const { rerender } = render(<FolderContextCard entries={[]} />);
+    expect(screen.getByText("No files.")).toBeInTheDocument();
+    rerender(
+      <I18nProvider locale="sv">
+        <FolderContextCard entries={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Inga filer.")).toBeInTheDocument();
   });
 });

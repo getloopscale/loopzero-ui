@@ -37,3 +37,28 @@ export const Severities: Story = () => (
     />
   </div>
 );
+
+export const SendFails: Story = () => (
+  <div className="max-w-2xl">
+    <ApprovalCard
+      title="Publish the package?"
+      request="npm publish"
+      description="Press Approve to see a failure, and Deny to see the card wait."
+      onApprove={() => Promise.reject(new Error("The connection dropped"))}
+      onDeny={() => new Promise(() => undefined)}
+    />
+  </div>
+);
+
+export const LongRequest: Story = () => (
+  <div className="max-w-2xl">
+    <ApprovalCard
+      title="Delete the build output of every service in the workspace before the next release?"
+      request="rm -rf /home/dev/projects/company/platform/services/payments/internal/reconciliation/dist"
+      requestedBy={{ name: "Release bot of the payments team" }}
+      onApprove={() => undefined}
+      onDeny={() => undefined}
+      onAlways={() => undefined}
+    />
+  </div>
+);

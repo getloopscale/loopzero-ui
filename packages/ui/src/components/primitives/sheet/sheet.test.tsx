@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Sheet } from "./sheet.js";
 
@@ -71,4 +72,28 @@ describe("Sheet", () => {
   });
 
   // HIGH-009 / T6.2: compound displayName chain.
+});
+
+it("Sheet names its close button in Swedish", () => {
+  render(
+    <I18nProvider locale="sv">
+      <Sheet open>
+        <Sheet.Content aria-describedby={undefined}>
+          <Sheet.Title>Memory</Sheet.Title>
+        </Sheet.Content>
+      </Sheet>
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("button", { name: "Stäng" })).toBeInTheDocument();
+});
+
+it("Sheet close button takes a name of its own", () => {
+  render(
+    <Sheet open>
+      <Sheet.Content closeLabel="Fechar" aria-describedby={undefined}>
+        <Sheet.Title>Memory</Sheet.Title>
+      </Sheet.Content>
+    </Sheet>,
+  );
+  expect(screen.getByRole("button", { name: "Fechar" })).toBeInTheDocument();
 });

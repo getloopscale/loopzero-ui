@@ -1,14 +1,18 @@
 "use client";
 
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Download, Loader2 } from "lucide-react";
-import { forwardRef, useState } from "react";
+import { forwardRef, useEffect, useId, useState } from "react";
 
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { useAsyncAction } from "../../../lib/use-async-action.js";
 
 /**
  * ExportChatDialog — modal letting users export a chat session in selectable
  * formats. Async-aware: `onExport` returning a Promise disables the button
- * until resolution.
+ * until resolution, and a rejected one keeps the dialog open with the reason.
  *
  * Controlled. Consumer renders the trigger and toggles `open`.
  */
@@ -25,14 +29,21 @@ export interface ExportChatDialogProps {
   "data-testid"?: string;
 }
 
-const FORMAT_LABELS: Record<ExportFormat, string> = {
-  markdown: "Markdown (.md)",
-  json: "JSON",
-  jsonl: "JSONL (one message per line)",
-  sharegpt: "ShareGPT trajectory",
-};
+const FORMAT_KEY = {
+  markdown: "exportChatDialog.markdown",
+  json: "exportChatDialog.json",
+  jsonl: "exportChatDialog.jsonl",
+  sharegpt: "exportChatDialog.sharegpt",
+} as const satisfies Record<ExportFormat, MessageKey>;
 
 const DEFAULT_FORMATS: ExportFormat[] = ["markdown", "json", "jsonl", "sharegpt"];
+
+/** The look of `Button`, which a primitive does not import. */
+const BUTTON = cn(
+  "text-body-sm inline-flex h-[var(--loopscale-control-h,2rem)] items-center gap-2 rounded-lg px-3 font-sans font-medium transition-colors",
+  "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+  "disabled:pointer-events-none disabled:opacity-50",
+);
 
 export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps>(
   (
@@ -48,94 +59,120 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
     ref,
   ) => {
     const [chosenFormat, setFormat] = useState<ExportFormat>(availableFormats[0] ?? "markdown");
-    const [exporting, setExporting] = useState(false);
+    const { pending: exporting, error, run, clear } = useAsyncAction();
+    const t = useLabels();
+    const radioName = useId();
     // The choice is kept across renders while `availableFormats` can change, so a choice the
     // list no longer offers falls back to the first format it does offer.
     const format = availableFormats.includes(chosenFormat)
       ? chosenFormat
       : (availableFormats[0] ?? chosenFormat);
 
-    if (!open) return null;
+    // The component outlives a closed dialog, so an old failure would greet the next opening.
+    useEffect(() => {
+      if (!open) clear();
+    }, [open, clear]);
+
+    const close = () => {
+      if (!exporting) onOpenChange(false);
+    };
 
     const handleExport = async () => {
-      setExporting(true);
-      try {
-        await Promise.resolve(onExport(format));
-        onOpenChange(false);
-      } finally {
-        setExporting(false);
-      }
+      if (await run(() => onExport(format))) onOpenChange(false);
     };
 
     return (
-      <div
-        data-slot="export-chat-dialog"
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="export-chat-dialog-title"
-        className={cn(
-          "bg-background/80 fixed inset-0 z-50 flex items-center justify-center backdrop-blur",
-          className,
-        )}
-        data-testid={dataTestId ?? "export-chat-dialog"}
-      >
-        <div className="border-border bg-card w-full max-w-sm rounded-lg border p-4 shadow-lg">
-          <h2 id="export-chat-dialog-title" className="text-base font-semibold">
-            Export chat
-            {sessionLabel !== undefined && sessionLabel.length > 0 && (
-              <span className="text-muted-foreground ml-2 text-xs">{sessionLabel}</span>
+      <DialogPrimitive.Root open={open} onOpenChange={close}>
+        <DialogPrimitive.Portal>
+          {/* It fills the screen, as the backdrop of its own card. */}
+          <DialogPrimitive.Content
+            data-slot="export-chat-dialog"
+            ref={ref}
+            aria-modal="true"
+            aria-describedby={undefined}
+            onPointerDown={(event) => {
+              if (event.target === event.currentTarget) close();
+            }}
+            className={cn(
+              "bg-background/80 fixed inset-0 z-50 flex items-center justify-center p-4",
+              className,
             )}
-          </h2>
+            data-testid={dataTestId ?? "export-chat-dialog"}
+          >
+            <div className="border-border bg-card text-card-foreground max-h-full w-full max-w-sm overflow-y-auto rounded-2xl border p-6 [overflow-wrap:anywhere] shadow-lg">
+              <DialogPrimitive.Title className="font-display text-foreground text-title-lg tracking-tight">
+                {t("exportChatDialog.title")}
+                {sessionLabel !== undefined && sessionLabel.length > 0 && (
+                  <span className="text-muted-foreground text-label ml-2 font-mono tracking-normal">
+                    {sessionLabel}
+                  </span>
+                )}
+              </DialogPrimitive.Title>
 
-          <fieldset className="mt-3 space-y-1.5">
-            <legend className="sr-only">Choose format</legend>
-            {availableFormats.map((f) => (
-              <label
-                key={f}
-                className="hover:bg-muted/30 flex cursor-pointer items-center gap-2 rounded px-2 py-1"
-              >
-                <input
-                  type="radio"
-                  name="export-format"
-                  value={f}
-                  checked={format === f}
-                  onChange={() => setFormat(f)}
-                  disabled={exporting}
-                  data-testid={`export-format-${f}`}
-                />
-                <span className="text-sm">{FORMAT_LABELS[f]}</span>
-              </label>
-            ))}
-          </fieldset>
-
-          <div className="mt-4 flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              disabled={exporting}
-              className="border-border hover:bg-muted/30 rounded-md border px-3 py-1.5 text-sm disabled:opacity-50"
-              data-testid="export-chat-cancel"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={handleExport}
-              disabled={exporting}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-50"
-              data-testid="export-chat-submit"
-            >
-              {exporting ? (
-                <Loader2 className="size-4 animate-spin" aria-hidden />
+              {availableFormats.length === 0 ? (
+                <p className="text-body-sm text-muted-foreground mt-3">
+                  {t("exportChatDialog.empty")}
+                </p>
               ) : (
-                <Download className="size-4" aria-hidden />
+                <fieldset className="mt-3 space-y-1">
+                  <legend className="sr-only">{t("exportChatDialog.format")}</legend>
+                  {availableFormats.map((f) => (
+                    <label
+                      key={f}
+                      className="hover:bg-muted flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5"
+                    >
+                      <input
+                        type="radio"
+                        name={radioName}
+                        value={f}
+                        checked={format === f}
+                        onChange={() => setFormat(f)}
+                        disabled={exporting}
+                        className="accent-primary size-4 shrink-0"
+                        data-testid={`export-format-${f}`}
+                      />
+                      <span className="text-body-sm">{t(FORMAT_KEY[f])}</span>
+                    </label>
+                  ))}
+                </fieldset>
               )}
-              Export
-            </button>
-          </div>
-        </div>
-      </div>
+
+              {error !== undefined ? (
+                <p role="alert" className="text-body-sm text-destructive mt-3">
+                  {t("exportChatDialog.failed", { reason: error })}
+                </p>
+              ) : null}
+
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={close}
+                  disabled={exporting}
+                  className={cn(BUTTON, "border-border bg-secondary hover:bg-muted border")}
+                  data-testid="export-chat-cancel"
+                >
+                  {t("exportChatDialog.cancel")}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExport}
+                  disabled={exporting || availableFormats.length === 0}
+                  aria-busy={exporting || undefined}
+                  className={cn(BUTTON, "bg-foreground text-background hover:bg-foreground/90")}
+                  data-testid="export-chat-submit"
+                >
+                  {exporting ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Download className="size-4" aria-hidden="true" />
+                  )}
+                  {t("exportChatDialog.export")}
+                </button>
+              </div>
+            </div>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
     );
   },
 );

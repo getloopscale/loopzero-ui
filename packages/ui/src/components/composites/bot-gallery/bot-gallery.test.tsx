@@ -1,11 +1,20 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotGallery, type GalleryBot } from "./bot-gallery.js";
 
+const PATCH = {
+  id: "patch",
+  name: "Patch",
+  role: "Fixes bugs",
+  category: "Engineering",
+  author: "Acme",
+};
 const BOTS: GalleryBot[] = [
-  { id: "patch", name: "Patch", role: "Fixes bugs", category: "Engineering", author: "Acme" },
+  PATCH,
   { id: "quill", name: "Quill", role: "Escreve a análise", category: "Marketing" },
   { id: "tally", name: "Tally", role: "Files receipts", category: "Finance", added: true },
 ];
@@ -84,5 +93,40 @@ describe("BotGallery", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<BotGallery bots={BOTS} onAdd={() => undefined} />);
+  });
+
+  it("moves the focus to the result when the button it was on is gone", async () => {
+    function Team() {
+      const [added, setAdded] = useState(false);
+      return (
+        <BotGallery bots={[{ ...PATCH, added }]} onAdd={() => Promise.resolve(setAdded(true))} />
+      );
+    }
+    render(<Team />);
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await waitFor(() => expect(screen.getByText("Added")).toHaveFocus());
+  });
+
+  it("gives the focus to the search when it clears it", async () => {
+    render(<BotGallery bots={BOTS} />);
+    await userEvent.type(screen.getByRole("searchbox"), "zebra");
+    await userEvent.click(screen.getByRole("button", { name: "Clear the search" }));
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+  });
+
+  it("says it failed even when the failure brings no message", async () => {
+    render(<BotGallery bots={[PATCH]} onAdd={() => Promise.reject(new Error())} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/^The bot was not added$/);
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotGallery bots={BOTS} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("3 botar");
+    expect(screen.getByText("Av Acme")).toBeInTheDocument();
   });
 });

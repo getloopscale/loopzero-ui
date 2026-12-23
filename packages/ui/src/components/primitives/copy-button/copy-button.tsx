@@ -4,6 +4,7 @@ import { Check, Copy, X } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * CopyButton — click-to-copy primitive for PaaS surfaces.
@@ -13,6 +14,7 @@ import { cn } from "../../../lib/cn.js";
  *   - Swaps the icon (Copy → Check on success, Copy → X on failure)
  *   - Optionally swaps the visible `label` to "Copied!" / "Failed"
  *   - Announces the state change via an `aria-live="polite"` sr-only region
+ *   - Is named by `aria-label`, which defaults to "Copy" when there is no `label`
  *   - Reverts to idle after `feedbackDuration` ms (default 1500)
  *
  * SSR-safe (guards `navigator?.clipboard?.writeText`). Debounces double-clicks
@@ -42,12 +44,12 @@ export interface CopyButtonProps
 }
 
 const VARIANT: Record<NonNullable<CopyButtonProps["variant"]>, string> = {
-  ghost: "hover:bg-muted",
+  ghost: "rounded-md hover:bg-muted",
   outline: "border border-border/60 rounded-md",
 };
 
 const SIZE: Record<NonNullable<CopyButtonProps["size"]>, string> = {
-  sm: "px-2 py-1 text-label",
+  sm: "min-h-6 px-2 py-1 text-label",
   md: "px-2.5 py-1.5 text-body-sm",
 };
 
@@ -65,6 +67,7 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
     },
     ref,
   ) => {
+    const t = useLabels();
     const [state, setState] = useState<CopyState>("idle");
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -110,14 +113,18 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
 
     const Icon = state === "copied" ? Check : state === "failed" ? X : Copy;
     const liveMessage =
-      state === "copied" ? "Copied to clipboard" : state === "failed" ? "Copy failed" : "";
+      state === "copied"
+        ? t("copyButton.copiedAnnouncement")
+        : state === "failed"
+          ? t("copyButton.failedAnnouncement")
+          : "";
 
     const labelText =
       label !== undefined
         ? state === "copied"
-          ? "Copied!"
+          ? t("copyButton.copied")
           : state === "failed"
-            ? "Failed"
+            ? t("copyButton.failed")
             : label
         : null;
 
@@ -128,8 +135,11 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
         type="button"
         onClick={handleClick}
         data-state={state}
+        aria-label={label === undefined ? t("copyButton.copy") : undefined}
+        // An icon alone does not say what went wrong.
+        title={label === undefined && state !== "idle" ? liveMessage : undefined}
         className={cn(
-          "inline-flex items-center gap-1.5",
+          "inline-flex cursor-pointer items-center gap-1.5 disabled:cursor-default disabled:opacity-50",
           "font-sans transition-colors",
           "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
           VARIANT[variant],

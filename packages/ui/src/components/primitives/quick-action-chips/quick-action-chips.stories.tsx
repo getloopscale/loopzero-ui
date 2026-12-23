@@ -28,3 +28,12 @@ export const List: Story = () => (
     ]}
   />
 );
+
+export const LongText: Story = () => (
+  <QuickActionChips
+    actions={[
+      { id: "a", label: "Compare the errors of the last seven deploys and group them by cause" },
+      { id: "b", label: "Short one", primary: true },
+    ]}
+  />
+);

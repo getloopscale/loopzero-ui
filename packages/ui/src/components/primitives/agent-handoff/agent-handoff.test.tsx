@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { AgentHandoff } from "./agent-handoff.js";
 
 describe("AgentHandoff", () => {
@@ -51,5 +52,19 @@ describe("AgentHandoff", () => {
     );
     expect(screen.queryByText("SC")).toBeNull();
     expect(screen.getByText("QU")).toBeInTheDocument();
+  });
+
+  it("says who hands off to whom", () => {
+    render(<AgentHandoff from={{ name: "planner" }} to={{ name: "coder" }} reason="x" />);
+    expect(screen.getByText("to")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AgentHandoff from={{ name: "a" }} to={{ name: "b" }} reason="x" />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("överlämning")).toBeInTheDocument();
   });
 });

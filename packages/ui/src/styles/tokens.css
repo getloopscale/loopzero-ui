@@ -130,13 +130,14 @@
 
     /* Elevation: none. The brand is flat, with no shadows, glows or gradients. The tokens
      * stay so a consumer theme can set them (`Theme.shadows`), and every `shadow-*` utility in
-     * the components resolves to nothing by default.
+     * the components draws nothing by default. An empty shadow and not `none`: Tailwind lists it
+     * beside the focus ring in one `box-shadow`, and `none` in a list voids the whole list.
      */
-    --shadow-sm: none;
-    --shadow-md: none;
-    --shadow-lg: none;
-    --shadow-glow: none;
-    --shadow-glow-strong: none;
+    --shadow-sm: 0 0 #0000;
+    --shadow-md: 0 0 #0000;
+    --shadow-lg: 0 0 #0000;
+    --shadow-glow: 0 0 #0000;
+    --shadow-glow-strong: 0 0 #0000;
 
     /* Motion ------------------------------------------------------------ */
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);

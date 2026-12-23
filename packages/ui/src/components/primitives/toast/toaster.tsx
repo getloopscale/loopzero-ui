@@ -3,6 +3,7 @@
 import type { JSX, ReactNode } from "react";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Toast, type ToastVariant } from "./toast.js";
 
 interface ToastDescriptor {
@@ -12,7 +13,12 @@ interface ToastDescriptor {
   variant?: ToastVariant;
   /** Auto-dismiss in ms. Default 5000. Pass `null` for sticky. */
   duration?: number | null;
-  action?: { label: ReactNode; onClick: () => void };
+  action?: {
+    label: ReactNode;
+    onClick: () => void;
+    /** Read aloud in place of the button. Default: the label when it is text. */
+    altText?: string;
+  };
 }
 
 interface ToastContextValue {
@@ -41,6 +47,7 @@ const POSITION_CLASS: Record<NonNullable<ToasterProps["position"]>, string> = {
  * Provider + Viewport and exposes the `useToast()` hook for descendants.
  */
 function Toaster({ children, position = "bottom-right", className }: ToasterProps): JSX.Element {
+  const labels = useLabels();
   const [toasts, setToasts] = useState<ToastDescriptor[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -57,7 +64,7 @@ function Toaster({ children, position = "bottom-right", className }: ToasterProp
 
   return (
     <ToastContext.Provider data-slot="toaster" value={value}>
-      <Toast.Provider swipeDirection="right" duration={5000}>
+      <Toast.Provider label={labels("toast.notification")} swipeDirection="right" duration={5000}>
         {children}
         {toasts.map((t) => (
           <Toast
@@ -71,7 +78,13 @@ function Toaster({ children, position = "bottom-right", className }: ToasterProp
             {t.title ? <Toast.Title>{t.title}</Toast.Title> : null}
             {t.description ? <Toast.Description>{t.description}</Toast.Description> : null}
             {t.action ? (
-              <Toast.Action altText={String(t.action.label)} onClick={t.action.onClick}>
+              <Toast.Action
+                altText={
+                  t.action.altText ??
+                  (typeof t.action.label === "string" ? t.action.label : labels("toast.action"))
+                }
+                onClick={t.action.onClick}
+              >
                 {t.action.label}
               </Toast.Action>
             ) : null}
@@ -79,8 +92,11 @@ function Toaster({ children, position = "bottom-right", className }: ToasterProp
           </Toast>
         ))}
         <Toast.Viewport
+          label={labels("toast.region")}
           className={cn(
-            "fixed z-50 flex max-h-screen w-full max-w-sm flex-col gap-2 outline-none",
+            "fixed z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm flex-col gap-2",
+            "pointer-events-none overflow-x-hidden overflow-y-auto rounded-lg",
+            "focus-visible:ring-ring outline-none focus-visible:ring-2",
             POSITION_CLASS[position],
             className,
           )}

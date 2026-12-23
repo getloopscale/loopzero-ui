@@ -46,3 +46,18 @@ export const States: Story = () => (
     />
   </div>
 );
+
+export const Fails: Story = () => (
+  <RuleCard
+    className="max-w-xl"
+    rule={{
+      id: "4",
+      title: "Read src/infrastructure/persistence/migrations/readme.md before a migration",
+      body: "Press delete or the state to see how a failure shows.",
+      scope: "project",
+      state: "enabled",
+    }}
+    onToggle={() => Promise.reject(new Error("the rules file is read-only"))}
+    onDelete={() => Promise.reject(new Error("the rules file is read-only"))}
+  />
+);

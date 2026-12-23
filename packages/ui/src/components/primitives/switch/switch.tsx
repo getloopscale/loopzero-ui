@@ -8,27 +8,29 @@ import { cn } from "../../../lib/cn.js";
  * Switch — built on Radix Switch. Used for binary toggles (autoaccept,
  * dark mode preview, feature flags).
  *
- * Off-state uses --muted, on-state uses --primary with a subtle glow shadow
- * to mark "this is active" in the brand color.
+ * Off is an outlined track with a gray thumb, on is a track filled with
+ * --primary, so the state reads from the shape as well as the color.
  *
  * The `size` prop accepts `"sm" | "md" | "lg"`. Default `md` preserves the
  * 20×36 track from before this prop existed.
  */
 const switchVariants = cva(
   [
-    "peer inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent",
+    "peer relative inline-flex shrink-0 cursor-pointer items-center rounded-full border",
     "duration-base ease-out-soft transition-[background-color,box-shadow]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
-    "data-[state=checked]:bg-primary data-[state=checked]:shadow-[0_0_8px_hsl(var(--primary)/0.35)]",
-    "data-[state=unchecked]:bg-muted",
+    "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+    "data-[state=unchecked]:border-muted-foreground/75 data-[state=unchecked]:bg-card",
+    // The track keeps its height, the area that takes the click is 24px tall in every size.
+    "before:absolute before:inset-x-0 before:content-['']",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
   {
     variants: {
       size: {
-        sm: "h-4 w-7",
-        md: "h-5 w-9",
-        lg: "h-6 w-11",
+        sm: "h-4 w-7 before:inset-y-[-5px]",
+        md: "h-5 w-9 before:inset-y-[-3px]",
+        lg: "h-6 w-11 before:inset-y-[-1px]",
       },
     },
     defaultVariants: { size: "md" },
@@ -56,8 +58,9 @@ const Switch = forwardRef<ElementRef<typeof SwitchPrimitive.Root>, SwitchProps>(
     >
       <SwitchPrimitive.Thumb
         className={cn(
-          "bg-card pointer-events-none block rounded-full shadow-sm",
-          "duration-base ease-out-soft transition-transform",
+          "pointer-events-none block rounded-full shadow-sm",
+          "data-[state=checked]:bg-card data-[state=unchecked]:bg-muted-foreground",
+          "duration-base ease-out-soft transition-[transform,background-color]",
           thumbClassBySize[size ?? "md"],
         )}
       />

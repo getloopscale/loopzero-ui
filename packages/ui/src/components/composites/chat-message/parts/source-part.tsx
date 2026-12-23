@@ -19,23 +19,27 @@ export function SourceUrlPart({ part }: SourceUrlPartProps): JSX.Element {
     <span
       data-slot="source-url-part"
       className={cn(
-        "border-border bg-card my-1 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1",
+        "border-border bg-card relative my-1 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1",
         "text-label align-middle font-mono",
       )}
       data-loopzero-source="url"
     >
-      <ExternalLinkIcon className="text-muted-foreground size-3" aria-hidden="true" />
+      <ExternalLinkIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
       {safe ? (
         <a
           href={safe}
-          className="text-primary hover:text-primary-deep truncate hover:underline"
+          title={label}
+          // The whole chip is the target: the text alone is 20 px high.
+          className="text-primary hover:text-primary-deep focus-visible:after:ring-ring block truncate py-0.5 after:absolute after:inset-0 after:rounded-md hover:underline focus-visible:outline-none focus-visible:after:ring-2"
           rel="noopener noreferrer"
           target="_blank"
         >
           {label}
         </a>
       ) : (
-        <span className="text-muted-foreground truncate">{label}</span>
+        <span className="text-muted-foreground truncate" title={label}>
+          {label}
+        </span>
       )}
     </span>
   );
@@ -50,15 +54,21 @@ export function SourceDocumentPart({ part }: SourceDocumentPartProps): JSX.Eleme
     <span
       data-slot="source-document-part"
       className={cn(
-        "border-border bg-card my-1 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1",
+        "border-border bg-card relative my-1 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1",
         "text-label align-middle font-mono",
       )}
       data-loopzero-source="document"
     >
-      <FileTextIcon className="text-muted-foreground size-3" aria-hidden="true" />
-      <span className="text-foreground truncate">{part.title}</span>
-      <span className="text-muted-foreground">·</span>
-      <span className="text-muted-foreground">{part.mediaType}</span>
+      <FileTextIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+      <span className="text-foreground truncate" title={part.title}>
+        {part.title}
+      </span>
+      <span className="text-muted-foreground" aria-hidden="true">
+        ·
+      </span>
+      <span className="text-muted-foreground max-w-[40%] truncate" title={part.mediaType}>
+        {part.mediaType}
+      </span>
     </span>
   );
 }

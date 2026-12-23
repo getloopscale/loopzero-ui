@@ -1,6 +1,6 @@
 import type { Story } from "@ladle/react";
 import { useState } from "react";
-import { Pagination } from "./pagination.js";
+import { Pagination } from "./pagination.client.js";
 
 export default { title: "Primitives / Navigation / Pagination" };
 
@@ -39,9 +39,14 @@ export const Compact: Story = () => {
 
 export const SinglePage: Story = () => (
   <div>
-    <p className="text-body-sm text-muted-foreground mb-2">
+    <p className="text-body-sm text-muted-foreground mb-2 [overflow-wrap:anywhere]">
       (Renders nothing when totalPages === 1.)
     </p>
     <Pagination currentPage={1} totalPages={1} onPageChange={() => undefined} />
   </div>
 );
+
+export const LargeNumbers: Story = () => {
+  const [page, setPage] = useState(10_204);
+  return <Pagination currentPage={page} totalPages={128_400} onPageChange={setPage} />;
+};

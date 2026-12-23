@@ -11,9 +11,9 @@ import { ThemeSwitcher } from "./theme-switcher.js";
 export default { title: "Themes / ThemeSwitcher" };
 
 const Showcase = () => (
-  <div className="grid gap-6">
-    <header className="flex items-center justify-between">
-      <div>
+  <div className="grid min-w-0 gap-6 [overflow-wrap:anywhere]">
+    <header className="flex flex-wrap items-center justify-between gap-4">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <h1 className="font-display text-display-md tracking-tight">Theme preview</h1>
         <p className="text-body-md text-muted-foreground">
           Swap themes from the picker on the right. State persists in localStorage.
@@ -70,7 +70,7 @@ const Showcase = () => (
         <Card.Description>--font-display, --font-body, --font-mono swap together.</Card.Description>
       </Card.Header>
       <Card.Body>
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <p className="font-display text-display-md">Display heading sample</p>
           <p className="text-body-md">
             Body — Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor

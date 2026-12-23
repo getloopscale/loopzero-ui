@@ -5,7 +5,7 @@ import { AgentTimeline } from "../components/composites/agent-timeline/agent-tim
 import { PreviewPanel } from "../components/composites/preview-panel/preview-panel.js";
 import { Button } from "../components/primitives/button/index.js";
 import { ChatThread } from "../components/primitives/chat-thread/chat-thread.js";
-import { DiffViewer } from "../components/primitives/diff-viewer/diff-viewer.js";
+import { DiffViewer } from "../components/primitives/diff-viewer/index.js";
 import { RunStats } from "../components/primitives/run-stats/run-stats.js";
 import { RunningTasksPanel } from "../components/primitives/running-tasks-panel/running-tasks-panel.js";
 import { TerminalPanel } from "../components/primitives/terminal-panel/terminal-panel.js";

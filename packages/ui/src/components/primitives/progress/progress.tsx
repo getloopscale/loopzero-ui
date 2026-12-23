@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * Progress — accessible progress bar primitive.
@@ -41,7 +42,7 @@ export interface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, "rol
   height?: "h-1" | "h-1.5" | "h-2" | "h-3";
   /** When true, animated bar with no value. Omits `aria-valuenow`, adds `aria-busy`. */
   indeterminate?: boolean;
-  /** Accessible label. Required if not preceded by an `aria-labelledby` element. */
+  /** What is progressing. Pass it, or `aria-labelledby`. @default "Progress" */
   "aria-label"?: string;
 }
 
@@ -65,8 +66,9 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
     },
     ref,
   ) => {
+    const t = useLabels();
     const clampedMax = Math.max(0, max);
-    const clampedValue = Math.min(clampedMax, Math.max(0, value));
+    const clampedValue = Math.min(clampedMax, Math.max(0, Number.isNaN(value) ? 0 : value));
     const percent = clampedMax > 0 ? (clampedValue / clampedMax) * 100 : 0;
     const fillClass = INTENT_FILL[intent];
 
@@ -75,6 +77,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         data-slot="progress"
         ref={ref}
         role="progressbar"
+        aria-label={props["aria-labelledby"] ? undefined : t("progress.label")}
         aria-valuemin={0}
         aria-valuemax={clampedMax}
         aria-valuenow={indeterminate ? undefined : clampedValue}
@@ -85,9 +88,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         {indeterminate ? (
           <div
             className={cn(
-              "absolute inset-y-0 left-0 w-1/3 rounded-full",
-              "animate-[progress-indeterminate_1.4s_ease-in-out_infinite] motion-reduce:animate-none",
-              "motion-reduce:w-full motion-reduce:opacity-50",
+              "h-full w-full animate-pulse rounded-full motion-reduce:animate-none motion-reduce:opacity-50",
               fillClass,
             )}
           />

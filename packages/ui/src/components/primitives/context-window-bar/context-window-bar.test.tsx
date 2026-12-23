@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { ContextWindowBar } from "./context-window-bar.js";
 
 describe("ContextWindowBar", () => {
@@ -57,5 +58,30 @@ describe("ContextWindowBar", () => {
   it("prefixes the used count with ~ when estimated", () => {
     render(<ContextWindowBar used={1500} total={200000} estimated />);
     expect(screen.getByText(/~1\.5k \/ 200\.0k/)).toBeInTheDocument();
+  });
+
+  it("keeps aria-valuenow inside the range when the window is exceeded", () => {
+    render(<ContextWindowBar used={250} total={200} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "200");
+  });
+
+  it("carries the pressure in more than the color", () => {
+    render(<ContextWindowBar used={10} total={100} pressure="critical" />);
+    expect(screen.getByRole("img", { name: "Almost full" })).toBeInTheDocument();
+  });
+
+  it("does not print NaN when the used count is unknown", () => {
+    const { container } = render(<ContextWindowBar used={Number.NaN} total={100} />);
+    expect(container).not.toHaveTextContent("NaN");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ContextWindowBar used={50} total={100} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("progressbar")).toHaveAccessibleName(/av kontextfönstret används/);
+    expect(screen.getByText("Kontext")).toBeInTheDocument();
   });
 });

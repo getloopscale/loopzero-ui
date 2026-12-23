@@ -4,6 +4,9 @@
   "type": "registry:lib",
   "title": "LoopZero UI shared types",
   "description": "Shared TypeScript helper types (IconComponent, etc.) used across LoopZero UI.",
+  "registryDependencies": [
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
+  ],
   "files": [
     {
       "path": "lib/types.ts",

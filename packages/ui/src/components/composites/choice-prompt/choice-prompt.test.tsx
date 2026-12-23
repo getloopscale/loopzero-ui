@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { OTHER_OPTION_VALUE } from "../../../lib/prompt.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { ChoicePrompt } from "./choice-prompt.js";
 
@@ -140,5 +142,92 @@ describe("ChoicePrompt", () => {
         onCancel={() => undefined}
       />,
     );
+  });
+});
+
+describe("ChoicePrompt in use", () => {
+  it("keeps the typed answer when sending it fails", async () => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn().mockRejectedValueOnce(new Error("offline"));
+    render(<ChoicePrompt question="q" options={OPTIONS} allowOther onConfirm={onConfirm} />);
+    await user.click(screen.getByRole("radio", { name: "Other" }));
+    await user.type(screen.getByRole("textbox"), "canary");
+    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your answer was not sent: offline");
+    expect(screen.getByRole("textbox")).toHaveValue("canary");
+    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(onConfirm).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("takes no change while the answer is on its way", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const onConfirm = vi.fn(() => new Promise<void>(() => undefined));
+    render(
+      <ChoicePrompt
+        question="q"
+        options={OPTIONS}
+        onValueChange={onValueChange}
+        onConfirm={onConfirm}
+      />,
+    );
+    const [first, second] = screen.getAllByRole("radio");
+    await user.click(first as HTMLElement);
+    onValueChange.mockClear();
+    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Sending your answer");
+    await user.click(second as HTMLElement);
+    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    await user.keyboard("2");
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves shortcuts such as Ctrl+1 to the browser", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<ChoicePrompt question="q" options={OPTIONS} onValueChange={onValueChange} />);
+    await user.tab();
+    onValueChange.mockClear();
+    await user.keyboard("{Control>}2{/Control}{Meta>}2{/Meta}{Alt>}2{/Alt}");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("says that there are no options", () => {
+    render(<ChoicePrompt question="q" options={[]} />);
+    expect(screen.getByText("No options to choose from")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ChoicePrompt question="q" options={OPTIONS} allowOther onConfirm={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("radio", { name: "Annat" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Bekräfta" })).toBeInTheDocument();
+  });
+});
+
+describe("ChoicePrompt with an answer of the person's own", () => {
+  it("waits for the text, then confirms with Enter", () => {
+    const onConfirm = vi.fn();
+    render(
+      <ChoicePrompt
+        question="Color?"
+        options={[{ value: "red", label: "Red" }]}
+        allowOther
+        defaultValue={OTHER_OPTION_VALUE}
+        onConfirm={onConfirm}
+      />,
+    );
+    const field = screen.getByRole("textbox");
+    expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(onConfirm).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: "Blue" } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(onConfirm).toHaveBeenCalledWith({ value: OTHER_OPTION_VALUE, otherText: "Blue" });
   });
 });

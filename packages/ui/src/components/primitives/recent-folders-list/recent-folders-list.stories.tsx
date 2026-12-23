@@ -21,3 +21,5 @@ export const Interactive: Story = () => {
     />
   );
 };
+
+export const Empty: Story = () => <RecentFoldersList className="max-w-md" folders={[]} />;

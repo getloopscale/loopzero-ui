@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { Skeleton } from "./skeleton.js";
 
 describe("Skeleton", () => {
@@ -18,4 +19,13 @@ describe("Skeleton", () => {
     expect(node.className).toContain("h-8");
     expect(node.className).toContain("w-48");
   });
+});
+
+it("Skeleton says it is loading in Swedish", () => {
+  const { getByRole } = render(
+    <I18nProvider locale="sv">
+      <Skeleton />
+    </I18nProvider>,
+  );
+  expect(getByRole("status", { name: "Laddar" })).toBeInTheDocument();
 });

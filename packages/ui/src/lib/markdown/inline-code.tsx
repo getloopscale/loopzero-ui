@@ -14,7 +14,7 @@ export function InlineCode({ className, children, ...props }: InlineCodeProps): 
   return (
     <code
       className={cn(
-        "bg-muted text-code-sm text-foreground rounded px-1.5 py-0.5 font-mono",
+        "bg-muted text-code-sm text-foreground rounded px-1.5 py-0.5 font-mono [overflow-wrap:anywhere]",
         className,
       )}
       {...props}

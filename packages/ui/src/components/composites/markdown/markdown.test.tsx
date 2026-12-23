@@ -1,6 +1,8 @@
-import { render, waitFor } from "@testing-library/react";
+import { act, render, waitFor } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { Markdown } from "./markdown.js";
+import { Markdown, preloadMarkdown } from "./index.js";
 
 describe("<Markdown>", () => {
   it("drops javascript: links", async () => {
@@ -52,13 +54,40 @@ describe("<Markdown>", () => {
     await waitFor(() => expect(container.querySelector('a[href="http://e.com"]')).not.toBeNull());
   });
 
-  it("falls back to plain text when the parser rejects", async () => {
-    const parser = await import("../../../lib/markdown/parser.js");
-    const spy = vi
-      .spyOn(parser, "parseMarkdownToReactSafe")
-      .mockRejectedValueOnce(new Error("boom"));
-    const { container } = render(<Markdown source="**raw**" />);
-    await waitFor(() => expect(container.textContent).toContain("**raw**"));
-    spy.mockRestore();
+  it("shows the whole document in the first render once the parser has loaded", async () => {
+    await preloadMarkdown();
+    const { container } = render(<Markdown source={"# Title\n\nBody **bold**."} />);
+    expect(container.querySelector("h1")).toHaveTextContent("Title");
+    expect(container.querySelector("strong")).toHaveTextContent("bold");
+  });
+
+  it("renders the document on the server, and hydrates without a mismatch", async () => {
+    await preloadMarkdown();
+    const app = <Markdown source={"# Title\n\n- one\n- two"} />;
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(app);
+    expect(host.querySelector("h1")).toHaveTextContent("Title");
+    expect(host.querySelectorAll("li")).toHaveLength(2);
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(host, app, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    act(() => root.unmount());
+  });
+
+  it("shows a fence without a language as a code block with its lines", async () => {
+    await preloadMarkdown();
+    const { container } = render(<Markdown source={"```\nfirst\nsecond\n```"} />);
+    expect(container.querySelector("pre")?.textContent).toContain("first\nsecond");
+  });
+
+  it("keeps a finished code block mounted while the text after it grows", async () => {
+    await preloadMarkdown();
+    const code = "```ts\nconst a = 1;\n```\n\n";
+    const { container, rerender } = render(<Markdown isStreaming source={code} />);
+    const block = container.querySelector("pre");
+    rerender(<Markdown isStreaming source={`${code}And then\n\nmore`} />);
+    rerender(<Markdown source={`${code}And then\n\nmore text.`} />);
+    expect(block).not.toBeNull();
+    expect(container.querySelector("pre")).toBe(block);
   });
 });

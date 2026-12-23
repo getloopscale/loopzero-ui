@@ -82,3 +82,5 @@ const PHASES: Lane[] = [
 ];
 
 export const OwnLanes: Story = () => <LaneBoard title="Bugs" lanes={PHASES} />;
+
+export const Empty: Story = () => <LaneBoard title="Agent activity" lanes={[]} />;

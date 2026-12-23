@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { AttachmentChip } from "./attachment-chip.js";
 
@@ -34,5 +35,16 @@ describe("AttachmentChip", () => {
         attachment={{ id: "a1", name: "report.csv", type: "spreadsheet", size: "12 KB" }}
       />,
     );
+  });
+});
+
+describe("AttachmentChip: words", () => {
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AttachmentChip attachment={{ id: "a1", name: "data.json" }} onRemove={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Ta bort data.json" })).toBeInTheDocument();
   });
 });

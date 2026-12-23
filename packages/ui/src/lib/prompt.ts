@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 /**
  * A selectable option shared by the prompt composites (`ChoicePrompt`,
@@ -47,3 +47,10 @@ export function digitKeyToIndex(key: string): number | null {
   if (key.length !== 1 || key < "1" || key > "9") return null;
   return Number(key) - 1;
 }
+
+/** Enter in a single line answers, unless it is choosing a word in an input method. */
+export const onEnter = (confirm: () => void) => (event: KeyboardEvent<HTMLInputElement>) => {
+  if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+  event.preventDefault();
+  confirm();
+};

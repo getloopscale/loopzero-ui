@@ -168,83 +168,56 @@ function moveBaseUtilitiesBelowApp(css: string): string {
   return root.toString();
 }
 
+/** Hooks React's server build lacks, and any call that looks like a hook of ours. */
+const HOOK =
+  /\b(useState|useEffect|useRef|useContext|useReducer|useImperativeHandle|useId|useLayoutEffect|useSyncExternalStore|createContext)\b|\buse[A-Z][A-Za-z0-9]*\s*\(/;
+
+/** True for a source that declares the directive or uses a hook. Comment lines do not count. */
+function sourceIsClient(source: string): boolean {
+  return source
+    .split("\n")
+    .some(
+      (line) =>
+        /^["']use client["']/.test(line) || (!/^\s*(\*|\/[/*])/.test(line) && HOOK.test(line)),
+    );
+}
+
 /**
  * Put `"use client"` back on the client modules of the output.
  *
  * esbuild drops module-level directives when `splitting: true` ("Module level directives cause
  * errors when bundled"), and `esbuild-plugin-preserve-directives` cannot help because the drop
  * happens in esbuild's own bundle pass. A tsup `banner` would mark every file, including the
- * barrel and the shared chunks that server components import. So the directive goes on
- * (a) the entry shim of every component whose source is client (declares the directive or calls
- * a hook), (b) the chunks those shims re-export, and (c) any chunk that calls `createContext`,
- * which React's server build does not have. Shared utility chunks stay unmarked.
+ * barrel and the shared chunks that server components import. So the directive goes on (a) every
+ * output with a client source in it, which its source map tells, and (b) every entry that only
+ * re-exports from those. An entry that also exports plain functions stays unmarked, so a Server
+ * Component can call them.
+ *
+ * A component that takes an icon or another function from a Server Component is written in two
+ * files: the shell calls no hook and stays on the server, and what needs the browser lives beside it
+ * in `<name>.client.tsx`. `discoverClientParts` gives each of those an entry of its own, so that
+ * esbuild never puts it in the same chunk as the shell.
  */
 function markClientModules(): void {
-  const hookRe =
-    /\b(useState|useEffect|useRef|useContext|useReducer|useImperativeHandle|useId|useLayoutEffect|useSyncExternalStore|createContext)\b|\buse[A-Z][A-Za-z0-9]*\s*\(/;
-  const headIsClient = (file: string) =>
-    readFileSync(file, "utf8").split("\n").slice(0, 2).join("\n").includes("use client");
-  const sourceIsClient = (dir: string): boolean => {
-    if (!existsSync(dir)) return false;
-    for (const dirent of readdirSync(dir, { withFileTypes: true, recursive: true })) {
-      if (!dirent.isFile() || !/\.tsx?$/.test(dirent.name)) continue;
-      if (dirent.name.includes(".test.") || dirent.name.includes(".stories.")) continue;
-      const file = join(dirent.parentPath, dirent.name);
-      if (headIsClient(file) || hookRe.test(readFileSync(file, "utf8"))) return true;
-    }
-    return false;
+  const outputs = readdirSync("dist", { recursive: true, encoding: "utf8" }).filter((name) =>
+    existsSync(join("dist", `${name}.map`)),
+  );
+  const isClient = (name: string): boolean => {
+    const map = JSON.parse(readFileSync(join("dist", `${name}.map`), "utf8"));
+    // An entry that only re-exports has an empty map.
+    return ((map.sourcesContent ?? []) as string[]).some(sourceIsClient);
   };
-
-  const shims: string[] = [];
-  for (const layer of ["primitives", "composites"]) {
-    if (!existsSync(join("dist", layer))) continue;
-    for (const dirent of readdirSync(join("dist", layer), { withFileTypes: true })) {
-      const shim = join("dist", layer, dirent.name, "index.js");
-      if (
-        dirent.isDirectory() &&
-        existsSync(shim) &&
-        sourceIsClient(join("src/components", layer, dirent.name))
-      ) {
-        shims.push(shim);
-      }
-    }
-  }
-  for (const engine of ["whiteboard", "slide", "slide-deck"]) {
-    const shim = join("dist", engine, "index.js");
-    const isClient =
-      sourceIsClient(join("src/components/primitives", engine)) ||
-      sourceIsClient(join("src/components/composites", engine));
-    if (existsSync(shim) && isClient) shims.push(shim);
-  }
-  for (const [shim, source] of [
-    ["dist/provider.js", "src/loopzero-ui-provider.tsx"],
-    [
-      "dist/slide/plugins/mermaid/index.js",
-      "src/components/primitives/slide/plugins/mermaid/index.tsx",
-    ],
-  ] as const) {
-    if (existsSync(shim) && headIsClient(source)) shims.push(shim);
-  }
-
-  const targets = new Set<string>(shims);
+  const client = new Set(outputs.filter(isClient));
   const reexport = /export\s+(?:\*|\{[^}]*\})\s+from\s+['"][^'"]*?(chunk-[A-Z0-9]+\.js)['"]/g;
-  for (const shim of shims) {
-    for (const match of readFileSync(shim, "utf8").matchAll(reexport)) {
-      targets.add(join("dist", match[1] as string));
-    }
+  for (const name of outputs) {
+    const code = readFileSync(join("dist", name), "utf8");
+    const from = [...code.matchAll(reexport)].map((match) => match[1] as string);
+    if (from.length > 0 && from.every((chunk) => client.has(chunk))) client.add(name);
   }
-  for (const name of readdirSync("dist")) {
-    const chunk = join("dist", name);
-    if (
-      /^chunk-[A-Z0-9]+\.js$/.test(name) &&
-      /\bcreateContext\s*\(/.test(readFileSync(chunk, "utf8"))
-    ) {
-      targets.add(chunk);
-    }
-  }
-  for (const file of targets) {
-    const text = readFileSync(file, "utf8");
-    if (!text.startsWith('"use client"')) writeFileSync(file, `"use client";\n${text}`);
+  for (const name of client) {
+    const file = join("dist", name);
+    const code = readFileSync(file, "utf8");
+    if (!code.startsWith('"use client"')) writeFileSync(file, `"use client";\n${code}`);
   }
 }
 
@@ -280,6 +253,16 @@ function discoverComponentEntries(
         // not present — try next extension
       }
     }
+  }
+  return out;
+}
+
+/** The client half of each component written in two files (see `markClientModules`). */
+function discoverClientParts(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const dirent of readdirSync("src", { withFileTypes: true, recursive: true })) {
+    const [, name] = /^(.+)\.client\.tsx?$/.exec(dirent.name) ?? [];
+    if (name) out[`client/${name}`] = join(dirent.parentPath, dirent.name);
   }
   return out;
 }
@@ -334,6 +317,11 @@ export default defineConfig({
     // tree-shaking plan. The map is built from src/components/{primitives,
     // composites}/<name>/index.ts at config-load time so new components
     // ship subpath-shaped without manual entry maintenance.
+    // Plain functions the package exports beside a client component. As entries they stay out of
+    // its chunk, so a Server Component can call them.
+    "lib/page-range": "src/lib/page-range.ts",
+    "lib/unified-diff": "src/lib/unified-diff.ts",
+    ...discoverClientParts(),
     ...primitiveEntries,
     ...compositeEntries,
   },

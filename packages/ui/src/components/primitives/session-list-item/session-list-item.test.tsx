@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { SessionListItem } from "./session-list-item.js";
 
 describe("SessionListItem", () => {
@@ -58,5 +59,27 @@ describe("SessionListItem", () => {
   it("still renders the status dot when status is provided (regression)", () => {
     render(<SessionListItem title="x" status="running" />);
     expect(screen.getByLabelText("Running")).toBeInTheDocument();
+  });
+});
+
+describe("SessionListItem says everything it shows", () => {
+  it("keeps the run status of a pinned session", () => {
+    render(<SessionListItem title="x" status="failed" pinned />);
+    expect(screen.getByLabelText("Pinned")).toBeInTheDocument();
+    expect(screen.getByLabelText("Failed")).toBeInTheDocument();
+  });
+
+  it("says what the unread number counts", () => {
+    render(<SessionListItem title="Deploy" unread={3} />);
+    expect(screen.getByRole("button", { name: /3 unread/ })).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <SessionListItem title="x" status="running" mode="code" unread={3} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: /Pågår.*kod.*3 olästa/ })).toBeInTheDocument();
   });
 });

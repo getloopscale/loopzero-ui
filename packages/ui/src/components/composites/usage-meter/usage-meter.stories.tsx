@@ -5,7 +5,7 @@ import { UsageMeter } from "./usage-meter.js";
 export default { title: "Composites / Feedback / UsageMeter" };
 
 export const Default: Story = () => (
-  <div className="w-80">
+  <div className="max-w-80">
     <UsageMeter
       title="Last 30 days"
       action={<Badge variant="outline">Upgrade</Badge>}
@@ -26,7 +26,7 @@ export const Default: Story = () => (
 );
 
 export const OverQuota: Story = () => (
-  <div className="w-80">
+  <div className="max-w-80">
     <UsageMeter
       title="This billing period"
       action={<Badge variant="warning">Action needed</Badge>}
@@ -39,7 +39,7 @@ export const OverQuota: Story = () => (
 );
 
 export const Compact: Story = () => (
-  <div className="w-64">
+  <div className="max-w-64">
     <UsageMeter
       compact
       metrics={[
@@ -52,7 +52,13 @@ export const Compact: Story = () => (
 );
 
 export const SingleMetric: Story = () => (
-  <div className="w-80">
+  <div className="max-w-80">
     <UsageMeter title="Seats" metrics={[{ label: "Members", value: 3, max: 5 }]} />
+  </div>
+);
+
+export const Empty: Story = () => (
+  <div className="max-w-80">
+    <UsageMeter title="Last 30 days" metrics={[]} />
   </div>
 );

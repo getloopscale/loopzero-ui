@@ -19,3 +19,13 @@ export const Variants: Story = () => (
     <AutoCompactNotice title="Context near limit" tokensToCompact={120_000} />
   </div>
 );
+
+export const CompactFails: Story = () => (
+  <div className="max-w-xl">
+    <AutoCompactNotice
+      turnsRemaining={2}
+      onCompactNow={() => Promise.reject(new Error("the model is busy"))}
+      onDismiss={() => undefined}
+    />
+  </div>
+);

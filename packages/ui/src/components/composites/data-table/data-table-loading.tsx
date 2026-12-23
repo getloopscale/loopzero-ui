@@ -1,5 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Skeleton } from "../../primitives/skeleton/index.js";
 import { Table } from "../../primitives/table/index.js";
 import type { DataTableColumn } from "./data-table.js";
@@ -14,9 +16,13 @@ export function DataTableLoading<T>(props: {
   className?: string;
 }): ReactNode {
   const { columns, hasExpandColumn, hasActionsColumn, stickyHeader, className } = props;
+  const t = useLabels();
   const totalCols = columns.length + (hasExpandColumn ? 1 : 0) + (hasActionsColumn ? 1 : 0);
   return (
-    <div data-slot="data-table" className={cn("w-full", className)}>
+    <Table.Container data-slot="data-table" aria-busy="true" className={className}>
+      <span role="status" className="sr-only">
+        {t("dataTable.loading")}
+      </span>
       <Table>
         <Table.Header className={stickyHeader ? "bg-card sticky top-0" : undefined}>
           {/* the header reused without a sort affordance (the skeleton is inert) — F-arch-1 */}
@@ -35,13 +41,13 @@ export function DataTableLoading<T>(props: {
               {Array.from({ length: totalCols }, (_, j) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: skeleton cells are positional placeholders
                 <Table.Cell key={`s-${i}-${j}`}>
-                  <Skeleton className="h-4 w-full" />
+                  <Skeleton aria-live="off" aria-hidden="true" className="h-4 w-full" />
                 </Table.Cell>
               ))}
             </Table.Row>
           ))}
         </Table.Body>
       </Table>
-    </div>
+    </Table.Container>
   );
 }

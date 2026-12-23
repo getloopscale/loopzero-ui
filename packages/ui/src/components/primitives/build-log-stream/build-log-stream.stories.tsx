@@ -1,4 +1,5 @@
 import type { Story } from "@ladle/react";
+import { useEffect, useState } from "react";
 import { BuildLogStream, type LogLine } from "./build-log-stream.js";
 
 export default { title: "Primitives / Code / BuildLogStream" };
@@ -94,3 +95,27 @@ export const WithError: Story = () => (
     />
   </div>
 );
+
+export const States: Story = () => (
+  <div className="grid w-full max-w-3xl gap-4">
+    <BuildLogStream lines={[]} height="80px" />
+    <BuildLogStream lines={lines} visibleLevels={new Set(["error"])} height="80px" />
+    <BuildLogStream lines={lines} maxLines={3} filterable={false} height="160px" />
+  </div>
+);
+
+/** One line every 300 ms, with the last one kept in view. */
+export const Following: Story = () => {
+  const [count, setCount] = useState(20);
+  useEffect(() => {
+    const timer = setInterval(() => setCount((before) => Math.min(before + 1, 200)), 300);
+    return () => clearInterval(timer);
+  }, []);
+  const arrived = Array.from({ length: count }, (_, index) => ({
+    id: String(index),
+    timestamp: "10:01:49",
+    level: "info" as const,
+    message: `Step ${index + 1}`,
+  }));
+  return <BuildLogStream lines={arrived} follow height="200px" />;
+};

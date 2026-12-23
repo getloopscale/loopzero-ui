@@ -20,3 +20,5 @@ export const Default: Story = () => (
     ]}
   />
 );
+
+export const Empty: Story = () => <RunningTasksPanel className="max-w-sm" tasks={[]} />;

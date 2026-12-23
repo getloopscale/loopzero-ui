@@ -36,12 +36,12 @@ interface ToolCallProps extends HTMLAttributes<HTMLDivElement> {
 const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
   ({ className, name, summary, detail, defaultOpen, hideIcon, ...props }, ref) => {
     const [open, setOpen] = useState(defaultOpen ?? false);
-    const expandable = detail !== undefined;
+    const expandable = detail !== undefined && detail !== null;
     return (
       <div
         data-slot="tool-call"
         ref={ref}
-        className={cn("border-border/40 bg-muted/30 rounded-md border", className)}
+        className={cn("border-border/40 bg-muted/30 min-w-0 rounded-md border", className)}
         {...props}
       >
         <button
@@ -50,7 +50,7 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
           aria-expanded={expandable ? open : undefined}
           disabled={!expandable}
           className={cn(
-            "flex w-full items-center gap-2 px-3 py-2 text-left",
+            "flex w-full items-center gap-2 rounded-md px-3 py-2 text-left",
             "text-body-sm text-foreground font-sans",
             "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             expandable && "hover:bg-muted/60 cursor-pointer",
@@ -60,13 +60,23 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
             <Wrench className="text-primary size-3.5 shrink-0" aria-hidden="true" />
           ) : null}
           {name ? (
-            <span className="text-code-sm text-muted-foreground font-mono">{name}</span>
+            <span
+              className="text-code-sm text-muted-foreground max-w-[50%] shrink-0 truncate font-mono"
+              title={name}
+            >
+              {name}
+            </span>
           ) : null}
-          <span className="flex-1 truncate">{summary}</span>
+          <span
+            className="min-w-0 flex-1 truncate"
+            title={typeof summary === "string" ? summary : undefined}
+          >
+            {summary}
+          </span>
           {expandable ? (
             <ChevronRight
               className={cn(
-                "text-muted-foreground size-3.5 transition-transform",
+                "text-muted-foreground size-3.5 shrink-0 transition-transform",
                 open && "rotate-90",
               )}
               aria-hidden="true"
@@ -74,7 +84,7 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
           ) : null}
         </button>
         {expandable && open ? (
-          <div className="border-border/40 bg-card border-t px-3 py-2">{detail}</div>
+          <div className="border-border/40 bg-card rounded-b-md border-t px-3 py-2">{detail}</div>
         ) : null}
       </div>
     );

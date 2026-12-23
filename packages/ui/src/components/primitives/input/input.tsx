@@ -5,11 +5,12 @@ import { cn } from "../../../lib/cn.js";
 
 const inputVariants = cva(
   [
-    "border-input bg-card flex w-full rounded-lg border",
+    "border-muted-foreground/75 bg-card flex w-full min-w-0 rounded-lg border",
     "text-foreground placeholder:text-muted-foreground",
     "duration-base ease-out-soft transition-[box-shadow,border-color]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "focus-visible:border-primary",
+    "aria-[invalid=true]:border-destructive",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "file:text-body-sm file:border-0 file:bg-transparent file:font-medium",
   ],
@@ -30,14 +31,14 @@ const inputVariants = cva(
  * Input — text input primitive.
  *
  * Specifics:
- *   - height 40px (h-10) matching default Button md.
+ *   - height 32px at the default density, matching Button md.
+ *   - the border is a mix of --muted-foreground that keeps 3:1 against every surface.
+ *   - `aria-invalid` turns the border to --destructive.
  *   - rounded-lg (8px) — matches buttons (compact Builder identity, 2026-07-16).
  *   - focus uses the brand-colored ring (--ring).
  *   - placeholder uses --muted-foreground.
  *
- * The `size` prop accepts `"sm" | "md" | "lg"`. Default `md` preserves the
- * 40px tall input from before this prop existed. EC-1 (edge-case review):
- * this overrides the native HTML `size` attribute (text-input columns) —
+ * The `size` prop accepts `"sm" | "md" | "lg"`. It overrides the native HTML `size` attribute (text-input columns) —
  * use `{...{ size: 20 } as any}` if you genuinely need the HTML attribute,
  * which is exceedingly rare.
  */

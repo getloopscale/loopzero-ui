@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type MentionItem, MentionMenu } from "./mention-menu.js";
 
@@ -59,7 +60,7 @@ describe("MentionMenu", () => {
     render(
       <MentionMenu open trigger="/" items={items} onSelect={onSelect} onClose={() => undefined} />,
     );
-    await user.click(screen.getByRole("menuitem", { name: /\/undo/i }));
+    await user.click(screen.getByRole("option", { name: /\/undo/i }));
     expect(onSelect).toHaveBeenCalledWith(items[2]);
   });
 
@@ -124,7 +125,66 @@ describe("MentionMenu outside click", () => {
   it("does not call onClose when the pointer goes down inside the menu", () => {
     const onClose = vi.fn();
     render(<MentionMenu open trigger="/" items={items} onSelect={() => {}} onClose={onClose} />);
-    fireEvent.pointerDown(screen.getByRole("menu"));
+    fireEvent.pointerDown(screen.getByRole("listbox"));
     expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+describe("MentionMenu keyboard", () => {
+  const many = Array.from({ length: 30 }, (_, i) => ({ id: `${i}`, label: `/command-${i}` }));
+
+  it("keeps the highlighted item in view", () => {
+    const scrolled = vi.spyOn(HTMLElement.prototype, "scrollIntoView");
+    render(<MentionMenu open trigger="/" items={many} onSelect={() => {}} onClose={() => {}} />);
+    scrolled.mockClear();
+    fireEvent.keyDown(window, { key: "ArrowDown" });
+    expect(scrolled).toHaveBeenCalledWith({ block: "nearest" });
+    expect(scrolled.mock.contexts[0]).toBe(screen.getByRole("option", { name: "/command-1" }));
+    scrolled.mockRestore();
+  });
+
+  it("picks the highlighted item with Tab", () => {
+    const onSelect = vi.fn();
+    render(<MentionMenu open trigger="/" items={many} onSelect={onSelect} onClose={() => {}} />);
+    fireEvent.keyDown(window, { key: "ArrowDown" });
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(onSelect).toHaveBeenCalledWith(many[1]);
+  });
+
+  it("leaves Enter to the input method while a word is being composed", () => {
+    const onSelect = vi.fn();
+    render(<MentionMenu open trigger="/" items={many} onSelect={onSelect} onClose={() => {}} />);
+    fireEvent.keyDown(window, { key: "Enter", isComposing: true });
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("says which item is highlighted", () => {
+    const onActiveChange = vi.fn();
+    render(
+      <MentionMenu
+        open
+        id="menu"
+        trigger="/"
+        items={many}
+        onSelect={() => {}}
+        onClose={() => {}}
+        onActiveChange={onActiveChange}
+      />,
+    );
+    fireEvent.keyDown(window, { key: "ArrowDown" });
+    const active = screen.getByRole("option", { selected: true });
+    expect(active).toHaveTextContent("/command-1");
+    expect(onActiveChange).toHaveBeenLastCalledWith(active.id);
+    expect(screen.getByRole("listbox")).toHaveAttribute("id", "menu");
+  });
+
+  it("speaks the locale of the app", () => {
+    render(
+      <I18nProvider locale="sv">
+        <MentionMenu open trigger="/" items={[]} onSelect={() => {}} onClose={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Kommandon")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Inga träffar");
   });
 });

@@ -1,7 +1,9 @@
-import { Pin } from "lucide-react";
+import { Ban, Check, CircleAlert, Clock, type LucideIcon, Pin } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 /**
  * SessionListItem — single row in the sidebar's Sessions list for a code agent
@@ -17,33 +19,56 @@ import { cn } from "../../../lib/cn.js";
  *     onClick={() => navigate(`/session/${id}`)}
  *   />
  *
- * The status dot maps to the agent run state and animates while running.
+ * The status mark has a shape per agent run state, so it does not depend on color, and it animates
+ * while running. A pinned session keeps its status mark, before the title.
  */
 
 export type SessionRunStatus = "running" | "queued" | "completed" | "failed" | "cancelled";
 export type SessionMode = "chat" | "code" | "infra";
 
-const STATUS_CLASS: Record<SessionRunStatus, string> = {
-  running: "bg-success animate-pulse",
-  queued: "bg-warning",
-  completed: "bg-muted-foreground/50",
-  failed: "bg-destructive",
-  cancelled: "bg-muted-foreground/30",
-};
+/** `running` has no icon: it is the one filled dot. */
+const STATUS: Record<SessionRunStatus, { key: MessageKey; icon?: LucideIcon; className: string }> =
+  {
+    running: { key: "sessionListItem.running", className: "bg-success animate-pulse" },
+    queued: { key: "sessionListItem.queued", icon: Clock, className: "text-warning" },
+    completed: {
+      key: "sessionListItem.completed",
+      icon: Check,
+      className: "text-muted-foreground",
+    },
+    failed: { key: "sessionListItem.failed", icon: CircleAlert, className: "text-destructive" },
+    cancelled: { key: "sessionListItem.cancelled", icon: Ban, className: "text-muted-foreground" },
+  };
 
-const STATUS_LABEL: Record<SessionRunStatus, string> = {
-  running: "Running",
-  queued: "Queued",
-  completed: "Completed",
-  failed: "Failed",
-  cancelled: "Cancelled",
-};
+const MODE_KEY = {
+  chat: "sessionListItem.chat",
+  code: "sessionListItem.code",
+  infra: "sessionListItem.infra",
+} as const satisfies Record<SessionMode, MessageKey>;
 
 const MODE_CLASS: Record<SessionMode, string> = {
   chat: "bg-primary/15 text-primary",
   code: "bg-success/15 text-success",
   infra: "bg-accent text-accent-foreground",
 };
+
+function StatusMark({ status, label }: { status: SessionRunStatus; label: string }) {
+  const { icon: Icon, className } = STATUS[status];
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      title={label}
+      className="grid size-3.5 shrink-0 place-items-center"
+    >
+      {Icon ? (
+        <Icon aria-hidden="true" className={cn("size-3.5", className)} />
+      ) : (
+        <span className={cn("size-2 rounded-full", className)} />
+      )}
+    </span>
+  );
+}
 
 interface SessionListItemProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children" | "title"> {
@@ -79,62 +104,73 @@ const SessionListItem = forwardRef<HTMLButtonElement, SessionListItemProps>(
       ...props
     },
     ref,
-  ) => (
-    <button
-      data-slot="session-list-item"
-      ref={ref}
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-current={active ? "true" : undefined}
-      className={cn(
-        "group grid w-full grid-cols-[auto_1fr_auto] items-center gap-2 rounded-md px-2 py-2 text-left",
-        "duration-base ease-out-soft transition-colors",
-        active
-          ? "bg-muted text-foreground"
-          : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
-        "disabled:cursor-not-allowed disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    >
-      {pinned ? (
-        <Pin className="text-muted-foreground size-3.5 shrink-0" aria-label="Pinned" role="img" />
-      ) : status ? (
-        <span
-          className={cn("size-2 shrink-0 rounded-full", STATUS_CLASS[status])}
-          aria-label={STATUS_LABEL[status]}
-          role="img"
-        />
-      ) : (
-        <span aria-hidden="true" />
-      )}
-      <span className="grid min-w-0">
-        <span className="text-body-sm truncate font-medium">{title}</span>
-        {(mode || timestamp) && (
-          <span className="text-label text-muted-foreground mt-0.5 flex items-center gap-1.5 font-mono">
-            {mode ? (
-              <span
-                className={cn(
-                  "text-label-caps inline-flex h-3.5 items-center rounded px-1 font-medium tracking-wider uppercase",
-                  MODE_CLASS[mode],
-                )}
-              >
-                {mode}
-              </span>
-            ) : null}
-            {timestamp ? <span className="truncate">{timestamp}</span> : null}
-          </span>
+  ) => {
+    const t = useLabels();
+    const mark = status ? <StatusMark status={status} label={t(STATUS[status].key)} /> : null;
+    return (
+      <button
+        data-slot="session-list-item"
+        ref={ref}
+        type="button"
+        onClick={onClick}
+        disabled={disabled}
+        aria-current={active ? "true" : undefined}
+        className={cn(
+          "group grid w-full grid-cols-[auto_1fr_auto] items-center gap-2 rounded-md px-2 py-2 text-left",
+          "duration-base ease-out-soft transition-colors",
+          active
+            ? "bg-muted text-foreground"
+            : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+          "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+          "disabled:cursor-not-allowed disabled:opacity-50",
+          className,
         )}
-      </span>
-      {unread && unread > 0 ? (
-        <span className="bg-primary text-label text-primary-foreground inline-flex min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1.5 font-mono tabular-nums">
-          {unread > 99 ? "99+" : unread}
+        {...props}
+      >
+        {pinned ? (
+          <Pin
+            className="text-muted-foreground size-3.5 shrink-0"
+            aria-label={t("sessionListItem.pinned")}
+            role="img"
+          />
+        ) : (
+          (mark ?? <span aria-hidden="true" />)
+        )}
+        <span className="grid min-w-0">
+          <span className="flex min-w-0 items-center gap-1.5">
+            {pinned ? mark : null}
+            <span
+              className="text-body-sm truncate font-medium"
+              title={typeof title === "string" ? title : undefined}
+            >
+              {title}
+            </span>
+          </span>
+          {(mode || timestamp) && (
+            <span className="text-label text-muted-foreground mt-0.5 flex items-center gap-1.5 font-mono">
+              {mode ? (
+                <span
+                  className={cn(
+                    "text-label-caps inline-flex h-3.5 shrink-0 items-center rounded px-1 font-medium tracking-wider uppercase",
+                    MODE_CLASS[mode],
+                  )}
+                >
+                  {t(MODE_KEY[mode])}
+                </span>
+              ) : null}
+              {timestamp ? <span className="truncate">{timestamp}</span> : null}
+            </span>
+          )}
         </span>
-      ) : null}
-    </button>
-  ),
+        {unread && unread > 0 ? (
+          <span className="bg-primary text-label text-primary-foreground relative inline-flex min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1.5 font-mono tabular-nums">
+            <span aria-hidden="true">{unread > 99 ? "99+" : unread}</span>
+            <span className="sr-only">{t("sessionListItem.unread", { count: unread })}</span>
+          </span>
+        ) : null}
+      </button>
+    );
+  },
 );
 SessionListItem.displayName = "SessionListItem";
 

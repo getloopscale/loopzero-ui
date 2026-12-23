@@ -23,6 +23,7 @@ import type { Element, Root as HastRoot } from "hast";
  * print path still shows the code (PDF cannot run dynamic Mermaid).
  */
 import { type FC, useEffect, useState } from "react";
+import { useLabels } from "../../../../../lib/i18n/use-labels.js";
 import type { SlidePlugin } from "../../plugin.js";
 
 // EC-4: comprehensive SVG tag list (mermaid 11.x output across diagram types).
@@ -145,6 +146,7 @@ export interface MermaidPluginOptions {
  * pre-formatted source view + an `aria-label` hint (EC-10).
  */
 export const MermaidDiagram: FC<{ source: string; theme?: string }> = ({ source, theme }) => {
+  const t = useLabels();
   const [svg, setSvg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -198,6 +200,7 @@ export const MermaidDiagram: FC<{ source: string; theme?: string }> = ({ source,
         aria-label={error}
         className="loopzero-slide-mermaid-host"
       >
+        <p style={{ fontSize: "0.7em", overflowWrap: "anywhere" }}>{error}</p>
         <pre style={{ fontSize: "0.8em", opacity: 0.7, whiteSpace: "pre-wrap" }}>{source}</pre>
       </div>
     );
@@ -210,7 +213,7 @@ export const MermaidDiagram: FC<{ source: string; theme?: string }> = ({ source,
         data-loopzero-slide-mermaid
         data-state="ready"
         role="img"
-        aria-label="Mermaid diagram"
+        aria-label={t("slide.diagram")}
         className="loopzero-slide-mermaid-host"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: mermaid.render() output is trusted (lib-generated SVG, not user markup)
         dangerouslySetInnerHTML={{ __html: svg }}
@@ -222,7 +225,7 @@ export const MermaidDiagram: FC<{ source: string; theme?: string }> = ({ source,
       data-loopzero-slide-mermaid
       data-state="loading"
       role="img"
-      aria-label="Mermaid diagram"
+      aria-label={t("slide.diagram")}
       className="loopzero-slide-mermaid-host"
     >
       <pre style={{ fontSize: "0.7em", opacity: 0.4, whiteSpace: "pre-wrap" }}>{source}</pre>

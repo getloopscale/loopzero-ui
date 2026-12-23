@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { ExportChatDialog } from "./export-chat-dialog.js";
 
 describe("ExportChatDialog", () => {
@@ -75,5 +76,67 @@ describe("ExportChatDialog when the offered formats change", () => {
     fireEvent.click(screen.getByTestId("export-chat-submit"));
     await waitFor(() => expect(onExport).toHaveBeenCalledWith("json"));
     expect(onExport).not.toHaveBeenCalledWith("markdown");
+  });
+});
+
+describe("ExportChatDialog as a modal", () => {
+  it("takes focus when it opens and closes with Escape", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<ExportChatDialog open onOpenChange={onOpenChange} onExport={() => {}} />);
+    expect(screen.getByRole("dialog", { name: "Export chat" })).toContainElement(
+      document.activeElement as HTMLElement,
+    );
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("keeps Tab inside", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <ExportChatDialog open onOpenChange={() => {}} onExport={() => {}} />
+        <button type="button">behind</button>
+      </>,
+    );
+    for (let i = 0; i < 6; i++) {
+      await user.tab();
+      expect(screen.getByText("behind")).not.toHaveFocus();
+    }
+  });
+
+  it("stays open with the choice and says why the export failed", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(
+      <ExportChatDialog
+        open
+        onOpenChange={onOpenChange}
+        onExport={() => Promise.reject(new Error("disk full"))}
+      />,
+    );
+    await user.click(screen.getByTestId("export-format-json"));
+    await user.click(screen.getByTestId("export-chat-submit"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("disk full");
+    expect(screen.getByTestId("export-format-json")).toBeChecked();
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("says there is nothing to export to when no format is offered", () => {
+    render(
+      <ExportChatDialog open availableFormats={[]} onOpenChange={() => {}} onExport={() => {}} />,
+    );
+    expect(screen.getByText("No export format is available.")).toBeInTheDocument();
+    expect(screen.getByTestId("export-chat-submit")).toBeDisabled();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ExportChatDialog open onOpenChange={() => {}} onExport={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("dialog", { name: "Exportera chatten" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Avbryt" })).toBeInTheDocument();
   });
 });

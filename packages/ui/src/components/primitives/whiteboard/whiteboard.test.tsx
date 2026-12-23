@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { Whiteboard, type WhiteboardData } from "./whiteboard.js";
 
 const emptyScene: WhiteboardData = {
@@ -181,5 +182,49 @@ describe("Whiteboard onValidationError", () => {
       />,
     );
     expect(onValidationError).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("Whiteboard without a mouse", () => {
+  const viewBox = () => screen.getByRole("img").getAttribute("viewBox");
+
+  it("moves with the arrows, zooms with plus and minus, and goes back with zero", () => {
+    render(<Whiteboard data={sampleScene} />);
+    const board = screen.getByRole("img");
+    expect(board).toHaveAttribute("tabindex", "0");
+    const start = viewBox();
+    fireEvent.keyDown(board, { key: "ArrowRight" });
+    expect(viewBox()).toBe("40 0 400 300");
+    fireEvent.keyDown(board, { key: "+" });
+    expect(Number(viewBox()?.split(" ")[2])).toBeLessThan(400);
+    fireEvent.keyDown(board, { key: "0" });
+    expect(viewBox()).toBe(start);
+  });
+
+  it("says that a drawing is empty or could not be read", () => {
+    const { rerender } = render(<Whiteboard data={emptyScene} />);
+    expect(screen.getByText("Nothing drawn yet")).toBeInTheDocument();
+    rerender(<Whiteboard data={{ version: 1, elements: "?" }} />);
+    expect(screen.getByText("This drawing could not be read")).toBeInTheDocument();
+    rerender(<Whiteboard data={sampleScene} />);
+    expect(screen.queryByText("Nothing drawn yet")).toBeNull();
+  });
+
+  it("can be a still picture that leaves scrolling to the page", () => {
+    render(<Whiteboard data={sampleScene} interactive={false} />);
+    const board = screen.getByRole("img");
+    expect(board).not.toHaveAttribute("tabindex");
+    const wheel = new WheelEvent("wheel", { deltaY: 10, cancelable: true, bubbles: true });
+    board.dispatchEvent(wheel);
+    expect(wheel.defaultPrevented).toBe(false);
+  });
+
+  it("speaks the locale of the app", () => {
+    render(
+      <I18nProvider locale="sv">
+        <Whiteboard data={emptyScene} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("img", { name: "Diagram på skrivtavla" })).toBeInTheDocument();
   });
 });

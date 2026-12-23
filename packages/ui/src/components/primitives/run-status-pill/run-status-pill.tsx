@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertCircle,
   CheckCircle2,
@@ -10,6 +12,9 @@ import {
 import { forwardRef, type HTMLAttributes } from "react";
 
 import { cn } from "../../../lib/cn.js";
+import type { MessageKey } from "../../../lib/i18n/index.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
 /**
  * RunStatusPill — compact status indicator for Run/Task lifecycle states.
@@ -28,7 +33,7 @@ export interface RunStatusPillProps extends Omit<HTMLAttributes<HTMLSpanElement>
 
 interface StatusMeta {
   icon: LucideIcon;
-  label: string;
+  label: MessageKey;
   className: string;
   spin?: boolean;
 }
@@ -36,49 +41,51 @@ interface StatusMeta {
 const STATUS_META: Record<RunStatus, StatusMeta> = {
   queued: {
     icon: Clock,
-    label: "Queued",
+    label: "runStatusPill.queued",
     className: "border-border bg-muted text-muted-foreground",
   },
   in_progress: {
     icon: Loader2,
-    label: "In progress",
-    className: "border-primary/40 bg-primary/10 text-primary",
+    label: "runStatusPill.inProgress",
+    className: "border-primary/40 bg-card text-primary",
     spin: true,
   },
   finished: {
     icon: CheckCircle2,
-    label: "Done",
-    className: "border-success/40 bg-success/10 text-success",
+    label: "runStatusPill.finished",
+    className: "border-success/40 bg-card text-success",
   },
   error: {
     icon: AlertCircle,
-    label: "Error",
-    className: "border-destructive/40 bg-destructive/10 text-destructive",
+    label: "runStatusPill.error",
+    className: "border-destructive/40 bg-card text-destructive",
   },
   cancelled: {
     icon: XCircle,
-    label: "Cancelled",
+    label: "runStatusPill.cancelled",
     className: "border-border bg-muted text-muted-foreground",
   },
   interrupted: {
     icon: PauseCircle,
-    label: "Interrupted",
-    className: "border-warning/40 bg-warning/10 text-warning",
+    label: "runStatusPill.interrupted",
+    className: "border-warning/40 bg-card text-warning",
   },
 };
 
 export const RunStatusPill = forwardRef<HTMLSpanElement, RunStatusPillProps>(
   ({ status, detail, className, "data-testid": dataTestId, ...rest }, ref) => {
+    const t = useLabels();
+    const inLiveRegion = useInLiveRegion();
     const meta = STATUS_META[status];
     const Icon = meta.icon;
     return (
       <span
         data-slot="run-status-pill"
         ref={ref}
-        role="status"
-        aria-live="polite"
+        role={inLiveRegion ? undefined : "status"}
+        aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium",
+          "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium [overflow-wrap:anywhere]",
           meta.className,
           className,
         )}
@@ -86,10 +93,13 @@ export const RunStatusPill = forwardRef<HTMLSpanElement, RunStatusPillProps>(
         data-status={status}
         {...rest}
       >
-        <Icon className={cn("size-3", meta.spin && "animate-spin")} aria-hidden />
-        <span>{meta.label}</span>
+        <Icon className={cn("size-3 shrink-0", meta.spin && "animate-spin")} aria-hidden />
+        <span>{t(meta.label)}</span>
         {detail !== undefined && detail.length > 0 && (
-          <span className="text-muted-foreground" data-testid="run-status-detail">
+          <span
+            className="text-muted-foreground min-w-0 shrink-[999]"
+            data-testid="run-status-detail"
+          >
             {" · "}
             {detail}
           </span>

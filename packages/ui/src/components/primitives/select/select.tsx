@@ -15,14 +15,15 @@ import { cn } from "../../../lib/cn.js";
  */
 const selectTriggerVariants = cva(
   [
-    "border-input bg-card flex w-full items-center justify-between gap-2 rounded-lg border",
+    "border-muted-foreground/75 bg-card flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border text-left",
     "text-foreground placeholder:text-muted-foreground",
     "duration-base ease-out-soft transition-[border-color,box-shadow]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "focus-visible:border-primary",
     "data-[placeholder]:text-muted-foreground",
+    "aria-[invalid=true]:border-destructive",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    "[&>span]:line-clamp-1",
+    "[&>span]:line-clamp-1 [&>span]:min-w-0 [&>span]:break-all",
   ],
   {
     variants: {
@@ -89,7 +90,7 @@ const SelectScrollUpButton = forwardRef<
     className={cn("flex cursor-default items-center justify-center py-1", className)}
     {...props}
   >
-    <ChevronUp className="size-4" />
+    <ChevronUp className="size-4" aria-hidden="true" />
   </SelectPrimitive.ScrollUpButton>
 ));
 SelectScrollUpButton.displayName = "Select.ScrollUpButton";
@@ -104,7 +105,7 @@ const SelectScrollDownButton = forwardRef<
     className={cn("flex cursor-default items-center justify-center py-1", className)}
     {...props}
   >
-    <ChevronDown className="size-4" />
+    <ChevronDown className="size-4" aria-hidden="true" />
   </SelectPrimitive.ScrollDownButton>
 ));
 SelectScrollDownButton.displayName = "Select.ScrollDownButton";
@@ -112,16 +113,18 @@ SelectScrollDownButton.displayName = "Select.ScrollDownButton";
 const SelectContent = forwardRef<
   ElementRef<typeof SelectPrimitive.Content>,
   ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
->(({ className, children, position = "popper", ...props }, ref) => (
+>(({ className, children, position = "popper", collisionPadding = 8, ...props }, ref) => (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       data-slot="select-content"
       ref={ref}
       position={position}
+      collisionPadding={collisionPadding}
       className={cn(
         "bg-popover text-popover-foreground relative z-50 min-w-[12rem] overflow-hidden rounded-lg border shadow-md",
         "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
         "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
+        "max-h-[var(--radix-select-content-available-height)] max-w-[var(--radix-select-content-available-width)]",
         position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
         className,
       )}
@@ -180,7 +183,9 @@ const SelectItem = forwardRef<
         <Check className="text-primary size-3.5" aria-hidden="true" />
       </SelectPrimitive.ItemIndicator>
     </span>
-    <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    <span className="min-w-0 [overflow-wrap:anywhere]">
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    </span>
   </SelectPrimitive.Item>
 ));
 SelectItem.displayName = "Select.Item";

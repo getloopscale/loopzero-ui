@@ -3,6 +3,7 @@ import { Check, Moon, Palette, Sun } from "lucide-react";
 import type { JSX } from "react";
 import { useEffect, useState } from "react";
 import { cn } from "../lib/cn.js";
+import { useLabels } from "../lib/i18n/use-labels.js";
 import { useTheme } from "./theme-provider.js";
 
 interface ThemeSwitcherProps {
@@ -22,6 +23,7 @@ interface ThemeSwitcherProps {
  */
 function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps): JSX.Element {
   const { theme, themes, setTheme, mode, toggleMode } = useTheme();
+  const t = useLabels();
 
   // `false` on the server AND on the client's first render — which is what makes the two agree.
   // Flipping it in an effect is the documented way to render something only the client can know
@@ -32,7 +34,7 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
   }, []);
 
   return (
-    <div className={cn("inline-flex items-center gap-1", className)}>
+    <div className={cn("inline-flex max-w-full items-center gap-1", className)}>
       {/* LOW-006: announce theme + mode changes to assistive tech. The
        * Provider applies tokens via `data-theme`/`data-mode` (visual cue),
        * but screen-reader users get no feedback without this aria-live
@@ -51,54 +53,67 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
        * Announcing at mount would also be wrong — a screen reader would read the theme aloud on
        * every page load, which `aria-live="polite"` is meant to avoid. */}
       <span aria-live="polite" aria-atomic="true" className="sr-only">
-        {mounted ? `Theme: ${theme.label}, mode: ${mode}` : ""}
+        {mounted
+          ? t(mode === "light" ? "themeSwitcher.statusLight" : "themeSwitcher.statusDark", {
+              theme: theme.label,
+            })
+          : ""}
       </span>
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
           <button
             type="button"
-            aria-label={`Theme: ${theme.label}`}
+            aria-label={t("themeSwitcher.theme", { theme: theme.label })}
             className={cn(
-              "border-border/60 bg-card inline-flex h-9 items-center gap-2 rounded-lg border px-3",
+              "border-border/60 bg-card inline-flex h-9 min-w-0 items-center gap-2 rounded-lg border px-3",
               "text-body-sm text-foreground font-sans font-medium",
               "hover:bg-muted transition-colors",
               "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             )}
           >
-            <Palette className="text-primary size-4" aria-hidden="true" />
-            <span>{theme.label}</span>
+            <Palette className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <span className="truncate" title={theme.label}>
+              {theme.label}
+            </span>
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
           <DropdownMenu.Content
             align="end"
             sideOffset={6}
+            collisionPadding={8}
             className={cn(
-              "bg-popover text-popover-foreground z-50 min-w-[16rem] overflow-hidden rounded-lg border p-1 shadow-md",
+              "bg-popover text-popover-foreground z-50 min-w-[16rem] rounded-lg border p-1 shadow-md",
+              "max-h-[var(--radix-dropdown-menu-content-available-height)] max-w-[min(24rem,calc(100vw-1rem))]",
+              "overflow-x-hidden overflow-y-auto [overflow-wrap:anywhere]",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
           >
-            {themes.map((t) => (
-              <DropdownMenu.Item
-                key={t.name}
-                onSelect={() => setTheme(t.name)}
-                className={cn(
-                  "flex cursor-pointer items-start justify-between gap-3 rounded-md px-2 py-2",
-                  "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
-                )}
-              >
-                <span className="flex min-w-0 flex-col">
-                  <span className="text-body-sm font-medium">{t.label}</span>
-                  {t.description ? (
-                    <span className="text-body-sm text-muted-foreground">{t.description}</span>
+            <DropdownMenu.RadioGroup value={theme.name} onValueChange={setTheme}>
+              {themes.map((option) => (
+                <DropdownMenu.RadioItem
+                  key={option.name}
+                  value={option.name}
+                  className={cn(
+                    "flex cursor-pointer items-start justify-between gap-3 rounded-md px-2 py-2",
+                    "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
+                  )}
+                >
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-body-sm font-medium">{option.label}</span>
+                    {option.description ? (
+                      <span className="text-body-sm text-muted-foreground">
+                        {option.description}
+                      </span>
+                    ) : null}
+                  </span>
+                  {option.name === theme.name ? (
+                    <Check className="text-primary mt-1 size-4 shrink-0" aria-hidden="true" />
                   ) : null}
-                </span>
-                {t.name === theme.name ? (
-                  <Check className="text-primary mt-1 size-4 shrink-0" aria-hidden="true" />
-                ) : null}
-              </DropdownMenu.Item>
-            ))}
+                </DropdownMenu.RadioItem>
+              ))}
+            </DropdownMenu.RadioGroup>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
@@ -131,19 +146,21 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
            * the placeholder is `size-4`, so nothing shifts when the icon arrives.
            */
           aria-label={
-            mounted ? `Switch to ${mode === "light" ? "dark" : "light"} mode` : "Switch colour mode"
+            mounted
+              ? t(mode === "light" ? "themeSwitcher.toDark" : "themeSwitcher.toLight")
+              : t("themeSwitcher.toggleMode")
           }
           className={cn(
-            "border-border/60 bg-card inline-flex size-9 items-center justify-center rounded-lg border",
+            "border-border/60 bg-card inline-flex size-9 shrink-0 items-center justify-center rounded-lg border",
             "text-foreground hover:bg-muted transition-colors",
             "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
           )}
         >
           {mounted ? (
             mode === "light" ? (
-              <Moon className="size-4" />
+              <Moon className="size-4" aria-hidden="true" />
             ) : (
-              <Sun className="size-4" />
+              <Sun className="size-4" aria-hidden="true" />
             )
           ) : (
             <span className="size-4" aria-hidden="true" />

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { ToolResult } from "./tool-result.js";
 
 describe("ToolResult", () => {
@@ -18,6 +19,22 @@ describe("ToolResult", () => {
     const { container } = render(<ToolResult variant="json">{`{"k":1}`}</ToolResult>);
     const pre = container.querySelector("pre");
     expect(pre).not.toBeNull();
-    expect(pre?.className).toContain("text-primary-glow");
+    expect(pre?.className).toMatch(/(^|\s)text-primary(\s|$)/);
+  });
+});
+
+describe("ToolResult: access", () => {
+  it("scrolls code from the keyboard, in a named region", () => {
+    render(<ToolResult variant="code">npm test</ToolResult>);
+    expect(screen.getByRole("region", { name: "Tool result" })).toHaveAttribute("tabindex", "0");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ToolResult variant="json">{"{}"}</ToolResult>
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Verktygets resultat" })).toBeInTheDocument();
   });
 });

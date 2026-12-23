@@ -1,7 +1,11 @@
+"use client";
+
 import { MoreHorizontal } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { DropdownMenu } from "../../primitives/dropdown-menu/index.js";
+import { EmptyState } from "../../primitives/empty-state/index.js";
 import { Table } from "../../primitives/table/index.js";
 import type { DataTableColumn, DataTableSort } from "./data-table.js";
 
@@ -14,11 +18,12 @@ export function DataTableHeaderRow<T>(props: {
   hasActionsColumn?: boolean;
 }): ReactNode {
   const { columns, sort, onSortClick, hasExpandColumn = false, hasActionsColumn = false } = props;
+  const t = useLabels();
   return (
     <Table.Row>
       {hasExpandColumn ? (
         <Table.HeaderCell>
-          <span className="sr-only">Expand</span>
+          <span className="sr-only">{t("dataTable.expand")}</span>
         </Table.HeaderCell>
       ) : null}
       {columns.map((col) => {
@@ -38,7 +43,7 @@ export function DataTableHeaderRow<T>(props: {
       })}
       {hasActionsColumn ? (
         <Table.HeaderCell>
-          <span className="sr-only">Actions</span>
+          <span className="sr-only">{t("dataTable.actions")}</span>
         </Table.HeaderCell>
       ) : null}
     </Table.Row>
@@ -47,11 +52,12 @@ export function DataTableHeaderRow<T>(props: {
 
 /** Row-actions dropdown cell shared by both DataTable bodies. */
 export function DataTableRowActionsCell(props: { children: ReactNode }): ReactNode {
+  const t = useLabels();
   return (
     <Table.Cell align="right">
       <DropdownMenu>
         <DropdownMenu.Trigger
-          aria-label="Row actions"
+          aria-label={t("dataTable.rowActions")}
           className={cn(
             "inline-flex size-7 items-center justify-center rounded-md",
             "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -63,6 +69,21 @@ export function DataTableRowActionsCell(props: { children: ReactNode }): ReactNo
         <DropdownMenu.Content align="end">{props.children}</DropdownMenu.Content>
       </DropdownMenu>
     </Table.Cell>
+  );
+}
+
+/** What a table without rows shows unless the app passes its own `emptyState`. */
+export function DataTableEmpty(props: { emptyState?: ReactNode; className?: string }): ReactNode {
+  const t = useLabels();
+  return (
+    <div data-slot="data-table" className={cn("w-full", props.className)}>
+      {props.emptyState ?? (
+        <EmptyState
+          title={t("dataTable.emptyTitle")}
+          description={t("dataTable.emptyDescription")}
+        />
+      )}
+    </div>
   );
 }
 

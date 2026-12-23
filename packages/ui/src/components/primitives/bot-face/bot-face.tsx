@@ -63,12 +63,18 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
 
     useEffect(() => {
       if (!tracking) return;
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-      const eyes = gaze.current;
+      // Read on every move: the person can ask for less motion while the page is open.
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
       let frame = 0;
       const onMove = (event: PointerEvent) => {
         cancelAnimationFrame(frame);
+        if (reduced?.matches) {
+          if (gaze.current) gaze.current.style.transform = "";
+          return;
+        }
         frame = requestAnimationFrame(() => {
+          // `morph` mounts new eyes with each look, so they are found when they are needed.
+          const eyes = gaze.current;
           const box = svg.current?.getBoundingClientRect();
           if (!box || !eyes) return;
           const dx = event.clientX - (box.left + box.width / 2);
@@ -82,7 +88,7 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       return () => {
         cancelAnimationFrame(frame);
         window.removeEventListener("pointermove", onMove);
-        if (eyes) eyes.style.transform = "";
+        if (gaze.current) gaze.current.style.transform = "";
       };
     }, [tracking]);
 

@@ -109,3 +109,9 @@ export const FullStream: Story = () => (
     <AgentStream items={items} />
   </div>
 );
+
+export const Empty: Story = () => (
+  <div className="max-w-2xl">
+    <AgentStream items={[]} />
+  </div>
+);

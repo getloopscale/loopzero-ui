@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 
 import { ThinkingLevelSelector } from "./thinking-level-selector.js";
 
@@ -37,5 +38,25 @@ describe("ThinkingLevelSelector", () => {
       <ThinkingLevelSelector value="medium" inheritedValue="medium" onChange={() => {}} disabled />,
     );
     expect(screen.getByRole("combobox")).toBeDisabled();
+  });
+});
+
+describe("ThinkingLevelSelector in use", () => {
+  it("speaks Swedish inside a Swedish provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ThinkingLevelSelector value="inherited" inheritedValue="low" onChange={() => {}} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("combobox", { name: "Tankenivå" })).toHaveDisplayValue("Ärvd: låg");
+  });
+});
+
+describe("ThinkingLevelSelector in a form", () => {
+  it("takes the id and the name the field gives it", () => {
+    render(
+      <ThinkingLevelSelector id="level" aria-label="Effort" value="low" onChange={() => {}} />,
+    );
+    expect(screen.getByRole("combobox", { name: "Effort" })).toHaveAttribute("id", "level");
   });
 });

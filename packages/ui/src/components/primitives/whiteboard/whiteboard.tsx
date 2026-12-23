@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { type KeyboardEvent, useEffect, useId, useMemo, useRef } from "react";
 /**
  * `<Whiteboard>` — view-only primitive that turns a JSON scene into a
  * hand-drawn SVG. Lives in the isolated subpath `loopzero-ui/whiteboard`.
  */
 import rough from "roughjs";
 import type { RoughGenerator } from "roughjs/bin/generator.js";
+import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { renderScene } from "./render/scene.js";
 import type { WhiteboardScene, WhiteboardSceneInput } from "./schema.js";
 import { type ValidationError, validateScene } from "./validate.js";
@@ -29,6 +31,11 @@ export interface WhiteboardProps {
   fitOnLoad?: boolean;
   /** Called once per validation failure with the list of errors (EC-6: in useEffect, not render). */
   onValidationError?: (errors: ValidationError[]) => void;
+  /**
+   * Whether the drawing can be moved and zoomed: drag, wheel, and with the focus on it the arrow
+   * keys, `+`, `-` and `0`. Turn it off for a still picture that lets the page scroll. Default true.
+   */
+  interactive?: boolean;
   /** Accessible label for the SVG (defaults to "Whiteboard diagram"). */
   "aria-label"?: string;
 }
@@ -110,6 +117,10 @@ function computeBounds(scene: WhiteboardScene): {
   return { minX, minY, maxX, maxY };
 }
 
+/** How far one press of a key moves (in scene units at zoom 1) and zooms (as an exponent). */
+const KEY_PAN = 40;
+const KEY_ZOOM = 0.2;
+
 export function Whiteboard({
   data,
   className,
@@ -117,8 +128,11 @@ export function Whiteboard({
   initialCenter,
   fitOnLoad,
   onValidationError,
+  interactive = true,
   "aria-label": ariaLabel,
 }: WhiteboardProps) {
+  const t = useLabels();
+  const helpId = useId();
   const validation = useMemo(() => validateScene(data), [data]);
   const scene = validation.ok ? validation.scene : null;
 
@@ -164,29 +178,64 @@ export function Whiteboard({
     fitTo(bounds, { width: sceneWidth, height: sceneHeight });
   }, [fitOnLoad, scene, sceneWidth, sceneHeight, fitTo]);
 
-  const handlers = usePointerPan(svgRef, viewport, {
-    width: sceneWidth,
-    height: sceneHeight,
-  });
+  const size = useMemo(
+    () => ({ width: sceneWidth, height: sceneHeight }),
+    [sceneWidth, sceneHeight],
+  );
+  const pointer = usePointerPan(svgRef, viewport, size, interactive);
 
-  const label = ariaLabel ?? "Whiteboard diagram";
+  const onKeyDown = (e: KeyboardEvent<SVGSVGElement>) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const zoom = (delta: number) => viewport.zoomAt(size.width / 2, size.height / 2, delta, size);
+    const moves: Record<string, () => void> = {
+      ArrowLeft: () => viewport.pan(KEY_PAN, 0),
+      ArrowRight: () => viewport.pan(-KEY_PAN, 0),
+      ArrowUp: () => viewport.pan(0, KEY_PAN),
+      ArrowDown: () => viewport.pan(0, -KEY_PAN),
+      "+": () => zoom(KEY_ZOOM),
+      "=": () => zoom(KEY_ZOOM),
+      "-": () => zoom(-KEY_ZOOM),
+      "0": viewport.reset,
+    };
+    const move = moves[e.key];
+    if (!move) return;
+    e.preventDefault();
+    move();
+  };
+
+  const label = ariaLabel ?? t("whiteboard.label");
+
+  const message = !scene
+    ? t("whiteboard.invalid")
+    : scene.elements.length === 0
+      ? t("whiteboard.empty")
+      : null;
 
   return (
     <svg
       data-slot="whiteboard"
       ref={svgRef}
-      viewBox={viewport.viewBox({ width: sceneWidth, height: sceneHeight })}
+      viewBox={viewport.viewBox(size)}
       width={sceneWidth}
       height={sceneHeight}
-      className={className}
+      className={cn(
+        "h-auto max-w-full",
+        interactive &&
+          "focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+        className,
+      )}
       role="img"
       aria-label={label}
+      aria-describedby={interactive ? helpId : undefined}
+      tabIndex={interactive ? 0 : undefined}
       xmlns="http://www.w3.org/2000/svg"
       data-whiteboard-state={scene ? "ok" : "invalid"}
-      style={{ touchAction: "none", userSelect: "none" }}
-      {...handlers}
+      {...(interactive
+        ? { ...pointer, onKeyDown, style: { touchAction: "none", userSelect: "none" } }
+        : undefined)}
     >
       <title>{label}</title>
+      {interactive ? <desc id={helpId}>{t("whiteboard.help")}</desc> : null}
       {sceneBackground ? (
         <rect
           x={0}
@@ -198,6 +247,18 @@ export function Whiteboard({
         />
       ) : null}
       {scene && generator ? renderScene(scene, generator) : null}
+      {message ? (
+        <text
+          x={sceneWidth / 2}
+          y={sceneHeight / 2}
+          textAnchor="middle"
+          fill="currentColor"
+          fillOpacity={0.7}
+          fontSize={14}
+        >
+          {message}
+        </text>
+      ) : null}
     </svg>
   );
 }

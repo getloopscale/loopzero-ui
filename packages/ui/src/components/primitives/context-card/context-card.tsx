@@ -16,7 +16,7 @@ interface ContextCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
 /**
  * ContextCard — generic "informational" card for the right inspector.
  *
- * Used as the "Contexto" card on Files screens: illustration / icon, title,
+ * Used as the "Context" card on Files screens: illustration / icon, title,
  * short description. Inert by design — no actions.
  */
 const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
@@ -27,7 +27,7 @@ const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
         data-slot="context-card"
         ref={ref}
         className={cn(
-          "border-border/40 bg-muted/30 grid content-start gap-3 rounded-xl border p-4",
+          "border-border/40 bg-muted/30 grid grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-xl border p-4",
           className,
         )}
         {...props}
@@ -37,8 +37,16 @@ const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
         ) : (
           <Icon className="text-primary size-5" aria-hidden="true" />
         )}
-        {title ? <h3 className="font-display text-title-md tracking-tight">{title}</h3> : null}
-        {description ? <p className="text-body-sm text-muted-foreground">{description}</p> : null}
+        {title ? (
+          <h3 className="font-display text-title-md tracking-tight [overflow-wrap:anywhere]">
+            {title}
+          </h3>
+        ) : null}
+        {description ? (
+          <p className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]">
+            {description}
+          </p>
+        ) : null}
       </section>
     );
   },

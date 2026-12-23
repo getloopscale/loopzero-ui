@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { type GatewayStatus, GatewayStatusIndicator } from "./gateway-status-indicator.js";
 
 describe("GatewayStatusIndicator", () => {
@@ -50,5 +51,24 @@ describe("GatewayStatusIndicator", () => {
   it("formats sub-millisecond latency as <1ms", () => {
     render(<GatewayStatusIndicator status="online" latencyMs={0.4} />);
     expect(screen.getByTestId("gateway-latency").textContent).toBe("<1ms");
+  });
+
+  it("puts the latency in the accessible name", () => {
+    render(<GatewayStatusIndicator status="online" latencyMs={47} />);
+    expect(screen.getByRole("img", { name: "Gateway online, 47ms" })).toBeInTheDocument();
+  });
+
+  it("names a compact dot for the mouse too", () => {
+    render(<GatewayStatusIndicator status="offline" variant="compact" />);
+    expect(screen.getByTitle("Gateway offline")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <GatewayStatusIndicator status="degraded" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("img", { name: "Gatewayen har störningar" })).toBeInTheDocument();
   });
 });

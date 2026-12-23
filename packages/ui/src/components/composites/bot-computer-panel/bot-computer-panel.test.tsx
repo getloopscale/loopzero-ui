@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotComputerPanel, type BotComputerState } from "./bot-computer-panel.js";
 
@@ -69,5 +71,53 @@ describe("BotComputerPanel", () => {
     expect(document.querySelector("input")?.closest("[inert]")).not.toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Open Scout's screen" }));
     expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it("waits for the action, keeps the focus and says why it failed", async () => {
+    let fail = (_: Error) => {};
+    render(
+      <BotComputerPanel
+        botName="Scout"
+        state="watching"
+        {...handlers()}
+        onTakeOver={() =>
+          new Promise((_, reject) => {
+            fail = reject;
+          })
+        }
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Take control" }));
+    expect(screen.getByRole("button", { name: "Take control" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Stop watching" })).toBeDisabled();
+    fail(new Error("The computer is asleep"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("The computer is asleep");
+    expect(screen.getByRole("button", { name: "Take control" })).toBeEnabled();
+  });
+
+  it("keeps the focus on the button when the control changes hands", async () => {
+    function Panel() {
+      const [state, setState] = useState<BotComputerState>("watching");
+      return (
+        <BotComputerPanel
+          botName="Scout"
+          state={state}
+          onTakeOver={() => setState("person")}
+          onGiveBack={() => setState("watching")}
+        />
+      );
+    }
+    render(<Panel />);
+    await userEvent.click(screen.getByRole("button", { name: "Take control" }));
+    expect(await screen.findByRole("button", { name: "Give it back" })).toHaveFocus();
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotComputerPanel botName="Atlas" state="busy" />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("En annan bot använder datorn");
   });
 });

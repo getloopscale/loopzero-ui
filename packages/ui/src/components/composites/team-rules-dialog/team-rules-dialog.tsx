@@ -1,8 +1,11 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import { useState } from "react";
-import { type AsyncAction, useAsyncAction } from "../../../lib/use-async-action.js";
+import { useRef, useState } from "react";
+import { ActionError } from "../../../lib/bot-face/action-error.js";
+import { useBotAction } from "../../../lib/bot-face/use-bot-action.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import type { AsyncAction } from "../../../lib/use-async-action.js";
 import { Button } from "../../primitives/button/index.js";
 import { Dialog } from "../../primitives/dialog/index.js";
 import { FormField } from "../../primitives/form-field/index.js";
@@ -20,17 +23,17 @@ export interface TeamRulesDialogLabels {
   error: string;
 }
 
-const DEFAULT_LABELS: TeamRulesDialogLabels = {
-  title: "Team rules",
-  description: "Every bot reads these rules before it answers.",
-  rules: "Rules",
-  reset: "Restore the original rules",
-  save: "Save rules",
-  saving: "Saving",
-  cancel: "Cancel",
-  close: "Close",
-  error: "The rules were not saved",
-};
+const defaultLabels = (t: ReturnType<typeof useLabels>): TeamRulesDialogLabels => ({
+  title: t("teamRulesDialog.title"),
+  description: t("teamRulesDialog.description"),
+  rules: t("teamRulesDialog.rules"),
+  reset: t("teamRulesDialog.reset"),
+  save: t("teamRulesDialog.save"),
+  saving: t("bot.saving"),
+  cancel: t("bot.cancel"),
+  close: t("bot.close"),
+  error: t("teamRulesDialog.error"),
+});
 
 export interface TeamRulesDialogProps {
   open: boolean;
@@ -63,6 +66,7 @@ function TeamRulesForm({
   action,
 }: FormProps) {
   const [draft, setDraft] = useState(rules);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -75,12 +79,13 @@ function TeamRulesForm({
         <Dialog.Title>{text.title}</Dialog.Title>
         <Dialog.Description>{text.description}</Dialog.Description>
       </Dialog.Header>
-      <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto px-6 py-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto px-6 py-3 [overflow-wrap:anywhere]">
         {children}
         <FormField>
           <FormField.Label>{text.rules}</FormField.Label>
           <FormField.Control>
             <Textarea
+              ref={field}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               rows={10}
@@ -96,17 +101,16 @@ function TeamRulesForm({
             variant="ghost"
             className="w-fit"
             disabled={action.pending}
-            onClick={() => setDraft(originalRules)}
+            onClick={() => {
+              setDraft(originalRules);
+              field.current?.focus();
+            }}
           >
             {text.reset}
           </Button>
         ) : null}
       </div>
-      {action.error ? (
-        <p role="alert" className="text-body-sm text-destructive px-6 pt-3 break-words">
-          {text.error}: {action.error}
-        </p>
-      ) : null}
+      <ActionError what={text.error} reason={action.error} className="px-6 pt-3" />
       <Dialog.Footer>
         <Button
           type="button"
@@ -126,8 +130,8 @@ function TeamRulesForm({
 
 /** TeamRulesDialog: edits the rules every bot of the team follows. */
 function TeamRulesDialog({ open, onOpenChange, labels, ...props }: TeamRulesDialogProps) {
-  const text = { ...DEFAULT_LABELS, ...labels };
-  const action = useAsyncAction();
+  const text = { ...defaultLabels(useLabels()), ...labels };
+  const action = useBotAction();
   return (
     <Dialog
       open={open}
@@ -139,6 +143,7 @@ function TeamRulesDialog({ open, onOpenChange, labels, ...props }: TeamRulesDial
     >
       <Dialog.Content
         closeLabel={text.close}
+        hideCloseButton={action.pending}
         className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl flex-col overflow-hidden"
       >
         <TeamRulesForm

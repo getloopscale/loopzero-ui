@@ -1,11 +1,15 @@
+"use client";
+
 import { Sparkles, X } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { type I18n, useI18n } from "../../../lib/i18n/index.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
+import { useAsyncAction } from "../../../lib/use-async-action.js";
 
 interface AutoCompactNoticeProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
-  /** Optional custom title. */
+  /** Optional custom title. Default "Auto-compaction soon". */
   title?: ReactNode;
   /**
    * How many turns until the next auto-compaction. Used to render an inline
@@ -14,14 +18,16 @@ interface AutoCompactNoticeProps extends Omit<HTMLAttributes<HTMLElement>, "titl
   turnsRemaining?: number;
   /** Approx tokens that will be removed/summarized. */
   tokensToCompact?: number;
-  onCompactNow?: () => void;
+  /** Compacts now. When it returns a promise, a rejection shows its message in the notice. */
+  onCompactNow?: () => void | Promise<void>;
   onDismiss?: () => void;
 }
 
-const formatTokens = (n: number) => {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-  return `${n}`;
+const formatTokens = (n: number, formatNumber: I18n["formatNumber"]) => {
+  const oneDecimal = { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false };
+  if (n >= 1_000_000) return `${formatNumber(n / 1_000_000, oneDecimal)}M`;
+  if (n >= 1_000) return `${formatNumber(n / 1_000, oneDecimal)}k`;
+  return formatNumber(n);
 };
 
 /**
@@ -34,17 +40,11 @@ const formatTokens = (n: number) => {
  */
 const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
   (
-    {
-      className,
-      title = "Auto-compaction soon",
-      turnsRemaining,
-      tokensToCompact,
-      onCompactNow,
-      onDismiss,
-      ...props
-    },
+    { className, title, turnsRemaining, tokensToCompact, onCompactNow, onDismiss, ...props },
     ref,
   ) => {
+    const { t, formatNumber } = useI18n();
+    const compaction = useAsyncAction();
     // T4.1 (MF-4): omit aria-live when nested inside a container live region.
     const inLiveRegion = useInLiveRegion();
     return (
@@ -53,52 +53,53 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
         ref={ref}
         aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "border-warning/40 bg-warning/10 grid grid-cols-[auto_1fr_auto] items-start gap-3 rounded-lg border px-4 py-3",
+          "border-warning/40 bg-warning/10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-lg border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
       >
         <Sparkles className="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <div className="grid gap-1">
-          <p className="text-body-sm text-foreground flex items-baseline gap-2 font-medium">
-            {title}
+          <p className="text-body-sm text-foreground flex flex-wrap items-baseline gap-x-2 gap-y-1 font-medium">
+            {title === undefined ? t("autoCompactNotice.title") : title}
             {turnsRemaining !== undefined ? (
-              <span className="bg-warning/20 text-label text-warning inline-flex items-center rounded-full px-2 py-0.5 font-mono tabular-nums">
-                {turnsRemaining} {turnsRemaining === 1 ? "turn" : "turns"} left
+              <span className="border-warning/40 bg-card text-label text-warning inline-flex items-center rounded-full border px-2 py-0.5 font-mono tabular-nums">
+                {t("autoCompactNotice.turns", { count: turnsRemaining })}
               </span>
             ) : null}
           </p>
           <p className="text-body-sm text-muted-foreground">
-            Older context will be summarized to make room.
-            {tokensToCompact !== undefined ? (
-              <>
-                {" "}
-                About{" "}
-                <span className="font-mono tabular-nums">
-                  {formatTokens(tokensToCompact)} tokens
-                </span>{" "}
-                will be replaced by a recap.
-              </>
-            ) : null}
+            {t("autoCompactNotice.explanation")}
+            {tokensToCompact !== undefined
+              ? ` ${t("autoCompactNotice.recap", { tokens: formatTokens(tokensToCompact, formatNumber) })}`
+              : null}
           </p>
           {onCompactNow ? (
             <button
               type="button"
-              onClick={onCompactNow}
-              className="border-warning/40 bg-card text-label text-warning hover:bg-warning/20 focus-visible:ring-ring mt-1 inline-flex w-fit items-center rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
+              aria-disabled={compaction.pending || undefined}
+              onClick={() => compaction.run(onCompactNow)}
+              className="border-warning/40 bg-card text-warning hover:bg-muted text-body-sm focus-visible:ring-ring mt-1 inline-flex h-8 w-fit cursor-pointer items-center rounded-lg border px-3 font-sans font-medium focus-visible:ring-2 focus-visible:outline-none aria-disabled:cursor-default aria-disabled:opacity-50"
             >
-              Compact now
+              {compaction.pending
+                ? t("autoCompactNotice.compacting")
+                : t("autoCompactNotice.compact")}
             </button>
+          ) : null}
+          {compaction.error !== undefined ? (
+            <p role="alert" className="text-body-sm text-destructive">
+              {t("autoCompactNotice.failed", { reason: compaction.error })}
+            </p>
           ) : null}
         </div>
         {onDismiss ? (
           <button
             type="button"
             onClick={onDismiss}
-            aria-label="Dismiss"
-            className="text-warning hover:bg-warning/20 focus-visible:ring-ring rounded-md p-1 focus-visible:ring-2 focus-visible:outline-none"
+            aria-label={t("autoCompactNotice.dismiss")}
+            className="text-warning hover:bg-warning/20 focus-visible:ring-ring grid size-6 cursor-pointer place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
           >
-            <X className="size-3.5" />
+            <X className="size-3.5" aria-hidden="true" />
           </button>
         ) : null}
       </aside>

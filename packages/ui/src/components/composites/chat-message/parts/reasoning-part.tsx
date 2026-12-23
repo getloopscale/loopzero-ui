@@ -1,6 +1,6 @@
 /**
  * `<ReasoningPart>` — renders a `ReasoningUIPart` as a native `<details>`
- * collapsible. The summary shows "Show reasoning" / "Hide reasoning";
+ * collapsible. The summary says "Reasoning";
  * expanded content is rendered as markdown via `<ChatMessageResponse>`.
  *
  * Native `<details>` (vs a JS-driven Collapsible) — zero JS for the toggle,
@@ -9,6 +9,7 @@
 import { BrainCircuitIcon } from "lucide-react";
 import type { JSX } from "react";
 import { cn } from "../../../../lib/cn.js";
+import { useLabels } from "../../../../lib/i18n/use-labels.js";
 import type { ReasoningUIPart } from "../../../../types/chat.js";
 import { ChatMessageResponse } from "../chat-message-response.js";
 
@@ -19,6 +20,7 @@ export interface ReasoningPartProps {
 }
 
 export function ReasoningPart({ part, defaultOpen }: ReasoningPartProps): JSX.Element {
+  const t = useLabels();
   const isStreaming = part.state === "streaming";
   const open = defaultOpen ?? isStreaming;
   return (
@@ -36,11 +38,12 @@ export function ReasoningPart({ part, defaultOpen }: ReasoningPartProps): JSX.El
           "text-label-caps text-muted-foreground cursor-pointer list-none font-mono tracking-wider uppercase",
           "flex items-center gap-1.5 marker:hidden",
           "hover:text-foreground transition-colors",
+          "focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none",
         )}
       >
         <BrainCircuitIcon className="size-3.5" aria-hidden="true" />
-        <span>Reasoning</span>
-        {isStreaming ? <span className="text-primary/80">…</span> : null}
+        <span>{t("chatMessage.reasoning")}</span>
+        {isStreaming ? <span aria-hidden="true">…</span> : null}
       </summary>
       <div className="border-border mt-2 border-t pt-2">
         <ChatMessageResponse text={part.text} isStreaming={isStreaming} />

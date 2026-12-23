@@ -1,5 +1,2 @@
-export {
-  computePageRange,
-  Pagination,
-  type PaginationProps,
-} from "./pagination.js";
+export { computePageRange } from "../../../lib/page-range.js";
+export { Pagination, type PaginationProps } from "./pagination.client.js";

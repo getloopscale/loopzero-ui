@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { I18nProvider } from "../../../lib/i18n/index.js";
+import { LiveRegionProvider } from "../../../lib/live-region-context.js";
 import { type RunStatus, RunStatusPill } from "./run-status-pill.js";
 
 describe("RunStatusPill", () => {
@@ -35,5 +37,24 @@ describe("RunStatusPill", () => {
   it("renders detail text when provided", () => {
     render(<RunStatusPill status="finished" detail="3.2s · 1.4k tokens" />);
     expect(screen.getByTestId("run-status-detail").textContent).toContain("3.2s · 1.4k tokens");
+  });
+
+  it("leaves the announcement to the live region around it", () => {
+    render(
+      <LiveRegionProvider value={true}>
+        <RunStatusPill status="finished" />
+      </LiveRegionProvider>,
+    );
+    expect(screen.getByText("Done")).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <RunStatusPill status="finished" />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Klar")).toBeInTheDocument();
   });
 });

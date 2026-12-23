@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type CronJob, CronJobCard } from "./cron-job-card.js";
 
@@ -37,5 +38,25 @@ describe("CronJobCard", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<CronJobCard job={job} />);
+  });
+});
+
+describe("CronJobCard failure and Swedish", () => {
+  it("shows why a run could not start", async () => {
+    const user = userEvent.setup();
+    const onRunNow = vi.fn().mockRejectedValue(new Error("no runner is free"));
+    render(<CronJobCard job={job} onRunNow={onRunNow} />);
+    await user.click(screen.getByRole("button", { name: "Run now" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("no runner is free");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <CronJobCard job={{ ...job, lastRun: undefined }} onToggle={vi.fn()} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Pausa" })).toBeInTheDocument();
+    expect(screen.getByText("aldrig")).toBeInTheDocument();
   });
 });

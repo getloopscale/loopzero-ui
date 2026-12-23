@@ -22,3 +22,5 @@ export const BuildLog: Story = () => (
     ]}
   />
 );
+
+export const Empty: Story = () => <TerminalPanel className="max-w-3xl" lines={[]} />;

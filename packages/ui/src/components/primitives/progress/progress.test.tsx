@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { Progress } from "./progress.js";
 
 describe("Progress — semantics", () => {
@@ -87,5 +88,33 @@ describe("Progress — a11y", () => {
   it("has no axe violations (indeterminate)", async () => {
     const { container } = render(<Progress indeterminate aria-label="loading" />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("Progress without a usable name or value", () => {
+  it("has a name when the app gives none, also in Swedish", () => {
+    const { rerender } = render(<Progress value={10} />);
+    expect(screen.getByRole("progressbar", { name: "Progress" })).toBeInTheDocument();
+    rerender(
+      <I18nProvider locale="sv">
+        <Progress value={10} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("progressbar", { name: "Förlopp" })).toBeInTheDocument();
+  });
+
+  it("lets aria-labelledby name it", () => {
+    render(
+      <>
+        <span id="upload-name">Upload</span>
+        <Progress value={10} aria-labelledby="upload-name" />
+      </>,
+    );
+    expect(screen.getByRole("progressbar", { name: "Upload" })).not.toHaveAttribute("aria-label");
+  });
+
+  it("reads a value that is not a number as zero", () => {
+    render(<Progress value={Number.NaN} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
   });
 });

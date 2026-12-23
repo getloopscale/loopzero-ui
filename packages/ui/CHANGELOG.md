@@ -7,6 +7,7 @@
 - 95fae6c: Three components join the team of bots. `BotGallery` shows ready-made bots with search, categories and an Add button. `BotWorkReceipt` lists what a bot did and can undo it. `BotMemoryList` shows what a bot remembers, and a person can correct a memory or make the bot forget it.
 
   The components that were there take new optional props:
+
   - `BotRoster`: `layout="grid"` for a page of its own and `layout="compact"` for a narrow rail of faces
   - `BotStatus`: `variant="badge"` and `variant="card"`
   - `BotMessage`: `variant="bubble"`
@@ -141,6 +142,7 @@ First release as `loopzero-ui`, without the npm scope.
 - The default theme is now `loopscale`, the LoopScale brand.
 
   #### Changed
+
   - Every component renders in the brand palette with no configuration: paper `#F4F3EF` and ink `#16191A` in light, ink `#111415` and bone `#E7E6E0` in dark, and lime `#C4E34F` as the one brand color. `tokens.css` carries these values, and `loopscale` (exported from the package root, first in `builtinThemes`) carries the same ones for `data-theme="loopscale"`.
   - `ThemeProvider` and `ThemeScript` default to `defaultTheme="loopscale"`. If you pass `defaultTheme="violet-forge"` or store that name, change it to `loopscale`.
   - `primary` is the brand color where it has to work as text: lime in dark, olive `#556B00` in light. `accent` is lime as a fill with ink text on top. Badges that used `accent` as a text color are now solid lime chips.
@@ -152,6 +154,7 @@ First release as `loopzero-ui`, without the npm scope.
   - `styles-v3-legacy.css` no longer wraps the tokens in `hsl()`. The tokens are complete colors, so those declarations were invalid and the body background, text color, focus ring and selection never applied.
 
   #### Removed
+
   - The `violet-forge` theme (`violetForge`) and the `falcon-red` theme (`falconRed`), with their slide theme `slide/themes/violet-forge.css` and the previous font files. `builtinThemes` now has ten entries.
 
 ## 1.14.2
@@ -2170,32 +2173,32 @@ Consumer brief: `loopzero/docs/handoff/2026-05-23-loopzero-ui-cloud-dashboard-ga
     Clamping handles `value > max` (clamps to max) + `value < 0` (clamps to
   0. - `max = 0` (no NaN/Infinity). Respects `prefers-reduced-motion`.
        14 unit tests + 6 Ladle stories. (#TBD)
-     - **`<UsageMeter>` primitive (NEW)** — multi-metric stacked usage card
-       for PaaS dashboards. Renders N metrics (data transfer, requests, build
-       minutes, seats, …) each with `label + value/max + <Progress>` bar.
-       Supports custom per-metric `formatter`, automatic over-quota warning
-       (value text gets `text-warning`, `<Progress>` uses `intent="warning"`
-       AND clamps the bar at 100%), and a `compact` bars-only mode. PaaS-shape
-       sibling of `<CostMeter>` (which stays single-USD-mono for agent token
-       spend). 12 unit tests + 4 Ladle stories. (#TBD)
-     - **`<PlanBadge>` primitive (NEW)** — semantic pricing-tier badge with 5
-       canonical tiers (`free`, `hobby`, `pro`, `team`, `enterprise`) and two
-       sizes (`sm`, `md`). Each tier carries distinct color tokens. Consumers
-       self-document intent (`plan="hobby"`) instead of mapping a generic
-       `<Badge variant="outline">` to colors per app — future rebrand /
-       dark-mode tweaks propagate automatically. Default label capitalizes
-       the tier; `label` prop overrides. Runtime fallback to `free` styling
-       for unknown tier (TypeScript prevents this at compile time). 16 unit
-       tests + 2 Ladle stories. (#TBD)
-     - **`<AccountMenu>` primitive (NEW)** — sidebar header for PaaS surfaces.
-       Avatar + name + (optional) `<PlanBadge>` + (optional) secondary line.
-       Dual mode: with `onClick`, renders as `<button>` with trailing
-       `ChevronsUpDown` icon; without, renders as a static `<div>` (not
-       focusable, no chevron). Avatar handling auto-detects URL vs short
-       string (≤2 chars treated as initials) vs undefined (derives initials
-       from `name`). PaaS-shape sibling of `<ProjectSwitcher>` (which stays
-       workspace+branch+agent-status for code-agent surfaces). 13 unit tests
-       - 4 Ladle stories. (#TBD)
+- **`<UsageMeter>` primitive (NEW)** — multi-metric stacked usage card
+  for PaaS dashboards. Renders N metrics (data transfer, requests, build
+  minutes, seats, …) each with `label + value/max + <Progress>` bar.
+  Supports custom per-metric `formatter`, automatic over-quota warning
+  (value text gets `text-warning`, `<Progress>` uses `intent="warning"`
+  AND clamps the bar at 100%), and a `compact` bars-only mode. PaaS-shape
+  sibling of `<CostMeter>` (which stays single-USD-mono for agent token
+  spend). 12 unit tests + 4 Ladle stories. (#TBD)
+- **`<PlanBadge>` primitive (NEW)** — semantic pricing-tier badge with 5
+  canonical tiers (`free`, `hobby`, `pro`, `team`, `enterprise`) and two
+  sizes (`sm`, `md`). Each tier carries distinct color tokens. Consumers
+  self-document intent (`plan="hobby"`) instead of mapping a generic
+  `<Badge variant="outline">` to colors per app — future rebrand /
+  dark-mode tweaks propagate automatically. Default label capitalizes
+  the tier; `label` prop overrides. Runtime fallback to `free` styling
+  for unknown tier (TypeScript prevents this at compile time). 16 unit
+  tests + 2 Ladle stories. (#TBD)
+- **`<AccountMenu>` primitive (NEW)** — sidebar header for PaaS surfaces.
+  Avatar + name + (optional) `<PlanBadge>` + (optional) secondary line.
+  Dual mode: with `onClick`, renders as `<button>` with trailing
+  `ChevronsUpDown` icon; without, renders as a static `<div>` (not
+  focusable, no chevron). Avatar handling auto-detects URL vs short
+  string (≤2 chars treated as initials) vs undefined (derives initials
+  from `name`). PaaS-shape sibling of `<ProjectSwitcher>` (which stays
+  workspace+branch+agent-status for code-agent surfaces). 13 unit tests
+  - 4 Ladle stories. (#TBD)
 
 ### Notes
 
@@ -2294,14 +2297,12 @@ the pointing hand. Visual regression observed in LoopZero
 aria-disabled:cursor-default` in its CVA base — explicit per
      Tailwind v4 spec intent.
   2. `dist/styles.css` `@layer base` adds a scoped preflight rule:
-
      ```css
      button:not(:disabled):not([aria-disabled="true"]),
      [role="button"]:not([aria-disabled="true"]) {
        cursor: pointer;
      }
      ```
-
      This covers every native `<button>` the library composites render
      directly (50+ across `Sidebar.Item`, `QuickActionChips`,
      `ChatComposer`, `ToolCallCard`, `CommandPalette`, …) without
@@ -2316,7 +2317,6 @@ untouched; only this stylesheet's `@layer base` adds the rule. (#TBD)
 ### Notes
 
 - Verification recipe (matches the LoopZero reproduction):
-
   ```bash
   # Browser test:
   # 1. cd loopzero/examples/full-stack-agent && pnpm dev
@@ -2400,7 +2400,6 @@ the entire library rendered flat under pnpm.
   (`packages/radix-ui-themes/scripts/build.mjs`), shadcn/ui pre-compiled
   starter, Mantine v7.
 - Verification recipe matching LoopZero's reproduction script:
-
   ```bash
   grep -c "\.hover\\:bg-muted" node_modules/.pnpm/loopzero-ui@*/node_modules/loopzero-ui/dist/components.css
   # MUST return >= 1 (pre-fix: 0)

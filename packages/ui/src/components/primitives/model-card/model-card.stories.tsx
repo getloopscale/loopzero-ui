@@ -73,3 +73,7 @@ export const Picker: Story = () => {
     </div>
   );
 };
+
+export const Details: Story = () => (
+  <ModelCard className="max-w-sm" model={MODELS[0] as ModelInfo} selected />
+);

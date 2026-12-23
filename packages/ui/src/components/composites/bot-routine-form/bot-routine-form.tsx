@@ -2,8 +2,11 @@
 
 import type { FormEvent, FormHTMLAttributes } from "react";
 import { forwardRef, useState } from "react";
+import { ActionError } from "../../../lib/bot-face/action-error.js";
+import { useBotAction } from "../../../lib/bot-face/use-bot-action.js";
 import { cn } from "../../../lib/cn.js";
-import { useAsyncAction } from "../../../lib/use-async-action.js";
+import { type I18n, useI18n } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Button } from "../../primitives/button/index.js";
 import { FormField } from "../../primitives/form-field/index.js";
 import { Input } from "../../primitives/input/index.js";
@@ -60,36 +63,44 @@ export interface BotRoutineFormLabels {
   timezoneError: string;
   add: string;
   adding: string;
+  /** Said once the routine is in, until the next one is written. */
+  added?: string;
   error: string;
 }
 
-const DEFAULT_LABELS: BotRoutineFormLabels = {
-  instruction: "What should the bot do?",
-  instructionHint: "Write it as you would ask in the conversation.",
-  start: "When should it run?",
+/** From Sunday to Saturday in the language of the person. 1 January 2023 was a Sunday. */
+const weekdayNames = ({ formatDate }: I18n) =>
+  Array.from({ length: 7 }, (_, day) =>
+    formatDate(Date.UTC(2023, 0, 1 + day), { weekday: "long", timeZone: "UTC" }),
+  );
+
+const defaultLabels = (t: ReturnType<typeof useLabels>) => ({
+  instruction: t("botRoutineForm.instruction"),
+  instructionHint: t("botRoutineForm.instructionHint"),
+  start: t("botRoutineForm.start"),
   starts: {
-    schedule: "On a schedule",
-    webhook: "When a link is called",
-    event: "When something happens",
+    schedule: t("botRoutineForm.onSchedule"),
+    webhook: t("botRoutineForm.onWebhook"),
+    event: t("botRoutineForm.onEvent"),
   },
-  event: "What happens",
-  webhookHint: "You get the link once the routine is added.",
-  frequency: "How often",
+  event: t("botRoutineForm.event"),
+  webhookHint: t("botRoutineForm.webhookHint"),
+  frequency: t("botRoutineForm.frequency"),
   kinds: {
-    hourly: "Every hour",
-    daily: "Every day",
-    weekdays: "Every weekday",
-    weekly: "Every week",
+    hourly: t("botRoutineForm.hourly"),
+    daily: t("botRoutineForm.daily"),
+    weekdays: t("botRoutineForm.weekdays"),
+    weekly: t("botRoutineForm.weekly"),
   },
-  weekday: "Day",
-  weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-  time: "Time",
-  timezone: "Time zone",
-  timezoneError: "This is not a time zone name. Try one like Europe/Lisbon.",
-  add: "Add routine",
-  adding: "Adding",
-  error: "The routine was not added",
-};
+  weekday: t("botRoutineForm.weekday"),
+  time: t("botRoutineForm.time"),
+  timezone: t("botRoutineForm.timezone"),
+  timezoneError: t("botRoutineForm.timezoneError"),
+  add: t("botRoutineForm.add"),
+  adding: t("bot.adding"),
+  added: t("botRoutineForm.added"),
+  error: t("botRoutineForm.error"),
+});
 
 const KINDS: readonly ScheduleKind[] = ["hourly", "daily", "weekdays", "weekly"];
 
@@ -110,13 +121,14 @@ interface ChoiceProps {
   disabled?: boolean;
   /** Set by `FormField.Control`. */
   id?: string;
+  "aria-describedby"?: string;
 }
 
 /** A `Select` that `FormField.Control` can wire to its label. */
-function Choice({ value, onChange, options, disabled, id }: ChoiceProps) {
+function Choice({ value, onChange, options, disabled, ...wiring }: ChoiceProps) {
   return (
     <Select value={value} onValueChange={onChange} disabled={disabled}>
-      <Select.Trigger id={id}>
+      <Select.Trigger {...wiring}>
         <Select.Value />
       </Select.Trigger>
       <Select.Content>
@@ -161,7 +173,9 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
     },
     ref,
   ) => {
-    const text = { ...DEFAULT_LABELS, ...labels };
+    const i18n = useI18n();
+    const text = { ...defaultLabels(useLabels()), ...labels };
+    const weekdays = labels?.weekdays ?? weekdayNames(i18n);
     const [instruction, setInstruction] = useState("");
     const [chosenStart, setStart] = useState<Start>("schedule");
     const [chosenEvent, setChosenEvent] = useState<string>();
@@ -169,7 +183,8 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
     const [weekday, setWeekday] = useState(1);
     const [time, setTime] = useState("09:00");
     const [timezone, setTimezone] = useState(() => defaultTimezone ?? localTimezone());
-    const { pending, error, run } = useAsyncAction();
+    const [added, setAdded] = useState(false);
+    const { pending, error, run } = useBotAction();
     const zone = timezone.trim();
     const zoneInvalid = !isTimezone(zone);
     const blocked = disabled || pending;
@@ -199,8 +214,10 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
     async function submit(event: FormEvent) {
       event.preventDefault();
       if (!ready || blocked) return;
-      const added = await run(add);
-      if (added) setInstruction("");
+      setAdded(false);
+      const succeeded = await run(add);
+      if (succeeded) setInstruction("");
+      setAdded(succeeded);
     }
 
     return (
@@ -208,7 +225,7 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
         data-slot="bot-routine-form"
         ref={ref}
         onSubmit={submit}
-        className={cn("grid min-w-0 gap-4", className)}
+        className={cn("grid min-w-0 grid-cols-1 gap-4 [overflow-wrap:anywhere]", className)}
         {...props}
       >
         <FormField>
@@ -216,7 +233,10 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
           <FormField.Control>
             <Textarea
               value={instruction}
-              onChange={(event) => setInstruction(event.target.value)}
+              onChange={(event) => {
+                setInstruction(event.target.value);
+                setAdded(false);
+              }}
               rows={2}
               maxLength={2000}
               disabled={blocked}
@@ -224,7 +244,7 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
           </FormField.Control>
           <FormField.Hint>{text.instructionHint}</FormField.Hint>
         </FormField>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {starts.length > 1 ? (
             <FormField className="sm:col-span-2">
               <FormField.Label>{text.start}</FormField.Label>
@@ -272,7 +292,7 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
                     <Choice
                       value={String(weekday)}
                       onChange={(next) => setWeekday(Number(next))}
-                      options={text.weekdays.map((label, day) => ({ value: String(day), label }))}
+                      options={weekdays.map((label, day) => ({ value: String(day), label }))}
                       disabled={blocked}
                     />
                   </FormField.Control>
@@ -305,14 +325,15 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
             </>
           ) : null}
         </div>
-        {error ? (
-          <p role="alert" className="text-body-sm text-destructive break-words">
-            {text.error}: {error}
-          </p>
-        ) : null}
-        <Button type="submit" className="w-fit" disabled={!ready || blocked}>
-          {pending ? text.adding : text.add}
-        </Button>
+        <ActionError what={text.error} reason={error} />
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <Button type="submit" disabled={!ready || blocked}>
+            {pending ? text.adding : text.add}
+          </Button>
+          <span role="status" className="text-body-sm text-muted-foreground">
+            {added ? text.added : null}
+          </span>
+        </div>
       </form>
     );
   },

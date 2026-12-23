@@ -48,3 +48,9 @@ export const Sizes: Story = () => (
     </Badge>
   </div>
 );
+
+export const LongText: Story = () => (
+  <div className="max-w-60">
+    <Badge>waiting for approval of the production deploy</Badge>
+  </div>
+);

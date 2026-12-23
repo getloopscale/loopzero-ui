@@ -30,7 +30,9 @@ export const Interactive: Story = () => {
   const [value, setValue] = useState("edit");
   return (
     <div className="border-border/40 bg-card flex max-w-xs flex-col gap-3 rounded-xl border p-4">
-      <p className="text-label text-muted-foreground font-mono">Active intent: {value}</p>
+      <p className="text-label text-muted-foreground font-mono [overflow-wrap:anywhere]">
+        Active intent: {value}
+      </p>
       <IntentSelector value={value} onChange={setValue} options={OPTIONS} />
     </div>
   );
@@ -54,3 +56,12 @@ export const Tiles: Story = () => {
     </div>
   );
 };
+
+export const DisabledAndEmpty: Story = () => (
+  <div className="grid max-w-2xl justify-items-start gap-4">
+    <IntentSelector value="edit" options={OPTIONS} disabled />
+    <IntentSelector value="" options={[]} />
+    <IntentSelector layout="tiles" value="edit" options={OPTIONS} disabled className="w-full" />
+    <IntentSelector layout="tiles" value="" options={[]} className="w-full" />
+  </div>
+);

@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotRoster } from "./bot-roster.js";
 
@@ -102,4 +103,54 @@ describe("BotRoster", () => {
       await expectNoA11yViolations(<BotRoster layout={layout} bots={BOTS} activeHandle="scout" />);
     },
   );
+
+  it("keeps a bot that failed or finished still", () => {
+    const { container } = render(
+      <BotRoster
+        bots={(["error", "happy", "writing"] as const).map((mood) => ({
+          handle: mood,
+          name: mood,
+          mood,
+        }))}
+      />,
+    );
+    const still = [...container.querySelectorAll("[data-slot=bot-face]")].map((face) =>
+      face.hasAttribute("data-still"),
+    );
+    expect(still).toEqual([true, true, false]);
+  });
+
+  it.each(["list", "grid", "compact"] as const)(
+    "says in words what the face shows in the %s layout",
+    (layout) => {
+      render(
+        <BotRoster
+          layout={layout}
+          bots={[
+            { handle: "quill", name: "Quill", mood: "waiting" },
+            { handle: "scout", name: "Scout", mood: "error" },
+            { handle: "gauge", name: "Gauge", mood: "waiting", enabled: false },
+          ]}
+        />,
+      );
+      expect(screen.getByRole("button", { name: /Quill.*Waiting for you/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Scout.*Ran into a problem/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Gauge/ })).not.toHaveAccessibleName(/Waiting/);
+    },
+  );
+
+  it.each(["list", "grid"] as const)("keeps a cut name and line within reach in a %s", (layout) => {
+    render(<BotRoster layout={layout} bots={BOTS} />);
+    expect(screen.getByTitle("Scout")).toBeInTheDocument();
+    expect(screen.getByTitle("Reads the numbers")).toBeInTheDocument();
+  });
+
+  it("speaks the language of the provider", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotRoster bots={BOTS} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: /120 olästa/ })).toBeInTheDocument();
+  });
 });

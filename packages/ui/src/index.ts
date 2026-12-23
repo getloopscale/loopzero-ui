@@ -387,7 +387,7 @@ export {
 export { AgentEvent } from "./components/primitives/agent-event/index.js";
 export { AgentStartingState } from "./components/primitives/agent-starting-state/index.js";
 export { AttachmentChip } from "./components/primitives/attachment-chip/index.js";
-export { ChatThread } from "./components/primitives/chat-thread/index.js";
+export { ChatThread, type ChatThreadProps } from "./components/primitives/chat-thread/index.js";
 export { FolderSelector } from "./components/primitives/folder-selector/index.js";
 export {
   type IntentOption,
@@ -581,7 +581,11 @@ export {
 } from "./components/composites/confirm-prompt/index.js";
 export { CronJobsList } from "./components/composites/cron-jobs-list/index.js";
 // Markdown composite
-export { Markdown, type MarkdownProps } from "./components/composites/markdown/index.js";
+export {
+  Markdown,
+  type MarkdownProps,
+  preloadMarkdown,
+} from "./components/composites/markdown/index.js";
 export { MCPServerList } from "./components/composites/mcp-server-list/index.js";
 export {
   MultiSelectPrompt,
@@ -613,6 +617,11 @@ export {
   type SdkStreamMessage,
   useAgentStream,
 } from "./hooks/use-agent-stream/index.js";
+export {
+  type StickToBottom,
+  type UseStickToBottomOptions,
+  useStickToBottom,
+} from "./hooks/use-stick-to-bottom/index.js";
 
 // PaaS composites
 

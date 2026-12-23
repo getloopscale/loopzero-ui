@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { type Lane, LaneBoard } from "./lane-board.js";
 
 const lanes: Lane[] = [
@@ -57,5 +58,22 @@ describe("LaneBoard", () => {
     expect(labels).toEqual(["To triage", "In progress", "Finished"]);
     expect(screen.getByText("In progress")).toHaveClass("text-primary");
     expect(screen.getByText("Login fails")).toBeInTheDocument();
+  });
+});
+
+describe("LaneBoard empty and Swedish", () => {
+  it("says when there are no lanes", () => {
+    render(<LaneBoard lanes={[]} />);
+    expect(screen.getByText("No lanes yet.")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <LaneBoard lanes={lanes} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Agenternas uppgiftstavla" })).toBeInTheDocument();
+    expect(screen.getByText("Påbörjade")).toBeInTheDocument();
   });
 });

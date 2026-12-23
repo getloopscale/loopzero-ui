@@ -11,6 +11,7 @@
  * Toggling presenter mode is dispatched via hotkey (n/N/p/P, see useDeckKeyboard).
  */
 import { type FC, useEffect, useRef, useState } from "react";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useDeckContext } from "./context.js";
 import { DeckSlide } from "./deck-slide.js";
 
@@ -28,6 +29,7 @@ function formatElapsed(ms: number): string {
 }
 
 export const PresenterView: FC<PresenterViewProps> = ({ className }) => {
+  const t = useLabels();
   const { state, slides } = useDeckContext();
   const startedAt = useRef<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -60,11 +62,10 @@ export const PresenterView: FC<PresenterViewProps> = ({ className }) => {
     <aside
       className={["loopzero-slide-deck-presenter", className].filter(Boolean).join(" ")}
       data-loopzero-slide-deck-presenter
-      aria-label="Presenter view"
+      aria-label={t("slideDeck.presenterView")}
       style={{
         display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gridTemplateRows: "auto 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))",
         gap: 16,
         padding: 16,
         background: "color-mix(in srgb, currentColor 6%, transparent)",
@@ -79,17 +80,17 @@ export const PresenterView: FC<PresenterViewProps> = ({ className }) => {
           alignItems: "center",
         }}
       >
-        <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>Presenter view</h3>
+        <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>{t("slideDeck.presenterView")}</h3>
         <span
           role="timer"
-          aria-label="Elapsed time"
+          aria-label={t("slideDeck.elapsed")}
           style={{ fontVariantNumeric: "tabular-nums", fontSize: 14 }}
         >
           {formatElapsed(elapsed)}
         </span>
       </header>
-      <section aria-label="Current slide preview">
-        <h4 style={{ margin: "0 0 8px", fontSize: 12, opacity: 0.7 }}>Current</h4>
+      <section aria-label={t("slideDeck.currentPreview")}>
+        <h4 style={{ margin: "0 0 8px", fontSize: 12, opacity: 0.7 }}>{t("slideDeck.current")}</h4>
         <div
           style={{
             aspectRatio: "16 / 9",
@@ -98,30 +99,39 @@ export const PresenterView: FC<PresenterViewProps> = ({ className }) => {
             borderRadius: 6,
           }}
         >
-          {current ? <DeckSlide markdown={current.markdown} aria-label="Current slide" /> : null}
+          {current ? (
+            <DeckSlide
+              markdown={current.markdown}
+              index={state.currentIndex}
+              aria-label={t("slideDeck.currentSlide")}
+            />
+          ) : null}
         </div>
       </section>
-      <section aria-label="Next slide preview">
-        <h4 style={{ margin: "0 0 8px", fontSize: 12, opacity: 0.7 }}>Next</h4>
+      <section aria-label={t("slideDeck.nextPreview")}>
+        <h4 style={{ margin: "0 0 8px", fontSize: 12, opacity: 0.7 }}>{t("slideDeck.upNext")}</h4>
         <div
           style={{
             aspectRatio: "16 / 9",
             overflow: "hidden",
             border: "1px solid rgba(127,127,127,0.3)",
             borderRadius: 6,
-            opacity: next ? 1 : 0.4,
           }}
         >
           {next ? (
-            <DeckSlide markdown={next.markdown} aria-label="Next slide" />
+            <DeckSlide
+              markdown={next.markdown}
+              index={state.currentIndex + 1}
+              aria-label={t("slideDeck.next")}
+            />
           ) : (
-            <div style={{ padding: 16, fontSize: 14, opacity: 0.6 }}>End of deck</div>
+            <div style={{ padding: 16, fontSize: 14, opacity: 0.7 }}>{t("slideDeck.end")}</div>
           )}
         </div>
       </section>
       {notes ? (
         <section
-          aria-label="Speaker notes"
+          aria-label={t("slideDeck.notes")}
           style={{
             gridColumn: "1 / -1",
             background: "color-mix(in srgb, currentColor 8%, transparent)",
@@ -129,9 +139,10 @@ export const PresenterView: FC<PresenterViewProps> = ({ className }) => {
             borderRadius: 6,
             fontSize: 14,
             whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
           }}
         >
-          <strong>Notes: </strong>
+          <strong>{t("slideDeck.notesHeading")} </strong>
           {notes}
         </section>
       ) : null}

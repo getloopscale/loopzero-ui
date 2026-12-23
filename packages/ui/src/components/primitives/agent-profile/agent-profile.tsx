@@ -1,3 +1,5 @@
+"use client";
+
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
@@ -5,6 +7,7 @@ import { forwardRef } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
 import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 export interface AgentProfileDescriptor {
   id: string;
@@ -48,6 +51,7 @@ interface AgentProfileProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>
  */
 const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
   ({ className, agents, activeId, onChange, ...props }, ref) => {
+    const t = useLabels();
     const active = agents.find((a) => a.id === activeId) ?? agents[0];
     if (!active) return null;
     const initials = active.initials ?? active.name.slice(0, 2).toUpperCase();
@@ -59,7 +63,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ref={ref}
             type="button"
             className={cn(
-              "border-border/60 bg-card inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-2 rounded-full border pr-3 pl-1",
+              "border-border/60 bg-card inline-flex h-[var(--loopscale-control-h,2.25rem)] max-w-full min-w-0 items-center gap-2 rounded-full border pr-3 pl-1",
               "hover:bg-muted transition-colors",
               "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               className,
@@ -71,7 +75,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ) : (
               <span
                 className={cn(
-                  "text-label grid size-7 place-items-center rounded-full font-mono font-bold",
+                  "text-label grid size-7 shrink-0 place-items-center rounded-full font-mono font-bold",
                   TONE_CLASS[active.tone ?? "primary"],
                 )}
                 aria-hidden="true"
@@ -79,10 +83,13 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                 {initials}
               </span>
             )}
-            <span className="text-body-sm text-foreground font-sans font-medium">
+            <span
+              title={active.name}
+              className="text-body-sm text-foreground min-w-0 truncate font-sans font-medium"
+            >
               {active.name}
             </span>
-            <ChevronDown className="text-muted-foreground size-3" aria-hidden="true" />
+            <ChevronDown className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
@@ -90,13 +97,13 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             align="start"
             sideOffset={6}
             className={cn(
-              "bg-popover text-popover-foreground z-50 min-w-[18rem] overflow-hidden rounded-lg border p-1 shadow-md",
+              "bg-popover text-popover-foreground z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-max max-w-[min(24rem,calc(100vw-1rem))] min-w-[18rem] overflow-y-auto rounded-lg border p-1 shadow-md",
               "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
           >
             <DropdownMenu.Label className="text-label-caps text-muted-foreground px-2 py-1.5 font-mono tracking-wider uppercase">
-              Switch agent
+              {t("agentProfile.switch")}
             </DropdownMenu.Label>
             {agents.map((agent) => {
               const inits = agent.initials ?? agent.name.slice(0, 2).toUpperCase();
@@ -105,6 +112,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                 <DropdownMenu.Item
                   key={agent.id}
                   onSelect={() => onChange?.(agent.id)}
+                  aria-current={isActive || undefined}
                   className={cn(
                     "flex cursor-pointer items-start gap-3 rounded-md px-2 py-2",
                     "focus:bg-muted data-[highlighted]:bg-muted focus:outline-none",
@@ -115,7 +123,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                   ) : (
                     <span
                       className={cn(
-                        "text-label mt-0.5 grid size-8 place-items-center rounded-full font-mono font-bold",
+                        "text-label mt-0.5 grid size-8 shrink-0 place-items-center rounded-full font-mono font-bold",
                         TONE_CLASS[agent.tone ?? "muted"],
                       )}
                       aria-hidden="true"
@@ -123,9 +131,9 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                       {inits}
                     </span>
                   )}
-                  <div className="grid min-w-0 flex-1 gap-0.5">
-                    <span className="flex items-center gap-2">
-                      <span className="text-body-sm font-medium">{agent.name}</span>
+                  <div className="grid min-w-0 flex-1 gap-0.5 [overflow-wrap:anywhere]">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="text-body-sm min-w-0 font-medium">{agent.name}</span>
                       {agent.badge ? (
                         <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-1.5 py-0 font-mono uppercase">
                           <Sparkles className="size-2.5" aria-hidden="true" />

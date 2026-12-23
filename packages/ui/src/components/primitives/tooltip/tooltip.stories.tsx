@@ -26,12 +26,23 @@ export const Sides: Story = () => (
       label={
         <div className="grid gap-1">
           <p className="font-bold">acme-api</p>
-          <p className="text-muted-foreground">Production · main · v1.2.0</p>
+          <p className="opacity-80">Production · main · v1.2.0</p>
         </div>
       }
       side="left"
     >
       <Button variant="secondary">Project info</Button>
+    </Tooltip>
+  </div>
+);
+
+export const LongLabel: Story = () => (
+  <div className="pt-32">
+    <Tooltip
+      defaultOpen
+      label="Runs the build again with an empty cache: src/averyveryverylongunbrokenidentifier/with/a/path.tsx"
+    >
+      <Button variant="secondary">Rebuild</Button>
     </Tooltip>
   </div>
 );

@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { LabelText } from "../../../lib/i18n/label-text.client.js";
 
 /**
  * Dialog — modal overlay built on Radix Dialog.
@@ -50,14 +51,15 @@ interface ContentProps extends ComponentPropsWithoutRef<typeof DialogPrimitive.C
 }
 
 const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentProps>(
-  ({ className, children, hideCloseButton, closeLabel = "Close", ...props }, ref) => (
+  ({ className, children, hideCloseButton, closeLabel, ...props }, ref) => (
     <DialogPrimitive.Portal>
       <Overlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         ref={ref}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2",
+          "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2",
+          "max-h-[calc(100dvh-2rem)] overflow-y-auto [overflow-wrap:anywhere]",
           "border-border bg-card text-card-foreground rounded-2xl border shadow-lg",
           "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
           "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
@@ -76,8 +78,8 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
               "disabled:pointer-events-none",
             )}
           >
-            <X className="size-4" />
-            <span className="sr-only">{closeLabel}</span>
+            <X aria-hidden="true" className="size-4" />
+            <span className="sr-only">{closeLabel ?? <LabelText id="dialog.close" />}</span>
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>
@@ -87,7 +89,7 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
 Content.displayName = "Dialog.Content";
 
 const Header = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex flex-col gap-1.5 p-6 pb-3 text-left", className)} {...props} />
+  <div className={cn("flex flex-col gap-1.5 p-6 pr-12 pb-3 text-left", className)} {...props} />
 );
 Header.displayName = "Dialog.Header";
 

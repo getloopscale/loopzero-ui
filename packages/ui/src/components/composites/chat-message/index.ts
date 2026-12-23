@@ -11,7 +11,10 @@
  *   - Imperative helpers: `renderPart`, types for renderer maps
  */
 
-export { ToolCallPart, type ToolCallPartProps } from "../agent-tool-renderer/tool-call-part.js";
+export {
+  ToolCallPart,
+  type ToolCallPartProps,
+} from "../agent-tool-renderer/tool-call-part.client.js";
 export {
   ChatMessage,
   ChatMessageContent,

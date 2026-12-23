@@ -21,7 +21,7 @@ const Label = forwardRef<ElementRef<typeof LabelPrimitive.Root>, LabelProps>(
       data-slot="label"
       ref={ref}
       className={cn(
-        "text-body-sm text-foreground inline-flex items-center gap-1 font-sans font-medium",
+        "text-body-sm text-foreground inline-flex min-w-0 items-center gap-1 font-sans font-medium [overflow-wrap:anywhere]",
         "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
         className,
       )}

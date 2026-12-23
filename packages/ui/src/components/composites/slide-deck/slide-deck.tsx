@@ -10,6 +10,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 /**
  * `<SlideDeck>` — composite engine orchestrating N `<Slide>` primitives.
  *
@@ -28,6 +30,7 @@ import {
  * `currentIndex` whenever `slides.length` changes (EC-4 reconciliation).
  */
 import { Slide, type SlidePlugin, type SlideProps } from "../../primitives/slide/index.js";
+import { CHROME_BUTTON } from "./chrome-button.js";
 import { DeckContext, type DeckContextValue, useDeckContext } from "./context.js";
 import { Controls } from "./controls.js";
 import { DeckSlide } from "./deck-slide.js";
@@ -103,10 +106,11 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
   onIndexChange,
   children,
   className,
-  "aria-label": ariaLabel = "Slide deck",
+  "aria-label": ariaLabel,
   plugins,
   components,
 }) => {
+  const t = useLabels();
   const generatedId = useId();
   const deckId = deckIdProp ?? generatedId ?? generateDeckId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -114,6 +118,7 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
   const [parsedSlides, setParsedSlides] = useState<SlideDeckSlide[]>(() => {
     return Array.isArray(slidesInput) ? slidesInput : [];
   });
+  const [loading, setLoading] = useState(!Array.isArray(slidesInput));
 
   // No hash here: the server cannot read it, so reading it during the first render would
   // make the client's first render differ from the server HTML.
@@ -138,6 +143,7 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
   const applySlides = useCallback(
     (next: SlideDeckSlide[]) => {
       setParsedSlides(next);
+      setLoading(false);
       dispatch({ type: "UPDATE_TOTAL_SLIDES", total: next.length });
       // First non-empty slides: honour the hash, else `initialIndex`, which was clamped to 0
       // during the initial mount when the deck had no slides yet.
@@ -229,6 +235,7 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
       state,
       dispatch,
       slides: parsedSlides,
+      loading,
       transition,
       deckId,
       plugins,
@@ -240,6 +247,7 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
       state,
       dispatch,
       parsedSlides,
+      loading,
       transition,
       deckId,
       plugins,
@@ -255,11 +263,16 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
       <div
         ref={rootRef}
         role="group"
-        aria-roledescription="slide deck"
-        aria-label={ariaLabel}
+        aria-roledescription={t("slideDeck.role")}
+        aria-label={ariaLabel ?? t("slideDeck.label")}
         data-loopzero-slide-deck
         data-loopzero-slide-deck-fullscreen={state.fullscreen ? "true" : undefined}
-        className={["loopzero-slide-deck", className].filter(Boolean).join(" ")}
+        className={cn(
+          "loopzero-slide-deck",
+          // Behind an element in fullscreen the browser paints black.
+          state.fullscreen && "bg-background text-foreground p-4",
+          className,
+        )}
         style={{ position: "relative", width: "100%", height: "100%" }}
       >
         {/* Live region for screen readers announcing slide changes. */}
@@ -280,8 +293,13 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
           }}
         >
           {parsedSlides.length > 0
-            ? `Slide ${state.currentIndex + 1} of ${parsedSlides.length}`
-            : "Empty deck"}
+            ? t("slideDeck.position", {
+                number: state.currentIndex + 1,
+                total: parsedSlides.length,
+              })
+            : loading
+              ? null
+              : t("slideDeck.empty")}
         </div>
         {children ?? <DefaultDeckLayout />}
         {/* Hidden print container — visible only during @media print. */}
@@ -292,7 +310,8 @@ const SlideDeckBase: FC<SlideDeckProps> = ({
 };
 
 const SlidesView: FC<{ className?: string }> = ({ className }) => {
-  const { state, slides, transition } = useDeckContext();
+  const t = useLabels();
+  const { state, slides, transition, loading } = useDeckContext();
   const current = slides[state.currentIndex];
   const frameRef = useRef<HTMLDivElement>(null);
   const fragmentPositions = useMemo(
@@ -335,20 +354,24 @@ const SlidesView: FC<{ className?: string }> = ({ className }) => {
           data-loopzero-slide-deck-slide-state="incoming"
           style={{ position: "absolute", inset: 0 }}
         >
-          <DeckSlide markdown={current.markdown} aria-label={`Slide ${state.currentIndex + 1}`} />
+          <DeckSlide
+            markdown={current.markdown}
+            index={state.currentIndex}
+            aria-label={t("slideDeck.slide", { number: state.currentIndex + 1 })}
+          />
         </div>
       ) : (
         <div
-          data-loopzero-slide-deck-empty
+          data-loopzero-slide-deck-empty={loading ? undefined : true}
           style={{
             display: "grid",
             placeItems: "center",
             height: "100%",
-            opacity: 0.6,
+            opacity: 0.7,
             fontSize: 14,
           }}
         >
-          Empty deck
+          {loading ? t("slideDeck.loading") : t("slideDeck.empty")}
         </div>
       )}
     </div>
@@ -356,6 +379,7 @@ const SlidesView: FC<{ className?: string }> = ({ className }) => {
 };
 
 const PresenterButton: FC<{ className?: string }> = ({ className }) => {
+  const t = useLabels();
   const { state, dispatch } = useDeckContext();
   return (
     <button
@@ -363,41 +387,49 @@ const PresenterButton: FC<{ className?: string }> = ({ className }) => {
       type="button"
       onClick={() => dispatch({ type: "TOGGLE_PRESENTER" })}
       aria-pressed={state.presenterMode}
-      aria-label={state.presenterMode ? "Close presenter view" : "Open presenter view"}
-      className={["loopzero-slide-deck-presenter-button", className].filter(Boolean).join(" ")}
+      aria-label={t(
+        state.presenterMode ? "slideDeck.closePresenterView" : "slideDeck.openPresenterView",
+      )}
+      className={cn("loopzero-slide-deck-presenter-button", CHROME_BUTTON, className)}
     >
-      {state.presenterMode ? "Close presenter" : "Presenter"}
+      {t(state.presenterMode ? "slideDeck.closePresenter" : "slideDeck.presenter")}
     </button>
   );
 };
 
 const FullscreenButton: FC<{ className?: string }> = ({ className }) => {
+  const t = useLabels();
   const { state, toggleFullscreen } = useDeckContext();
+  // A page inside an iframe may not be allowed to go fullscreen, and the server cannot tell.
+  const [allowed, setAllowed] = useState(true);
+  useEffect(() => setAllowed(document.fullscreenEnabled !== false), []);
+  if (!allowed) return null;
   return (
     <button
       data-slot="fullscreen-button"
       type="button"
       onClick={() => void toggleFullscreen()}
       aria-pressed={state.fullscreen}
-      aria-label={state.fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-      className={["loopzero-slide-deck-fullscreen-button", className].filter(Boolean).join(" ")}
+      aria-label={t(state.fullscreen ? "slideDeck.exitFullscreen" : "slideDeck.enterFullscreen")}
+      className={cn("loopzero-slide-deck-fullscreen-button", CHROME_BUTTON, className)}
     >
-      {state.fullscreen ? "Exit fullscreen" : "Fullscreen"}
+      {t(state.fullscreen ? "slideDeck.exitFullscreen" : "slideDeck.fullscreen")}
     </button>
   );
 };
 
 const PrintButton: FC<{ className?: string }> = ({ className }) => {
+  const t = useLabels();
   const { print } = useDeckContext();
   return (
     <button
       data-slot="print-button"
       type="button"
       onClick={() => print()}
-      aria-label="Print or save deck as PDF"
-      className={["loopzero-slide-deck-print-button", className].filter(Boolean).join(" ")}
+      aria-label={t("slideDeck.printLabel")}
+      className={cn("loopzero-slide-deck-print-button", CHROME_BUTTON, className)}
     >
-      Print
+      {t("slideDeck.print")}
     </button>
   );
 };
@@ -408,6 +440,7 @@ const PrintContainer: FC<{
   /** Drilled rather than read from the context: this component never calls `useDeckContext()`. */
   components?: SlideProps["components"];
 }> = ({ slides, plugins, components }) => {
+  const t = useLabels();
   return (
     <div
       data-slot="print-container"
@@ -418,6 +451,8 @@ const PrintContainer: FC<{
         inset: 0,
         pointerEvents: "none",
         visibility: "hidden",
+        // The slides in it are 1280 px wide, and would make the page scroll sideways.
+        overflow: "hidden",
       }}
     >
       {slides.map((slide, index) => (
@@ -428,9 +463,10 @@ const PrintContainer: FC<{
         >
           <Slide
             markdown={slide.markdown}
+            pageNumber={index + 1}
             plugins={plugins}
             components={components}
-            aria-label={`Print slide ${index + 1}`}
+            aria-label={t("slideDeck.slide", { number: index + 1 })}
           />
         </div>
       ))}
@@ -451,7 +487,10 @@ const DefaultDeckLayout: FC = () => {
         height: "100%",
       }}
     >
-      <SlidesView />
+      <div style={{ position: "relative", minHeight: 0 }}>
+        <SlidesView />
+        <SlideNumber />
+      </div>
       <div
         style={{
           display: "flex",
@@ -464,13 +503,12 @@ const DefaultDeckLayout: FC = () => {
       >
         <Controls />
         <ProgressBar />
-        <div style={{ display: "flex", gap: 4 }}>
+        <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
           <PresenterButton />
           <FullscreenButton />
           <PrintButton />
         </div>
       </div>
-      <SlideNumber />
       <PresenterView />
     </div>
   );

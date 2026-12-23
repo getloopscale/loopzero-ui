@@ -2,13 +2,14 @@
 
 import {
   type FC,
-  type ReactElement,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { slideMarkdownComponents } from "./markdown-components.js";
 /**
  * `<Slide>` — view-only primitive that renders markdown + YAML frontmatter
@@ -81,6 +82,8 @@ export interface SlideProps {
   plugins?: SlidePlugin[];
   /** Accessible label for the slide. Defaults to `"Slide"`. */
   "aria-label"?: string;
+  /** Number a slide with `paginate: true` shows. Default 1; `<SlideDeck>` passes the position. */
+  pageNumber?: number;
   /** Optional class applied to the outer host element (sizing/positioning hook). */
   className?: string;
 }
@@ -113,6 +116,21 @@ function resolveCanvas(ar: SlideProps["aspectRatio"]): {
   return ar;
 }
 
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** The smallest the text gets, as a share of its size, before it is cut. */
+const SMALLEST_TEXT = 0.5;
+
+/** Make the text of a slide smaller until all of it is on the canvas. Theme sizes are in `em`. */
+function fitText(slide: HTMLElement): void {
+  for (let share = 1; share >= SMALLEST_TEXT; share -= 0.05) {
+    slide.style.fontSize = `calc(${FONT_BASE} * ${share.toFixed(2)})`;
+    if (slide.scrollHeight <= slide.clientHeight) return;
+  }
+}
+
+const FONT_BASE = "var(--loopzero-slide-font-base, 28px)";
+
 export const Slide: FC<SlideProps> = ({
   markdown,
   theme,
@@ -126,9 +144,12 @@ export const Slide: FC<SlideProps> = ({
   components = slideMarkdownComponents,
   plugins,
   className,
-  "aria-label": ariaLabel = "Slide",
+  pageNumber = 1,
+  "aria-label": ariaLabel,
 }) => {
+  const t = useLabels();
   const containerRef = useRef<HTMLDivElement>(null);
+  const slideRef = useRef<HTMLElement>(null);
   const canvas = useMemo(() => resolveCanvas(aspectRatio), [aspectRatio]);
   const scale = useSlideFit(containerRef, canvas.width, canvas.height, {
     minScale,
@@ -171,7 +192,7 @@ export const Slide: FC<SlideProps> = ({
       (err: unknown) => {
         // Defensive: parseSlide promises to never throw, but if a runtime
         // failure escapes (e.g. peer-dep missing), surface a synthetic error
-        // and keep the slide visible with empty body.
+        // and show the source.
         if (cancelled || myVersion !== versionRef.current) return;
         if (onValidationError) {
           onValidationError([
@@ -184,7 +205,7 @@ export const Slide: FC<SlideProps> = ({
         }
         setParsed({
           frontmatter: {},
-          tree: emptyFragment(),
+          tree: <div style={{ whiteSpace: "pre-wrap" }}>{markdown}</div>,
           errors: [],
           truncated: false,
         });
@@ -194,6 +215,11 @@ export const Slide: FC<SlideProps> = ({
       cancelled = true;
     };
   }, [markdown, components, plugins, onValidationError]);
+
+  // The parsed content, the canvas and the theme are what changes the height.
+  useBrowserLayoutEffect(() => {
+    if (slideRef.current) fitText(slideRef.current);
+  }, [parsed, canvas, theme]);
 
   const treeNode: ReactNode = parsed?.tree ?? null;
 
@@ -237,8 +263,11 @@ export const Slide: FC<SlideProps> = ({
         relative to that same origin. Mirrors Reveal.js transformSlides().
       */}
       <section
-        aria-roledescription="slide"
-        aria-label={ariaLabel}
+        ref={slideRef}
+        // An image has no height until it loads.
+        onLoadCapture={(event) => fitText(event.currentTarget)}
+        aria-roledescription={t("slide.role")}
+        aria-label={ariaLabel ?? t("slide.label")}
         className="loopzero-slide"
         data-loopzero-slide-theme={slideThemeAttr}
         lang={fm.lang}
@@ -270,7 +299,7 @@ export const Slide: FC<SlideProps> = ({
             : {}),
           fontFamily:
             "var(--loopzero-slide-font-family, system-ui, -apple-system, 'Segoe UI', sans-serif)",
-          fontSize: "var(--loopzero-slide-font-base, 28px)",
+          fontSize: FONT_BASE,
           lineHeight: 1.5,
           boxSizing: "border-box",
           overflow: "hidden",
@@ -289,17 +318,10 @@ export const Slide: FC<SlideProps> = ({
         ) : null}
         {showPaginate ? (
           <div className="loopzero-slide-paginate" aria-hidden="true">
-            1
+            {pageNumber}
           </div>
         ) : null}
       </section>
     </div>
   );
 };
-
-/** Empty React fragment placeholder used when parseSlide fails fatally. */
-function emptyFragment(): ReactElement {
-  // Cheap fallback that does not require importing Fragment from react/jsx-runtime.
-  // Using a real element keeps the type as ReactElement (not ReactNode).
-  return { type: "span", props: { children: null }, key: null } as unknown as ReactElement;
-}

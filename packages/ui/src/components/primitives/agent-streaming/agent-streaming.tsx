@@ -1,7 +1,10 @@
+"use client";
+
 import { Sparkles } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
 /**
@@ -21,6 +24,7 @@ interface AgentStreamingProps extends HTMLAttributes<HTMLDivElement> {
 
 const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
   ({ className, partial, model, ...props }, ref) => {
+    const t = useLabels();
     // T4.1 (MF-4): when nested inside a live region container (AgentStream,
     // ChatThread, etc.), omit our own aria-live to prevent double-announcement.
     // Standalone usage keeps the live region intact.
@@ -31,8 +35,10 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
         ref={ref}
         role={inLiveRegion ? undefined : "status"}
         aria-live={inLiveRegion ? undefined : "polite"}
+        // A status is atomic by default, which would read the whole text again on every token.
+        aria-atomic={inLiveRegion ? undefined : false}
         className={cn(
-          "border-border/40 bg-card/40 flex w-full items-start gap-3 rounded-xl border px-4 py-3",
+          "border-border/40 bg-card/40 flex w-full items-start gap-3 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
@@ -43,7 +49,7 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
         >
           <Sparkles className="size-3.5" />
         </span>
-        <span className="sr-only">Agent is responding</span>
+        <span className="sr-only">{t("agentStreaming.responding")}</span>
         <div className="grid min-w-0 flex-1 gap-1">
           {model ? (
             <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
@@ -51,7 +57,7 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
             </span>
           ) : null}
           {partial ? (
-            <span className="text-body-md text-foreground break-words">
+            <span className="text-body-md text-foreground">
               {partial}
               <span
                 className="bg-primary ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse align-middle"
@@ -63,7 +69,9 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
               <Dot delay={0} />
               <Dot delay={120} />
               <Dot delay={240} />
-              <span className="text-body-sm text-muted-foreground ml-1">thinking…</span>
+              <span className="text-body-sm text-muted-foreground ml-1">
+                {t("agentStreaming.thinking")}
+              </span>
             </span>
           )}
         </div>

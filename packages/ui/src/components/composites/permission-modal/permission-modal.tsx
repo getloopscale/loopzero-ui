@@ -3,6 +3,9 @@
 import { AlertTriangle, FolderOpen, ShieldAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { useAsyncAction } from "../../../lib/use-async-action.js";
 import type {
   PermissionDecision,
   PermissionOperation,
@@ -10,16 +13,6 @@ import type {
 } from "../../../types/permission.js";
 import { Button } from "../../primitives/button/index.js";
 import { Dialog } from "../../primitives/dialog/index.js";
-
-/**
- * Friendly operation labels used by the default copy. Override with the
- * `operationLabels` prop to localize or rephrase per project.
- */
-export const defaultOperationLabels: Record<PermissionOperation, string> = {
-  read: "read",
-  write: "edit",
-  delete: "permanently delete",
-};
 
 interface PermissionModalLabels {
   /** "Cancel" button. */
@@ -32,12 +25,11 @@ interface PermissionModalLabels {
   requestedOps: ReactNode;
 }
 
-const defaultLabels: PermissionModalLabels = {
-  cancel: "Cancel",
-  always: "Always allow",
-  allow: "Allow once",
-  requestedOps: "Requested operations:",
-};
+const OPERATION_LABEL = {
+  read: "permissionModal.read",
+  write: "permissionModal.write",
+  delete: "permissionModal.delete",
+} as const satisfies Record<PermissionOperation, MessageKey>;
 
 interface PermissionModalProps {
   open: boolean;
@@ -45,9 +37,10 @@ interface PermissionModalProps {
   request: PermissionRequest;
   /**
    * Fires when the user picks a decision. The modal does NOT auto-close;
-   * caller decides whether the decision should dismiss the modal.
+   * caller decides whether the decision should dismiss the modal. While a
+   * returned promise is pending the buttons wait, and a rejection shows its message.
    */
-  onDecide: (decision: PermissionDecision) => void;
+  onDecide: (decision: PermissionDecision) => unknown;
   /** Override the modal title. Defaults to "Allow LoopZero to {ops} files in {path}?". */
   title?: ReactNode;
   /** Override the modal description (body lead text). */
@@ -66,8 +59,7 @@ interface PermissionModalProps {
  * operations are listed inline.
  *
  * All visible text can be overridden via `title`, `description`,
- * `operationLabels`, and `labels`. Defaults are English; pass overrides for
- * other locales.
+ * `operationLabels`, and `labels`. Defaults follow the `I18nProvider`.
  */
 function PermissionModal({
   open,
@@ -79,9 +71,11 @@ function PermissionModal({
   operationLabels,
   labels,
 }: PermissionModalProps) {
-  const opLabels = { ...defaultOperationLabels, ...operationLabels };
-  const opsList = request.operations.map((op) => opLabels[op]).join(", ");
-  const text = { ...defaultLabels, ...labels };
+  const t = useLabels();
+  const { pending, error, run, clear } = useAsyncAction();
+  const opsList =
+    request.operations.map((op) => operationLabels?.[op] ?? t(OPERATION_LABEL[op])).join(", ") ||
+    t("permissionModal.access");
 
   // T4.4 (Code Issue 4): Esc / overlay-click previously fired onOpenChange(false)
   // but never onDecide — users saw "Cancel" semantics, app saw silent dismissal.
@@ -92,11 +86,15 @@ function PermissionModal({
   // A parent that closes the modal itself after a decision never goes through
   // handleOpenChange, so the flag is also cleared whenever the modal opens.
   useEffect(() => {
-    if (open) decidedRef.current = false;
-  }, [open]);
-  function handleDecide(decision: PermissionDecision) {
+    if (!open) return;
+    decidedRef.current = false;
+    clear();
+  }, [open, clear]);
+  async function handleDecide(decision: PermissionDecision) {
+    if (pending) return;
     decidedRef.current = true;
-    onDecide(decision);
+    // A decision that failed was not taken: leaving the modal after it still means denied.
+    if (!(await run(() => onDecide(decision)))) decidedRef.current = false;
   }
   function handleOpenChange(next: boolean) {
     const wasDecided = decidedRef.current;
@@ -104,27 +102,29 @@ function PermissionModal({
     // clean. Edge case from SF-6: rapid toggle could leave decidedRef=true.
     decidedRef.current = false;
     if (!next && !wasDecided) {
-      onDecide("denied");
+      run(() => onDecide("denied"));
     }
     onOpenChange(next);
   }
 
-  const defaultTitle = (
-    <span className="flex items-center gap-2">
-      <ShieldAlert className="text-warning size-5" aria-hidden="true" />
-      Allow LoopZero to {opsList} files in{" "}
-      <code className="bg-muted text-code-md text-primary rounded-md px-1.5 py-0.5 font-mono">
-        {request.path}
-      </code>
-      ?
-    </span>
+  // The path is set in its own style, so the sentence is cut where the path goes.
+  const [beforePath, afterPath] = t("permissionModal.title", { operations: opsList }).split(
+    "{path}",
   );
-
-  const defaultDescription = (
-    <>
-      This includes all files and subfolders. LoopZero will be able to {opsList} and may share the
-      contents with connected third-party tools. Be careful when exposing confidential information.
-    </>
+  const defaultTitle = (
+    <span className="flex items-start gap-2">
+      <ShieldAlert
+        className="text-warning mt-[calc((1lh-1.25rem)/2)] size-5 shrink-0"
+        aria-hidden="true"
+      />
+      <span className="min-w-0 [overflow-wrap:anywhere]">
+        {beforePath}
+        <code className="bg-muted text-code-md text-primary rounded-md box-decoration-clone px-1.5 py-0.5 font-mono">
+          {request.path}
+        </code>
+        {afterPath}
+      </span>
+    </span>
   );
 
   return (
@@ -132,7 +132,9 @@ function PermissionModal({
       <Dialog.Content className="max-w-xl">
         <Dialog.Header>
           <Dialog.Title>{title ?? defaultTitle}</Dialog.Title>
-          <Dialog.Description>{description ?? defaultDescription}</Dialog.Description>
+          <Dialog.Description>
+            {description ?? t("permissionModal.description", { operations: opsList })}
+          </Dialog.Description>
         </Dialog.Header>
         <Dialog.Body>
           <div className="border-border/40 bg-muted/40 flex items-start gap-3 rounded-md border p-3">
@@ -140,23 +142,54 @@ function PermissionModal({
               className="text-muted-foreground mt-0.5 size-4 shrink-0"
               aria-hidden="true"
             />
-            <div className="grid gap-1">
+            <div className="grid min-w-0 gap-1 [overflow-wrap:anywhere]">
               <p className="text-code-sm text-foreground font-mono">{request.path}</p>
-              <p className="text-label text-warning flex items-center gap-1.5 font-sans">
-                <AlertTriangle className="size-3" aria-hidden="true" />
-                {text.requestedOps} {opsList}
+              <p className="text-label text-warning flex items-start gap-1.5 font-sans">
+                <AlertTriangle
+                  className="mt-[calc((1lh-0.75rem)/2)] size-3 shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="min-w-0">
+                  {labels?.requestedOps ?? t("permissionModal.requestedOps")} {opsList}
+                </span>
               </p>
             </div>
           </div>
+          {error !== undefined ? (
+            <p role="alert" className="text-body-sm text-destructive mt-3 [overflow-wrap:anywhere]">
+              {t("approvalCard.failed", { reason: error })}
+            </p>
+          ) : null}
+          {pending ? (
+            <p role="status" className="text-body-sm mt-3">
+              {t("approvalCard.sending")}
+            </p>
+          ) : null}
         </Dialog.Body>
         <Dialog.Footer>
-          <Button variant="secondary" onClick={() => handleDecide("denied")}>
-            {text.cancel}
+          <Button
+            variant="secondary"
+            onClick={() => handleDecide("denied")}
+            aria-disabled={pending || undefined}
+            className="aria-disabled:opacity-50"
+          >
+            {labels?.cancel ?? t("permissionModal.cancel")}
           </Button>
-          <Button variant="ghost" onClick={() => handleDecide("always_allowed")}>
-            {text.always}
+          <Button
+            variant="ghost"
+            onClick={() => handleDecide("always_allowed")}
+            aria-disabled={pending || undefined}
+            className="aria-disabled:opacity-50"
+          >
+            {labels?.always ?? t("permissionModal.always")}
           </Button>
-          <Button onClick={() => handleDecide("allowed_once")}>{text.allow}</Button>
+          <Button
+            onClick={() => handleDecide("allowed_once")}
+            aria-disabled={pending || undefined}
+            className="aria-disabled:opacity-50"
+          >
+            {labels?.allow ?? t("permissionModal.allow")}
+          </Button>
         </Dialog.Footer>
       </Dialog.Content>
     </Dialog>

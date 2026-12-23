@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { CodeBlock } from "./code-block.js";
 
 function stubClipboard() {
@@ -60,5 +61,29 @@ describe("CodeBlock", () => {
       <CodeBlock code="loopzero deploy" terminal copyable caption=".cmd" />,
     );
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("CodeBlock: states and access", () => {
+  it("scrolls from the keyboard, in a region named after the caption", () => {
+    const { rerender } = render(<CodeBlock code="A=1" caption=".env.local" />);
+    expect(screen.getByRole("region", { name: ".env.local" })).toHaveAttribute("tabindex", "0");
+    rerender(<CodeBlock code="A=1" />);
+    expect(screen.getByRole("region", { name: "Code" })).toBeInTheDocument();
+  });
+
+  it("says when there is no code", () => {
+    render(<CodeBlock code="" copyable />);
+    expect(screen.getByText("No content.")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <CodeBlock code="A=1" copyable />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Kopiera koden" })).toBeInTheDocument();
   });
 });

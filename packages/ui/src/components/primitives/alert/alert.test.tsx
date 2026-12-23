@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { Alert, type AlertIntent } from "./alert.js";
 
 describe("Alert — intents", () => {
@@ -88,4 +89,13 @@ describe("Alert — a11y roles", () => {
     );
     expect(await axe(container)).toHaveNoViolations();
   });
+});
+
+it("Alert names its dismiss button in Swedish", () => {
+  render(
+    <I18nProvider locale="sv">
+      <Alert title="t" onDismiss={() => undefined} />
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("button", { name: "Stäng" })).toBeInTheDocument();
 });

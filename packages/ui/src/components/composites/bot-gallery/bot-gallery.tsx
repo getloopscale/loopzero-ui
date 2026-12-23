@@ -2,10 +2,13 @@
 
 import { Search } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { forwardRef, useId, useState } from "react";
+import { forwardRef, useId, useRef, useState } from "react";
+import { ActionError } from "../../../lib/bot-face/action-error.js";
 import { type BotFaceLook, botFaceFor } from "../../../lib/bot-face/drawing.js";
+import { useBotAction } from "../../../lib/bot-face/use-bot-action.js";
+import { useKeptFocus } from "../../../lib/bot-face/use-kept-focus.js";
 import { cn } from "../../../lib/cn.js";
-import { useAsyncAction } from "../../../lib/use-async-action.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Alert } from "../../primitives/alert/index.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
 import { Button } from "../../primitives/button/index.js";
@@ -51,26 +54,26 @@ export interface BotGalleryLabels {
   retry: string;
 }
 
-const DEFAULT_LABELS: BotGalleryLabels = {
-  list: "Ready-made bots",
-  search: "Search bots",
-  categories: "Category",
-  all: "All",
-  author: (name) => `By ${name}`,
-  add: "Add",
-  adding: "Adding",
-  added: "Added",
-  addError: "The bot was not added",
-  results: (count) => (count === 1 ? "1 bot" : `${count} bots`),
-  noResultsTitle: "No bot matches",
-  noResultsDescription: "Try another word or look in every category.",
-  clear: "Clear the search",
-  emptyTitle: "No ready-made bots yet",
-  emptyDescription: "Bots that can be added to the team show up here.",
-  loading: "Loading bots",
-  error: "The bots did not load",
-  retry: "Try again",
-};
+const defaultLabels = (t: ReturnType<typeof useLabels>): BotGalleryLabels => ({
+  list: t("botGallery.list"),
+  search: t("botGallery.search"),
+  categories: t("botGallery.categories"),
+  all: t("botGallery.all"),
+  author: (name) => t("botGallery.author", { name }),
+  add: t("botGallery.add"),
+  adding: t("bot.adding"),
+  added: t("botGallery.added"),
+  addError: t("botGallery.addError"),
+  results: (count) => t("botGallery.results", { count }),
+  noResultsTitle: t("botGallery.noResultsTitle"),
+  noResultsDescription: t("botGallery.noResultsDescription"),
+  clear: t("botGallery.clear"),
+  emptyTitle: t("botGallery.emptyTitle"),
+  emptyDescription: t("botGallery.emptyDescription"),
+  loading: t("bot.loading"),
+  error: t("bot.loadError"),
+  retry: t("bot.retry"),
+});
 
 export interface BotGalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   bots: GalleryBot[];
@@ -102,36 +105,43 @@ function GalleryCard({
   text: BotGalleryLabels;
 }) {
   const nameId = useId();
-  const { pending, error, run } = useAsyncAction();
+  const { pending, error, run } = useBotAction();
+  const { target, watch } = useKeptFocus<HTMLSpanElement>(bot.added === true);
+  const author = bot.author ? text.author(bot.author) : undefined;
   return (
     <li className="border-border bg-card flex min-w-0 flex-col gap-3 rounded-lg border p-4">
       <div className="flex min-w-0 items-start gap-3">
         <BotFace look={bot.face ?? botFaceFor(bot.id)} size={56} still className="shrink-0" />
-        <div className="grid min-w-0 flex-1 gap-0.5">
-          <h3 id={nameId} className="text-body-md font-medium break-words">
+        <div className="grid min-w-0 flex-1 grid-cols-1 gap-0.5">
+          <h3 id={nameId} className="text-body-md font-medium">
             {bot.name}
           </h3>
-          <p className="text-body-sm text-muted-foreground break-words">{bot.role}</p>
+          <p className="text-body-sm text-muted-foreground">{bot.role}</p>
         </div>
       </div>
-      {error ? (
-        <p role="alert" className="text-body-sm text-destructive break-words">
-          {text.addError}: {error}
-        </p>
-      ) : null}
+      <ActionError what={text.addError} reason={error} />
       <div className="mt-auto flex min-h-9 min-w-0 items-center justify-between gap-3">
-        <span className="text-muted-foreground min-w-0 truncate text-xs">
-          {bot.author ? text.author(bot.author) : null}
+        <span title={author} className="text-muted-foreground min-w-0 truncate text-xs">
+          {author}
         </span>
         {bot.added ? (
-          <span className="text-body-sm text-muted-foreground shrink-0 px-3">{text.added}</span>
+          <span
+            ref={target}
+            tabIndex={-1}
+            className="text-body-sm text-muted-foreground focus-visible:ring-ring max-w-[60%] shrink-0 rounded-sm px-3 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            {text.added}
+          </span>
         ) : onAdd ? (
           <Button
             size="sm"
             variant="secondary"
             disabled={pending}
             aria-describedby={nameId}
-            onClick={() => run(() => onAdd(bot.id))}
+            onClick={() => {
+              watch();
+              run(() => onAdd(bot.id));
+            }}
           >
             {pending ? text.adding : text.add}
           </Button>
@@ -144,7 +154,8 @@ function GalleryCard({
 /** BotGallery: ready-made bots to add to the team, found by category or by search. */
 const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
   ({ className, bots, onAdd, loading = false, error, onRetry, labels, ...props }, ref) => {
-    const text = { ...DEFAULT_LABELS, ...labels };
+    const text = { ...defaultLabels(useLabels()), ...labels };
+    const search = useRef<HTMLInputElement>(null);
     const [query, setQuery] = useState("");
     const [category, setCategory] = useState<string>();
     const categories = [...new Set(bots.flatMap((bot) => bot.category ?? []))];
@@ -187,13 +198,14 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
     } else {
       content = (
         <>
-          <div className="grid min-w-0 gap-3">
+          <div className="grid min-w-0 grid-cols-1 gap-3">
             <div className="relative max-w-sm">
               <Search
                 className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
                 aria-hidden="true"
               />
               <Input
+                ref={search}
                 type="search"
                 aria-label={text.search}
                 placeholder={text.search}
@@ -212,7 +224,7 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
                     aria-pressed={option === current}
                     onClick={() => setCategory(option)}
                     className={cn(
-                      "text-body-sm min-h-8 rounded-full border px-3 transition-colors",
+                      "text-body-sm min-h-8 max-w-full rounded-full border px-3 transition-colors",
                       "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                       option === current
                         ? "border-foreground bg-foreground text-background"
@@ -245,6 +257,7 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
                   onClick={() => {
                     setQuery("");
                     setCategory(undefined);
+                    search.current?.focus();
                   }}
                 >
                   {text.clear}
@@ -259,7 +272,7 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
       <div
         data-slot="bot-gallery"
         ref={ref}
-        className={cn("grid min-w-0 gap-5", className)}
+        className={cn("grid min-w-0 grid-cols-1 gap-5 [overflow-wrap:anywhere]", className)}
         {...props}
       >
         {content}

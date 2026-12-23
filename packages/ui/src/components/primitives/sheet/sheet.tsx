@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { LabelText } from "../../../lib/i18n/label-text.client.js";
 
 /**
  * Sheet — slide-in side panel built on Radix Dialog.
@@ -46,7 +47,7 @@ Overlay.displayName = "Sheet.Overlay";
 
 const sheetVariants = cva(
   [
-    "border-border/40 bg-card text-card-foreground fixed z-50 flex flex-col gap-3 shadow-lg",
+    "border-border/40 bg-card text-card-foreground fixed z-50 flex flex-col gap-3 [overflow-wrap:anywhere] shadow-lg",
     "duration-base ease-out-soft transition",
     "data-[state=closed]:animate-out data-[state=open]:animate-in",
   ],
@@ -69,10 +70,12 @@ interface ContentProps
   extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
     VariantProps<typeof sheetVariants> {
   hideCloseButton?: boolean;
+  /** The name a screen reader gives the corner close button. @default "Close" */
+  closeLabel?: string;
 }
 
 const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentProps>(
-  ({ className, children, hideCloseButton, side = "right", ...props }, ref) => (
+  ({ className, children, hideCloseButton, closeLabel, side = "right", ...props }, ref) => (
     <DialogPrimitive.Portal>
       <Overlay />
       <DialogPrimitive.Content
@@ -91,8 +94,8 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
               "disabled:pointer-events-none",
             )}
           >
-            <X className="size-4" />
-            <span className="sr-only">Close</span>
+            <X aria-hidden="true" className="size-4" />
+            <span className="sr-only">{closeLabel ?? <LabelText id="sheet.close" />}</span>
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>
@@ -103,14 +106,20 @@ Content.displayName = "Sheet.Content";
 
 const Header = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("border-border/40 flex flex-col gap-1.5 border-b px-6 py-5 text-left", className)}
+    className={cn(
+      "border-border/40 flex flex-col gap-1.5 border-b py-5 pr-12 pl-6 text-left",
+      className,
+    )}
     {...props}
   />
 );
 Header.displayName = "Sheet.Header";
 
 const Body = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("text-body-md flex-1 overflow-y-auto px-6 py-4", className)} {...props} />
+  <div
+    className={cn("text-body-md min-h-0 flex-1 overflow-y-auto px-6 py-4", className)}
+    {...props}
+  />
 );
 Body.displayName = "Sheet.Body";
 

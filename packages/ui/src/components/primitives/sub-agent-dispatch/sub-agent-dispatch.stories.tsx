@@ -37,3 +37,23 @@ export const States: Story = () => (
     ))}
   </div>
 );
+
+export const OtherStates: Story = () => (
+  <div className="grid max-w-2xl gap-3">
+    <SubAgentDispatch
+      run={{ id: "4", agent: "indexer", task: "Index docs/.", state: "spawning" }}
+    />
+    <SubAgentDispatch
+      run={{ id: "5", agent: "translator", task: "Translate README.md.", state: "cancelled" }}
+    />
+  </div>
+);
+
+export const CancelFails: Story = () => (
+  <div className="max-w-2xl">
+    <SubAgentDispatch
+      run={{ id: "6", agent: "researcher", task: "Read the changelog.", state: "running" }}
+      onCancel={() => Promise.reject(new Error("the worker is gone"))}
+    />
+  </div>
+);

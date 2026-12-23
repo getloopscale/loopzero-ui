@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { type ToolEntry, ToolsList } from "./tools-list.js";
 
 const tools: ToolEntry[] = [
@@ -53,6 +54,7 @@ describe("ToolsList in a narrow container", () => {
     render(
       <ToolsList
         tools={[{ id: "feedback_list", name: "feedback_list", description: "Lists the queue." }]}
+        onEnablementChange={vi.fn()}
       />,
     );
 
@@ -69,5 +71,41 @@ describe("ToolsList in a narrow container", () => {
     render(<ToolsList tools={[{ id: "x", name: "an_extremely_long_tool_name_here" }]} />);
 
     expect(screen.getByText("an_extremely_long_tool_name_here").className).toContain("break-all");
+  });
+});
+
+describe("ToolsList states", () => {
+  it("says when there are no tools", () => {
+    render(<ToolsList tools={[]} />);
+    expect(screen.getByText("No tools available.")).toBeInTheDocument();
+  });
+
+  it("shows the state as text, not as a button, when it cannot change", () => {
+    render(<ToolsList tools={tools} />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText("Ask before use")).toBeInTheDocument();
+  });
+
+  it("has the visible state in the name of its button", () => {
+    render(<ToolsList tools={tools} onEnablementChange={vi.fn()} />);
+    expect(screen.getByRole("button", { name: /^Ask before use\b.*Bash$/ })).toBeInTheDocument();
+  });
+
+  it("shows why a change failed", async () => {
+    const user = userEvent.setup();
+    const onEnablementChange = vi.fn().mockRejectedValue(new Error("managed by the admin"));
+    render(<ToolsList tools={tools} onEnablementChange={onEnablementChange} />);
+    await user.click(screen.getByRole("button", { name: /Bash/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("managed by the admin");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <ToolsList tools={tools} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "Verktyg" })).toBeInTheDocument();
+    expect(screen.getByText("Tillåtet")).toBeInTheDocument();
   });
 });

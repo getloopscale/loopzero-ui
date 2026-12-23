@@ -2,9 +2,18 @@
 
 import { AlertTriangle, Check, RotateCcw } from "lucide-react";
 import type { ChangeEvent, JSX } from "react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
 
 import { cn } from "../lib/cn.js";
+import {
+  defaultCatalogues,
+  type MessageKey,
+  type TranslateParams,
+  translate,
+  useI18n,
+} from "../lib/i18n/i18n.js";
+import { useLabels } from "../lib/i18n/use-labels.js";
+import { useAsyncAction } from "../lib/use-async-action.js";
 import type { ContrastFinding } from "./contrast.js";
 import { auditColorScale, cssColorToHex } from "./contrast.js";
 import { defineTheme } from "./define.js";
@@ -252,94 +261,64 @@ export interface ThemeEditorLabels {
   density: Record<(typeof SPACING_VALUES)[number], string>;
 }
 
-const DEFAULT_LABELS: ThemeEditorLabels = {
-  heading: "Theme",
-  brandSection: "Brand",
-  brandColour: "Brand colour",
-  brandHint: "Pick one colour and the rest is derived, contrast included.",
-  subtitle: (mode) => `Editing the ${mode} palette. Changes apply as you make them.`,
-  reset: "Reset",
-  colourSection: "Colour",
-  cornerSection: "Corners",
-  densitySection: "Density",
-  contrastSection: "Contrast",
-  allPass: "All pairs pass",
-  belowMinimum: (count) => `${String(count)} below WCAG AA`,
-  save: "Save theme",
-  saveAnyway: (count) => `Save anyway (${String(count)} unreadable)`,
-  unreadable: "unreadable",
-  needs: (minimum) => `needs ${String(minimum)}`,
-  colours: {
-    background: "Background",
-    foreground: "Text",
-    card: "Surface",
-    "card-foreground": "Surface text",
-    popover: "Overlay",
-    "popover-foreground": "Overlay text",
-    primary: "Primary",
-    "primary-foreground": "On primary",
-    secondary: "Secondary",
-    "secondary-foreground": "On secondary",
-    accent: "Accent",
-    "accent-foreground": "On accent",
-    muted: "Muted",
-    "muted-foreground": "Muted text",
-    border: "Border",
-    input: "Input border",
-    ring: "Focus ring",
-    destructive: "Destructive",
-    "destructive-foreground": "On destructive",
-    success: "Success",
-    "success-foreground": "On success",
-    warning: "Warning",
-    "warning-foreground": "On warning",
-    info: "Info",
-    "info-foreground": "On info",
-    "status-online": "Online",
-    "status-online-foreground": "On online",
-    "status-offline": "Offline",
-    "status-offline-foreground": "On offline",
-    "status-degraded": "Degraded",
-    "status-degraded-foreground": "On degraded",
-    "status-info": "Status info",
-    "status-info-foreground": "On status info",
-  },
-  groups: {
-    surfaces: "Surfaces",
-    brand: "Brand",
-    neutrals: "Neutrals",
-    semantic: "Semantic",
-    status: "Status",
-  },
-  elevationSection: "Elevation",
-  elevation: { inherit: "Inherit", flat: "Flat", soft: "Soft", strong: "Strong" },
-  motionSection: "Motion",
-  typographySection: "Typeface",
-  customFont: "Use my own typeface",
-  customFontPlaceholder: '"My Font", Helvetica, sans-serif',
-  customFontHint: "End the stack with a generic family, so a missing face still renders.",
-  fontSlots: { display: "Display", body: "Body", mono: "Mono" },
-  motion: { inherit: "Inherit", none: "None", snappy: "Snappy", relaxed: "Relaxed" },
-  typography: {
-    inherit: "Inherit",
-    system: "System",
-    geometric: "Geometric",
-    editorial: "Editorial",
-    monospaced: "Monospaced",
-  },
-  corners: {
-    "0px": "Square",
-    "4px": "Slight",
-    "10px": "Soft",
-    "16px": "Round",
-    "24px": "Pill",
-  },
-  density: {
-    "3px": "Compact",
-    "4px": "Comfortable",
-    "5px": "Spacious",
-  },
-};
+const FONT_SLOTS = ["display", "body", "mono"] as const satisfies readonly (keyof ThemeFonts)[];
+
+/** One label per option, looked up under a shared key prefix. */
+function labelsFor<K extends string>(
+  options: readonly K[],
+  label: (option: K) => string,
+): Record<K, string> {
+  return Object.fromEntries(options.map((o) => [o, label(o)])) as Record<K, string>;
+}
+
+const keysOf = <K extends string>(record: Record<K, unknown>) => Object.keys(record) as K[];
+
+type Words = (key: MessageKey, params?: TranslateParams) => string;
+
+/** The built-in words of the editor, in the language `t` speaks. */
+function builtInLabels(t: Words, number: (value: number) => string): ThemeEditorLabels {
+  return {
+    heading: t("themeEditor.heading"),
+    brandSection: t("themeEditor.brandSection"),
+    brandColour: t("themeEditor.brandColour"),
+    brandHint: t("themeEditor.brandHint"),
+    subtitle: (mode) =>
+      t(mode === "light" ? "themeEditor.subtitleLight" : "themeEditor.subtitleDark"),
+    reset: t("themeEditor.reset"),
+    colourSection: t("themeEditor.colourSection"),
+    cornerSection: t("themeEditor.cornerSection"),
+    densitySection: t("themeEditor.densitySection"),
+    contrastSection: t("themeEditor.contrastSection"),
+    allPass: t("themeEditor.allPass"),
+    belowMinimum: (count) => t("themeEditor.belowMinimum", { count }),
+    save: t("themeEditor.save"),
+    saveAnyway: (count) => t("themeEditor.saveAnyway", { count }),
+    unreadable: t("themeEditor.unreadable"),
+    needs: (minimum) => t("themeEditor.needs", { minimum: number(minimum) }),
+    colours: labelsFor(EDITABLE_COLORS, (o) => t(`themeEditor.colour.${o}`)),
+    groups: labelsFor(
+      COLOR_GROUPS.map((g) => g.id),
+      (o) => t(`themeEditor.group.${o}`),
+    ),
+    elevationSection: t("themeEditor.elevationSection"),
+    elevation: labelsFor(keysOf(ELEVATION_PRESETS), (o) => t(`themeEditor.elevation.${o}`)),
+    motionSection: t("themeEditor.motionSection"),
+    typographySection: t("themeEditor.typographySection"),
+    customFont: t("themeEditor.customFont"),
+    customFontPlaceholder: t("themeEditor.customFontPlaceholder"),
+    customFontHint: t("themeEditor.customFontHint"),
+    fontSlots: labelsFor(FONT_SLOTS, (o) => t(`themeEditor.font.${o}`)),
+    motion: labelsFor(keysOf(MOTION_PRESETS), (o) => t(`themeEditor.motion.${o}`)),
+    typography: labelsFor(keysOf(TYPOGRAPHY_PRESETS), (o) => t(`themeEditor.typography.${o}`)),
+    corners: labelsFor(RADIUS_VALUES, (o) => t(`themeEditor.corner.${o}`)),
+    density: labelsFor(SPACING_VALUES, (o) => t(`themeEditor.density.${o}`)),
+  };
+}
+
+const DEFAULT_LABELS: ThemeEditorLabels = /*#__PURE__*/ builtInLabels(
+  (key, params) => translate(defaultCatalogues, "en", key, params),
+  String,
+);
 
 export interface ThemeEditorProps {
   className?: string;
@@ -349,8 +328,10 @@ export interface ThemeEditorProps {
    * Called with a complete `Theme`. Not called when the audit fails, unless `allowFailing` is set:
    * the component's job is to not hand back something unreadable, and a callback that fires anyway
    * would make the audit decorative.
+   *
+   * It may return a promise: the button waits for it, and a rejection is shown with its message.
    */
-  onCommit?: (theme: Theme) => void;
+  onCommit?: (theme: Theme) => void | Promise<void>;
   /**
    * Let a failing theme be committed anyway.
    *
@@ -362,7 +343,7 @@ export interface ThemeEditorProps {
   /** Name for the theme being built. Defaults to `custom`. */
   name?: string;
   /**
-   * Override any of the strings the editor renders.
+   * Override any of the strings the editor renders. Default: the language of `I18nProvider`.
    *
    * Partial: pass the words you care about, inherit the rest. Nested groups merge one level, so
    * translating two colour names does not mean restating eleven.
@@ -395,19 +376,22 @@ type DeepPartialLabels = Partial<
 };
 
 /** One level of merge for the nested groups; a plain spread would drop the untranslated keys. */
-function mergeLabels(overrides: DeepPartialLabels | undefined): ThemeEditorLabels {
-  if (!overrides) return DEFAULT_LABELS;
+function mergeLabels(
+  defaults: ThemeEditorLabels,
+  overrides: DeepPartialLabels | undefined,
+): ThemeEditorLabels {
+  if (!overrides) return defaults;
   return {
-    ...DEFAULT_LABELS,
+    ...defaults,
     ...overrides,
-    colours: { ...DEFAULT_LABELS.colours, ...overrides.colours },
-    corners: { ...DEFAULT_LABELS.corners, ...overrides.corners },
-    density: { ...DEFAULT_LABELS.density, ...overrides.density },
-    groups: { ...DEFAULT_LABELS.groups, ...overrides.groups },
-    elevation: { ...DEFAULT_LABELS.elevation, ...overrides.elevation },
-    motion: { ...DEFAULT_LABELS.motion, ...overrides.motion },
-    typography: { ...DEFAULT_LABELS.typography, ...overrides.typography },
-    fontSlots: { ...DEFAULT_LABELS.fontSlots, ...overrides.fontSlots },
+    colours: { ...defaults.colours, ...overrides.colours },
+    corners: { ...defaults.corners, ...overrides.corners },
+    density: { ...defaults.density, ...overrides.density },
+    groups: { ...defaults.groups, ...overrides.groups },
+    elevation: { ...defaults.elevation, ...overrides.elevation },
+    motion: { ...defaults.motion, ...overrides.motion },
+    typography: { ...defaults.typography, ...overrides.typography },
+    fontSlots: { ...defaults.fontSlots, ...overrides.fontSlots },
   };
 }
 
@@ -432,7 +416,14 @@ function ThemeEditor({
 }: ThemeEditorProps): JSX.Element {
   const { theme: active, mode, registerTheme, setTheme } = useTheme();
   const { setDensity } = useDensity();
-  const labels = useMemo(() => mergeLabels(labelOverrides), [labelOverrides]);
+  const t = useLabels();
+  const { formatNumber } = useI18n();
+  const labels = useMemo(
+    () => mergeLabels(builtInLabels(t, formatNumber), labelOverrides),
+    [t, formatNumber, labelOverrides],
+  );
+  const id = useId();
+  const { pending: saving, error: saveError, run } = useAsyncAction();
 
   /**
    * Seeded from the active theme, so the editor opens on what the person is already looking at
@@ -491,6 +482,7 @@ function ThemeEditor({
   const findings = useMemo(() => auditColorScale(scale), [scale]);
   const failing = findings.filter((f) => !f.passes);
   const readable = failing.length === 0;
+  const blocked = !readable && !allowFailing;
 
   const build = useCallback(
     (
@@ -504,7 +496,7 @@ function ThemeEditor({
     ): Theme =>
       defineTheme({
         name,
-        label: "Custom",
+        label: t("themeEditor.customTheme"),
         // BOTH modes, always. Emitting `{}` for the one not being edited inherits it from the default
         // theme — the silent one-sided theme `defineTheme` warns about, produced by the very tool
         // meant to prevent it. Seeded from the active theme, so an untouched mode carries what it
@@ -516,10 +508,11 @@ function ThemeEditor({
         shadows: ELEVATION_PRESETS[nextElevation],
         motion: MOTION_PRESETS[nextMotion],
         // Preset first, then whatever was typed — per slot, so a custom display face can sit over
-        // a preset's body and mono rather than forcing all three to be re-entered.
+        // a preset's body and mono rather than forcing all three to be re-entered. Text that cannot
+        // be injected stays out here, so no other control can carry it into the theme.
         fonts: mergeFonts(TYPOGRAPHY_PRESETS[nextTypography], nextCustom),
       }),
-    [name, elevation, motion, typography, customFonts],
+    [name, elevation, motion, typography, customFonts, t],
   );
 
   /** Applies live: the page repaints from the cascade, with no rebuild and no reload. */
@@ -647,13 +640,7 @@ function ThemeEditor({
       const typed = event.target.value;
       const next = { ...customFonts, [slot]: typed };
       setCustomFonts(next);
-
-      const applicable = Object.fromEntries(
-        Object.entries(next).filter(
-          ([, v]) => typeof v === "string" && (v.trim() === "" || isValidFontFamily(v)),
-        ),
-      );
-      apply(colorsByMode, radius, spacing, elevation, motion, typography, applicable);
+      apply(colorsByMode, radius, spacing, elevation, motion, typography, next);
     },
     [customFonts, colorsByMode, radius, spacing, elevation, motion, typography, apply],
   );
@@ -690,10 +677,13 @@ function ThemeEditor({
   return (
     <section
       data-slot="theme-editor"
-      className={cn("border-border bg-card flex flex-col gap-5 rounded-xl border p-5", className)}
+      className={cn(
+        "border-border bg-card flex min-w-0 flex-col gap-5 rounded-xl border p-5 [overflow-wrap:anywhere]",
+        className,
+      )}
     >
-      <header className="flex items-center justify-between gap-3">
-        <div>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-48">
           <h3 className="font-display text-title-md tracking-tight">{labels.heading}</h3>
           <p className="text-body-sm text-muted-foreground">{labels.subtitle(mode)}</p>
         </div>
@@ -718,9 +708,10 @@ function ThemeEditor({
         <label className="text-body-sm flex items-center gap-3">
           <input
             type="color"
+            defaultValue={asSwatch(origin[mode].primary)}
             onChange={onSeedChange}
             aria-label={labels.brandColour}
-            className="border-border/60 size-9 shrink-0 cursor-pointer rounded-md border bg-transparent"
+            className="border-border/60 focus-visible:ring-ring size-9 shrink-0 cursor-pointer rounded-md border bg-transparent focus-visible:ring-2 focus-visible:outline-none"
           />
           <span className="text-muted-foreground min-w-0">{labels.brandHint}</span>
         </label>
@@ -745,7 +736,7 @@ function ThemeEditor({
             }}
             className="border-border/60 rounded-lg border"
           >
-            <summary className="text-body-sm marker:text-muted-foreground cursor-pointer px-3 py-2 font-medium">
+            <summary className="text-body-sm marker:text-muted-foreground focus-visible:ring-ring cursor-pointer rounded-lg px-3 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none">
               {labels.groups[group.id]}
               <span className="text-label text-muted-foreground ml-2 font-mono">
                 {group.tokens.length}
@@ -759,9 +750,11 @@ function ThemeEditor({
                     value={asSwatch(colors[token])}
                     onChange={onColorChange(token)}
                     aria-label={labels.colours[token]}
-                    className="border-border/60 size-7 shrink-0 cursor-pointer rounded-md border bg-transparent"
+                    className="border-border/60 focus-visible:ring-ring size-7 shrink-0 cursor-pointer rounded-md border bg-transparent focus-visible:ring-2 focus-visible:outline-none"
                   />
-                  <span className="min-w-0 truncate">{labels.colours[token]}</span>
+                  <span className="min-w-0 truncate" title={labels.colours[token]}>
+                    {labels.colours[token]}
+                  </span>
                 </label>
               ))}
             </div>
@@ -787,7 +780,7 @@ function ThemeEditor({
             <label
               key={value}
               className={cn(
-                "inline-flex h-9 cursor-pointer items-center px-3",
+                "relative inline-flex h-9 cursor-pointer items-center px-3",
                 "text-body-sm font-medium transition-colors",
                 "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
                 radius === value
@@ -825,7 +818,7 @@ function ThemeEditor({
             <label
               key={value}
               className={cn(
-                "inline-flex h-9 cursor-pointer items-center rounded-lg px-3",
+                "relative inline-flex h-9 cursor-pointer items-center rounded-lg px-3",
                 "text-body-sm font-medium transition-colors",
                 "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
                 spacing === value
@@ -896,11 +889,11 @@ function ThemeEditor({
           unused — the preset stays in charge until somebody types.
         */}
         <details className="border-border/60 rounded-lg border">
-          <summary className="text-body-sm marker:text-muted-foreground cursor-pointer px-3 py-2 font-medium">
+          <summary className="text-body-sm marker:text-muted-foreground focus-visible:ring-ring cursor-pointer rounded-lg px-3 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none">
             {labels.customFont}
           </summary>
           <div className="border-border/40 flex flex-col gap-2 border-t px-3 py-3">
-            {(["display", "body", "mono"] as const).map((slot) => (
+            {FONT_SLOTS.map((slot) => (
               <label key={slot} className="text-body-sm flex items-center gap-2">
                 <span className="text-label text-muted-foreground w-20 shrink-0 font-mono uppercase">
                   {labels.fontSlots[slot]}
@@ -912,6 +905,7 @@ function ThemeEditor({
                   placeholder={labels.customFontPlaceholder}
                   spellCheck={false}
                   aria-invalid={invalidFontSlot(slot)}
+                  aria-describedby={invalidFontSlot(slot) ? `${id}-font` : undefined}
                   className={cn(
                     "border-input bg-card min-w-0 flex-1 rounded-md border px-2 py-1",
                     "text-code-sm text-foreground font-mono",
@@ -921,19 +915,28 @@ function ThemeEditor({
                 />
               </label>
             ))}
+            {FONT_SLOTS.some(invalidFontSlot) ? (
+              <p id={`${id}-font`} role="status" className="text-label text-destructive">
+                {t("themeEditor.customFontInvalid")}
+              </p>
+            ) : null}
             <p className="text-label text-muted-foreground">{labels.customFontHint}</p>
           </div>
         </details>
       </fieldset>
 
-      <ContrastReport findings={findings} labels={labels} />
+      <ContrastReport id={`${id}-contrast`} findings={findings} labels={labels} />
 
       {onCommit ? (
         <button
           type="button"
-          disabled={!readable && !allowFailing}
+          disabled={blocked || saving}
+          aria-describedby={readable ? undefined : `${id}-contrast`}
+          aria-busy={saving || undefined}
           onClick={() => {
-            onCommit(build(colorsByMode, radius, spacing, elevation, motion, typography));
+            void run(() =>
+              onCommit(build(colorsByMode, radius, spacing, elevation, motion, typography)),
+            );
           }}
           className={cn(
             "inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4",
@@ -944,8 +947,13 @@ function ThemeEditor({
           )}
         >
           <Check className="size-4" aria-hidden="true" />
-          {readable ? labels.save : labels.saveAnyway(failing.length)}
+          {readable || blocked ? labels.save : labels.saveAnyway(failing.length)}
         </button>
+      ) : null}
+      {saveError !== undefined ? (
+        <p role="alert" className="text-body-sm text-destructive">
+          {t("themeEditor.saveFailed", { reason: saveError })}
+        </p>
       ) : null}
     </section>
   );
@@ -976,7 +984,7 @@ function PresetRow<T extends string>({
         <label
           key={option}
           className={cn(
-            "inline-flex h-9 cursor-pointer items-center rounded-lg px-3",
+            "relative inline-flex h-9 cursor-pointer items-center rounded-lg px-3",
             "text-body-sm font-medium transition-colors",
             "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
             value === option
@@ -1008,28 +1016,39 @@ function PresetRow<T extends string>({
  * never got there. Failures are listed first because they are what needs action.
  */
 function ContrastReport({
+  id,
   findings,
   labels,
 }: {
+  /** Id of the verdict, which says why saving is blocked. */
+  id: string;
   findings: ContrastFinding[];
   labels: ThemeEditorLabels;
 }): JSX.Element {
+  const t = useLabels();
+  const { formatNumber } = useI18n();
   const failing = findings.filter((f) => !f.passes);
   const ordered = [...failing, ...findings.filter((f) => f.passes)];
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="text-label text-muted-foreground font-mono tracking-wider uppercase">
           {labels.contrastSection}
         </span>
         {failing.length > 0 ? (
-          <span className="bg-destructive/15 text-destructive text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
+          <span
+            id={id}
+            className="border-destructive/40 bg-card text-destructive text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase"
+          >
             <AlertTriangle className="size-3" aria-hidden="true" />
             {labels.belowMinimum(failing.length)}
           </span>
         ) : (
-          <span className="bg-success/15 text-label text-success inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
+          <span
+            id={id}
+            className="border-success/40 bg-card text-label text-success inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase"
+          >
             <Check className="size-3" aria-hidden="true" />
             {labels.allPass}
           </span>
@@ -1042,20 +1061,28 @@ function ContrastReport({
         {ordered.map((finding) => (
           <li
             key={`${finding.foreground}-${finding.background}`}
-            className="text-label flex items-center justify-between gap-3 font-mono"
+            className="text-label flex flex-wrap items-center justify-between gap-x-3 font-mono"
           >
-            <span className="text-muted-foreground min-w-0 truncate">
-              {finding.foreground} on {finding.background}
+            <span className="text-muted-foreground min-w-0">
+              {t("themeEditor.pair", {
+                foreground: finding.foreground,
+                background: finding.background,
+              })}
             </span>
             <span
               className={cn(
-                "shrink-0 tabular-nums",
+                "inline-flex min-w-0 items-center gap-1 tabular-nums",
                 finding.passes ? "text-success" : "text-destructive",
               )}
             >
+              {finding.passes ? (
+                <Check className="size-3" role="img" aria-label={t("themeEditor.passes")} />
+              ) : (
+                <AlertTriangle className="size-3" role="img" aria-label={t("themeEditor.fails")} />
+              )}
               {finding.ratio === null
                 ? labels.unreadable
-                : `${finding.ratio.toFixed(2)}:1 · ${labels.needs(finding.minimum)}`}
+                : `${formatNumber(finding.ratio, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}:1 · ${labels.needs(finding.minimum)}`}
             </span>
           </li>
         ))}
@@ -1070,13 +1097,16 @@ function ContrastReport({
  * Returns `undefined` when there is nothing to say, so `inherit` with no custom entry keeps
  * emitting nothing and `tokens.css` holds its own faces. Blank strings are dropped rather than
  * emitted: an empty `font-family` is a declaration that erases the face instead of leaving it.
+ * A stack the provider would refuse is dropped too, because it throws on one.
  */
 function mergeFonts(
   preset: Readonly<Partial<ThemeFonts>> | undefined,
   custom: Partial<ThemeFonts>,
 ): Partial<ThemeFonts> | undefined {
   const typed = Object.fromEntries(
-    Object.entries(custom).filter(([, v]) => typeof v === "string" && v.trim() !== ""),
+    Object.entries(custom).filter(
+      ([, v]) => typeof v === "string" && v.trim() !== "" && isValidFontFamily(v),
+    ),
   );
   if (!preset && Object.keys(typed).length === 0) return undefined;
   return { ...preset, ...typed };

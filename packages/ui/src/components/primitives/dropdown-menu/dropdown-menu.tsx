@@ -37,14 +37,16 @@ const RadioGroup = DropdownMenuPrimitive.RadioGroup;
 const Content = forwardRef<
   ElementRef<typeof DropdownMenuPrimitive.Content>,
   ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
+>(({ className, sideOffset = 4, collisionPadding = 8, ...props }, ref) => (
   <DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
       data-slot="dropdown-menu-content"
       ref={ref}
       sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
       className={cn(
-        "bg-popover z-50 min-w-[12rem] overflow-hidden rounded-lg border p-1",
+        "bg-popover z-50 max-w-[calc(100vw-1rem)] min-w-[12rem] overflow-x-hidden overflow-y-auto rounded-lg border p-1",
+        "max-h-[var(--radix-dropdown-menu-content-available-height)] [overflow-wrap:anywhere]",
         "text-popover-foreground shadow-md",
         "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
         "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
@@ -204,7 +206,8 @@ const SubContent = forwardRef<
     data-slot="dropdown-menu-sub-content"
     ref={ref}
     className={cn(
-      "bg-popover z-50 min-w-[12rem] overflow-hidden rounded-lg border p-1",
+      "bg-popover z-50 max-w-[calc(100vw-1rem)] min-w-[12rem] overflow-x-hidden overflow-y-auto rounded-lg border p-1",
+      "max-h-[var(--radix-dropdown-menu-content-available-height)] [overflow-wrap:anywhere]",
       "text-popover-foreground shadow-md",
       "data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in",
       "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
@@ -232,7 +235,17 @@ type DropdownMenuRoot = typeof DropdownMenuPrimitive.Root & {
   RadioGroup: typeof RadioGroup;
 };
 
-const DropdownMenu: DropdownMenuRoot = Object.assign(DropdownMenuPrimitive.Root, {
+/**
+ * Own Root, not `DropdownMenuPrimitive.Root` itself: assigning the parts onto the Radix object
+ * would change it for every other user of Radix, and fails in a server component, where that
+ * object is a read-only client reference.
+ */
+const Root = (props: ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>) => (
+  <DropdownMenuPrimitive.Root {...props} />
+);
+Root.displayName = "DropdownMenu";
+
+const DropdownMenu: DropdownMenuRoot = /*#__PURE__*/ Object.assign(Root, {
   Trigger,
   Portal,
   Content,

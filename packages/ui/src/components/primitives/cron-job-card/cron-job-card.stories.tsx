@@ -45,3 +45,30 @@ export const States: Story = () => (
     />
   </div>
 );
+
+export const RunningAndFailed: Story = () => (
+  <div className="grid max-w-xl gap-3">
+    <CronJobCard
+      job={{
+        id: "j4",
+        name: "Index the documentation",
+        schedule: "0 * * * *",
+        prompt: "Read every page under docs/ and refresh the search index.",
+        status: "running",
+      }}
+      onRunNow={() => Promise.reject(new Error("the job is already running"))}
+    />
+    <CronJobCard
+      job={{
+        id: "j5",
+        name: "Weekly dependency review",
+        schedule: "0 10 * * 1",
+        prompt: "List outdated dependencies with security advisories.",
+        status: "failed",
+        lastRun: "Mon 10:00",
+        lastResult: "Failed: npm registry timeout.",
+      }}
+      onRunNow={() => undefined}
+    />
+  </div>
+);

@@ -53,3 +53,25 @@ export const Bubbles: Story = () => (
     />
   </div>
 );
+
+/** Before the first words the bot is there and no bubble is drawn. */
+export const NothingWrittenYet: Story = () => (
+  <BotMessage variant="bubble" name="Quill" mood="thinking" message={message("")} />
+);
+
+export const LongText: Story = () => (
+  <div className="grid max-w-2xl grid-cols-1 gap-6">
+    {(["flat", "bubble"] as const).map((variant) => (
+      <BotMessage
+        key={variant}
+        variant={variant}
+        name="The Weekly Competitor and Pricing Watcher of the Lisbon Office"
+        origin={{ kind: "routine", name: "Numbers of the week for the whole of the sales team" }}
+        time="Yesterday, 09:12"
+        message={message(
+          "The file is reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv",
+        )}
+      />
+    ))}
+  </div>
+);

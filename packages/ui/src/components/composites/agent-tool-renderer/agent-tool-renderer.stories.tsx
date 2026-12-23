@@ -130,3 +130,30 @@ export const ErrorState: Story = () => (
     />
   </div>
 );
+
+/** A command that printed nothing says so. */
+export const NoOutput: Story = () => (
+  <div className="w-full max-w-2xl">
+    <AgentToolRenderer part={base({ type: "tool-shell", toolName: "shell", output: "" })} />
+  </div>
+);
+
+/** Every state without an output goes to `<ToolCallPart>`. */
+export const PendingStates: Story = () => (
+  <div className="w-full max-w-2xl">
+    {(["input-streaming", "input-available", "approval-requested", "output-denied"] as const).map(
+      (state) => (
+        <AgentToolRenderer
+          key={state}
+          part={base({
+            type: "tool-shell",
+            toolName: "shell",
+            toolCallId: state,
+            state,
+            input: { command: "pnpm test" },
+          })}
+        />
+      ),
+    )}
+  </div>
+);

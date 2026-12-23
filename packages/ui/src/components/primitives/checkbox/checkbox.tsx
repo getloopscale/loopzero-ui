@@ -12,24 +12,27 @@ import { cn } from "../../../lib/cn.js";
  * border-only when off. Themed via tokens (--primary, --background).
  *
  * The `size` prop accepts `"sm" | "md" | "lg"`. Default `md` preserves the
- * 16px box from before this prop existed. The `sm` size keeps a >=24px
- * effective tap target via an invisible expanded hit area (WCAG 2.5.5).
+ * 16px box from before this prop existed. Every size takes clicks on at least
+ * 24x24px through an invisible expanded hit area (WCAG 2.5.8).
  */
 const checkboxVariants = cva(
   [
-    "peer border-border bg-card relative shrink-0 rounded-sm border",
+    "peer group/checkbox border-muted-foreground/75 bg-card relative shrink-0 rounded-sm border",
     "duration-base ease-out-soft transition-[background-color,border-color,box-shadow]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
     "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
+    // The box stays small, the area that takes the click is 24x24 in every size.
+    "before:absolute before:content-['']",
+    "aria-[invalid=true]:border-destructive",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
   {
     variants: {
       size: {
-        sm: "size-3.5 before:absolute before:inset-[-5px] before:content-['']",
-        md: "size-4",
-        lg: "size-5",
+        sm: "size-3.5 before:inset-[-6px]",
+        md: "size-4 before:inset-[-5px]",
+        lg: "size-5 before:inset-[-3px]",
       },
     },
     defaultVariants: { size: "md" },
@@ -61,11 +64,17 @@ const Checkbox = forwardRef<ElementRef<typeof CheckboxPrimitive.Root>, CheckboxP
         {...props}
       >
         <CheckboxPrimitive.Indicator className="flex items-center justify-center text-current">
-          {props.checked === "indeterminate" ? (
-            <Minus className={iconClass} aria-hidden="true" strokeWidth={3} />
-          ) : (
-            <Check className={iconClass} aria-hidden="true" strokeWidth={3} />
-          )}
+          {/* Radix owns the state when the box is uncontrolled, so its data attribute picks the icon. */}
+          <Minus
+            className={cn(iconClass, "hidden group-data-[state=indeterminate]/checkbox:block")}
+            aria-hidden="true"
+            strokeWidth={3}
+          />
+          <Check
+            className={cn(iconClass, "group-data-[state=indeterminate]/checkbox:hidden")}
+            aria-hidden="true"
+            strokeWidth={3}
+          />
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
     );

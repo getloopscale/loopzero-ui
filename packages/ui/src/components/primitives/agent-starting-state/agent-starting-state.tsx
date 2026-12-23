@@ -1,7 +1,10 @@
+"use client";
+
 import { Loader2 } from "lucide-react";
 import type { OutputHTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useInLiveRegion } from "../../../lib/live-region-context.js";
 
 interface AgentStartingStateProps extends OutputHTMLAttributes<HTMLOutputElement> {
@@ -18,7 +21,8 @@ interface AgentStartingStateProps extends OutputHTMLAttributes<HTMLOutputElement
  * Uses semantic `<output aria-live="polite">` so screen readers announce the state.
  */
 const AgentStartingState = forwardRef<HTMLOutputElement, AgentStartingStateProps>(
-  ({ className, label = "Starting up…", hint, ...props }, ref) => {
+  ({ className, label, hint, ...props }, ref) => {
+    const t = useLabels();
     // T4.1 (MF-4): omit aria-live when nested inside a container live region.
     const inLiveRegion = useInLiveRegion();
     return (
@@ -27,16 +31,18 @@ const AgentStartingState = forwardRef<HTMLOutputElement, AgentStartingStateProps
         ref={ref}
         aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "border-primary/30 bg-primary/5 flex items-center gap-3 rounded-xl border border-dashed px-4 py-3",
+          "border-primary/30 bg-primary/5 flex items-center gap-3 rounded-xl border border-dashed px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
       >
-        <Loader2 className="text-primary size-4 animate-spin" aria-hidden="true" />
-        <div className="grid">
-          <span className="text-body-sm text-foreground font-medium">{label}</span>
+        <Loader2 className="text-primary size-4 shrink-0 animate-spin" aria-hidden="true" />
+        <span className="grid min-w-0">
+          <span className="text-body-sm text-foreground font-medium">
+            {label === undefined ? t("agentStartingState.label") : label}
+          </span>
           {hint ? <span className="text-body-sm text-muted-foreground">{hint}</span> : null}
-        </div>
+        </span>
       </output>
     );
   },

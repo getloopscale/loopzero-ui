@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { AgentEvent as AgentEventModel } from "../../../types/agent.js";
 import { AgentEvent } from "./agent-event.js";
@@ -41,5 +42,17 @@ describe("AgentEvent", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<AgentEvent event={baseEvent} />);
+  });
+
+  it("exposes the status as a named image", () => {
+    render(<AgentEvent event={{ ...baseEvent, status: "failed" }} />);
+    expect(screen.getByRole("img", { name: "failed" })).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(<AgentEvent event={baseEvent} />, {
+      wrapper: ({ children }) => <I18nProvider locale="sv">{children}</I18nProvider>,
+    });
+    expect(screen.getByLabelText("klar")).toBeInTheDocument();
   });
 });

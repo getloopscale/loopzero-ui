@@ -3,7 +3,7 @@ import { CopyButton } from "./copy-button.js";
 
 export default { title: "Primitives / Inputs / CopyButton" };
 
-export const IconOnlyGhost: Story = () => <CopyButton value="loopzero deploy" aria-label="Copy" />;
+export const IconOnlyGhost: Story = () => <CopyButton value="loopzero deploy" />;
 
 export const WithLabelOutline: Story = () => (
   <CopyButton value="https://docs.example.com" label="Copy URL" variant="outline" />
@@ -28,3 +28,7 @@ export const Failure: Story = () => {
   }
   return <CopyButton value="will-fail" label="Try copy" variant="outline" />;
 };
+
+export const Disabled: Story = () => (
+  <CopyButton value="not-ready" label="Copy key" variant="outline" disabled />
+);

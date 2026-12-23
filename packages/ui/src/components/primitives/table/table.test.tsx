@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { Table } from "./table.js";
 
 describe("Table — composition", () => {
@@ -117,7 +118,7 @@ describe("Table — sortable header", () => {
     );
     let svgs = container.querySelectorAll("svg");
     expect(svgs[0]?.getAttribute("class")).toContain("opacity-100");
-    expect(svgs[1]?.getAttribute("class")).toContain("opacity-30");
+    expect(svgs[1]?.getAttribute("class")).toContain("opacity-50");
 
     rerender(
       <table>
@@ -131,7 +132,7 @@ describe("Table — sortable header", () => {
       </table>,
     );
     svgs = container.querySelectorAll("svg");
-    expect(svgs[0]?.getAttribute("class")).toContain("opacity-30");
+    expect(svgs[0]?.getAttribute("class")).toContain("opacity-50");
     expect(svgs[1]?.getAttribute("class")).toContain("opacity-100");
   });
 
@@ -166,8 +167,8 @@ describe("Table — sortable header", () => {
     );
     const svgs = container.querySelectorAll("svg");
     expect(svgs.length).toBe(2);
-    expect(svgs[0]?.getAttribute("class")).toContain("opacity-30");
-    expect(svgs[1]?.getAttribute("class")).toContain("opacity-30");
+    expect(svgs[0]?.getAttribute("class")).toContain("opacity-50");
+    expect(svgs[1]?.getAttribute("class")).toContain("opacity-50");
   });
 });
 
@@ -192,5 +193,40 @@ describe("Table — a11y", () => {
       </Table>,
     );
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("Table.Container", () => {
+  function setWidths(scrollWidth: number, clientWidth: number) {
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(scrollWidth);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(clientWidth);
+  }
+  const table = (
+    <Table.Container>
+      <Table>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>x</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+    </Table.Container>
+  );
+
+  it("is a named region the keyboard can scroll when the table is wider than it", () => {
+    setWidths(900, 300);
+    render(<I18nProvider locale="sv">{table}</I18nProvider>);
+    expect(screen.getByRole("region", { name: "Tabellens rullningsyta" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+    vi.restoreAllMocks();
+  });
+
+  it("adds no tab stop or landmark when everything fits", () => {
+    setWidths(300, 300);
+    render(table);
+    expect(screen.queryByRole("region")).toBeNull();
+    vi.restoreAllMocks();
   });
 });

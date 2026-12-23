@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { AgentStream, type AgentStreamItem } from "./agent-stream.js";
 
 describe("AgentStream", () => {
@@ -57,5 +58,26 @@ describe("AgentStream", () => {
       <AgentStream items={[{ kind: "custom", id: "c1", node: <span>diff card here</span> }]} />,
     );
     expect(screen.getByText("diff card here")).toBeInTheDocument();
+  });
+
+  it("says so when there is nothing to show", () => {
+    render(<AgentStream items={[]} />);
+    expect(screen.getByRole("log", { name: "Agent activity" })).toHaveTextContent(
+      "No activity yet.",
+    );
+  });
+
+  it("leaves the empty text out when emptyLabel is null", () => {
+    render(<AgentStream items={[]} emptyLabel={null} />);
+    expect(screen.getByRole("log")).toBeEmptyDOMElement();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AgentStream items={[]} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Ingen aktivitet ännu.")).toBeInTheDocument();
   });
 });

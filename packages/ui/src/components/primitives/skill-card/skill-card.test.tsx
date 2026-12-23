@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type Skill, SkillCard } from "./skill-card.js";
 
@@ -32,5 +33,29 @@ describe("SkillCard", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<SkillCard skill={skill} />);
+  });
+});
+
+describe("SkillCard state", () => {
+  it("says that a skill is disabled when it cannot be toggled", () => {
+    render(<SkillCard skill={{ ...skill, state: "disabled" }} />);
+    expect(screen.getByText("Disabled")).toBeInTheDocument();
+  });
+
+  it("shows why a toggle failed", async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn().mockRejectedValue(new Error("the config is read-only"));
+    render(<SkillCard skill={skill} onToggle={onToggle} />);
+    await user.click(screen.getByRole("button", { name: "Enabled" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("the config is read-only");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <SkillCard skill={skill} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Användare")).toBeInTheDocument();
   });
 });

@@ -64,3 +64,26 @@ export const WithPreview: Story = () => {
     </div>
   );
 };
+
+export const AtLeastTwo: Story = () => (
+  <div className="max-w-xl">
+    <MultiSelectPrompt
+      question="Which capacity options should we enable?"
+      options={CAPACITY_OPTIONS}
+      minSelected={2}
+      allowOther
+      defaultValue={["__loopzero_other__"]}
+      onConfirm={() => Promise.reject(new Error("The connection dropped"))}
+    />
+  </div>
+);
+
+export const Empty: Story = () => (
+  <div className="max-w-xl">
+    <MultiSelectPrompt
+      question="Which capacity options should we enable?"
+      options={[]}
+      onConfirm={() => undefined}
+    />
+  </div>
+);

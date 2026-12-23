@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { AgentStartingState } from "./agent-starting-state.js";
 
 describe("AgentStartingState", () => {
@@ -14,5 +15,14 @@ describe("AgentStartingState", () => {
     render(<AgentStartingState label="Connecting" hint="Loading MCP servers…" />);
     expect(screen.getByText("Connecting")).toBeInTheDocument();
     expect(screen.getByText("Loading MCP servers…")).toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AgentStartingState />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Startar…")).toBeInTheDocument();
   });
 });

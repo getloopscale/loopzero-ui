@@ -24,6 +24,7 @@ const PRINT_CSS = `
   .loopzero-slide-deck-print-container {
     position: absolute;
     inset: 0;
+    overflow: visible !important;
   }
   .loopzero-slide-deck-print-slide {
     page-break-after: always;

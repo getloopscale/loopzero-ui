@@ -3,7 +3,14 @@
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { forwardRef, useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
-import { digitKeyToIndex, OTHER_OPTION_VALUE, type PromptOption } from "../../../lib/prompt.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import {
+  digitKeyToIndex,
+  OTHER_OPTION_VALUE,
+  onEnter,
+  type PromptOption,
+} from "../../../lib/prompt.js";
+import { useAsyncAction } from "../../../lib/use-async-action.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
 import { Checkbox } from "../../primitives/checkbox/index.js";
@@ -48,7 +55,7 @@ export interface MultiSelectPromptProps extends Omit<HTMLAttributes<HTMLElement>
   allowOther?: boolean;
   /** Label for the Other row. Defaults to "Other". */
   otherLabel?: ReactNode;
-  /** Placeholder for the Other text field. */
+  /** Placeholder for the Other text field. Defaults to "Type your answer…". */
   otherPlaceholder?: string;
   /** Controlled Other text. */
   otherText?: string;
@@ -64,10 +71,14 @@ export interface MultiSelectPromptProps extends Omit<HTMLAttributes<HTMLElement>
   confirmLabel?: ReactNode;
   /** Cancel button label. Defaults to "Cancel". Omit `onCancel` to hide it. */
   cancelLabel?: ReactNode;
-  /** Pressing Confirm. Receives the selection (and Other text when relevant). */
-  onConfirm?: (result: MultiSelectPromptResult) => void;
+  /**
+   * Pressing Confirm. Receives the selection (and Other text when relevant). While a
+   * returned promise is pending the prompt waits, and a rejection shows its message and
+   * keeps the answer.
+   */
+  onConfirm?: (result: MultiSelectPromptResult) => unknown;
   /** Pressing Cancel. */
-  onCancel?: () => void;
+  onCancel?: () => unknown;
 }
 
 const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
@@ -82,23 +93,26 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
       defaultValue,
       onValueChange,
       allowOther = false,
-      otherLabel = "Other",
-      otherPlaceholder = "Type your answer…",
+      otherLabel,
+      otherPlaceholder,
       otherText,
       onOtherTextChange,
       enableKeyboardShortcuts = true,
       showNumbers,
       minSelected = 1,
-      confirmLabel = "Confirm",
-      cancelLabel = "Cancel",
+      confirmLabel,
+      cancelLabel,
       onConfirm,
       onCancel,
       ...props
     },
     ref,
   ) => {
+    const t = useLabels();
+    const { pending, error, run } = useAsyncAction();
     const baseId = useId();
     const questionId = `${baseId}-question`;
+    const descriptionId = description != null ? `${baseId}-description` : undefined;
     const optionId = (value_: string): string => `${baseId}-opt-${value_}`;
 
     const [internalValues, setInternalValues] = useState<string[]>(defaultValue ?? []);
@@ -127,7 +141,9 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLElement>): void => {
-      if (!enableKeyboardShortcuts) return;
+      if (!enableKeyboardShortcuts || pending) return;
+      // Ctrl+1 and the like belong to the browser.
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target as HTMLElement;
       if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
       const index = digitKeyToIndex(event.key);
@@ -140,9 +156,11 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
 
     const otherChecked = values.includes(OTHER_OPTION_VALUE);
 
+    const unanswered = values.length < minSelected || (otherChecked && otherValue.trim() === "");
+
     const confirm = (): void => {
-      if (values.length < minSelected) return;
-      onConfirm?.(otherChecked ? { values, otherText: otherValue } : { values });
+      if (unanswered || !onConfirm) return;
+      run(() => onConfirm(otherChecked ? { values, otherText: otherValue } : { values }));
     };
 
     return (
@@ -152,40 +170,61 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
         aria-labelledby={questionId}
         onKeyDown={handleKeyDown}
         className={cn(
-          "border-border bg-card text-card-foreground grid w-full gap-4 rounded-xl border p-5 shadow-md",
+          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-5 shadow-md",
           "duration-base ease-out-soft transition-shadow",
           className,
         )}
         {...props}
       >
         <header className="flex items-start justify-between gap-3">
-          <h3 id={questionId} className="font-display text-foreground text-title-md tracking-tight">
+          <h3
+            id={questionId}
+            className="font-display text-foreground text-title-md min-w-0 tracking-tight [overflow-wrap:anywhere]"
+          >
             {question}
           </h3>
           {badge != null ? (
-            <Badge variant="primary" size="sm" className="shrink-0">
+            <Badge
+              variant="primary"
+              size="sm"
+              className="max-w-[50%] shrink-0 [overflow-wrap:anywhere] whitespace-normal"
+            >
               {badge}
             </Badge>
           ) : null}
         </header>
         {description != null ? (
-          <p className="text-body-sm text-muted-foreground">{description}</p>
+          <p
+            id={descriptionId}
+            className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]"
+          >
+            {description}
+          </p>
         ) : null}
 
-        <div className={cn("grid gap-5", hasPreview && "md:grid-cols-2")}>
-          <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0" aria-labelledby={questionId}>
+        <div
+          className={cn(
+            "grid grid-cols-[minmax(0,1fr)] gap-5",
+            hasPreview && "md:grid-cols-[repeat(2,minmax(0,1fr))]",
+          )}
+        >
+          <fieldset
+            className="m-0 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2 border-0 p-0"
+            aria-labelledby={questionId}
+            aria-describedby={descriptionId}
+          >
             {options.map((option, index) => (
               <div key={option.value} className="flex items-start gap-3">
                 <Checkbox
                   id={optionId(option.value)}
                   checked={values.includes(option.value)}
-                  disabled={option.disabled}
+                  disabled={option.disabled || pending}
                   onCheckedChange={() => toggle(option.value)}
                   className="mt-0.5"
                 />
                 <Label
                   htmlFor={optionId(option.value)}
-                  className="flex flex-1 cursor-pointer flex-col items-start gap-0.5"
+                  className="flex min-w-0 flex-1 cursor-pointer flex-col items-start gap-0.5"
                 >
                   <span className="text-body-md text-foreground">{option.label}</span>
                   {option.description != null ? (
@@ -203,6 +242,12 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
               </div>
             ))}
 
+            {options.length === 0 && !allowOther ? (
+              <p className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]">
+                {t("prompt.empty")}
+              </p>
+            ) : null}
+
             {allowOther ? (
               <div className="border-border/40 flex flex-col gap-2 border-t pt-2">
                 <div className="flex items-start gap-3">
@@ -210,67 +255,99 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
                     id={optionId(OTHER_OPTION_VALUE)}
                     checked={otherChecked}
                     onCheckedChange={() => toggle(OTHER_OPTION_VALUE)}
+                    disabled={pending}
                     className="mt-0.5"
                   />
                   <Label
                     htmlFor={optionId(OTHER_OPTION_VALUE)}
                     className="text-body-md flex-1 cursor-pointer"
                   >
-                    {otherLabel}
+                    {otherLabel ?? t("prompt.otherOption")}
                   </Label>
                 </div>
                 {otherChecked ? (
-                  <Input
-                    size="sm"
-                    aria-label={typeof otherLabel === "string" ? otherLabel : "Other"}
-                    placeholder={otherPlaceholder}
-                    value={otherValue}
-                    onChange={(event) => setOther(event.target.value)}
-                    className="ml-7"
-                  />
+                  <div className="pl-7">
+                    <Input
+                      size="sm"
+                      aria-label={
+                        typeof otherLabel === "string" ? otherLabel : t("prompt.otherOption")
+                      }
+                      placeholder={otherPlaceholder ?? t("prompt.otherPlaceholder")}
+                      readOnly={pending}
+                      value={otherValue}
+                      onChange={(event) => setOther(event.target.value)}
+                      onKeyDown={onEnter(confirm)}
+                    />
+                  </div>
                 ) : null}
               </div>
             ) : null}
           </fieldset>
 
           {hasPreview ? (
-            <div className="border-border/60 bg-muted/40 rounded-lg border p-3">
+            <div className="border-border/60 bg-muted/40 min-w-0 rounded-lg border p-3 [overflow-wrap:anywhere]">
               <p className="text-label-caps text-muted-foreground mb-2 font-sans tracking-wider uppercase">
-                Preview
+                {t("prompt.preview")}
               </p>
               {selectedPreviews.length > 0 ? (
                 <div className="grid gap-3">
                   {selectedPreviews.map((option) => (
                     <div
                       key={option.value}
-                      className="text-code-sm text-foreground font-mono break-words whitespace-pre-wrap"
+                      className="text-code-sm text-foreground font-mono [overflow-wrap:anywhere] whitespace-pre-wrap"
                     >
                       {option.preview}
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-body-sm text-muted-foreground">Select an option to preview.</p>
+                <p className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]">
+                  {t("prompt.previewEmpty")}
+                </p>
               )}
             </div>
           ) : null}
         </div>
 
+        {onConfirm && minSelected > 1 && values.length < minSelected ? (
+          <p className="text-body-sm text-muted-foreground [overflow-wrap:anywhere]">
+            {t("prompt.atLeast", { count: minSelected })}
+          </p>
+        ) : null}
+
+        {error !== undefined ? (
+          <p role="alert" className="text-body-sm text-destructive [overflow-wrap:anywhere]">
+            {t("prompt.failed", { reason: error })}
+          </p>
+        ) : null}
         {onConfirm || onCancel ? (
-          <footer className="flex items-center justify-end gap-2">
+          <footer className="flex flex-wrap items-center justify-end gap-2">
+            {pending ? (
+              <p role="status" className="text-body-sm text-muted-foreground mr-auto">
+                {t("prompt.sending")}
+              </p>
+            ) : null}
             {onCancel ? (
-              <Button size="sm" variant="secondary" onClick={onCancel}>
-                {cancelLabel}
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => run(onCancel)}
+                aria-disabled={pending || undefined}
+                className="aria-disabled:opacity-50"
+              >
+                {cancelLabel ?? t("prompt.cancel")}
               </Button>
             ) : null}
             {onConfirm ? (
               <Button
                 size="sm"
                 variant="primary"
-                disabled={values.length < minSelected}
+                disabled={unanswered}
                 onClick={confirm}
+                aria-disabled={pending || undefined}
+                className="aria-disabled:opacity-50"
               >
-                {confirmLabel}
+                {confirmLabel ?? t("prompt.confirm")}
               </Button>
             ) : null}
           </footer>

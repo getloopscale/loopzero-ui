@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { ChatThread } from "./chat-thread.js";
 
 describe("ChatThread", () => {
@@ -25,5 +26,16 @@ describe("ChatThread", () => {
     expect(node.className).toContain("flex-col");
     expect(node.className).toContain("gap-6");
     expect(node.className).toContain("px-10");
+  });
+
+  it("names the scroll area in the locale of the app", async () => {
+    render(
+      <I18nProvider locale="sv">
+        <ChatThread stickToBottom>
+          <p>hej</p>
+        </ChatThread>
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("log", { name: "Konversation" })).toBeInTheDocument();
   });
 });

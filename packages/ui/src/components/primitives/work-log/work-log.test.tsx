@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { WorkLog } from "./work-log.js";
 
@@ -41,5 +42,21 @@ describe("WorkLog", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<WorkLog workedFor="2m 30s" steps={steps} defaultOpen />);
+  });
+
+  it("offers nothing to open when there are no steps", () => {
+    render(<WorkLog workedFor="3s" steps={[]} defaultOpen />);
+    expect(screen.getByText("Worked for 3s")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <WorkLog workedFor="3s" steps={steps} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Arbetade i 3s" })).toBeInTheDocument();
   });
 });

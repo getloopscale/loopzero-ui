@@ -84,3 +84,37 @@ export const WithDisabledItem: Story = () => (
     </DropdownMenu.Content>
   </DropdownMenu>
 );
+
+export const LongList: Story = () => (
+  <DropdownMenu defaultOpen modal={false}>
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
+      Move to
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="start">
+      <DropdownMenu.Item>
+        projects/averyveryverylongunbrokenidentifier/with/a/path/that/does/not/wrap
+      </DropdownMenu.Item>
+      {Array.from({ length: 40 }, (_, i) => `Project ${i + 1}`).map((name) => (
+        <DropdownMenu.Item key={name}>{name}</DropdownMenu.Item>
+      ))}
+    </DropdownMenu.Content>
+  </DropdownMenu>
+);
+
+export const Submenu: Story = () => (
+  <DropdownMenu defaultOpen modal={false}>
+    <DropdownMenu.Trigger className="border-border/60 text-body-sm rounded-md border px-3 py-1.5 font-sans">
+      Move to
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content align="start" className="min-w-40">
+      <DropdownMenu.Sub defaultOpen>
+        <DropdownMenu.SubTrigger>Workspace</DropdownMenu.SubTrigger>
+        <DropdownMenu.SubContent className="min-w-40">
+          <DropdownMenu.Item>acme-staging</DropdownMenu.Item>
+          <DropdownMenu.Item>acme-production</DropdownMenu.Item>
+        </DropdownMenu.SubContent>
+      </DropdownMenu.Sub>
+      <DropdownMenu.Item>Archive</DropdownMenu.Item>
+    </DropdownMenu.Content>
+  </DropdownMenu>
+);

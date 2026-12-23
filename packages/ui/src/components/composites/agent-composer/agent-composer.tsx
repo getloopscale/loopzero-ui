@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import {
   type MentionItem,
@@ -18,13 +18,12 @@ import { ChatComposer } from "../chat-composer/chat-composer.js";
  *   `@` → file references (`@src/components/Foo.tsx`)
  *   `#` → memory entries (`#alignment-grid`)
  *
- * Detection is string-based — no textarea ref required. A trigger is active
- * iff the value ends with a token of the form `[\s|^]([/@#])[^\s]*` (i.e. a
- * trigger char preceded by start-of-string or whitespace, with no space
- * after).
+ * A trigger is active when the text before the caret ends with a token of the form
+ * `[\s|^]([/@#])[^\s]*` (i.e. a trigger char preceded by start-of-string or whitespace,
+ * with no space after). A value set by the app is read up to its end.
  *
  * The consumer provides the candidate items per trigger. On selection the
- * trailing token is replaced with the chosen value plus a trailing space.
+ * token is replaced with the chosen value plus a space, and the text after the caret stays.
  *
  * Starts at one row of text; `variant="default"` starts at two.
  */
@@ -46,7 +45,9 @@ interface AgentComposerProps extends ComponentProps<typeof ChatComposer> {
    * id, …).
    */
   resolveInsertText?: (item: MentionItem, trigger: MentionTrigger) => string;
-  /** Optional slot for the empty-state copy per trigger. */
+  /**
+   * What the menu says when nothing matches, per trigger. Without it the menu closes instead.
+   */
   emptyLabels?: Partial<Record<MentionTrigger, ReactNode>>;
   /** Title of the menu per trigger, such as `{ "@": "Bots" }` when `@` lists bots. */
   menuTitles?: Partial<Record<MentionTrigger, ReactNode>>;
@@ -130,9 +131,16 @@ export function AgentComposer({
   // Anchor for re-focusing the textarea after a mouse selection, and a flag that
   // marks the next value change as "caused by a pick" so the effect only fires then.
   const containerRef = useRef<HTMLDivElement>(null);
-  const refocusPending = useRef(false);
+  const refocusPending = useRef<number | null>(null);
 
-  const detected = useMemo(() => detectTrigger(value), [value]);
+  const menuId = useId();
+  const [activeOption, setActiveOption] = useState<string | null>(null);
+
+  // Where the person is in the text. It only holds for the text it was read from.
+  const [caretIn, setCaretIn] = useState({ text: value, at: value.length });
+  const caret = caretIn.text === value ? caretIn.at : value.length;
+
+  const detected = useMemo(() => detectTrigger(value.slice(0, caret)), [value, caret]);
   const isDismissed = detected !== null && dismissedAt === detected.start;
   const activeTrigger = isDismissed ? null : (detected?.trigger ?? null);
   const query = isDismissed ? "" : (detected?.query ?? "");
@@ -145,29 +153,30 @@ export function AgentComposer({
     return [];
   }, [activeTrigger, detected, commands, files, memories, query]);
 
-  const menuOpen = !!activeTrigger && items.length > 0;
+  const menuOpen = !!activeTrigger && (items.length > 0 || !!emptyLabels?.[activeTrigger]);
 
   const handleSelect = (item: MentionItem) => {
     if (!detected) return;
     const before = value.slice(0, detected.start);
-    const insert = resolveInsertText(item, detected.trigger);
-    refocusPending.current = true;
-    onValueChange(`${before}${insert} `);
+    const picked = `${before}${resolveInsertText(item, detected.trigger)} `;
+    refocusPending.current = picked.length;
+    onValueChange(picked + value.slice(caret).replace(/^ /, ""));
     setDismissedAt(null);
   };
 
   // A click on a menu item steals focus from the textarea. Once the picked value
-  // has been applied, hand focus back and drop the caret at the end so the user
+  // has been applied, hand focus back and drop the caret after it so the user
   // keeps typing without touching the mouse again.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `value` is the intentional re-run trigger (body reads refocusPending, not value); dropping it stops the refocus firing.
   useEffect(() => {
-    if (!refocusPending.current) return;
-    refocusPending.current = false;
+    const at = refocusPending.current;
+    if (at === null) return;
+    refocusPending.current = null;
     const ta = containerRef.current?.querySelector("textarea");
     if (!ta) return;
     ta.focus();
-    const end = ta.value.length;
-    ta.setSelectionRange(end, end);
+    ta.setSelectionRange(at, at);
+    setCaretIn({ text: ta.value, at });
   }, [value]);
 
   const handleClose = () => {
@@ -175,22 +184,10 @@ export function AgentComposer({
   };
 
   const interceptKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    // MentionMenu handled this key on `window`. `menuOpen` cannot tell: the browser runs microtasks
-    // between listeners, so React may have closed the menu already, and Enter would then send the
-    // item it has just picked.
+    // MentionMenu handled this key on `window`, and called preventDefault so that ChatComposer does
+    // not send the item it has just picked. `menuOpen` cannot tell: the browser runs microtasks
+    // between listeners, so React may have closed the menu already.
     if (e.defaultPrevented) return;
-    if (menuOpen) {
-      // Let MentionMenu's global key handler take Arrow/Enter/Esc.
-      if (["ArrowDown", "ArrowUp", "Enter", "Escape"].includes(e.key)) {
-        if (e.key === "Enter") e.preventDefault(); // also prevent form submit
-        return;
-      }
-    }
-    // Mirror ChatComposer's default Enter-to-submit when menu is closed.
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      (e.currentTarget.form as HTMLFormElement | null)?.requestSubmit();
-    }
     textareaProps?.onKeyDown?.(e);
   };
 
@@ -205,6 +202,8 @@ export function AgentComposer({
         trigger={(activeTrigger ?? "/") as MentionTrigger}
         items={items}
         onSelect={handleSelect}
+        id={menuId}
+        onActiveChange={setActiveOption}
         onClose={handleClose}
         title={activeTrigger ? menuTitles?.[activeTrigger] : undefined}
         emptyLabel={activeTrigger ? emptyLabels?.[activeTrigger] : undefined}
@@ -214,12 +213,24 @@ export function AgentComposer({
         value={value}
         onValueChange={(next) => {
           // If user clears the trigger token, drop the dismissed marker too.
-          if (!detectTrigger(next)) setDismissedAt(null);
+          const at = containerRef.current?.querySelector("textarea")?.selectionStart;
+          setCaretIn({ text: next, at: at ?? next.length });
+          if (!detectTrigger(next.slice(0, at ?? next.length))) setDismissedAt(null);
           onValueChange(next);
         }}
         className={className}
         textareaProps={{
           ...textareaProps,
+          "aria-autocomplete": "list",
+          "aria-controls": menuOpen && items.length > 0 ? menuId : undefined,
+          "aria-activedescendant": (menuOpen && activeOption) || undefined,
+          onSelect: (e) => {
+            const { value: text, selectionStart } = e.currentTarget;
+            if (text !== caretIn.text || selectionStart !== caretIn.at) {
+              setCaretIn({ text, at: selectionStart });
+            }
+            textareaProps?.onSelect?.(e);
+          },
           onKeyDown: interceptKeyDown,
         }}
         {...chatComposerProps}

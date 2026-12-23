@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-region",
+  "type": "registry:lib",
+  "title": "Scroll region",
+  "description": "Props that let the keyboard reach a box that scrolls, and give it a name.",
+  "files": [
+    {
+      "path": "lib/scroll-region.ts",
+      "type": "registry:lib",
+      "target": "lib/scroll-region.ts",
+      "content": "/**\n * Props of a box that scrolls. The keyboard can only scroll what it can focus, and a focus stop\n * needs a name: pass it, or put `aria-labelledby` beside these props. Kept in one place because the linter's rule against `tabIndex` on a static\n * element does not know this case, which axe requires (`scrollable-region-focusable`).\n */\nexport function scrollRegion(name?: string) {\n  return { role: \"region\", tabIndex: 0, \"aria-label\": name } as const;\n}\n\n/**\n * Focus mark of a scrolling box. An outline, because the tinted rows inside would paint over an\n * inset ring, and drawn inwards, because the card around it clips what is outside.\n */\nexport const SCROLL_REGION_FOCUS =\n  \"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring\";\n"
+    }
+  ]
+}

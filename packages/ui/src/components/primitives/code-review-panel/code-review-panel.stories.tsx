@@ -42,3 +42,13 @@ export const Interactive: Story = () => {
 };
 
 export default { title: "Primitives / Code / CodeReviewPanel" };
+
+export const Committable: Story = () => (
+  <CodeReviewPanel
+    files={FILES}
+    onSelect={() => undefined}
+    onCommit={() => Promise.reject(new Error("the pre-commit hook rejected it"))}
+  />
+);
+
+export const Empty: Story = () => <CodeReviewPanel files={[]} />;

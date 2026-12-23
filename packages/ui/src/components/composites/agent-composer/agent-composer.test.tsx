@@ -51,19 +51,19 @@ describe("AgentComposer", () => {
         menuTitles={{ "@": "Bots" }}
       />,
     );
-    expect(screen.getByRole("menu", { name: "Bots" })).toBeInTheDocument();
+    expect(screen.getByRole("listbox", { name: "Bots" })).toBeInTheDocument();
   });
 
   it("does not show a menu when no trigger is active", () => {
     render(<Harness />);
-    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 
   it("opens the commands menu when the value ends with `/`", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox");
     fireEvent.change(ta, { target: { value: "/" } });
-    expect(screen.getByRole("menu", { name: /commands/i })).toBeInTheDocument();
+    expect(screen.getByRole("listbox", { name: /commands/i })).toBeInTheDocument();
     expect(screen.getByText("/clear")).toBeInTheDocument();
   });
 
@@ -79,7 +79,7 @@ describe("AgentComposer", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox");
     fireEvent.change(ta, { target: { value: "look at @" } });
-    expect(screen.getByRole("menu", { name: /files/i })).toBeInTheDocument();
+    expect(screen.getByRole("listbox", { name: /files/i })).toBeInTheDocument();
     expect(screen.getByText("src/Foo.tsx")).toBeInTheDocument();
   });
 
@@ -87,7 +87,7 @@ describe("AgentComposer", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox");
     fireEvent.change(ta, { target: { value: "#" } });
-    expect(screen.getByRole("menu", { name: /memories/i })).toBeInTheDocument();
+    expect(screen.getByRole("listbox", { name: /memories/i })).toBeInTheDocument();
     expect(screen.getByText("#alignment-grid")).toBeInTheDocument();
   });
 
@@ -96,7 +96,7 @@ describe("AgentComposer", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox") as HTMLTextAreaElement;
     fireEvent.change(ta, { target: { value: "/he" } });
-    await user.click(screen.getByRole("menuitem", { name: /\/help/i }));
+    await user.click(screen.getByRole("option", { name: /\/help/i }));
     expect(ta.value).toBe("/help ");
   });
 
@@ -105,7 +105,7 @@ describe("AgentComposer", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox") as HTMLTextAreaElement;
     fireEvent.change(ta, { target: { value: "/he" } });
-    await user.click(screen.getByRole("menuitem", { name: /\/help/i }));
+    await user.click(screen.getByRole("option", { name: /\/help/i }));
     // Clicking the menu item moves focus to the button; the composer must hand
     // it back so the user keeps typing without reaching for the mouse again.
     expect(ta).toHaveFocus();
@@ -117,9 +117,9 @@ describe("AgentComposer", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox");
     fireEvent.change(ta, { target: { value: "/" } });
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 
   it("submits on Enter when no trigger is active", () => {
@@ -161,7 +161,7 @@ describe("AgentComposer", () => {
     render(<Harness onSubmit={onSubmit} />);
     const ta = screen.getByRole("textbox") as HTMLTextAreaElement;
     fireEvent.change(ta, { target: { value: "copy it to /tmp/out" } });
-    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
     fireEvent.keyDown(ta, { key: "Enter" });
     expect(onSubmit).toHaveBeenCalledWith("copy it to /tmp/out");
     expect(ta.value).toBe("copy it to /tmp/out");
@@ -190,7 +190,7 @@ describe("AgentComposer", () => {
     render(<Harness />);
     const ta = screen.getByRole("textbox");
     fireEvent.change(ta, { target: { value: "/export /tmp/x" } });
-    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 
   it("still opens the files menu for `@` mid-sentence", () => {
@@ -201,6 +201,61 @@ describe("AgentComposer", () => {
         files={[{ id: "1", label: "README.md" }]}
       />,
     );
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+});
+
+describe("AgentComposer with a menu open", () => {
+  it("ties the text field to the highlighted item, so a screen reader says it", () => {
+    render(<Harness />);
+    const field = screen.getByRole("textbox");
+    expect(field).not.toHaveAttribute("aria-activedescendant");
+    fireEvent.change(field, { target: { value: "/" } });
+    expect(field).toHaveAttribute("aria-controls", screen.getByRole("listbox").id);
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    const active = screen.getByRole("option", { name: /help/ });
+    expect(field).toHaveAttribute("aria-activedescendant", active.id);
+  });
+
+  it("opens for a trigger typed in the middle and keeps the text after it", () => {
+    render(<Harness />);
+    const field = screen.getByRole("textbox") as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: "read  and explain it" } });
+    fireEvent.change(field, {
+      target: { value: "read @Foo and explain it", selectionStart: 9, selectionEnd: 9 },
+    });
+    fireEvent.click(screen.getByRole("option", { name: /Foo/ }));
+    expect(field.value).toBe("read @src/Foo.tsx and explain it");
+    expect(field.selectionStart).toBe("read @src/Foo.tsx ".length);
+  });
+
+  it("shows the empty text of a trigger, and Enter still sends", () => {
+    const onSubmit = vi.fn();
+    render(
+      <AgentComposer
+        value="@nothing"
+        onValueChange={() => {}}
+        onSubmit={onSubmit}
+        files={files}
+        emptyLabels={{ "@": "No file with that name" }}
+      />,
+    );
+    expect(screen.getByText("No file with that name")).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    expect(onSubmit).toHaveBeenCalledWith("@nothing");
+  });
+
+  it("passes keys it does not use on to the app while the menu is open", () => {
+    const onKeyDown = vi.fn();
+    render(
+      <AgentComposer
+        value="/"
+        onValueChange={() => {}}
+        commands={commands}
+        textareaProps={{ onKeyDown }}
+      />,
+    );
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "a" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
   });
 });

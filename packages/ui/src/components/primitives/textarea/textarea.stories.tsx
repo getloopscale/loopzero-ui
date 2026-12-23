@@ -15,3 +15,11 @@ export const Inline: Story = () => (
     </FormField>
   </div>
 );
+
+export const States: Story = () => (
+  <div className="grid max-w-md gap-4">
+    <Textarea aria-label="Small" size="sm" defaultValue="Small" />
+    <Textarea aria-label="Invalid" aria-invalid defaultValue="Too short" />
+    <Textarea aria-label="Disabled" disabled defaultValue="Cannot change" />
+  </div>
+);

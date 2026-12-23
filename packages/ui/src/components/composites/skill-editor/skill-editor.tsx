@@ -1,9 +1,13 @@
 "use client";
 
+import { Check } from "lucide-react";
 import type { FormEvent, HTMLAttributes } from "react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
-import { ALL_MODES, MODE_LABEL, type Mode } from "../../../types/mode.js";
+import type { MessageKey } from "../../../lib/i18n/i18n.js";
+import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { useAsyncAction } from "../../../lib/use-async-action.js";
+import { ALL_MODES, type Mode } from "../../../types/mode.js";
 import { Button } from "../../primitives/button/index.js";
 import { FormField } from "../../primitives/form-field/index.js";
 import { Input } from "../../primitives/input/index.js";
@@ -23,17 +27,28 @@ type SkillDraft = Omit<Skill, "id"> & {
 
 interface SkillEditorProps extends Omit<HTMLAttributes<HTMLFormElement>, "onSubmit" | "onChange"> {
   initial?: Partial<Skill> & { instructions?: string };
-  onSave: (draft: SkillDraft) => void;
+  /**
+   * Saves the draft. While a returned promise is pending the form waits, and a rejection
+   * shows its message and keeps everything that was typed.
+   */
+  onSave: (draft: SkillDraft) => unknown;
   onCancel?: () => void;
-  onDelete?: () => void;
+  /** Deletes it. The form waits for a returned promise, and a rejection shows its message. */
+  onDelete?: () => unknown;
 }
 
-const SOURCES: Array<{ id: SkillSource; label: string }> = [
-  { id: "user", label: "User — defined by you" },
-  { id: "project", label: "Project — lives in this workspace" },
-  { id: "plugin", label: "Plugin — imported from a package" },
-  { id: "builtin", label: "Built-in — shipped with LoopZero" },
-];
+const MODE_LABEL = {
+  chat: "editor.chat",
+  code: "editor.code",
+  infra: "editor.infra",
+} as const satisfies Record<Mode, MessageKey>;
+
+const SOURCES = [
+  { id: "user", label: "skillEditor.user" },
+  { id: "project", label: "skillEditor.project" },
+  { id: "plugin", label: "skillEditor.plugin" },
+  { id: "builtin", label: "skillEditor.builtin" },
+] as const satisfies readonly { id: SkillSource; label: MessageKey }[];
 
 export function SkillEditor({
   className,
@@ -43,6 +58,11 @@ export function SkillEditor({
   onDelete,
   ...formProps
 }: SkillEditorProps) {
+  const t = useLabels();
+  const modesLabelId = useId();
+  const saving = useAsyncAction();
+  const removing = useAsyncAction();
+  const pending = saving.pending || removing.pending;
   const [name, setName] = useState(initial?.name ?? "");
   const [description, setDescription] = useState(
     typeof initial?.description === "string" ? initial.description : "",
@@ -63,101 +83,115 @@ export function SkillEditor({
   const canSave = name.trim().length > 0;
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!canSave) return;
-    onSave({
-      id: initial?.id,
-      name: name.trim(),
-      description: description.trim() || undefined,
-      instructions: instructions.trim() || undefined,
-      source,
-      state: enabled,
-      allowedTools: allowedToolsRaw
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
-      triggers: triggersRaw
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
-      modes: modes.length > 0 ? modes : undefined,
-    });
+    if (!canSave || pending) return;
+    removing.clear();
+    saving.run(() =>
+      onSave({
+        id: initial?.id,
+        name: name.trim(),
+        description: description.trim() || undefined,
+        instructions: instructions.trim() || undefined,
+        source,
+        state: enabled,
+        allowedTools: allowedToolsRaw
+          .split(",")
+          .map((part) => part.trim())
+          .filter(Boolean),
+        triggers: triggersRaw
+          .split(",")
+          .map((part) => part.trim())
+          .filter(Boolean),
+        modes: modes.length > 0 ? modes : undefined,
+      }),
+    );
+  };
+  const handleDelete = () => {
+    if (pending) return;
+    saving.clear();
+    removing.run(() => onDelete?.());
   };
 
   return (
     <form
       data-slot="skill-editor"
       onSubmit={handleSubmit}
+      aria-busy={pending || undefined}
       className={cn("flex h-full flex-col gap-4", className)}
       {...formProps}
     >
       <FormField>
-        <FormField.Label>Name</FormField.Label>
+        <FormField.Label required>{t("editor.name")}</FormField.Label>
         <FormField.Control>
           <Input
+            readOnly={pending}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="diff-explainer"
             required
           />
         </FormField.Control>
-        <FormField.Hint>Kebab-case identifier the agent uses to invoke this skill.</FormField.Hint>
+        <FormField.Hint>{t("skillEditor.nameHint")}</FormField.Hint>
       </FormField>
 
       <FormField>
-        <FormField.Label>Description</FormField.Label>
+        <FormField.Label>{t("editor.description")}</FormField.Label>
         <FormField.Control>
           <Input
+            readOnly={pending}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Explain a diff in plain English."
+            placeholder={t("skillEditor.descriptionPlaceholder")}
           />
         </FormField.Control>
       </FormField>
 
       <FormField className="flex-1">
-        <FormField.Label>Instructions</FormField.Label>
+        <FormField.Label>{t("skillEditor.instructions")}</FormField.Label>
         <FormField.Control>
           <Textarea
+            readOnly={pending}
             value={instructions}
             onChange={(e) => setInstructions(e.target.value)}
             rows={6}
-            placeholder="When invoked, read the diff via Read or Grep and produce a concise summary of intent + risk."
+            placeholder={t("skillEditor.instructionsPlaceholder")}
             className="text-code-sm min-h-[10rem] flex-1 font-mono"
           />
         </FormField.Control>
-        <FormField.Hint>Sub-prompt loaded when the skill is invoked.</FormField.Hint>
+        <FormField.Hint>{t("skillEditor.instructionsHint")}</FormField.Hint>
       </FormField>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <FormField>
-          <FormField.Label>Source</FormField.Label>
-          <FormField.Control>
-            <Select
-              value={source}
-              onValueChange={(v) => {
-                // Re-audit Issue 7: narrow Select string value against
-                // SOURCES.id before casting. Silent no-op for unknown.
-                const next = SOURCES.find((s) => s.id === v);
-                if (next) setSource(next.id);
-              }}
-            >
-              <Select.Trigger aria-label="Select skill source">
+          <FormField.Label>{t("skillEditor.source")}</FormField.Label>
+          <Select
+            disabled={pending}
+            value={source}
+            onValueChange={(v) => {
+              // Re-audit Issue 7: narrow Select string value against
+              // SOURCES.id before casting. Silent no-op for unknown.
+              const next = SOURCES.find((s) => s.id === v);
+              if (next) setSource(next.id);
+            }}
+          >
+            <FormField.Control>
+              <Select.Trigger aria-label={t("skillEditor.selectSource")}>
                 <Select.Value />
               </Select.Trigger>
-              <Select.Content>
-                {SOURCES.map((s) => (
-                  <Select.Item key={s.id} value={s.id}>
-                    {s.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select>
-          </FormField.Control>
+            </FormField.Control>
+            <Select.Content>
+              {SOURCES.map((s) => (
+                <Select.Item key={s.id} value={s.id}>
+                  {t(s.label)}
+                </Select.Item>
+              ))}
+            </Select.Content>
+          </Select>
         </FormField>
         <FormField>
-          <FormField.Label>Allowed tools</FormField.Label>
+          <FormField.Label>{t("editor.allowedTools")}</FormField.Label>
           <FormField.Control>
             <Input
+              readOnly={pending}
               value={allowedToolsRaw}
               onChange={(e) => setAllowedToolsRaw(e.target.value)}
               placeholder="Read, Grep, Bash"
@@ -167,44 +201,56 @@ export function SkillEditor({
       </div>
 
       <FormField>
-        <FormField.Label>Triggers</FormField.Label>
+        <FormField.Label>{t("skillEditor.triggers")}</FormField.Label>
         <FormField.Control>
           <Input
+            readOnly={pending}
             value={triggersRaw}
             onChange={(e) => setTriggersRaw(e.target.value)}
-            placeholder="explain diff, summarize change"
+            placeholder={t("skillEditor.triggersPlaceholder")}
           />
         </FormField.Control>
-        <FormField.Hint>Optional keywords / patterns for auto-discovery.</FormField.Hint>
+        <FormField.Hint>{t("skillEditor.triggersHint")}</FormField.Hint>
       </FormField>
 
       <FormField>
-        <FormField.Label>Active modes</FormField.Label>
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_MODES.map((m) => {
-            const on = modes.includes(m);
-            return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => toggleMode(m)}
-                aria-pressed={on}
-                className={cn(
-                  "text-body-sm inline-flex h-7 items-center rounded-full border px-3 font-mono transition-colors",
-                  on
-                    ? "border-primary bg-primary/15 text-primary"
-                    : "border-border/60 bg-card text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {MODE_LABEL[m]}
-              </button>
-            );
-          })}
-        </div>
+        <FormField.Label id={modesLabelId} htmlFor={undefined}>
+          {t("editor.modes")}
+        </FormField.Label>
+        <FormField.Control>
+          <fieldset
+            aria-labelledby={modesLabelId}
+            disabled={pending}
+            className="m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0"
+          >
+            {ALL_MODES.map((m) => {
+              const on = modes.includes(m);
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => toggleMode(m)}
+                  aria-pressed={on}
+                  className={cn(
+                    "text-body-sm inline-flex min-h-7 max-w-full items-center gap-1.5 rounded-full border px-3 py-0.5 text-left font-mono [overflow-wrap:anywhere] transition-colors",
+                    "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+                    "disabled:cursor-not-allowed disabled:opacity-50",
+                    on
+                      ? "border-primary bg-card text-primary"
+                      : "border-muted-foreground/75 bg-card text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {on ? <Check className="size-3.5 shrink-0" aria-hidden="true" /> : null}
+                  {t(MODE_LABEL[m])}
+                </button>
+              );
+            })}
+          </fieldset>
+        </FormField.Control>
         <FormField.Hint>
           {modes.length === 0
-            ? "Empty = global (available in every mode)."
-            : `Only visible in: ${modes.map((m) => MODE_LABEL[m]).join(", ")}.`}
+            ? t("editor.modesAvailable")
+            : t("editor.modesOnly", { modes: modes.map((m) => t(MODE_LABEL[m])).join(", ") })}
         </FormField.Hint>
       </FormField>
 
@@ -212,31 +258,55 @@ export function SkillEditor({
         <Switch
           checked={enabled === "enabled"}
           onCheckedChange={(v) => setEnabled(v ? "enabled" : "disabled")}
-          aria-label="Enabled"
+          aria-label={t("editor.enabled")}
+          disabled={pending}
         />
-        <span className="text-body-sm text-muted-foreground">
-          {enabled === "enabled"
-            ? "Enabled — available to the agent."
-            : "Disabled — kept but hidden from the agent."}
+        <span className="text-body-sm text-muted-foreground min-w-0 [overflow-wrap:anywhere]">
+          {enabled === "enabled" ? t("skillEditor.enabledHint") : t("skillEditor.disabledHint")}
         </span>
       </div>
 
-      <footer className="border-border/40 flex items-center justify-between gap-2 border-t pt-4">
+      {saving.error !== undefined ? (
+        <p role="alert" className="text-body-sm text-destructive [overflow-wrap:anywhere]">
+          {t("editor.saveFailed", { reason: saving.error })}
+        </p>
+      ) : null}
+      {removing.error !== undefined ? (
+        <p role="alert" className="text-body-sm text-destructive [overflow-wrap:anywhere]">
+          {t("editor.deleteFailed", { reason: removing.error })}
+        </p>
+      ) : null}
+      <footer className="border-border/40 flex flex-wrap items-center justify-between gap-2 border-t pt-4">
         <div>
           {onDelete ? (
-            <Button type="button" variant="ghost" onClick={onDelete}>
-              Delete
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={handleDelete}
+              aria-disabled={pending || undefined}
+              className="aria-disabled:opacity-50"
+            >
+              {removing.pending ? t("editor.deleting") : t("editor.delete")}
             </Button>
           ) : null}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {onCancel ? (
-            <Button type="button" variant="secondary" onClick={onCancel}>
-              Cancel
+            <Button type="button" variant="secondary" onClick={onCancel} disabled={pending}>
+              {t("editor.cancel")}
             </Button>
           ) : null}
-          <Button type="submit" disabled={!canSave}>
-            {initial?.id ? "Save changes" : "Create skill"}
+          <Button
+            type="submit"
+            disabled={!canSave}
+            aria-disabled={pending || undefined}
+            className="aria-disabled:opacity-50"
+          >
+            {saving.pending
+              ? t("editor.saving")
+              : initial?.id
+                ? t("editor.save")
+                : t("skillEditor.create")}
           </Button>
         </div>
       </footer>

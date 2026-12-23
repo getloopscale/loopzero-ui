@@ -38,3 +38,5 @@ export const FullRun: Story = () => (
     ]}
   />
 );
+
+export const Empty: Story = () => <AgentTimeline className="max-w-2xl" events={[]} />;

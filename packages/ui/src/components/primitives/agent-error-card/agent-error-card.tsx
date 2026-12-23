@@ -109,7 +109,7 @@ const AgentErrorCard = forwardRef<HTMLElement, AgentErrorCardProps>(
         role="alert"
         aria-live={inLiveRegion ? undefined : "assertive"}
         className={cn(
-          "border-destructive/40 bg-destructive/5 grid w-full gap-3 rounded-xl border p-4",
+          "border-destructive/40 bg-destructive/5 grid w-full grid-cols-[minmax(0,1fr)] gap-3 rounded-xl border p-4 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
@@ -119,16 +119,18 @@ const AgentErrorCard = forwardRef<HTMLElement, AgentErrorCardProps>(
             <Icon className="size-4" />
           </span>
           <div className="grid min-w-0 flex-1 gap-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <h4 className="font-display text-foreground text-title-md tracking-tight">{title}</h4>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+              <h4 className="font-display text-foreground text-title-md min-w-0 tracking-tight">
+                {title}
+              </h4>
               {timestamp ? (
-                <span className="text-label text-muted-foreground shrink-0 font-mono tabular-nums">
+                <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
                   {timestamp}
                 </span>
               ) : null}
             </div>
             {detail ? (
-              <p className="text-code-sm text-muted-foreground font-mono break-words">{detail}</p>
+              <p className="text-code-sm text-muted-foreground font-mono">{detail}</p>
             ) : null}
           </div>
         </header>

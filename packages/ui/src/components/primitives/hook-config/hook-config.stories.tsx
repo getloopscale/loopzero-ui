@@ -38,3 +38,13 @@ export const Interactive: Story = () => {
     />
   );
 };
+
+export const ReadOnly: Story = () => <HookConfig className="max-w-3xl" hooks={INITIAL} />;
+
+export const EmptyAndFails: Story = () => (
+  <HookConfig
+    className="max-w-3xl"
+    hooks={[]}
+    onAdd={() => Promise.reject(new Error("settings.json is read-only"))}
+  />
+);

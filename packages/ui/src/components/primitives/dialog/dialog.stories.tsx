@@ -65,3 +65,32 @@ export const PermissionRequest: Story = () => (
     </Dialog.Content>
   </Dialog>
 );
+
+export const LongContent: Story = () => (
+  <Dialog defaultOpen>
+    <Dialog.Content>
+      <Dialog.Header>
+        <Dialog.Title>
+          Allow writes to ~/Downloads/averyveryverylongunbrokenidentifier/with/a/path.tsx?
+        </Dialog.Title>
+        <Dialog.Description>
+          The dialog scrolls when it is taller than the screen.
+        </Dialog.Description>
+      </Dialog.Header>
+      <Dialog.Body className="grid gap-3">
+        {Array.from(
+          { length: 24 },
+          (_, i) => `Step ${i + 1}: the agent asks before it runs this.`,
+        ).map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </Dialog.Body>
+      <Dialog.Footer>
+        <Dialog.Close asChild>
+          <Button variant="secondary">Cancel</Button>
+        </Dialog.Close>
+        <Button>Allow</Button>
+      </Dialog.Footer>
+    </Dialog.Content>
+  </Dialog>
+);

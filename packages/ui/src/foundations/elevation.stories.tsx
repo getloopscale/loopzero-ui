@@ -11,7 +11,7 @@ const SHADOWS = [
 ];
 
 export const Levels: Story = () => (
-  <div className="grid gap-8">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-8 [overflow-wrap:anywhere]">
     <header className="grid gap-1">
       <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
         foundations / elevation

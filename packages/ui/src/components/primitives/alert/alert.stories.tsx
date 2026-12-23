@@ -5,7 +5,7 @@ import { Alert } from "./alert.js";
 export default { title: "Primitives / Display / Alert" };
 
 export const Intents: Story = () => (
-  <div className="flex flex-col gap-3" style={{ width: 480 }}>
+  <div className="flex w-full max-w-lg flex-col gap-3">
     <Alert intent="info" title="Heads up" description="A new version is available." />
     <Alert intent="success" title="Saved" description="Your changes have been published." />
     <Alert
@@ -22,19 +22,19 @@ export const Intents: Story = () => (
 );
 
 export const TitleOnly: Story = () => (
-  <div style={{ width: 480 }}>
+  <div className="w-full max-w-lg">
     <Alert intent="info" title="System will be in maintenance Friday 2-4am UTC" />
   </div>
 );
 
 export const WithDescription: Story = () => (
-  <div style={{ width: 480 }}>
+  <div className="w-full max-w-lg">
     <Alert intent="warning" description="You're at 90% of your monthly build minutes." />
   </div>
 );
 
 export const WithAction: Story = () => (
-  <div style={{ width: 480 }}>
+  <div className="w-full max-w-lg">
     <Alert
       intent="warning"
       title="Verify your email"
@@ -49,11 +49,23 @@ export const WithAction: Story = () => (
 );
 
 export const Dismissible: Story = () => (
-  <div style={{ width: 480 }}>
+  <div className="w-full max-w-lg">
     <Alert
       intent="info"
       title="New plan available"
       description="The Team plan now includes audit log retention."
+      onDismiss={() => undefined}
+    />
+  </div>
+);
+
+export const LongText: Story = () => (
+  <div className="w-full max-w-lg">
+    <Alert
+      intent="destructive"
+      title="The build stopped at src/averyveryverylongunbrokenidentifier/with/a/path.tsx"
+      description="Fix the import and deploy again. The last version stays online until then."
+      action={<Button size="sm">Open the build log</Button>}
       onDismiss={() => undefined}
     />
   </div>

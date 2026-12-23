@@ -1,6 +1,10 @@
+"use client";
+
+import { TriangleAlert } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
+import { type I18n, useI18n } from "../../../lib/i18n/index.js";
 
 interface ContextWindowBarProps extends HTMLAttributes<HTMLDivElement> {
   /** Tokens currently used in the context window. */
@@ -29,10 +33,11 @@ interface ContextWindowBarProps extends HTMLAttributes<HTMLDivElement> {
   estimated?: boolean;
 }
 
-const formatTokens = (n: number) => {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-  return `${n}`;
+const formatTokens = (n: number, formatNumber: I18n["formatNumber"]) => {
+  const oneDecimal = { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false };
+  if (n >= 1_000_000) return `${formatNumber(n / 1_000_000, oneDecimal)}M`;
+  if (n >= 1_000) return `${formatNumber(n / 1_000, oneDecimal)}k`;
+  return formatNumber(n);
 };
 
 /**
@@ -49,7 +54,7 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
       used,
       total,
       trailing,
-      label = "Context",
+      label,
       compact,
       warnAt = 0.75,
       dangerAt = 0.9,
@@ -59,6 +64,7 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
     },
     ref,
   ) => {
+    const { t, formatNumber } = useI18n();
     const known = Number.isFinite(total) && total > 0 && Number.isFinite(used);
     const ratio = known ? Math.max(0, Math.min(1, used / total)) : 0;
     const computed = ratio >= dangerAt ? "destructive" : ratio >= warnAt ? "warning" : "primary";
@@ -68,7 +74,8 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
         ? ({ ok: "primary", warn: "warning", critical: "destructive" } as const)[pressure]
         : computed;
     const percent = Math.round(ratio * 100);
-    const usedText = `${estimated ? "~" : ""}${formatTokens(used)}`;
+    const percentText = formatNumber(percent / 100, { style: "percent" });
+    const usedText = `${estimated ? "~" : ""}${formatTokens(used, formatNumber)}`;
 
     const barColor = {
       neutral: "bg-muted-foreground/40",
@@ -88,22 +95,37 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
       <div
         data-slot="context-window-bar"
         ref={ref}
-        className={cn("grid gap-1.5", className)}
+        className={cn("grid grid-cols-[minmax(0,1fr)] gap-1.5 [overflow-wrap:anywhere]", className)}
         {...props}
       >
         {!compact ? (
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
-              {label}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+            <span className="text-label-caps text-muted-foreground min-w-0 font-mono tracking-wider uppercase">
+              {label === undefined ? t("contextWindowBar.label") : label}
             </span>
-            <span className={cn("text-body-sm font-mono tabular-nums", textColor)}>
+            <span className={cn("text-body-sm min-w-0 font-mono tabular-nums", textColor)}>
+              {tone === "warning" || tone === "destructive" ? (
+                <span
+                  role="img"
+                  aria-label={t(
+                    tone === "warning"
+                      ? "contextWindowBar.fillingUp"
+                      : "contextWindowBar.almostFull",
+                  )}
+                  className="mr-1.5 inline-flex align-[-0.125em]"
+                >
+                  <TriangleAlert className="size-3.5" aria-hidden="true" />
+                </span>
+              ) : null}
               {known ? (
                 <>
-                  {usedText} / {formatTokens(total)}{" "}
-                  <span className="opacity-60">({percent}%)</span>
+                  {usedText} / {formatTokens(total, formatNumber)}{" "}
+                  <span className="text-muted-foreground">({percentText})</span>
                 </>
+              ) : Number.isFinite(used) ? (
+                t("contextWindowBar.ofUnknown", { used: usedText })
               ) : (
-                <>{usedText} / unknown</>
+                t("contextWindowBar.unknown")
               )}
             </span>
           </div>
@@ -112,10 +134,14 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
           className="bg-muted h-1.5 w-full overflow-hidden rounded-full"
           role="progressbar"
           tabIndex={-1}
-          aria-valuenow={known ? used : undefined}
+          aria-valuenow={known ? Math.max(0, Math.min(used, total)) : undefined}
           aria-valuemin={0}
           aria-valuemax={known ? total : undefined}
-          aria-label={known ? `${percent}% of context window used` : "Context window size unknown"}
+          aria-label={
+            known
+              ? t("contextWindowBar.used", { percent: percentText })
+              : t("contextWindowBar.unknownSize")
+          }
         >
           <div
             className={cn(

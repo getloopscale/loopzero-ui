@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import { BuildLogStream, type LogLine } from "./build-log-stream.js";
 
 const lines: LogLine[] = [
@@ -53,5 +54,37 @@ describe("BuildLogStream", () => {
   it("hides filter UI when filterable=false", () => {
     render(<BuildLogStream lines={lines} filterable={false} />);
     expect(screen.queryByRole("button", { name: "info" })).not.toBeInTheDocument();
+  });
+});
+
+describe("BuildLogStream: states and access", () => {
+  it("scrolls from the keyboard, in a named region", () => {
+    render(<BuildLogStream lines={lines} />);
+    expect(screen.getByRole("region", { name: "Build log" })).toHaveAttribute("tabindex", "0");
+  });
+
+  it("tells an empty filter from an empty log", () => {
+    render(<BuildLogStream lines={lines.slice(0, 1)} visibleLevels={new Set(["error"])} />);
+    expect(screen.getByText("No log lines at the selected levels.")).toBeInTheDocument();
+  });
+
+  it("does not announce the truncation notice on every new line", () => {
+    render(<BuildLogStream lines={lines} maxLines={4} />);
+    expect(
+      screen.getByText("Showing last 4 of 5 lines (1 earlier line hidden)"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BuildLogStream lines={lines} maxLines={2} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name: "varning" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Visar de sista 2 av 5 rader (3 tidigare rader är dolda)"),
+    ).toBeInTheDocument();
   });
 });

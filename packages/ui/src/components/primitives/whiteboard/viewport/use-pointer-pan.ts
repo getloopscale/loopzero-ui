@@ -12,6 +12,7 @@ export function usePointerPan(
   ref: React.RefObject<SVGSVGElement | null>,
   viewport: ViewportControls,
   size: { width: number; height: number },
+  enabled = true,
 ): {
   onPointerDown: (e: React.PointerEvent<SVGSVGElement>) => void;
   onPointerMove: (e: React.PointerEvent<SVGSVGElement>) => void;
@@ -26,7 +27,7 @@ export function usePointerPan(
   // zoom. We must attach the wheel handler imperatively with `{passive:false}`.
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !enabled) return;
     const handler = (e: WheelEvent) => {
       e.preventDefault();
       const rect = el.getBoundingClientRect();
@@ -39,7 +40,7 @@ export function usePointerPan(
     };
     el.addEventListener("wheel", handler, { passive: false });
     return () => el.removeEventListener("wheel", handler);
-  }, [ref, viewport, size]);
+  }, [ref, viewport, size, enabled]);
 
   // Track Space key for pan-with-any-button (Excalidraw "hand" mode).
   useEffect(() => {

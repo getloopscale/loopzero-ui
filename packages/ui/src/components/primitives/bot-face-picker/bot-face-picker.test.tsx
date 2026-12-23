@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/index.js";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { BotFacePicker } from "./bot-face-picker.js";
 
@@ -117,5 +118,20 @@ describe("BotFacePicker", () => {
 
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<BotFacePicker value={LOOK} onChange={() => undefined} />);
+  });
+
+  it("speaks the language of the provider, and the app's own label wins", () => {
+    render(
+      <I18nProvider locale="sv">
+        <BotFacePicker
+          value={LOOK}
+          onChange={() => undefined}
+          labels={{ shapes: { round: "Boll" } }}
+        />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("group", { name: "Färg" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Blå" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Boll" })).toBeChecked();
   });
 });

@@ -50,3 +50,35 @@ export const Thumbnail: Story = () => (
     <BotComputerPanel size="thumbnail" botName="Gauge" state="busy" holder="Relay" />
   </div>
 );
+
+const STATES: BotComputerState[] = ["starting", "watching", "person", "unavailable"];
+
+export const States: Story = () => (
+  <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+    {STATES.map((state) => (
+      <BotComputerPanel
+        key={state}
+        botName="Scout"
+        state={state}
+        onTakeOver={() => undefined}
+        onGiveBack={() => undefined}
+        onStop={() => undefined}
+      >
+        <Screen />
+      </BotComputerPanel>
+    ))}
+  </div>
+);
+
+/** The button waits for the promise and the panel says why it was refused. */
+export const WatchFails: Story = () => (
+  <BotComputerPanel
+    className="max-w-2xl"
+    botName="The Weekly Competitor and Pricing Watcher of the Lisbon Office"
+    state="off"
+    onWatch={async () => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      throw new Error("Every computer is in use. Try again in a minute.");
+    }}
+  />
+);

@@ -20,7 +20,19 @@ export const Default: Story = () => {
       defaultPrompt={DEFAULT}
       override={override}
       onOverrideChange={setOverride}
-      tokenEstimate={override.length > 0 ? override.length / 4 : DEFAULT.length / 4}
+      tokenEstimate={Math.round((override || DEFAULT).length / 4)}
+    />
+  );
+};
+
+export const Overridden: Story = () => {
+  const [override, setOverride] = useState("Answer in one paragraph.");
+  return (
+    <SystemPromptEditor
+      className="max-w-2xl"
+      defaultPrompt={DEFAULT}
+      override={override}
+      onOverrideChange={setOverride}
     />
   );
 };

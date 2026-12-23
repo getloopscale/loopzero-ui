@@ -1,9 +1,10 @@
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { type Dispatch, useReducer } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SlidePlugin } from "../../primitives/slide/index.js";
 import { DeckContext, type DeckContextValue } from "./context.js";
 import type { SlideDeckSlide } from "./schema.js";
+import { SlideDeck } from "./slide-deck.js";
 import { Thumbnails } from "./thumbnails.js";
 import { type DeckAction, type DeckState, deckReducer } from "./use-deck-state.js";
 
@@ -102,7 +103,7 @@ describe("<Thumbnails>", () => {
   it("aria-current='page' on current thumbnail", () => {
     const slides: SlideDeckSlide[] = [{ markdown: "# A" }, { markdown: "# B" }];
     const { container } = render(<Harness slides={slides} initial={{ currentIndex: 1 }} />);
-    const thumbs = container.querySelectorAll("[data-loopzero-slide-deck-thumbnail]");
+    const thumbs = container.querySelectorAll("[data-loopzero-slide-deck-thumbnail] button");
     expect((thumbs[1] as HTMLElement).getAttribute("aria-current")).toBe("page");
   });
 
@@ -153,5 +154,18 @@ describe("<Thumbnails>", () => {
       expect(container.querySelector("[data-loopzero-slide-deck-thumbnail] h2")).toBeTruthy();
     });
     expect(container.querySelector("[data-loopzero-slide-deck-thumbnail] h1")).toBeFalsy();
+  });
+});
+
+describe("Thumbnails and the keyboard", () => {
+  it("keeps links inside a thumbnail out of the tab order", async () => {
+    const { container } = render(
+      <SlideDeck slides="# One\n\n[site](https://example.com)" enableHashRouting={false}>
+        <SlideDeck.Thumbnails />
+      </SlideDeck>,
+    );
+    expect(await screen.findByRole("button", { name: "Slide 1" })).toBeInTheDocument();
+    await waitFor(() => expect(container.querySelector("a")).not.toBeNull());
+    expect(container.querySelector("a")?.closest("[inert]")).not.toBeNull();
   });
 });

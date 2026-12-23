@@ -97,7 +97,7 @@ export const Grid: Story = () => (
 
 /** A narrow rail: the name shows on hover and is read aloud. */
 export const Compact: Story = () => (
-  <div className="flex gap-10">
+  <div className="flex flex-wrap gap-10">
     <BotRoster
       layout="compact"
       bots={TEAM.map((bot, at) => ({ ...bot, unread: at === 0 ? 1 : 0 }))}
@@ -110,4 +110,29 @@ export const Compact: Story = () => (
 
 export const LoadingGrid: Story = () => (
   <BotRoster layout="grid" bots={[]} loading className="max-w-3xl" />
+);
+
+const LONG: BotSummary[] = [
+  {
+    handle: "watcher",
+    name: "The Weekly Competitor and Pricing Watcher of the Lisbon Office",
+    mood: "waiting",
+    lastMessage: "reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv",
+    lastMessageAt: "Yesterday",
+    unread: 128,
+  },
+  {
+    handle: "a-very-long-handle-that-never-breaks",
+    name: "AVeryLongNameThatNeverBreaksBecauseItHasNoSpaces",
+    role: "Reads every report of every office and says in one line what moved since the last one",
+    enabled: false,
+  },
+];
+
+export const LongText: Story = () => (
+  <div className="grid max-w-md grid-cols-1 gap-8">
+    <BotRoster bots={LONG} activeHandle="watcher" className="max-w-xs" />
+    <BotRoster layout="grid" bots={LONG} />
+    <BotRoster layout="compact" bots={LONG} />
+  </div>
 );

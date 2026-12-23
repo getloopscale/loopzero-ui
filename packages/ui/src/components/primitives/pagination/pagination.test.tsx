@@ -1,7 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { computePageRange, Pagination } from "./pagination.js";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
+import { computePageRange } from "../../../lib/page-range.js";
+import { Pagination } from "./pagination.client.js";
 
 describe("computePageRange (pure)", () => {
   it("returns empty when totalPages <= 1", () => {
@@ -147,4 +150,38 @@ describe("Pagination — a11y", () => {
     );
     expect(await axe(container)).toHaveNoViolations();
   });
+});
+
+describe("Pagination keeps keyboard focus", () => {
+  function Pages({ start }: { start: number }) {
+    const [page, setPage] = useState(start);
+    return <Pagination currentPage={page} totalPages={42} onPageChange={setPage} />;
+  }
+
+  it("follows the current page when the focused one leaves the range", () => {
+    render(<Pages start={20} />);
+    const twenty = screen.getByLabelText("Go to page 20");
+    twenty.focus();
+    fireEvent.keyDown(twenty, { key: "End" });
+    expect(screen.getByLabelText("Go to page 42")).toHaveFocus();
+  });
+
+  it("moves to the current page when the pressed button becomes disabled", () => {
+    render(<Pages start={2} />);
+    const previous = screen.getByLabelText("Go to previous page");
+    previous.focus();
+    fireEvent.click(previous);
+    expect(previous).toBeDisabled();
+    expect(screen.getByLabelText("Go to page 1")).toHaveFocus();
+  });
+});
+
+it("Pagination speaks Swedish", () => {
+  render(
+    <I18nProvider locale="sv">
+      <Pagination currentPage={1} totalPages={3} onPageChange={() => {}} />
+    </I18nProvider>,
+  );
+  expect(screen.getByRole("navigation", { name: "Sidnavigering" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Gå till sida 2" })).toBeInTheDocument();
 });

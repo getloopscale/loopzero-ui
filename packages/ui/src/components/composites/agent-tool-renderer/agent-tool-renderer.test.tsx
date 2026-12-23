@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../../../lib/i18n/i18n.js";
 import type { ToolUIPart, UIMessage } from "../../../types/chat.js";
 import { ChatMessage } from "../chat-message/chat-message.js";
 import {
@@ -249,5 +250,47 @@ describe("default registry adapts string wire output (#188)", () => {
   it("does not classify by a hint inside a word", () => {
     expect(defaultClassifyTool(toolPart("thread_summary"))).toBeUndefined();
     expect(defaultClassifyTool(toolPart("execute_sql"))).toBeUndefined();
+  });
+});
+
+describe("AgentToolRenderer: states and words", () => {
+  it("shows a column that only a later row has", () => {
+    const entries = [
+      { name: "lib", type: "directory" },
+      { name: "cn.ts", type: "file", size: 412 },
+    ];
+    render(
+      <AgentToolRenderer part={toolPart("list_dir", JSON.stringify({ ok: true, entries }))} />,
+    );
+    expect(screen.getByText("412")).toBeInTheDocument();
+  });
+
+  it("does not draw an empty line for a command without output", () => {
+    render(<AgentToolRenderer part={toolPart("shell", "")} />);
+    expect(screen.getByText("No output.")).toBeInTheDocument();
+  });
+
+  it("announces a failed call as an alert", () => {
+    render(
+      <AgentToolRenderer
+        part={{ ...toolPart("shell"), state: "output-error", errorText: "exit code 2" }}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("exit code 2");
+  });
+
+  it("puts the input and the output in named regions the keyboard can scroll", () => {
+    render(<AgentToolRenderer part={toolPart("fetch_weather", { sky: "clear" })} />);
+    expect(screen.getByRole("region", { name: "Output" })).toHaveAttribute("tabindex", "0");
+  });
+
+  it("speaks Swedish", () => {
+    render(
+      <I18nProvider locale="sv">
+        <AgentToolRenderer part={toolPart("fetch_weather", { sky: "clear" })} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("Klart")).toBeInTheDocument();
+    expect(screen.getByText("Utdata")).toBeInTheDocument();
   });
 });

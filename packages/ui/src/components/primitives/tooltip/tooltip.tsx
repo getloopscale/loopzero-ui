@@ -7,7 +7,7 @@ import { cn } from "../../../lib/cn.js";
  * Tooltip — built on Radix Tooltip.
  *
  * Visual: dark surface in light mode (and inverse in dark) with rounded-md,
- * shadow-md, text-body-sm. 8px delay-show default.
+ * shadow-md, text-body-sm. Opens after 200 ms.
  *
  * Wrap your app in <Tooltip.Provider> once (or use the default delayDuration here).
  */
@@ -19,14 +19,16 @@ const Trigger = TooltipPrimitive.Trigger;
 const Content = forwardRef<
   ElementRef<typeof TooltipPrimitive.Content>,
   ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 6, ...props }, ref) => (
+>(({ className, sideOffset = 6, collisionPadding = 8, ...props }, ref) => (
   <TooltipPrimitive.Portal>
     <TooltipPrimitive.Content
       data-slot="tooltip-content"
       ref={ref}
       sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
       className={cn(
         "border-border/40 bg-foreground z-50 overflow-hidden rounded-md border px-2.5 py-1.5",
+        "max-w-[min(20rem,calc(100vw-1rem))] [overflow-wrap:anywhere]",
         "text-background text-body-sm shadow-md",
         "data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-[state=delayed-open]:animate-in",
         "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
@@ -64,9 +66,11 @@ const Tooltip = ({
     <Provider delayDuration={delayDuration}>
       <Root {...rootProps}>
         <Trigger asChild>{children}</Trigger>
-        <Content side={side} align={align}>
-          {label}
-        </Content>
+        {label === null || label === undefined || label === "" ? null : (
+          <Content side={side} align={align}>
+            {label}
+          </Content>
+        )}
       </Root>
     </Provider>
   ) as ReturnType<typeof Provider>;

@@ -75,3 +75,42 @@ export const Triggers: Story = () => (
     onRemove={() => undefined}
   />
 );
+
+const refuse = async () => {
+  await new Promise((resolve) => setTimeout(resolve, 700));
+  throw new Error("Only the owner of the bot can change this.");
+};
+
+export const ActionsFail: Story = () => (
+  <BotRoutineList
+    className="max-w-xl"
+    routines={ROUTINES}
+    onRun={refuse}
+    onEnabledChange={refuse}
+    onRemove={refuse}
+  />
+);
+
+export const LongText: Story = () => (
+  <BotRoutineList
+    className="max-w-xl"
+    routines={[
+      {
+        id: "long",
+        instruction:
+          "Read reports/2026/12/a-very-long-file-name-that-never-breaks-anywhere-at-all.csv",
+        schedule: "When a file lands in the shared folder of the operations team in Lisbon",
+        startsOn: "webhook",
+        webhookUrl: "https://example.com/hooks/7f2c9a4e-0b1d-4c55-9a57-2f6d1c0e8b13/orders/new",
+        lastRun: {
+          state: "failed",
+          at: "Friday, 08:00",
+          error: "No access to shared/2026/12/a-very-long-folder-name-that-never-breaks-anywhere",
+        },
+      },
+    ]}
+    onRun={() => undefined}
+    onEnabledChange={() => undefined}
+    onRemove={() => undefined}
+  />
+);

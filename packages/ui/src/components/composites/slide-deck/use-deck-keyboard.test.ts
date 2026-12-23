@@ -127,3 +127,33 @@ describe("useDeckKeyboard", () => {
     expect(dispatch).not.toHaveBeenCalled();
   });
 });
+
+describe("useDeckKeyboard leaves other controls alone", () => {
+  it("does not move the deck when Space presses a focused button", () => {
+    const dispatch = vi.fn();
+    renderHook(() => useDeckKeyboard(dispatch, { totalSlides: 5 }));
+    fireKey(" ", { target: document.createElement("button") });
+    expect(dispatch).not.toHaveBeenCalled();
+    fireKey("ArrowRight", { target: document.createElement("button") });
+    expect(dispatch).toHaveBeenCalledWith({ type: "NEXT_SLIDE" });
+  });
+
+  it("leaves the shortcuts of the browser alone", () => {
+    const dispatch = vi.fn();
+    const onToggleFullscreen = vi.fn();
+    renderHook(() => useDeckKeyboard(dispatch, { totalSlides: 5, onToggleFullscreen }));
+    fireKey("f", { ctrl: true });
+    fireKey("ArrowLeft", { meta: true });
+    expect(onToggleFullscreen).not.toHaveBeenCalled();
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it("leaves a key that something else has handled", () => {
+    const dispatch = vi.fn();
+    renderHook(() => useDeckKeyboard(dispatch, { totalSlides: 5 }));
+    const event = new KeyboardEvent("keydown", { key: "End", cancelable: true });
+    event.preventDefault();
+    document.dispatchEvent(event);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+});

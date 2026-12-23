@@ -1,4 +1,5 @@
 import type { Story } from "@ladle/react";
+import { useEffect } from "react";
 import { Button } from "../button/button.js";
 import { Toaster, useToast } from "./toaster.js";
 
@@ -66,5 +67,26 @@ function Trigger() {
 export const Playground: Story = () => (
   <Toaster>
     <Trigger />
+  </Toaster>
+);
+
+function FireOnMount() {
+  const { toast } = useToast();
+  useEffect(() => {
+    toast({ title: "Copied", duration: null });
+    toast({
+      variant: "destructive",
+      title: "Deploy failed",
+      description: "src/averyveryverylongunbrokenidentifier/with/a/path/that/does/not/wrap.tsx",
+      duration: null,
+      action: { label: "Retry", onClick: () => undefined },
+    });
+  }, [toast]);
+  return null;
+}
+
+export const Open: Story = () => (
+  <Toaster>
+    <FireOnMount />
   </Toaster>
 );

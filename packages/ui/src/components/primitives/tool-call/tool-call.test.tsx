@@ -26,4 +26,15 @@ describe("ToolCall", () => {
     render(<ToolCall summary="Ran command" detail={<span>stdout</span>} defaultOpen />);
     expect(screen.getByText("stdout")).toBeInTheDocument();
   });
+
+  it("does not expand to a blank panel when the detail is null", () => {
+    render(<ToolCall summary="Inert call" detail={null} />);
+    expect(screen.getByRole("button")).toBeDisabled();
+  });
+
+  it("gives the full text of a cut name and summary", () => {
+    render(<ToolCall name="mcp__files__read" summary="Read 18 files" />);
+    expect(screen.getByText("Read 18 files")).toHaveAttribute("title", "Read 18 files");
+    expect(screen.getByText("mcp__files__read")).toHaveAttribute("title", "mcp__files__read");
+  });
 });

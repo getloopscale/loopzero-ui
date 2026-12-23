@@ -59,3 +59,5 @@ export const Interactive: Story = () => {
     />
   );
 };
+
+export const Empty: Story = () => <SkillsList className="max-w-3xl" skills={[]} />;
