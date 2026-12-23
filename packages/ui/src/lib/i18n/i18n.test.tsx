@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { I18nProvider, formatNumber, translate, useI18n } from "./i18n.js";
+import { en, formatNumber, I18nProvider, sv, translate, useI18n } from "./i18n.js";
 
 function Page() {
   const { t, locale, setLocale } = useI18n();
@@ -41,5 +41,39 @@ describe("i18n", () => {
 
   it("formats numbers per locale", () => {
     expect(formatNumber("en", 1234.5)).toBe("1,234.5");
+  });
+
+  it("follows the locale prop when the app changes it", () => {
+    const { rerender } = render(
+      <I18nProvider locale="en">
+        <Page />
+      </I18nProvider>,
+    );
+    rerender(
+      <I18nProvider locale="sv">
+        <Page />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("heading").textContent).toBe("Inställningar");
+  });
+
+  it("picks the plural form of the locale from `count`", () => {
+    const c = {
+      en: { "n.one": "{count} file", "n.other": "{count} files" },
+      pl: { "n.one": "{count} plik", "n.few": "{count} pliki", "n.other": "{count} plików" },
+    };
+    expect(translate(c, "en", "n", { count: 1 })).toBe("1 file");
+    expect(translate(c, "en", "n", { count: 3 })).toBe("3 files");
+    expect(translate(c, "pl", "n", { count: 3 })).toBe("3 pliki");
+    expect(translate(c, "pl", "n", { count: 5 })).toBe("5 plików");
+    // No Swedish catalogue: English words follow English plural rules.
+    expect(translate(c, "sv", "n", { count: 1 })).toBe("1 file");
+  });
+
+  it("translates every built-in key, with the same placeholders", () => {
+    const names = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
+    expect(Object.keys(sv).sort()).toEqual(Object.keys(en).sort());
+    for (const key of Object.keys(en))
+      expect([key, names(sv[key] ?? "")]).toEqual([key, names(en[key] ?? "")]);
   });
 });
