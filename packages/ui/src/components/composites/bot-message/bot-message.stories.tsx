@@ -33,3 +33,23 @@ export const Origins: Story = () => (
     />
   </div>
 );
+
+export const Bubbles: Story = () => (
+  <div className="grid max-w-2xl gap-6">
+    <BotMessage
+      variant="bubble"
+      name="Scout"
+      time="09:12"
+      message={message("Three launches this week mention background agents.")}
+    />
+    <BotMessage
+      variant="bubble"
+      name="Quill"
+      origin={{ kind: "bot", name: "Scout" }}
+      time="09:14"
+      message={message(
+        "The draft is ready. It opens with the three launches of the week and links each announcement, so a reader can check every claim.",
+      )}
+    />
+  </div>
+);

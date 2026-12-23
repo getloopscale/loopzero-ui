@@ -4,7 +4,11 @@ import type { ReactNode } from "react";
 import { type BotFaceLook, type BotFaceMood, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import { BotFace } from "../../primitives/bot-face/index.js";
-import { ChatMessage, type ChatMessageProps } from "../chat-message/index.js";
+import {
+  ChatMessage,
+  type ChatMessageContentVariant,
+  type ChatMessageProps,
+} from "../chat-message/index.js";
 
 /** What made the bot speak, when it was not the person in the conversation. */
 export type BotMessageOrigin = { kind: "routine"; name?: string } | { kind: "bot"; name: string };
@@ -19,7 +23,12 @@ const DEFAULT_LABELS: BotMessageLabels = {
   bot: (name) => `Asked by ${name}`,
 };
 
-export interface BotMessageProps extends Omit<ChatMessageProps, "avatar"> {
+/** `bubble` puts the text on a quiet surface, for a conversation where several bots speak. */
+export type BotMessageVariant = ChatMessageContentVariant | "bubble";
+
+export interface BotMessageProps extends Omit<ChatMessageProps, "avatar" | "variant"> {
+  /** Default `flat`. */
+  variant?: BotMessageVariant;
   name: string;
   /** Without it, the bot gets a stable face from its name. */
   face?: BotFaceLook;
@@ -56,7 +65,13 @@ const BotMessage = forwardRef<HTMLDivElement, BotMessageProps>(
             ) : null}
             {time ? <span className="text-muted-foreground text-xs">{time}</span> : null}
           </div>
-          <ChatMessage variant={variant} {...message} />
+          {variant === "bubble" ? (
+            <div className="w-fit min-w-0 max-w-full rounded-2xl rounded-tl-md bg-muted px-4 py-3">
+              <ChatMessage variant="flat" {...message} className="max-w-full" />
+            </div>
+          ) : (
+            <ChatMessage variant={variant} {...message} />
+          )}
         </div>
       </div>
     );

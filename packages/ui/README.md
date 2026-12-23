@@ -8,7 +8,7 @@
 
 # The UI your agent already needs.
 
-A React component library built for AI-agent surfaces, coding agents and chat. **150 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
+A React component library built for AI-agent surfaces, coding agents and chat. **153 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
 
 *The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0.*
 
@@ -153,8 +153,8 @@ For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) 
 ## A team of bots
 
 `BotFace` is a face that moves with what the bot is doing, and the other bot components are built
-around it: a roster, signed messages, a profile form, routines, team rules and the frame of the bot's
-live screen. Each takes data and callbacks, and every text has a `labels` prop.
+around it: a roster, a gallery of ready-made bots, signed messages, receipts of the work done, what the
+bot remembers, a profile form, routines, team rules and the frame of the bot's live screen. Each takes data and callbacks, and every text has a `labels` prop.
 
 ```tsx
 import { BotFace, BotRoster, BotStatus, botFaceFor } from "loopzero-ui";
@@ -180,7 +180,7 @@ message. The motion ships in `styles.css`; an app that imports only part of the 
 ## Component catalog
 
 <!-- BEGIN:component-catalog-intro -->
-**150 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
+**153 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
 <!-- END:component-catalog-intro -->
 
 <details>
@@ -214,12 +214,12 @@ message. The motion ships in `styles.css`; an app that imports only part of the 
 <details>
 <summary>
 <!-- BEGIN:composites-count -->
-**Composites** (56) — assembled flows
+**Composites** (59) — assembled flows
 <!-- END:composites-count -->
 </summary>
 
 <!-- BEGIN:composites -->
-`AgentComposer` · `AgentEditor` · `AgentStream` · `AgentTimeline` · `AgentToolRenderer` · `ApprovalCard` · `AutopilotSwitch` · `BotComputerPanel` · `BotMessage` · `BotProfileForm` · `BotRoster` · `BotRosterItem` · `BotRoutineForm` · `BotRoutineList` · `BotStatus` · `ChatComposer` · `ChatMessage` · `ChatMessageAction` · `ChatMessageActions` · `ChatMessageBranch` · `ChatMessageBranchContent` · `ChatMessageBranchNext` · `ChatMessageBranchPage` · `ChatMessageBranchPrevious` · `ChatMessageBranchSelector` · `ChatMessageContent` · `ChatMessageResponse` · `ChatMessageRoot` · `ChatMessageToolbar` · `ChoicePrompt` · `CodeBlock` · `ConfirmPrompt` · `CronJobsList` · `DataPart` · `DataTable` · `DeleteBotButton` · `FilePart` · `MCPServerList` · `Markdown` · `MultiSelectPrompt` · `NewBotDialog` · `PermissionModal` · `PreviewPanel` · `ReasoningPart` · `RuleEditor` · `SkillEditor` · `SkillsList` · `SourceDocumentPart` · `SourceUrlPart` · `StabilityBundleViewer` · `TaskHeader` · `TeamRulesDialog` · `TextPart` · `TextPrompt` · `ToolCallPart` · `UsageMeter`
+`AgentComposer` · `AgentEditor` · `AgentStream` · `AgentTimeline` · `AgentToolRenderer` · `ApprovalCard` · `AutopilotSwitch` · `BotComputerPanel` · `BotGallery` · `BotMemoryList` · `BotMessage` · `BotProfileForm` · `BotRoster` · `BotRosterItem` · `BotRoutineForm` · `BotRoutineList` · `BotStatus` · `BotWorkReceipt` · `ChatComposer` · `ChatMessage` · `ChatMessageAction` · `ChatMessageActions` · `ChatMessageBranch` · `ChatMessageBranchContent` · `ChatMessageBranchNext` · `ChatMessageBranchPage` · `ChatMessageBranchPrevious` · `ChatMessageBranchSelector` · `ChatMessageContent` · `ChatMessageResponse` · `ChatMessageRoot` · `ChatMessageToolbar` · `ChoicePrompt` · `CodeBlock` · `ConfirmPrompt` · `CronJobsList` · `DataPart` · `DataTable` · `DeleteBotButton` · `FilePart` · `MCPServerList` · `Markdown` · `MultiSelectPrompt` · `NewBotDialog` · `PermissionModal` · `PreviewPanel` · `ReasoningPart` · `RuleEditor` · `SkillEditor` · `SkillsList` · `SourceDocumentPart` · `SourceUrlPart` · `StabilityBundleViewer` · `TaskHeader` · `TeamRulesDialog` · `TextPart` · `TextPrompt` · `ToolCallPart` · `UsageMeter`
 <!-- END:composites -->
 
 </details>

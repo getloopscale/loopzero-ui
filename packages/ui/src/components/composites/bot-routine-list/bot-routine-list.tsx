@@ -1,18 +1,29 @@
+import { CalendarClock, Webhook, Zap } from "lucide-react";
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import { Badge } from "../../primitives/badge/index.js";
 import { Button } from "../../primitives/button/index.js";
+import { CopyButton } from "../../primitives/copy-button/index.js";
 import { EmptyState } from "../../primitives/empty-state/index.js";
 
 export type BotRoutineRunState = "queued" | "running" | "done" | "failed";
+
+/** What starts a routine: the clock, a call to its link, or something that happens in an app. */
+export type BotRoutineStart = "schedule" | "webhook" | "event";
+
+const START_ICON = { schedule: CalendarClock, webhook: Webhook, event: Zap } as const;
 
 export interface BotRoutine {
   id: string;
   /** What the bot is asked to do. */
   instruction: string;
-  /** When it runs, in words: "Every weekday at 09:00". */
+  /** When it runs, in words: "Every weekday at 09:00", "When a pull request opens". */
   schedule: string;
+  /** Draws an icon beside `schedule`, so routines that do not follow the clock stand out. */
+  startsOn?: BotRoutineStart;
+  /** The link that starts a `webhook` routine, with a button to copy it. */
+  webhookUrl?: string;
   timezone?: string;
   /** A paused routine keeps its schedule and does not run. Default true. */
   enabled?: boolean;
@@ -31,6 +42,7 @@ export interface BotRoutineListLabels {
   pause: string;
   resume: string;
   remove: string;
+  copyLink: string;
   paused: string;
   emptyTitle: string;
   emptyDescription: string;
@@ -43,6 +55,7 @@ const DEFAULT_LABELS: BotRoutineListLabels = {
   pause: "Pause",
   resume: "Resume",
   remove: "Remove",
+  copyLink: "Copy the link",
   paused: "Paused",
   emptyTitle: "No routines yet",
   emptyDescription: "A routine is something the bot does on a schedule, without being asked.",
@@ -85,6 +98,7 @@ const BotRoutineList = forwardRef<HTMLDivElement, BotRoutineListProps>(
               const enabled = routine.enabled !== false;
               const busy = routine.id === pendingId;
               const { lastRun } = routine;
+              const StartIcon = routine.startsOn ? START_ICON[routine.startsOn] : undefined;
               return (
                 <li key={routine.id} className="grid gap-2 py-4" aria-busy={busy || undefined}>
                   <p
@@ -93,11 +107,28 @@ const BotRoutineList = forwardRef<HTMLDivElement, BotRoutineListProps>(
                   >
                     {routine.instruction}
                   </p>
-                  <p className="text-body-sm text-muted-foreground">
-                    {[routine.schedule, routine.timezone, enabled ? undefined : text.paused]
-                      .filter(Boolean)
-                      .join(" · ")}
+                  <p className="flex min-w-0 items-start gap-1.5 text-body-sm text-muted-foreground">
+                    {StartIcon ? (
+                      <StartIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    ) : null}
+                    <span className="min-w-0 break-words">
+                      {[routine.schedule, routine.timezone, enabled ? undefined : text.paused]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
                   </p>
+                  {routine.webhookUrl ? (
+                    <div className="flex min-w-0 max-w-md items-center gap-1 rounded-md bg-muted py-1 pr-1 pl-3">
+                      <code className="min-w-0 flex-1 truncate text-code-sm">
+                        {routine.webhookUrl}
+                      </code>
+                      <CopyButton
+                        value={routine.webhookUrl}
+                        aria-label={text.copyLink}
+                        aria-describedby={`routine-${routine.id}`}
+                      />
+                    </div>
+                  ) : null}
                   {lastRun ? (
                     <div className="flex min-w-0 flex-wrap items-center gap-2 text-body-sm text-muted-foreground">
                       <Badge size="sm" variant={STATE_VARIANT[lastRun.state]}>

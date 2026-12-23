@@ -57,4 +57,17 @@ describe("BotComputerPanel", () => {
       <BotComputerPanel botName="Scout" state="watching" {...handlers()} />,
     );
   });
+
+  it("shows a small screen nobody can reach, with one button that opens it", async () => {
+    const onOpen = vi.fn();
+    render(
+      <BotComputerPanel size="thumbnail" botName="Scout" state="watching" onOpen={onOpen}>
+        <input aria-label="Inside the screen" />
+      </BotComputerPanel>,
+    );
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(document.querySelector("input")?.closest("[inert]")).not.toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Open Scout's screen" }));
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
 });

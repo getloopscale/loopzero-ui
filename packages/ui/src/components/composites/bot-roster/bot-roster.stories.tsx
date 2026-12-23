@@ -84,3 +84,30 @@ export const Failed: Story = () => (
     className="max-w-xs"
   />
 );
+
+/** A page of its own. */
+export const Grid: Story = () => (
+  <BotRoster
+    layout="grid"
+    bots={TEAM.map((bot, at) => ({ ...bot, unread: at === 0 ? 1 : 0, enabled: at !== 6 }))}
+    activeHandle="scout"
+    className="max-w-3xl"
+  />
+);
+
+/** A narrow rail: the name shows on hover and is read aloud. */
+export const Compact: Story = () => (
+  <div className="flex gap-10">
+    <BotRoster
+      layout="compact"
+      bots={TEAM.map((bot, at) => ({ ...bot, unread: at === 0 ? 1 : 0 }))}
+      activeHandle="quill"
+      className="w-12"
+    />
+    <BotRoster layout="compact" bots={TEAM} activeHandle="scout" />
+  </div>
+);
+
+export const LoadingGrid: Story = () => (
+  <BotRoster layout="grid" bots={[]} loading className="max-w-3xl" />
+);

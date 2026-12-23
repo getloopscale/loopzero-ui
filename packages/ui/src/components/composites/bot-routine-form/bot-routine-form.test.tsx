@@ -63,4 +63,50 @@ describe("BotRoutineForm", () => {
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<BotRoutineForm defaultTimezone="UTC" onAdd={() => undefined} />);
   });
+
+  it("adds a routine started by a link, with no time to fill", async () => {
+    const onAddTriggered = vi.fn();
+    render(
+      <BotRoutineForm defaultTimezone="UTC" onAdd={vi.fn()} onAddTriggered={onAddTriggered} />,
+    );
+    await userEvent.type(instruction(), "Summarise the order");
+    await pick("When should it run?", "When a link is called");
+    expect(screen.queryByLabelText("Time")).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Time zone" })).toBeNull();
+    await userEvent.click(add());
+    expect(onAddTriggered).toHaveBeenCalledExactlyOnceWith({
+      instruction: "Summarise the order",
+      trigger: { kind: "webhook" },
+    });
+  });
+
+  it("adds a routine started by an event of the app", async () => {
+    const onAdd = vi.fn();
+    const onAddTriggered = vi.fn();
+    render(
+      <BotRoutineForm
+        defaultTimezone="UTC"
+        onAdd={onAdd}
+        onAddTriggered={onAddTriggered}
+        events={[
+          { id: "pr", label: "A pull request opens" },
+          { id: "mail", label: "An email arrives" },
+        ]}
+      />,
+    );
+    await userEvent.type(instruction(), "Review it");
+    await pick("When should it run?", "When something happens");
+    await pick("What happens", "An email arrives");
+    await userEvent.click(add());
+    expect(onAddTriggered).toHaveBeenCalledExactlyOnceWith({
+      instruction: "Review it",
+      trigger: { kind: "event", eventId: "mail" },
+    });
+    expect(onAdd).not.toHaveBeenCalled();
+  });
+
+  it("asks what starts the routine only when the app can answer", () => {
+    render(<BotRoutineForm defaultTimezone="UTC" onAdd={() => undefined} />);
+    expect(screen.queryByRole("combobox", { name: "When should it run?" })).toBeNull();
+  });
 });

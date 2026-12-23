@@ -545,6 +545,14 @@
       "types": "./dist/components/composites/bot-computer-panel/index.d.ts",
       "import": "./dist/composites/bot-computer-panel/index.js"
     },
+    "./bot-gallery": {
+      "types": "./dist/components/composites/bot-gallery/index.d.ts",
+      "import": "./dist/composites/bot-gallery/index.js"
+    },
+    "./bot-memory-list": {
+      "types": "./dist/components/composites/bot-memory-list/index.d.ts",
+      "import": "./dist/composites/bot-memory-list/index.js"
+    },
     "./bot-message": {
       "types": "./dist/components/composites/bot-message/index.d.ts",
       "import": "./dist/composites/bot-message/index.js"
@@ -564,6 +572,10 @@
     "./bot-routine-list": {
       "types": "./dist/components/composites/bot-routine-list/index.d.ts",
       "import": "./dist/composites/bot-routine-list/index.js"
+    },
+    "./bot-work-receipt": {
+      "types": "./dist/components/composites/bot-work-receipt/index.d.ts",
+      "import": "./dist/composites/bot-work-receipt/index.js"
     },
     "./bot-status": {
       "types": "./dist/components/composites/bot-status/index.d.ts",

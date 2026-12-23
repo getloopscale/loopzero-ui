@@ -46,3 +46,32 @@ export const Default: Story = () => {
 };
 
 export const Empty: Story = () => <BotRoutineList className="max-w-xl" routines={[]} />;
+
+export const Triggers: Story = () => (
+  <BotRoutineList
+    className="max-w-xl"
+    routines={[
+      {
+        id: "news",
+        instruction: "Tell me what launched since yesterday",
+        schedule: "Every weekday at 08:00",
+        startsOn: "schedule",
+      },
+      {
+        id: "order",
+        instruction: "Summarise the order and post it in the team chat",
+        schedule: "When a link is called",
+        startsOn: "webhook",
+        webhookUrl: "https://example.com/hooks/orders/new",
+      },
+      {
+        id: "review",
+        instruction: "Review the change and say what could break",
+        schedule: "When a pull request opens",
+        startsOn: "event",
+      },
+    ]}
+    onRun={() => undefined}
+    onRemove={() => undefined}
+  />
+);

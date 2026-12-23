@@ -64,4 +64,24 @@ describe("BotRoutineList", () => {
       <BotRoutineList routines={ROUTINES} onRun={() => undefined} onRemove={() => undefined} />,
     );
   });
+
+  it("shows the link of a routine that a call starts", () => {
+    render(
+      <BotRoutineList
+        routines={[
+          {
+            id: "order",
+            instruction: "Summarise the order",
+            schedule: "When a link is called",
+            startsOn: "webhook",
+            webhookUrl: "https://example.com/hooks/order",
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByText("https://example.com/hooks/order")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Copy the link", description: "Summarise the order" }),
+    ).toBeInTheDocument();
+  });
 });

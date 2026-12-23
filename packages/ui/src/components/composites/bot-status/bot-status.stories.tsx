@@ -12,3 +12,25 @@ export const Moods: Story = () => (
     <BotStatus name="Atlas" mood="asleep" />
   </div>
 );
+
+export const Variants: Story = () => (
+  <div className="grid max-w-md justify-items-start gap-6">
+    <BotStatus variant="badge" name="Scout" mood="thinking" detail="Reading 12 sources" />
+    <BotStatus variant="badge" name="Quill" mood="waiting" />
+    <BotStatus
+      variant="card"
+      className="w-full"
+      name="Scout"
+      mood="thinking"
+      detail="Reading 12 sources"
+      face={{ shape: "round", color: "amber", hair: "sweep", hairColor: "pink", item: "search" }}
+    />
+    <BotStatus
+      variant="card"
+      className="w-full"
+      name="Gauge"
+      mood="error"
+      detail="No access to the sheet"
+    />
+  </div>
+);

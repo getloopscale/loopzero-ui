@@ -71,4 +71,35 @@ describe("BotRoster", () => {
     );
     expect(moving).toEqual([false, true, true, false]);
   });
+
+  it.each(["grid", "compact"] as const)(
+    "names, selects and counts in the %s layout",
+    async (layout) => {
+      const onSelect = vi.fn();
+      render(
+        <BotRoster
+          layout={layout}
+          bots={[
+            { handle: "scout", name: "Scout", unread: 2 },
+            { handle: "gauge", name: "Gauge", enabled: false },
+          ]}
+          activeHandle="scout"
+          onSelect={onSelect}
+        />,
+      );
+      expect(screen.getByRole("button", { name: /Scout.*2 unread/ })).toHaveAttribute(
+        "aria-current",
+        "true",
+      );
+      await userEvent.click(screen.getByRole("button", { name: /Gauge.*Off/ }));
+      expect(onSelect).toHaveBeenCalledWith("gauge");
+    },
+  );
+
+  it.each(["grid", "compact"] as const)(
+    "has no a11y violations in the %s layout",
+    async (layout) => {
+      await expectNoA11yViolations(<BotRoster layout={layout} bots={BOTS} activeHandle="scout" />);
+    },
+  );
 });

@@ -16,6 +16,7 @@ export interface BotComputerPanelLabels {
   takeOver: string;
   giveBack: string;
   stop: string;
+  open: (botName: string) => string;
 }
 
 const DEFAULT_LABELS: BotComputerPanelLabels = {
@@ -31,6 +32,7 @@ const DEFAULT_LABELS: BotComputerPanelLabels = {
   takeOver: "Take control",
   giveBack: "Give it back",
   stop: "Stop watching",
+  open: (bot) => `Open ${bot}'s screen`,
 };
 
 export interface BotComputerPanelProps extends HTMLAttributes<HTMLElement> {
@@ -40,6 +42,12 @@ export interface BotComputerPanelProps extends HTMLAttributes<HTMLElement> {
   holder?: string;
   /** The live screen, such as an `iframe`. Shown while `watching` and `person`. */
   children?: ReactNode;
+  /**
+   * `thumbnail` shows the screen small and out of reach of the mouse and the keyboard, with one
+   * button over it that calls `onOpen`. Default `full`.
+   */
+  size?: "full" | "thumbnail";
+  onOpen?: () => void;
   /** Each action shows its button in the states it applies to, when it is given. */
   onWatch?: () => void;
   onTakeOver?: () => void;
@@ -64,6 +72,8 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
       state,
       holder,
       children,
+      size = "full",
+      onOpen,
       onWatch,
       onTakeOver,
       onGiveBack,
@@ -78,6 +88,59 @@ const BotComputerPanel = forwardRef<HTMLElement, BotComputerPanelProps>(
     const text = { ...DEFAULT_LABELS, ...labels };
     const live = state === "watching" || state === "person";
     const status = text.states[state](botName, holder);
+    if (size === "thumbnail") {
+      return (
+        <section
+          data-slot="bot-computer-panel"
+          data-state={state}
+          data-size={size}
+          ref={ref}
+          aria-label={`${botName}: ${status}`}
+          className={cn("flex w-56 min-w-0 max-w-full flex-col gap-2", className)}
+          {...props}
+        >
+          <div
+            className={cn(
+              "relative aspect-video w-full overflow-hidden rounded-lg border bg-muted",
+              state === "person" ? "border-primary" : "border-border",
+            )}
+          >
+            <div
+              className="pointer-events-none grid size-full"
+              aria-hidden="true"
+              ref={(node) => {
+                // React 18 and 19 disagree on the `inert` attribute; the property works in both.
+                if (node) node.inert = true;
+              }}
+            >
+              {live ? (
+                children
+              ) : (
+                <MonitorOff className="size-5 place-self-center text-muted-foreground" />
+              )}
+            </div>
+            {onOpen ? (
+              <button
+                type="button"
+                aria-label={text.open(botName)}
+                disabled={pending}
+                onClick={onOpen}
+                className="absolute inset-0 rounded-lg transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+              />
+            ) : null}
+          </div>
+          {/* biome-ignore lint/a11y/useSemanticElements: a live region; <output> is meant for the result of a form control */}
+          <p role="status" className="break-words text-muted-foreground text-xs">
+            {status}
+          </p>
+          {error ? (
+            <p role="alert" className="break-words text-destructive text-xs">
+              {error}
+            </p>
+          ) : null}
+        </section>
+      );
+    }
     return (
       <section
         data-slot="bot-computer-panel"

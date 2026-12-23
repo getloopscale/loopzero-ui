@@ -40,3 +40,13 @@ export const Failed: Story = () => (
     error="The browser did not open. Try again in a minute."
   />
 );
+
+export const Thumbnail: Story = () => (
+  <div className="flex flex-wrap gap-6">
+    <BotComputerPanel size="thumbnail" botName="Scout" state="watching" onOpen={() => undefined}>
+      <Screen />
+    </BotComputerPanel>
+    <BotComputerPanel size="thumbnail" botName="Quill" state="off" onOpen={() => undefined} />
+    <BotComputerPanel size="thumbnail" botName="Gauge" state="busy" holder="Relay" />
+  </div>
+);

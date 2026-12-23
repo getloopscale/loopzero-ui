@@ -916,7 +916,7 @@
       "name": "bot-routine-form",
       "type": "registry:block",
       "title": "BotRoutineForm",
-      "description": "Gives a bot something to do on a schedule."
+      "description": "Gives a bot something to do on a schedule, on a call or on an event."
     },
     {
       "name": "bot-computer-panel",
@@ -928,7 +928,25 @@
       "name": "bot-roster",
       "type": "registry:block",
       "title": "BotRoster",
-      "description": "The team of bots as a list, with its loading, error and empty states."
+      "description": "The team of bots as a list, a grid or a rail of faces, with its loading, error and empty states."
+    },
+    {
+      "name": "bot-gallery",
+      "type": "registry:block",
+      "title": "BotGallery",
+      "description": "Ready-made bots to add to the team, found by category or by search."
+    },
+    {
+      "name": "bot-work-receipt",
+      "type": "registry:block",
+      "title": "BotWorkReceipt",
+      "description": "What a bot did, item by item, with a way to take it back."
+    },
+    {
+      "name": "bot-memory-list",
+      "type": "registry:block",
+      "title": "BotMemoryList",
+      "description": "What a bot remembers, for the person to correct or make it forget."
     }
   ]
 }

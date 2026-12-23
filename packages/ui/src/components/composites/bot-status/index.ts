@@ -1,1 +1,6 @@
-export { BotStatus, type BotStatusLabels, type BotStatusProps } from "./bot-status.js";
+export {
+  BotStatus,
+  type BotStatusLabels,
+  type BotStatusProps,
+  type BotStatusVariant,
+} from "./bot-status.js";

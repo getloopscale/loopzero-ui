@@ -1,9 +1,11 @@
 import type { Story } from "@ladle/react";
-import { ArrowLeft, Plus, Settings2 } from "lucide-react";
+import { ArrowLeft, LayoutGrid, Plus, Settings2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AgentComposer } from "../components/composites/agent-composer/agent-composer.js";
 import { ApprovalCard } from "../components/composites/approval-card/approval-card.js";
 import { AutopilotSwitch } from "../components/composites/autopilot-switch/index.js";
+import { BotGallery, type GalleryBot } from "../components/composites/bot-gallery/index.js";
+import { type BotMemory, BotMemoryList } from "../components/composites/bot-memory-list/index.js";
 import { BotMessage } from "../components/composites/bot-message/index.js";
 import {
   type BotProfile,
@@ -19,6 +21,10 @@ import {
   BotRoutineList,
 } from "../components/composites/bot-routine-list/index.js";
 import { BotStatus } from "../components/composites/bot-status/index.js";
+import {
+  type BotWorkItem,
+  BotWorkReceipt,
+} from "../components/composites/bot-work-receipt/index.js";
 import { DeleteBotButton } from "../components/composites/delete-bot-button/index.js";
 import { NewBotDialog } from "../components/composites/new-bot-dialog/index.js";
 import { TeamRulesDialog } from "../components/composites/team-rules-dialog/index.js";
@@ -26,6 +32,7 @@ import {
   BotFace,
   type BotFaceLook,
   type BotFaceMood,
+  botFaceForDepartment,
 } from "../components/primitives/bot-face/index.js";
 import { Button } from "../components/primitives/button/index.js";
 import { TopNav } from "../components/primitives/topnav/index.js";
@@ -40,13 +47,22 @@ export default { title: "Screens / Bot Team" };
 
 type Message =
   | { id: string; from: "person"; text: string }
-  | { id: string; from: "bot"; text: string; time: string; routine?: string };
+  | { id: string; from: "bot"; text: string; time: string; routine?: string }
+  | {
+      id: string;
+      from: "receipt";
+      text: string;
+      time: string;
+      items: BotWorkItem[];
+      undone?: boolean;
+    };
 
 interface Bot extends BotSummary {
   face: BotFaceLook;
   profile: BotProfile;
   messages: Message[];
   routines: BotRoutine[];
+  memories: BotMemory[];
   /** What the bot asks before it goes on. */
   approval?: string;
 }
@@ -64,6 +80,7 @@ const bot = (
   profile,
   messages: [],
   routines: [],
+  memories: [],
   ...rest,
 });
 
@@ -84,6 +101,15 @@ const TEAM: Bot[] = [
       lastMessageAt: "09:14",
       unread: 1,
       approval: "Background agents, explained in one afternoon",
+      memories: [
+        {
+          id: "voice",
+          text: "Posts are short and never use exclamation marks.",
+          source: "Conversation about the launch",
+          learnedAt: "12 Dec",
+        },
+        { id: "friday", text: "Ask before publishing on a Friday.", learnedAt: "9 Dec" },
+      ],
       messages: [
         { id: "q1", from: "person", text: "Write a post about what Scout found on Friday." },
         {
@@ -113,6 +139,7 @@ const TEAM: Bot[] = [
           id: "news",
           instruction: "Tell me what launched since yesterday",
           schedule: "Every weekday at 08:00",
+          startsOn: "schedule",
           timezone: "America/Sao_Paulo",
           lastRun: { state: "done", at: "Today, 08:01" },
         },
@@ -124,6 +151,18 @@ const TEAM: Bot[] = [
           time: "08:01",
           routine: "Morning news",
           text: "Three launches mention background agents. Two of them ship today.",
+        },
+        {
+          id: "s2",
+          from: "receipt",
+          time: "08:01",
+          text: "Saved 4 sources",
+          items: [
+            { id: "a", label: "Launch announcement", href: "https://example.com/launch" },
+            { id: "b", label: "Release notes", href: "https://example.com/notes" },
+            { id: "c", label: "Pricing page", href: "https://example.com/pricing" },
+            { id: "d", label: "Interview with the team", href: "https://example.com/interview" },
+          ],
         },
       ],
     },
@@ -144,6 +183,30 @@ const TEMPLATES = TEAM.map(({ handle, name, role = "", face }) => ({
   role,
   face,
 }));
+
+const READY_MADE: GalleryBot[] = (
+  [
+    ["Patch", "engineering", "Reproduces bug reports and opens a pull request with the fix"],
+    ["Sentry", "engineering", "Watches the build and says what broke it"],
+    ["Ringer", "sales", "Qualifies new leads and books the call"],
+    ["Pixel", "design", "Checks screens against the brand and marks what is off"],
+    ["Tally", "finance", "Files receipts and closes the monthly report"],
+    ["Inbox", "support", "Answers common questions and passes on the hard ones"],
+    ["Tempo", "operations", "Runs the weekly checklist and chases what is late"],
+  ] as const
+).map(([name, department, role]) => ({
+  id: name.toLowerCase(),
+  name,
+  role,
+  author: "LoopScale",
+  category: department.replace(/^./, (letter) => letter.toUpperCase()),
+  face: botFaceForDepartment(department, name.toLowerCase()),
+}));
+
+const EVENTS = [
+  { id: "mail", label: "An email arrives" },
+  { id: "review", label: "A pull request opens" },
+];
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -173,6 +236,7 @@ export const Default: Story = () => {
   const [showBot, setShowBot] = useState(false);
   const [view, setView] = useState("chat");
   const [draft, setDraft] = useState("");
+  const [browsing, setBrowsing] = useState(false);
   const [creating, setCreating] = useState(false);
   const [settings, setSettings] = useState(false);
   const [autopilot, setAutopilot] = useState(false);
@@ -193,6 +257,7 @@ export const Default: Story = () => {
     }));
 
   function open(next: string) {
+    setBrowsing(false);
     setHandle(next);
     setView("chat");
     setShowBot(true);
@@ -234,6 +299,18 @@ export const Default: Story = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Ready-made bots"
+            aria-pressed={browsing}
+            onClick={() => {
+              setBrowsing(true);
+              setShowBot(true);
+            }}
+          >
+            <LayoutGrid />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label="Team rules"
             onClick={() => setSettings(true)}
           >
@@ -251,7 +328,7 @@ export const Default: Story = () => {
         <BotRoster
           className="min-h-0 flex-1 overflow-y-auto p-2"
           bots={team}
-          activeHandle={handle}
+          activeHandle={browsing ? undefined : handle}
           onSelect={open}
           emptyAction={
             <Button size="sm" onClick={() => setCreating(true)}>
@@ -262,7 +339,46 @@ export const Default: Story = () => {
       </nav>
 
       <main className={cn("min-w-0 flex-1 flex-col md:flex", showBot ? "flex" : "hidden")}>
-        {current ? (
+        {browsing ? (
+          <>
+            <header className="flex min-h-14 shrink-0 items-center gap-3 border-border/40 border-b px-4 py-2 sm:px-6">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Back to the team"
+                className="md:hidden"
+                onClick={() => {
+                  setBrowsing(false);
+                  setShowBot(false);
+                }}
+              >
+                <ArrowLeft />
+              </Button>
+              <h2 className="font-medium text-body-md">Ready-made bots</h2>
+            </header>
+            <BotGallery
+              className="mx-auto w-full max-w-5xl flex-1 content-start overflow-y-auto px-4 py-6 sm:px-6"
+              bots={READY_MADE.map((one) => ({
+                ...one,
+                added: team.some((member) => member.handle === one.id),
+              }))}
+              onAdd={(id) => {
+                const picked = READY_MADE.find((one) => one.id === id);
+                if (!picked?.face) return;
+                const { name, role, face } = picked;
+                const added = bot(id, {
+                  name,
+                  role,
+                  face,
+                  voice: "",
+                  instructions: "",
+                  enabled: true,
+                });
+                setTeam((all) => [...all, added]);
+              }}
+            />
+          </>
+        ) : current ? (
           <>
             <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-border/40 border-b px-4 py-2 sm:px-6">
               <Button
@@ -296,6 +412,24 @@ export const Default: Story = () => {
                     {current.messages.map((message) =>
                       message.from === "person" ? (
                         <UserMessage key={message.id} text={message.text} />
+                      ) : message.from === "receipt" ? (
+                        <BotWorkReceipt
+                          key={message.id}
+                          className="ml-11"
+                          botName={current.name}
+                          face={current.face}
+                          summary={message.text}
+                          time={message.time}
+                          items={message.items}
+                          undone={message.undone}
+                          onUndo={() =>
+                            update(current.handle, (one) => ({
+                              messages: one.messages.map((other) =>
+                                other.id === message.id ? { ...message, undone: true } : other,
+                              ),
+                            }))
+                          }
+                        />
                       ) : (
                         <BotMessage
                           key={message.id}
@@ -357,6 +491,22 @@ export const Default: Story = () => {
                     <BotRoutineForm
                       className="border-border border-t pt-6"
                       defaultTimezone="America/Sao_Paulo"
+                      events={EVENTS}
+                      onAddTriggered={({ instruction, trigger }) => {
+                        const id = crypto.randomUUID();
+                        const link = trigger.kind === "webhook";
+                        const event = link
+                          ? undefined
+                          : EVENTS.find((one) => one.id === trigger.eventId);
+                        const added: BotRoutine = {
+                          id,
+                          instruction,
+                          schedule: event?.label ?? "When a link is called",
+                          startsOn: trigger.kind,
+                          webhookUrl: link ? `https://example.com/hooks/${id}` : undefined,
+                        };
+                        update(current.handle, (one) => ({ routines: [...one.routines, added] }));
+                      }}
                       onAdd={({ instruction, schedule, timezone }) =>
                         update(current.handle, (one) => ({
                           routines: [
@@ -365,6 +515,7 @@ export const Default: Story = () => {
                               id: crypto.randomUUID(),
                               instruction,
                               schedule: inWords(schedule),
+                              startsOn: "schedule",
                               timezone,
                             },
                           ],
@@ -388,6 +539,24 @@ export const Default: Story = () => {
                         }))
                       }
                     />
+                    <section aria-label="Memory" className="border-border border-t pt-6">
+                      <h3 className="font-medium text-body-md">Memory</h3>
+                      <BotMemoryList
+                        memories={current.memories}
+                        onEdit={(id, text) =>
+                          update(current.handle, (one) => ({
+                            memories: one.memories.map((memory) =>
+                              memory.id === id ? { ...memory, text } : memory,
+                            ),
+                          }))
+                        }
+                        onForget={(id) =>
+                          update(current.handle, (one) => ({
+                            memories: one.memories.filter((memory) => memory.id !== id),
+                          }))
+                        }
+                      />
+                    </section>
                     <div className="border-border border-t pt-6">
                       <DeleteBotButton
                         botName={current.name}

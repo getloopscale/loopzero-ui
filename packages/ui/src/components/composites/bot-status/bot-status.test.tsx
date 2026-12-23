@@ -18,4 +18,11 @@ describe("BotStatus", () => {
   it("has no a11y violations", async () => {
     await expectNoA11yViolations(<BotStatus name="Scout" mood="error" />);
   });
+
+  it.each(["badge", "card"] as const)("says the same as a %s", (variant) => {
+    render(
+      <BotStatus variant={variant} name="Scout" mood="thinking" detail="Reading 12 sources" />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(/^Scout is thinking.*Reading 12 sources$/);
+  });
 });

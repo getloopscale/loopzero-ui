@@ -3,4 +3,5 @@ export {
   type BotMessageLabels,
   type BotMessageOrigin,
   type BotMessageProps,
+  type BotMessageVariant,
 } from "./bot-message.js";

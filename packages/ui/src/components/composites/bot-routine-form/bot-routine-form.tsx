@@ -24,11 +24,32 @@ export interface NewBotRoutine {
   timezone: string;
 }
 
+/** Something that happens in an app the bot is connected to. */
+export interface BotRoutineEvent {
+  id: string;
+  /** As the person reads it: "A pull request opens". */
+  label: string;
+}
+
+export type BotRoutineTrigger = { kind: "webhook" } | { kind: "event"; eventId: string };
+
+/** A routine that waits for something other than the clock. */
+export interface NewTriggeredBotRoutine {
+  instruction: string;
+  trigger: BotRoutineTrigger;
+}
+
+type Start = "schedule" | BotRoutineTrigger["kind"];
+
 type ScheduleKind = BotRoutineSchedule["kind"];
 
 export interface BotRoutineFormLabels {
   instruction: string;
   instructionHint: string;
+  start: string;
+  starts: Record<Start, string>;
+  event: string;
+  webhookHint: string;
   frequency: string;
   kinds: Record<ScheduleKind, string>;
   weekday: string;
@@ -45,6 +66,14 @@ export interface BotRoutineFormLabels {
 const DEFAULT_LABELS: BotRoutineFormLabels = {
   instruction: "What should the bot do?",
   instructionHint: "Write it as you would ask in the conversation.",
+  start: "When should it run?",
+  starts: {
+    schedule: "On a schedule",
+    webhook: "When a link is called",
+    event: "When something happens",
+  },
+  event: "What happens",
+  webhookHint: "You get the link once the routine is added.",
   frequency: "How often",
   kinds: {
     hourly: "Every hour",
@@ -105,17 +134,37 @@ export interface BotRoutineFormProps
   extends Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit" | "children"> {
   /** Adds the routine. The text clears when it resolves; a rejection shows its message. */
   onAdd: (routine: NewBotRoutine) => unknown;
+  /**
+   * Adds a routine that does not follow the clock. When it is given the form asks what starts the
+   * routine: a call to a link, or one of `events`.
+   */
+  onAddTriggered?: (routine: NewTriggeredBotRoutine) => unknown;
+  events?: readonly BotRoutineEvent[];
   /** Defaults to the browser's time zone. */
   defaultTimezone?: string;
   disabled?: boolean;
   labels?: Partial<BotRoutineFormLabels>;
 }
 
-/** BotRoutineForm: gives a bot something to do on a schedule. */
+/** BotRoutineForm: gives a bot something to do on a schedule, on a call or on an event. */
 const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
-  ({ className, onAdd, defaultTimezone, disabled = false, labels, ...props }, ref) => {
+  (
+    {
+      className,
+      onAdd,
+      onAddTriggered,
+      events = [],
+      defaultTimezone,
+      disabled = false,
+      labels,
+      ...props
+    },
+    ref,
+  ) => {
     const text = { ...DEFAULT_LABELS, ...labels };
     const [instruction, setInstruction] = useState("");
+    const [chosenStart, setStart] = useState<Start>("schedule");
+    const [chosenEvent, setChosenEvent] = useState<string>();
     const [kind, setKind] = useState<ScheduleKind>("daily");
     const [weekday, setWeekday] = useState(1);
     const [time, setTime] = useState("09:00");
@@ -124,16 +173,33 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
     const zone = timezone.trim();
     const zoneInvalid = !isTimezone(zone);
     const blocked = disabled || pending;
-    const ready = instruction.trim() !== "" && !zoneInvalid && (kind === "hourly" || time !== "");
+    const starts: Start[] = ["schedule"];
+    if (onAddTriggered) starts.push("webhook");
+    if (onAddTriggered && events.length > 0) starts.push("event");
+    // What was chosen may be gone after the app changes `events`.
+    const start = starts.includes(chosenStart) ? chosenStart : "schedule";
+    const eventId = events.find((one) => one.id === chosenEvent)?.id ?? events[0]?.id;
+    const ready =
+      instruction.trim() !== "" &&
+      (start !== "schedule" || (!zoneInvalid && (kind === "hourly" || time !== "")));
+
+    function add() {
+      const asked = instruction.trim();
+      if (start === "webhook") {
+        return onAddTriggered?.({ instruction: asked, trigger: { kind: "webhook" } });
+      }
+      if (start === "event" && eventId !== undefined) {
+        return onAddTriggered?.({ instruction: asked, trigger: { kind: "event", eventId } });
+      }
+      const schedule: BotRoutineSchedule =
+        kind === "hourly" ? { kind } : kind === "weekly" ? { kind, weekday, time } : { kind, time };
+      return onAdd({ instruction: asked, schedule, timezone: zone });
+    }
 
     async function submit(event: FormEvent) {
       event.preventDefault();
       if (!ready || blocked) return;
-      const schedule: BotRoutineSchedule =
-        kind === "hourly" ? { kind } : kind === "weekly" ? { kind, weekday, time } : { kind, time };
-      const added = await run(() =>
-        onAdd({ instruction: instruction.trim(), schedule, timezone: zone }),
-      );
+      const added = await run(add);
       if (added) setInstruction("");
     }
 
@@ -159,54 +225,85 @@ const BotRoutineForm = forwardRef<HTMLFormElement, BotRoutineFormProps>(
           <FormField.Hint>{text.instructionHint}</FormField.Hint>
         </FormField>
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField>
-            <FormField.Label>{text.frequency}</FormField.Label>
-            <FormField.Control>
-              <Choice
-                value={kind}
-                onChange={(next) => setKind(next as ScheduleKind)}
-                options={KINDS.map((value) => ({ value, label: text.kinds[value] }))}
-                disabled={blocked}
-              />
-            </FormField.Control>
-          </FormField>
-          {kind === "weekly" ? (
-            <FormField>
-              <FormField.Label>{text.weekday}</FormField.Label>
+          {starts.length > 1 ? (
+            <FormField className="sm:col-span-2">
+              <FormField.Label>{text.start}</FormField.Label>
               <FormField.Control>
                 <Choice
-                  value={String(weekday)}
-                  onChange={(next) => setWeekday(Number(next))}
-                  options={text.weekdays.map((label, day) => ({ value: String(day), label }))}
+                  value={start}
+                  onChange={(next) => setStart(next as Start)}
+                  options={starts.map((value) => ({ value, label: text.starts[value] }))}
+                  disabled={blocked}
+                />
+              </FormField.Control>
+              {start === "webhook" ? <FormField.Hint>{text.webhookHint}</FormField.Hint> : null}
+            </FormField>
+          ) : null}
+          {start === "event" && eventId !== undefined ? (
+            <FormField className="sm:col-span-2">
+              <FormField.Label>{text.event}</FormField.Label>
+              <FormField.Control>
+                <Choice
+                  value={eventId}
+                  onChange={setChosenEvent}
+                  options={events.map(({ id, label }) => ({ value: id, label }))}
                   disabled={blocked}
                 />
               </FormField.Control>
             </FormField>
           ) : null}
-          {kind === "hourly" ? null : (
-            <FormField>
-              <FormField.Label>{text.time}</FormField.Label>
-              <FormField.Control>
-                <Input
-                  type="time"
-                  value={time}
-                  onChange={(event) => setTime(event.target.value)}
-                  disabled={blocked}
-                />
-              </FormField.Control>
-            </FormField>
-          )}
-          <FormField invalid={zoneInvalid}>
-            <FormField.Label>{text.timezone}</FormField.Label>
-            <FormField.Control>
-              <Input
-                value={timezone}
-                onChange={(event) => setTimezone(event.target.value)}
-                disabled={blocked}
-              />
-            </FormField.Control>
-            <FormField.Error>{text.timezoneError}</FormField.Error>
-          </FormField>
+          {start === "schedule" ? (
+            <>
+              <FormField>
+                <FormField.Label>{text.frequency}</FormField.Label>
+                <FormField.Control>
+                  <Choice
+                    value={kind}
+                    onChange={(next) => setKind(next as ScheduleKind)}
+                    options={KINDS.map((value) => ({ value, label: text.kinds[value] }))}
+                    disabled={blocked}
+                  />
+                </FormField.Control>
+              </FormField>
+              {kind === "weekly" ? (
+                <FormField>
+                  <FormField.Label>{text.weekday}</FormField.Label>
+                  <FormField.Control>
+                    <Choice
+                      value={String(weekday)}
+                      onChange={(next) => setWeekday(Number(next))}
+                      options={text.weekdays.map((label, day) => ({ value: String(day), label }))}
+                      disabled={blocked}
+                    />
+                  </FormField.Control>
+                </FormField>
+              ) : null}
+              {kind === "hourly" ? null : (
+                <FormField>
+                  <FormField.Label>{text.time}</FormField.Label>
+                  <FormField.Control>
+                    <Input
+                      type="time"
+                      value={time}
+                      onChange={(event) => setTime(event.target.value)}
+                      disabled={blocked}
+                    />
+                  </FormField.Control>
+                </FormField>
+              )}
+              <FormField invalid={zoneInvalid}>
+                <FormField.Label>{text.timezone}</FormField.Label>
+                <FormField.Control>
+                  <Input
+                    value={timezone}
+                    onChange={(event) => setTimezone(event.target.value)}
+                    disabled={blocked}
+                  />
+                </FormField.Control>
+                <FormField.Error>{text.timezoneError}</FormField.Error>
+              </FormField>
+            </>
+          ) : null}
         </div>
         {error ? (
           <p role="alert" className="break-words text-body-sm text-destructive">

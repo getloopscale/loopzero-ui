@@ -677,10 +677,29 @@ export {
   type BotComputerState,
 } from "./components/composites/bot-computer-panel/index.js";
 export {
+  BotGallery,
+  type BotGalleryLabels,
+  type BotGalleryProps,
+  type GalleryBot,
+} from "./components/composites/bot-gallery/index.js";
+export {
+  type BotMemory,
+  BotMemoryList,
+  type BotMemoryListLabels,
+  type BotMemoryListProps,
+} from "./components/composites/bot-memory-list/index.js";
+export {
+  type BotWorkItem,
+  BotWorkReceipt,
+  type BotWorkReceiptLabels,
+  type BotWorkReceiptProps,
+} from "./components/composites/bot-work-receipt/index.js";
+export {
   BotMessage,
   type BotMessageLabels,
   type BotMessageOrigin,
   type BotMessageProps,
+  type BotMessageVariant,
 } from "./components/composites/bot-message/index.js";
 export {
   type BotProfile,
@@ -697,14 +716,18 @@ export {
   BotRosterItem,
   type BotRosterItemLabels,
   type BotRosterItemProps,
+  type BotRosterLayout,
   type BotSummary,
 } from "./components/composites/bot-roster/index.js";
 export {
   BotRoutineForm,
   type BotRoutineFormLabels,
   type BotRoutineFormProps,
+  type BotRoutineEvent,
   type BotRoutineSchedule,
+  type BotRoutineTrigger,
   type NewBotRoutine,
+  type NewTriggeredBotRoutine,
 } from "./components/composites/bot-routine-form/index.js";
 export {
   type BotRoutine,
@@ -712,11 +735,13 @@ export {
   type BotRoutineListLabels,
   type BotRoutineListProps,
   type BotRoutineRunState,
+  type BotRoutineStart,
 } from "./components/composites/bot-routine-list/index.js";
 export {
   BotStatus,
   type BotStatusLabels,
   type BotStatusProps,
+  type BotStatusVariant,
 } from "./components/composites/bot-status/index.js";
 export {
   DeleteBotButton,

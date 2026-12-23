@@ -667,6 +667,11 @@
 
 ### Added
 
+- `BotGallery`: ready-made bots to add to the team, with search, categories and the author of each
+- `BotWorkReceipt`: what a bot did, item by item, with a way to undo it
+- `BotMemoryList`: what a bot remembers, for a person to correct or make it forget
+- `layout="grid"` and `layout="compact"` on `BotRoster`, `variant="badge"` and `variant="card"` on `BotStatus`, `variant="bubble"` on `BotMessage`, and `size="thumbnail"` on `BotComputerPanel`
+- `BotRoutineForm` takes `onAddTriggered` and `events` for routines started by a call to a link or by an event. `BotRoutineList` draws what starts each one (`startsOn`) and shows its link (`webhookUrl`)
 - `botFaceForDepartment(department, handleOrFace)` dresses a bot in the uniform of its department: engineering, marketing, sales, design, finance, support, operations, research, people or legal. `BOT_DEPARTMENTS` lists them
 - `headwear` on `BotFaceLook`: headphones, cap, fedora, beret, eyeshade, headset, hard hat, goggles, flowers and wig, for any shape. `BotFacePicker` sets it under "More options"
 - A megaphone, a chat bubble and scales among the things a bot can hold
@@ -690,6 +695,7 @@
 
 ### Fixed
 
+- `safeHref`, which guards the links of `ChatMessage` sources and files and of slides, blocks `javascript:` with a tab, a line break or a control character in it; a browser drops those and runs the script
 - `ChatComposer` and `AgentComposer` fit their text again when a hidden composer is shown or its width changes
 - Enter on an open `AgentComposer` menu picks the item without also sending the message
 - Near-neutral colors no longer turn pink with the Tailwind v3 preset
