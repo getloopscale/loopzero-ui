@@ -694,6 +694,7 @@
 
 ### Changed
 
+- `lucide-react` is accepted from 1.16, for installers that hold back releases younger than a week
 - An app that renders a component without `I18nProvider` no longer downloads the Swedish words, about 11 kB compressed, and `ThemeProvider` from `loopzero-ui/provider` weighs 5 kB compressed instead of 50
 - The menus of approval mode, intent, model and theme use `menuitemradio`, and a row without a handler is text and not a disabled button
 - `MentionMenu` is a `listbox` with `option`s that the text field points at, and Tab picks the highlighted item
