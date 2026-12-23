@@ -43,4 +43,15 @@ describe("AgentProfile tones in the dark theme", () => {
     expect(accent).toContain("ring-accent");
     expect(accent).toContain("text-foreground");
   });
+
+  it("draws a bot's face in place of its initials", () => {
+    const { container } = render(
+      <AgentProfile
+        agents={[{ id: "scout", name: "Scout", face: { shape: "round", color: "blue" } }]}
+        activeId="scout"
+      />,
+    );
+    expect(container).not.toHaveTextContent("SC");
+    expect(container.querySelector('svg[viewBox="-4 -8 72 72"]')).toBeInTheDocument();
+  });
 });

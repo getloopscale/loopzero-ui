@@ -48,6 +48,8 @@ interface AgentComposerProps extends ComponentProps<typeof ChatComposer> {
   resolveInsertText?: (item: MentionItem, trigger: MentionTrigger) => string;
   /** Optional slot for the empty-state copy per trigger. */
   emptyLabels?: Partial<Record<MentionTrigger, ReactNode>>;
+  /** Title of the menu per trigger, such as `{ "@": "Bots" }` when `@` lists bots. */
+  menuTitles?: Partial<Record<MentionTrigger, ReactNode>>;
   /** Outer wrapper className (the relative positioning anchor for the menu). */
   containerClassName?: string;
 }
@@ -113,6 +115,7 @@ export function AgentComposer({
   memories,
   resolveInsertText = defaultInsertText,
   emptyLabels,
+  menuTitles,
   containerClassName,
   className,
   textareaProps,
@@ -203,6 +206,7 @@ export function AgentComposer({
         items={items}
         onSelect={handleSelect}
         onClose={handleClose}
+        title={activeTrigger ? menuTitles?.[activeTrigger] : undefined}
         emptyLabel={activeTrigger ? emptyLabels?.[activeTrigger] : undefined}
       />
       <ChatComposer

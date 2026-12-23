@@ -40,4 +40,16 @@ describe("AgentHandoff", () => {
     );
     expect(screen.getByText(/2026-05-13/)).toBeInTheDocument();
   });
+
+  it("draws a bot's face in place of its initials", () => {
+    render(
+      <AgentHandoff
+        from={{ name: "Scout", face: { shape: "round", color: "blue" } }}
+        to={{ name: "Quill" }}
+        reason="Write it"
+      />,
+    );
+    expect(screen.queryByText("SC")).toBeNull();
+    expect(screen.getByText("QU")).toBeInTheDocument();
+  });
 });

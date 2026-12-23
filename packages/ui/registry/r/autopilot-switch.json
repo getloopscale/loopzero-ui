@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autopilot-switch",
+  "type": "registry:block",
+  "title": "AutopilotSwitch",
+  "description": "Lets the bots pass their gates without a person.",
+  "registryDependencies": [
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/switch.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
+  ],
+  "files": [
+    {
+      "path": "components/composites/autopilot-switch/autopilot-switch.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/autopilot-switch.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, useId } from \"react\";\nimport type { HTMLAttributes, ReactNode } from \"react\";\nimport { cn } from \"@/lib/cn\";\nimport { Switch } from \"@/components/ui/switch\";\n\nexport interface AutopilotSwitchProps extends Omit<HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  checked: boolean;\n  onCheckedChange: (checked: boolean) => void;\n  label?: ReactNode;\n  /** What the bots do on their own while it is on, and what still waits for a person. */\n  description?: ReactNode;\n  disabled?: boolean;\n  /** Why the last change did not hold. */\n  error?: ReactNode;\n}\n\n/** AutopilotSwitch: lets the bots pass their gates without a person, with its consequence in words. */\nconst AutopilotSwitch = forwardRef<HTMLDivElement, AutopilotSwitchProps>(\n  (\n    {\n      className,\n      checked,\n      onCheckedChange,\n      label = \"Autopilot\",\n      description,\n      disabled,\n      error,\n      ...props\n    },\n    ref,\n  ) => {\n    const id = useId();\n    return (\n      <div\n        data-slot=\"autopilot-switch\"\n        ref={ref}\n        className={cn(\"flex items-start justify-between gap-4\", className)}\n        {...props}\n      >\n        <div className=\"grid min-w-0 gap-1\">\n          <label htmlFor={id} className=\"w-fit font-medium text-body-md\">\n            {label}\n          </label>\n          {description ? (\n            <p id={`${id}-description`} className=\"text-body-sm text-muted-foreground\">\n              {description}\n            </p>\n          ) : null}\n          {error ? (\n            <p role=\"alert\" className=\"break-words text-body-sm text-destructive\">\n              {error}\n            </p>\n          ) : null}\n        </div>\n        <Switch\n          id={id}\n          size=\"lg\"\n          checked={checked}\n          onCheckedChange={onCheckedChange}\n          disabled={disabled}\n          aria-describedby={description ? `${id}-description` : undefined}\n        />\n      </div>\n    );\n  },\n);\nAutopilotSwitch.displayName = \"AutopilotSwitch\";\n\nexport { AutopilotSwitch };\n"
+    }
+  ]
+}

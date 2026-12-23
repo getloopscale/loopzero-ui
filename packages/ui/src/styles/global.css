@@ -7,6 +7,8 @@
 @import "./tokens.css";
 /* SlideDeck fade and slide keyframes, at the same relative path in src/ and in dist/. */
 @import "./slide-deck/transitions.css";
+/* BotFace motion, at the same relative path in src/ and in dist/. */
+@import "./bot-face/animations.css";
 
 @tailwind base;
 @tailwind components;

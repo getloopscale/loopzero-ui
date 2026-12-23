@@ -432,6 +432,13 @@ export default defineConfig({
       "dist/slide-deck/transitions.css",
     );
 
+    // BotFace motion, shipped the same way.
+    await mkdir("dist/bot-face", { recursive: true });
+    await copyFile(
+      "src/components/primitives/bot-face/animations.css",
+      "dist/bot-face/animations.css",
+    );
+
     // Slide theme CSS (D7 / T3.2 of the slide plan). Mirror src/themes/ to
     // dist/slide/themes/ so consumers can `import "loopzero-ui/slide/themes/default.css"`.
     await mkdir("dist/slide/themes", { recursive: true });

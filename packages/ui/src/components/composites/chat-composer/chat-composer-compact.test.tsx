@@ -89,6 +89,38 @@ describe("ChatComposer variant='compact'", () => {
     expect(box.style.height).toBe(`${8 * LINE_PX}px`);
   });
 
+  it("fits its text again when a hidden composer is shown or its width changes", () => {
+    let notify: (width: number) => void = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          notify = (width) =>
+            callback(
+              [{ contentRect: { width } } as ResizeObserverEntry],
+              this as unknown as ResizeObserver,
+            );
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    // Inside `display: none` the text has no height to measure.
+    const content = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get");
+    content.mockReturnValue(0);
+    render(<Harness />);
+    const box = screen.getByRole("textbox", { name: "Chat message" });
+    expect(box.style.height).toBe("0px");
+    content.mockReturnValue(LINE_PX);
+    act(() => notify(300));
+    expect(box.style.height).toBe(`${LINE_PX}px`);
+    content.mockReturnValue(2 * LINE_PX);
+    act(() => notify(150));
+    expect(box.style.height).toBe(`${2 * LINE_PX}px`);
+    vi.unstubAllGlobals();
+  });
+
   it("sends on Enter and breaks the line on Shift+Enter", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();

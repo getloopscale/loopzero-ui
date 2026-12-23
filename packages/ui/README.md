@@ -8,7 +8,7 @@
 
 # The UI your agent already needs.
 
-A React component library built for AI-agent surfaces, coding agents and chat. **136 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
+A React component library built for AI-agent surfaces, coding agents and chat. **150 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
 
 *The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0.*
 
@@ -16,7 +16,7 @@ A React component library built for AI-agent surfaces, coding agents and chat. *
 [![license](https://img.shields.io/badge/license-Apache--2.0-556B00?style=flat-square)](./LICENSE)
 [![react](https://img.shields.io/badge/react-18+-556B00?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![tests](https://img.shields.io/badge/tests-2279%20passing-success?style=flat-square)](#development)
-[![components](https://img.shields.io/badge/components-136-556B00?style=flat-square)](#component-catalog)
+[![components](https://img.shields.io/badge/components-150-556B00?style=flat-square)](#component-catalog)
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
@@ -55,7 +55,7 @@ The agent UI gap is real — most teams reach for shadcn for the primitives and 
 | ESM-only, tree-shake via barrel | **Yes** | Yes | Yes | DIY |
 | a11y enforced as a quality gate | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual | Often skipped |
 
-Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 136 components cover what an agent app would otherwise write by hand.
+Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 150 components cover what an agent app would otherwise write by hand.
 
 ## What you'd build
 
@@ -150,36 +150,56 @@ For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) 
 
 ---
 
+## A team of bots
+
+`BotFace` is a face that moves with what the bot is doing, and the other bot components are built
+around it: a roster, signed messages, a profile form, routines, team rules and the frame of the bot's
+live screen. Each takes data and callbacks, and every text has a `labels` prop.
+
+```tsx
+import { BotFace, BotRoster, BotStatus, botFaceFor } from "loopzero-ui";
+
+<BotRoster bots={bots} activeHandle="scout" onSelect={openConversation} />
+<BotStatus name="Scout" mood="thinking" detail="Reading 12 sources" />
+<BotFace look={botFaceFor("scout")} mood="waiting" label="Scout is waiting for you" />
+```
+
+`botFaceSvg(look)` returns the same drawing as SVG text, for the picture a chat app shows beside each
+message. The motion ships in `styles.css`; an app that imports only part of the CSS adds
+`loopzero-ui/bot-face/animations.css`. **Screens / Bot Team** in Ladle shows them all working together.
+
+---
+
 ## Component catalog
 
 <!-- BEGIN:component-catalog-intro -->
-**136 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
+**150 components**, organized by mechanical rule: a *primitive* imports no other `loopzero-ui` component; a *composite* does.
 <!-- END:component-catalog-intro -->
 
 <details>
 <summary>
 <!-- BEGIN:primitives-count -->
-**Primitives** (92) — building blocks
+**Primitives** (94) — building blocks
 <!-- END:primitives-count -->
 </summary>
 
 <!-- BEGIN:primitives -->
 `AgentErrorCard` · `AgentEvent` · `AgentHandoff` · `AgentProfile` · `AgentStartingState` · `AgentStreaming`
 `Alert` · `ApprovalModeSelector` · `ArtifactPreview` · `AttachmentChip` · `AuditLogEntry` · `AutoCompactNotice`
-`Badge` · `BranchIndicator` · `BrowserControls` · `BuildLogStream` · `Button` · `CapabilityIndicator`
-`Card` · `ChannelCard` · `ChatThread` · `Checkbox` · `CodeReviewPanel` · `ContextCard`
-`ContextWindowBar` · `CopyButton` · `CostMeter` · `CreatedFilesCard` · `CronJobCard` · `Dialog`
-`DiffViewer` · `DropdownMenu` · `EmptyState` · `ExportChatDialog` · `FolderContextCard` · `FolderSelector`
-`FormField` · `GatewayStatusIndicator` · `HookConfig` · `HookEventLog` · `Input` · `IntentSelector`
-`Label` · `LaneBoard` · `MCPServerCard` · `MemoryEditor` · `MentionMenu` · `ModelCard`
-`ModelEffortPicker` · `ModelSelector` · `Pagination` · `PermissionMatrix` · `Progress` · `ProgressChecklist`
-`ProjectSwitcher` · `QuickActionChips` · `RadioGroup` · `RecentFoldersList` · `ResizableHandle` · `ResizablePanel`
-`ResizablePanelGroup` · `RuleCard` · `RunStats` · `RunStatusPill` · `RunningTasksPanel` · `Select`
-`SessionListItem` · `SessionTimeline` · `Sheet` · `Sidebar` · `Skeleton` · `SkillCard`
-`StepsRail` · `SubAgentDispatch` · `Switch` · `SystemPromptEditor` · `Table` · `TaskNode`
-`TaskPlan` · `TerminalPanel` · `Textarea` · `ThinkingLevelSelector` · `Toast` · `Toaster`
-`TokenUsageChart` · `ToolCall` · `ToolCallCard` · `ToolResult` · `ToolsList` · `Tooltip`
-`TopNav` · `WorkLog`
+`Badge` · `BotFace` · `BotFacePicker` · `BranchIndicator` · `BrowserControls` · `BuildLogStream`
+`Button` · `CapabilityIndicator` · `Card` · `ChannelCard` · `ChatThread` · `Checkbox`
+`CodeReviewPanel` · `ContextCard` · `ContextWindowBar` · `CopyButton` · `CostMeter` · `CreatedFilesCard`
+`CronJobCard` · `Dialog` · `DiffViewer` · `DropdownMenu` · `EmptyState` · `ExportChatDialog`
+`FolderContextCard` · `FolderSelector` · `FormField` · `GatewayStatusIndicator` · `HookConfig` · `HookEventLog`
+`Input` · `IntentSelector` · `Label` · `LaneBoard` · `MCPServerCard` · `MemoryEditor`
+`MentionMenu` · `ModelCard` · `ModelEffortPicker` · `ModelSelector` · `Pagination` · `PermissionMatrix`
+`Progress` · `ProgressChecklist` · `ProjectSwitcher` · `QuickActionChips` · `RadioGroup` · `RecentFoldersList`
+`ResizableHandle` · `ResizablePanel` · `ResizablePanelGroup` · `RuleCard` · `RunStats` · `RunStatusPill`
+`RunningTasksPanel` · `Select` · `SessionListItem` · `SessionTimeline` · `Sheet` · `Sidebar`
+`Skeleton` · `SkillCard` · `StepsRail` · `SubAgentDispatch` · `Switch` · `SystemPromptEditor`
+`Table` · `TaskNode` · `TaskPlan` · `TerminalPanel` · `Textarea` · `ThinkingLevelSelector`
+`Toast` · `Toaster` · `TokenUsageChart` · `ToolCall` · `ToolCallCard` · `ToolResult`
+`ToolsList` · `Tooltip` · `TopNav` · `WorkLog`
 <!-- END:primitives -->
 
 </details>
@@ -187,12 +207,12 @@ For AI coding assistants (Claude Code, Cursor, Codex), [`llms.txt`](./llms.txt) 
 <details>
 <summary>
 <!-- BEGIN:composites-count -->
-**Composites** (44) — assembled flows
+**Composites** (56) — assembled flows
 <!-- END:composites-count -->
 </summary>
 
 <!-- BEGIN:composites -->
-`AgentComposer` · `AgentEditor` · `AgentStream` · `AgentTimeline` · `AgentToolRenderer` · `ApprovalCard` · `ChatComposer` · `ChatMessage` · `ChatMessageAction` · `ChatMessageActions` · `ChatMessageBranch` · `ChatMessageBranchContent` · `ChatMessageBranchNext` · `ChatMessageBranchPage` · `ChatMessageBranchPrevious` · `ChatMessageBranchSelector` · `ChatMessageContent` · `ChatMessageResponse` · `ChatMessageRoot` · `ChatMessageToolbar` · `ChoicePrompt` · `CodeBlock` · `ConfirmPrompt` · `CronJobsList` · `DataPart` · `DataTable` · `FilePart` · `MCPServerList` · `Markdown` · `MultiSelectPrompt` · `PermissionModal` · `PreviewPanel` · `ReasoningPart` · `RuleEditor` · `SkillEditor` · `SkillsList` · `SourceDocumentPart` · `SourceUrlPart` · `StabilityBundleViewer` · `TaskHeader` · `TextPart` · `TextPrompt` · `ToolCallPart` · `UsageMeter`
+`AgentComposer` · `AgentEditor` · `AgentStream` · `AgentTimeline` · `AgentToolRenderer` · `ApprovalCard` · `AutopilotSwitch` · `BotComputerPanel` · `BotMessage` · `BotProfileForm` · `BotRoster` · `BotRosterItem` · `BotRoutineForm` · `BotRoutineList` · `BotStatus` · `ChatComposer` · `ChatMessage` · `ChatMessageAction` · `ChatMessageActions` · `ChatMessageBranch` · `ChatMessageBranchContent` · `ChatMessageBranchNext` · `ChatMessageBranchPage` · `ChatMessageBranchPrevious` · `ChatMessageBranchSelector` · `ChatMessageContent` · `ChatMessageResponse` · `ChatMessageRoot` · `ChatMessageToolbar` · `ChoicePrompt` · `CodeBlock` · `ConfirmPrompt` · `CronJobsList` · `DataPart` · `DataTable` · `DeleteBotButton` · `FilePart` · `MCPServerList` · `Markdown` · `MultiSelectPrompt` · `NewBotDialog` · `PermissionModal` · `PreviewPanel` · `ReasoningPart` · `RuleEditor` · `SkillEditor` · `SkillsList` · `SourceDocumentPart` · `SourceUrlPart` · `StabilityBundleViewer` · `TaskHeader` · `TeamRulesDialog` · `TextPart` · `TextPrompt` · `ToolCallPart` · `UsageMeter`
 <!-- END:composites -->
 
 </details>
@@ -378,7 +398,7 @@ registry/          index.json and r/, the shadcn-compatible registry items
 Honest claims only.
 
 <!-- BEGIN:production-stats -->
-- **Production.** 136 components, 2297 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
+- **Production.** 150 components, 2080 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
 <!-- END:production-stats -->
 - **Registry distribution.** Served at [`https://getloopscale.github.io/loopzero-ui/r/`](https://getloopscale.github.io/loopzero-ui/r/) (GitHub Pages, auto-deploy on every push to `main`). The branded `https://ui.getloopscale.com/r/` URL is a single DNS CNAME away — point `ui.getloopscale.com` at `getloopscale.github.io` and add it as a custom domain in Pages settings.
 - **ESM-only.** Modern bundlers only. Consumers on CommonJS Node need to transpile or use a bundler.

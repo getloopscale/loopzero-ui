@@ -42,6 +42,18 @@ describe("AgentComposer", () => {
     expect(form).toHaveAttribute("data-variant", "default");
   });
 
+  it("lets the app name what a trigger lists", () => {
+    render(
+      <AgentComposer
+        value="@"
+        onValueChange={() => {}}
+        files={[{ id: "scout", label: "Scout" }]}
+        menuTitles={{ "@": "Bots" }}
+      />,
+    );
+    expect(screen.getByRole("menu", { name: "Bots" })).toBeInTheDocument();
+  });
+
   it("does not show a menu when no trigger is active", () => {
     render(<Harness />);
     expect(screen.queryByRole("menu")).toBeNull();

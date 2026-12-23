@@ -634,3 +634,91 @@ export { PreviewPanel } from "./components/composites/preview-panel/index.js";
 // PaaS composites
 
 // Globals
+
+// Bot team: the face, the roster, the conversation and the settings of a team of bots.
+export { BotFace, type BotFaceProps } from "./components/primitives/bot-face/index.js";
+export {
+  BOT_FACE_COLORS,
+  BOT_FACE_SHAPES,
+  type BotFaceColor,
+  type BotFaceLook,
+  type BotFaceMood,
+  type BotFaceShape,
+  type BotFaceSvgOptions,
+  botFaceFor,
+  botFaceSvg,
+} from "./components/primitives/bot-face/index.js";
+export {
+  BotFacePicker,
+  type BotFacePickerLabels,
+  type BotFacePickerProps,
+} from "./components/primitives/bot-face-picker/index.js";
+export {
+  AutopilotSwitch,
+  type AutopilotSwitchProps,
+} from "./components/composites/autopilot-switch/index.js";
+export {
+  BotComputerPanel,
+  type BotComputerPanelLabels,
+  type BotComputerPanelProps,
+  type BotComputerState,
+} from "./components/composites/bot-computer-panel/index.js";
+export {
+  BotMessage,
+  type BotMessageLabels,
+  type BotMessageOrigin,
+  type BotMessageProps,
+} from "./components/composites/bot-message/index.js";
+export {
+  type BotProfile,
+  BotProfileForm,
+  type BotProfileFormLabels,
+  type BotProfileFormProps,
+} from "./components/composites/bot-profile-form/index.js";
+export {
+  BotRoster,
+  type BotRosterLabels,
+  type BotRosterProps,
+} from "./components/composites/bot-roster/index.js";
+export {
+  BotRosterItem,
+  type BotRosterItemLabels,
+  type BotRosterItemProps,
+  type BotSummary,
+} from "./components/composites/bot-roster/index.js";
+export {
+  BotRoutineForm,
+  type BotRoutineFormLabels,
+  type BotRoutineFormProps,
+  type BotRoutineSchedule,
+  type NewBotRoutine,
+} from "./components/composites/bot-routine-form/index.js";
+export {
+  type BotRoutine,
+  BotRoutineList,
+  type BotRoutineListLabels,
+  type BotRoutineListProps,
+  type BotRoutineRunState,
+} from "./components/composites/bot-routine-list/index.js";
+export {
+  BotStatus,
+  type BotStatusLabels,
+  type BotStatusProps,
+} from "./components/composites/bot-status/index.js";
+export {
+  DeleteBotButton,
+  type DeleteBotButtonLabels,
+  type DeleteBotButtonProps,
+} from "./components/composites/delete-bot-button/index.js";
+export {
+  type BotTemplate,
+  NewBotDialog,
+  type NewBotDialogLabels,
+  type NewBotDialogProps,
+  type NewBotRequest,
+} from "./components/composites/new-bot-dialog/index.js";
+export {
+  TeamRulesDialog,
+  type TeamRulesDialogLabels,
+  type TeamRulesDialogProps,
+} from "./components/composites/team-rules-dialog/index.js";

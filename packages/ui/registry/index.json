@@ -839,6 +839,96 @@
       "type": "registry:ui",
       "title": "WorkLog",
       "description": "Collapsible \"Worked for {duration}\" summary revealing the ordered steps an agent took."
+    },
+    {
+      "name": "bot-face-drawing",
+      "type": "registry:lib",
+      "title": "Bot face drawing",
+      "description": "Shapes, colors and moods of a bot's face, `botFaceSvg` for a picture of it, and the still face."
+    },
+    {
+      "name": "use-async-action",
+      "type": "registry:lib",
+      "title": "useAsyncAction",
+      "description": "Pending state and error message of a callback that may return a promise."
+    },
+    {
+      "name": "bot-face",
+      "type": "registry:ui",
+      "title": "BotFace",
+      "description": "The face of a bot, moved by what the bot is doing."
+    },
+    {
+      "name": "bot-face-picker",
+      "type": "registry:ui",
+      "title": "BotFacePicker",
+      "description": "Chooses the shape and the color of a bot's face."
+    },
+    {
+      "name": "bot-status",
+      "type": "registry:block",
+      "title": "BotStatus",
+      "description": "A bot's face with a sentence saying what it is doing."
+    },
+    {
+      "name": "bot-message",
+      "type": "registry:block",
+      "title": "BotMessage",
+      "description": "A ChatMessage signed by the bot that wrote it."
+    },
+    {
+      "name": "autopilot-switch",
+      "type": "registry:block",
+      "title": "AutopilotSwitch",
+      "description": "Lets the bots pass their gates without a person."
+    },
+    {
+      "name": "bot-profile-form",
+      "type": "registry:block",
+      "title": "BotProfileForm",
+      "description": "Edits who a bot is, from its face to its instructions."
+    },
+    {
+      "name": "new-bot-dialog",
+      "type": "registry:block",
+      "title": "NewBotDialog",
+      "description": "Creates a bot from a template or from a description."
+    },
+    {
+      "name": "team-rules-dialog",
+      "type": "registry:block",
+      "title": "TeamRulesDialog",
+      "description": "Edits the rules every bot of the team follows."
+    },
+    {
+      "name": "delete-bot-button",
+      "type": "registry:block",
+      "title": "DeleteBotButton",
+      "description": "Deletes a bot after asking, and says what is lost."
+    },
+    {
+      "name": "bot-routine-list",
+      "type": "registry:block",
+      "title": "BotRoutineList",
+      "description": "What a bot does by itself, when, and how the last run went."
+    },
+    {
+      "name": "bot-routine-form",
+      "type": "registry:block",
+      "title": "BotRoutineForm",
+      "description": "Gives a bot something to do on a schedule."
+    },
+    {
+      "name": "bot-computer-panel",
+      "type": "registry:block",
+      "title": "BotComputerPanel",
+      "description": "The frame around a bot's live screen, with who is in control."
+    },
+    {
+      "name": "bot-roster",
+      "type": "registry:block",
+      "title": "BotRoster",
+      "description": "The team of bots as a list, with its loading, error and empty states."
     }
   ]
 }

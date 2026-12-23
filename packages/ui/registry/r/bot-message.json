@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bot-message",
+  "type": "registry:block",
+  "title": "BotMessage",
+  "description": "A ChatMessage signed by the bot that wrote it.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://getloopscale.github.io/loopzero-ui/r/bot-face.json",
+    "https://getloopscale.github.io/loopzero-ui/r/bot-face-drawing.json",
+    "https://getloopscale.github.io/loopzero-ui/r/chat-message.json",
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
+  ],
+  "files": [
+    {
+      "path": "components/composites/bot-message/bot-message.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/bot-message.tsx",
+      "content": "import { CalendarClock, CornerDownRight } from \"lucide-react\";\nimport { forwardRef } from \"react\";\nimport type { ReactNode } from \"react\";\nimport { type BotFaceLook, type BotFaceMood, botFaceFor } from \"@/lib/bot-face/drawing\";\nimport { cn } from \"@/lib/cn\";\nimport { BotFace } from \"@/components/ui/bot-face\";\nimport { ChatMessage, type ChatMessageProps } from \"@/components/ui/chat-message\";\n\n/** What made the bot speak, when it was not the person in the conversation. */\nexport type BotMessageOrigin = { kind: \"routine\"; name?: string } | { kind: \"bot\"; name: string };\n\nexport interface BotMessageLabels {\n  routine: (name?: string) => string;\n  bot: (name: string) => string;\n}\n\nconst DEFAULT_LABELS: BotMessageLabels = {\n  routine: (name) => (name ? `Routine: ${name}` : \"Routine\"),\n  bot: (name) => `Asked by ${name}`,\n};\n\nexport interface BotMessageProps extends Omit<ChatMessageProps, \"avatar\"> {\n  name: string;\n  /** Without it, the bot gets a stable face from its name. */\n  face?: BotFaceLook;\n  /** Moves the face while this message is being written. Without it the face is still. */\n  mood?: BotFaceMood;\n  origin?: BotMessageOrigin;\n  /** When it was sent, already formatted. */\n  time?: ReactNode;\n  labels?: Partial<BotMessageLabels>;\n}\n\n/** BotMessage: a `ChatMessage` signed by the bot that wrote it. */\nconst BotMessage = forwardRef<HTMLDivElement, BotMessageProps>(\n  ({ className, name, face, mood, origin, time, labels, variant = \"flat\", ...message }, ref) => {\n    const text = { ...DEFAULT_LABELS, ...labels };\n    const OriginIcon = origin?.kind === \"bot\" ? CornerDownRight : CalendarClock;\n    return (\n      <div\n        data-slot=\"bot-message\"\n        ref={ref}\n        className={cn(\"flex w-full min-w-0 items-start gap-3\", className)}\n      >\n        <BotFace look={face ?? botFaceFor(name)} mood={mood} still={!mood} seed={name} size={32} />\n        <div className=\"grid min-w-0 flex-1 gap-1\">\n          <div className=\"flex min-w-0 flex-wrap items-baseline gap-x-2 text-body-sm\">\n            <span className=\"break-words font-medium\">{name}</span>\n            {origin ? (\n              <span className=\"inline-flex min-w-0 items-center gap-1 text-muted-foreground\">\n                <OriginIcon className=\"size-3.5 shrink-0\" aria-hidden=\"true\" />\n                <span className=\"min-w-0 break-words\">\n                  {origin.kind === \"bot\" ? text.bot(origin.name) : text.routine(origin.name)}\n                </span>\n              </span>\n            ) : null}\n            {time ? <span className=\"text-muted-foreground text-xs\">{time}</span> : null}\n          </div>\n          <ChatMessage variant={variant} {...message} />\n        </div>\n      </div>\n    );\n  },\n);\nBotMessage.displayName = \"BotMessage\";\n\nexport { BotMessage };\n"
+    }
+  ]
+}

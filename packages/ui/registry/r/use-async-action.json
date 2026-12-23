@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-async-action",
+  "type": "registry:lib",
+  "title": "useAsyncAction",
+  "description": "Pending state and error message of a callback that may return a promise.",
+  "files": [
+    {
+      "path": "lib/use-async-action.ts",
+      "type": "registry:lib",
+      "target": "lib/use-async-action.ts",
+      "content": "import { useCallback, useEffect, useRef, useState } from \"react\";\n\nexport interface AsyncAction {\n  pending: boolean;\n  /** Message of the last failure, until the next run or `clear`. */\n  error: string | undefined;\n  /** Resolves to whether the action succeeded. A run asked for while another is pending is dropped. */\n  run: (action: () => unknown) => Promise<boolean>;\n  clear: () => void;\n}\n\n/** Runs a callback that may return a promise, and keeps whether it is pending and how it failed. */\nexport function useAsyncAction(): AsyncAction {\n  const [pending, setPending] = useState(false);\n  const [error, setError] = useState<string>();\n  const busy = useRef(false);\n  const mounted = useRef(true);\n\n  useEffect(() => {\n    mounted.current = true;\n    return () => {\n      mounted.current = false;\n    };\n  }, []);\n\n  const run = useCallback(async (action: () => unknown) => {\n    if (busy.current) return false;\n    busy.current = true;\n    setPending(true);\n    setError(undefined);\n    try {\n      await action();\n      return true;\n    } catch (cause) {\n      if (mounted.current) setError(cause instanceof Error ? cause.message : String(cause));\n      return false;\n    } finally {\n      busy.current = false;\n      if (mounted.current) setPending(false);\n    }\n  }, []);\n\n  const clear = useCallback(() => setError(undefined), []);\n  return { pending, error, run, clear };\n}\n"
+    }
+  ]
+}

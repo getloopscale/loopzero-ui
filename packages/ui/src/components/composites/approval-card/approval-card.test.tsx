@@ -64,4 +64,9 @@ describe("ApprovalCard", () => {
       />,
     );
   });
+
+  it("names the bot that asks", () => {
+    render(<ApprovalCard title="Publish?" request="post.md" requestedBy={{ name: "Quill" }} />);
+    expect(screen.getByRole("alertdialog", { name: "Publish?" })).toHaveTextContent("Quill");
+  });
 });

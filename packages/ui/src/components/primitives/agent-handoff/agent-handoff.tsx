@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
+import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
 
 export interface HandoffParty {
@@ -10,6 +12,8 @@ export interface HandoffParty {
   initials?: string;
   /** Identity tone matching AgentProfile. */
   tone?: "primary" | "accent" | "success" | "warning" | "info" | "muted";
+  /** A bot's face, drawn in place of the initials. */
+  face?: BotFaceLook;
 }
 
 interface AgentHandoffProps extends HTMLAttributes<HTMLElement> {
@@ -34,15 +38,19 @@ function Avatar({ party }: { party: HandoffParty }) {
   const inits = party.initials ?? party.name.slice(0, 2).toUpperCase();
   return (
     <span className="inline-flex items-center gap-2">
-      <span
-        className={cn(
-          "grid size-7 place-items-center rounded-full font-bold font-mono text-label",
-          TONE_CLASS[party.tone ?? "primary"],
-        )}
-        aria-hidden="true"
-      >
-        {inits}
-      </span>
+      {party.face ? (
+        <StillFace look={party.face} size={28} className="shrink-0" />
+      ) : (
+        <span
+          className={cn(
+            "grid size-7 place-items-center rounded-full font-bold font-mono text-label",
+            TONE_CLASS[party.tone ?? "primary"],
+          )}
+          aria-hidden="true"
+        >
+          {inits}
+        </span>
+      )}
       <span className="font-medium font-mono text-code-sm text-foreground">{party.name}</span>
     </span>
   );

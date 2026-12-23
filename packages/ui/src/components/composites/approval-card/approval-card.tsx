@@ -2,6 +2,8 @@ import { type VariantProps, cva } from "class-variance-authority";
 import { AlertTriangle, Lock, ShieldCheck } from "lucide-react";
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
+import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
+import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
 import type { IconComponent } from "../../../lib/types.js";
 import { Button } from "../../primitives/button/index.js";
@@ -62,6 +64,8 @@ interface ApprovalCardProps
   onAlways?: () => void;
   /** Customise the icon shown in the corner. */
   icon?: IconComponent;
+  /** The bot that asks. Its name and face stand above the title. */
+  requestedBy?: { name: string; face?: BotFaceLook };
 }
 
 const ApprovalCard = forwardRef<HTMLElement, ApprovalCardProps>(
@@ -77,6 +81,7 @@ const ApprovalCard = forwardRef<HTMLElement, ApprovalCardProps>(
       onDeny,
       onAlways,
       icon,
+      requestedBy,
       ...props
     },
     ref,
@@ -100,6 +105,14 @@ const ApprovalCard = forwardRef<HTMLElement, ApprovalCardProps>(
             <Icon className="size-4" />
           </span>
           <div className="grid min-w-0 flex-1 gap-1">
+            {requestedBy ? (
+              <p className="flex min-w-0 items-center gap-2 text-body-sm text-muted-foreground">
+                {requestedBy.face ? (
+                  <StillFace look={requestedBy.face} size={24} className="shrink-0" />
+                ) : null}
+                <span className="min-w-0 break-words">{requestedBy.name}</span>
+              </p>
+            ) : null}
             <h4 className="font-display text-foreground text-title-md tracking-tight">{title}</h4>
             <code className="overflow-hidden break-words font-mono text-code-md text-muted-foreground">
               {request}

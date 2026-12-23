@@ -667,6 +667,10 @@
 
 ### Added
 
+- `BotFace`: a bot's face with 7 shapes, 10 colors and 8 moods, moved by what the bot is doing and still under reduced motion. `botFaceFor(handle)` gives a stable face, and `botFaceSvg(look)` returns the same drawing as SVG text
+- Components for a team of bots: `BotFacePicker`, `BotRoster`, `BotRosterItem`, `BotStatus`, `BotMessage`, `BotProfileForm`, `NewBotDialog`, `TeamRulesDialog`, `AutopilotSwitch`, `DeleteBotButton`, `BotRoutineList`, `BotRoutineForm` and `BotComputerPanel`
+- `face` on the descriptors of `AgentProfile` and `AgentHandoff` draws a bot's face in place of the initials, and `requestedBy` on `ApprovalCard` names the bot that asks
+- `AgentComposer` takes `menuTitles`, the title of the menu each trigger opens
 - `ModelSelector` takes `variant="quiet"`, the model name in small mono text for the action row of a composer; `ModelSelectorVariant` is exported
 - `ProgressChecklist` names the status of each step for screen readers, with `statusLabels` to translate the words, and reports the progress of the running step as a `progressbar`
 - `Markdown` and `MarkdownProps`: a neutral, sanitized GFM markdown component for untrusted text, with an `allowedProtocols` list that sets which URL schemes survive on `href` and `src` (relative URLs and `#` anchors are always kept). `ChatMessageResponse` now renders it, with the same props and output (getloopscale/loopzero-ui#185)
@@ -679,6 +683,7 @@
 
 ### Fixed
 
+- `ChatComposer` and `AgentComposer` fit their text again when a hidden composer is shown or its width changes
 - Enter on an open `AgentComposer` menu picks the item without also sending the message
 - Near-neutral colors no longer turn pink with the Tailwind v3 preset
 - `Badge`, `DiffViewer` and the list `QuickActionChips` reach a 4.5:1 text contrast in the default theme

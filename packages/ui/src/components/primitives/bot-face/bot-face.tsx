@@ -1,0 +1,155 @@
+"use client";
+
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import type { CSSProperties, SVGProps } from "react";
+import {
+  type BotFaceLook,
+  type BotFaceMood,
+  FACE_VIEW_BOX,
+  drawFace,
+  hashText,
+} from "../../../lib/bot-face/drawing.js";
+import { FacePaths } from "../../../lib/bot-face/still-face.js";
+import { cn } from "../../../lib/cn.js";
+
+/** How far the eyes move toward the pointer, in units of the 64 by 64 box. */
+const GAZE_REACH = 2.6;
+
+export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "children"> {
+  /** Shape and color. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
+  look: BotFaceLook;
+  /** What the bot is doing. Default `idle`. */
+  mood?: BotFaceMood;
+  /** Width and height in pixels. Default 40. */
+  size?: number;
+  /** Draws the face without motion, for the small faces that repeat down a list. */
+  still?: boolean;
+  /** Turns the eyes toward the pointer. */
+  followPointer?: boolean;
+  /** Springs into a new shape or color, for a preview beside a picker. */
+  morph?: boolean;
+  /** Sets the rhythm of blinks. Pass the bot's handle so faces side by side do not blink together. */
+  seed?: string;
+  /** Accessible name, such as "Scout is thinking". Without it the face is decorative. */
+  label?: string;
+}
+
+/**
+ * BotFace: the face of a bot, moved by what the bot is doing. It blinks and glances around while
+ * idle, looks up while it thinks and raises its hand while it waits for an answer. Motion stops when
+ * the system asks for reduced motion.
+ */
+const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
+  (
+    {
+      look,
+      mood = "idle",
+      size = 40,
+      still = false,
+      followPointer = false,
+      morph = false,
+      seed,
+      label,
+      className,
+      style,
+      ...props
+    },
+    ref,
+  ) => {
+    const svg = useRef<SVGSVGElement>(null);
+    const gaze = useRef<SVGGElement>(null);
+    useImperativeHandle(ref, () => svg.current as SVGSVGElement, []);
+    const tracking = followPointer && !still && mood !== "asleep";
+
+    useEffect(() => {
+      if (!tracking) return;
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      const eyes = gaze.current;
+      let frame = 0;
+      const onMove = (event: PointerEvent) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const box = svg.current?.getBoundingClientRect();
+          if (!box || !eyes) return;
+          const dx = event.clientX - (box.left + box.width / 2);
+          const dy = event.clientY - (box.top + box.height / 2);
+          const distance = Math.hypot(dx, dy) || 1;
+          const reach = GAZE_REACH * Math.min(1, distance / 240);
+          eyes.style.transform = `translate(${((dx / distance) * reach).toFixed(2)}px, ${((dy / distance) * reach).toFixed(2)}px)`;
+        });
+      };
+      window.addEventListener("pointermove", onMove);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("pointermove", onMove);
+        if (eyes) eyes.style.transform = "";
+      };
+    }, [tracking]);
+
+    const { head, eyes, mouth, fill, line } = drawFace(look, mood);
+    const rhythm = hashText(seed ?? `${look.shape}-${look.color}`);
+    return (
+      // biome-ignore lint/a11y/noSvgWithoutTitle: named by `aria-label` when `label` is given, hidden otherwise
+      <svg
+        data-slot="bot-face"
+        data-mood={mood}
+        data-still={still || undefined}
+        ref={svg}
+        viewBox={FACE_VIEW_BOX}
+        width={size}
+        height={size}
+        {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+        className={cn("loopzero-bot-face shrink-0 overflow-visible", className)}
+        style={
+          {
+            "--loopzero-bot-face-blink": `${3.8 + (rhythm % 25) / 10}s`,
+            "--loopzero-bot-face-offset": `-${(rhythm % 40) / 10}s`,
+            ...style,
+          } as CSSProperties
+        }
+        {...props}
+      >
+        <g key={morph ? `${look.shape}-${fill}` : "head"} data-part={morph ? "morph" : undefined}>
+          <g data-part="body">
+            <FacePaths paths={head} />
+            <g ref={gaze} data-part="gaze">
+              <g data-part="look">
+                <g data-part="eyes">
+                  <FacePaths paths={eyes} />
+                </g>
+                <FacePaths paths={mouth} />
+              </g>
+            </g>
+          </g>
+        </g>
+        {mood === "thinking" && !still ? (
+          <g data-part="dots" fill={fill}>
+            <circle cx={46} cy={-2} r={2.6} />
+            <circle cx={54} cy={-4} r={2.6} />
+            <circle cx={62} cy={-6} r={2.6} />
+          </g>
+        ) : null}
+        {mood === "waiting" ? (
+          <g data-part="hand">
+            <path d="M61 36V18" stroke={fill} strokeWidth={7} strokeLinecap="round" />
+            <path d="M61 36V29" stroke={line} strokeWidth={3} strokeLinecap="round" />
+          </g>
+        ) : null}
+        {mood === "asleep" && !still ? (
+          <path
+            data-part="sleep"
+            d="M50 -2h7l-7 8h7"
+            fill="none"
+            stroke={fill}
+            strokeWidth={2.4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : null}
+      </svg>
+    );
+  },
+);
+BotFace.displayName = "BotFace";
+
+export { BotFace };

@@ -179,6 +179,22 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
       return () => window.removeEventListener("resize", onResize);
     }, [value]);
 
+    // A composer inside `display: none` has no height to measure, and a narrower one wraps its text
+    // into more lines. Only the width is followed, because the fit itself changes the height.
+    useEffect(() => {
+      const box = textareaRef.current;
+      if (!box || typeof ResizeObserver === "undefined") return;
+      let lastWidth = box.clientWidth;
+      const observer = new ResizeObserver(([entry]) => {
+        const width = entry?.contentRect.width ?? 0;
+        if (width === lastWidth) return;
+        lastWidth = width;
+        fitToContent(box);
+      });
+      observer.observe(box);
+      return () => observer.disconnect();
+    }, []);
+
     const handleSubmit = (e: FormEvent) => {
       e.preventDefault();
       if (running) return;

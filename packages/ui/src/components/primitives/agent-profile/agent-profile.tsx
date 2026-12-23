@@ -2,6 +2,8 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
 import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
+import { StillFace } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
 
 export interface AgentProfileDescriptor {
@@ -16,6 +18,8 @@ export interface AgentProfileDescriptor {
    * Identity tone — colors the avatar so users tell agents apart at a glance.
    */
   tone?: "primary" | "accent" | "success" | "warning" | "info" | "muted";
+  /** A bot's face, drawn in place of the initials. */
+  face?: BotFaceLook;
   /** Optional badge text (e.g. "experimental"). */
   badge?: ReactNode;
 }
@@ -62,15 +66,19 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             )}
             {...props}
           >
-            <span
-              className={cn(
-                "grid size-7 place-items-center rounded-full font-bold font-mono text-label",
-                TONE_CLASS[active.tone ?? "primary"],
-              )}
-              aria-hidden="true"
-            >
-              {initials}
-            </span>
+            {active.face ? (
+              <StillFace look={active.face} size={28} className="shrink-0" />
+            ) : (
+              <span
+                className={cn(
+                  "grid size-7 place-items-center rounded-full font-bold font-mono text-label",
+                  TONE_CLASS[active.tone ?? "primary"],
+                )}
+                aria-hidden="true"
+              >
+                {initials}
+              </span>
+            )}
             <span className="font-medium font-sans text-body-sm text-foreground">
               {active.name}
             </span>
@@ -102,15 +110,19 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     "focus:bg-muted focus:outline-none data-[highlighted]:bg-muted",
                   )}
                 >
-                  <span
-                    className={cn(
-                      "mt-0.5 grid size-8 place-items-center rounded-full font-bold font-mono text-label",
-                      TONE_CLASS[agent.tone ?? "muted"],
-                    )}
-                    aria-hidden="true"
-                  >
-                    {inits}
-                  </span>
+                  {agent.face ? (
+                    <StillFace look={agent.face} size={32} className="mt-0.5 shrink-0" />
+                  ) : (
+                    <span
+                      className={cn(
+                        "mt-0.5 grid size-8 place-items-center rounded-full font-bold font-mono text-label",
+                        TONE_CLASS[agent.tone ?? "muted"],
+                      )}
+                      aria-hidden="true"
+                    >
+                      {inits}
+                    </span>
+                  )}
                   <div className="grid min-w-0 flex-1 gap-0.5">
                     <span className="flex items-center gap-2">
                       <span className="font-medium text-body-sm">{agent.name}</span>

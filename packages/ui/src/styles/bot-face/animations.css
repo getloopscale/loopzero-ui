@@ -1,0 +1,5 @@
+/*
+ * Lets `global.css` and `global-v4.css` import `./bot-face/animations.css`, the path the file has in
+ * dist. The build copies the file next to the component, not this one.
+ */
+@import "../../components/primitives/bot-face/animations.css";
