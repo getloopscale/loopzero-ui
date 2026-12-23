@@ -1,7 +1,16 @@
 import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { BOT_FACE_COLORS, BOT_FACE_SHAPES, BotFace, botFaceFor, botFaceSvg } from "./index.js";
+import {
+  BOT_FACE_COLORS,
+  BOT_FACE_EYES,
+  BOT_FACE_FINISHES,
+  BOT_FACE_ITEMS,
+  BOT_FACE_SHAPES,
+  BotFace,
+  botFaceFor,
+  botFaceSvg,
+} from "./index.js";
 
 const LOOK = { shape: "round", color: "blue" } as const;
 const pathsOf = (root: ParentNode) =>
@@ -26,6 +35,34 @@ describe("BotFace", () => {
     const full = render(<BotFace look={LOOK} />).container;
     const plain = render(<BotFace look={{ ...LOOK, accessory: false }} />).container;
     expect(pathsOf(plain).length).toBeLessThan(pathsOf(full).length);
+  });
+
+  it("draws every shape, eye style, item and finish differently", () => {
+    const drawings = [
+      ...BOT_FACE_SHAPES.map((shape) => botFaceSvg({ ...LOOK, shape })),
+      ...BOT_FACE_EYES.slice(1).map((eyes) => botFaceSvg({ ...LOOK, eyes })),
+      ...BOT_FACE_ITEMS.map((item) => botFaceSvg({ ...LOOK, item })),
+      ...BOT_FACE_FINISHES.slice(1).map((finish) => botFaceSvg({ ...LOOK, finish })),
+    ];
+    expect(new Set(drawings).size).toBe(drawings.length);
+  });
+
+  it("still tells the moods apart with every eye style", () => {
+    for (const eyes of BOT_FACE_EYES) {
+      const moods = (["idle", "waiting", "happy", "error", "asleep"] as const).map((mood) =>
+        botFaceSvg({ ...LOOK, eyes }, { mood }),
+      );
+      expect(new Set(moods).size).toBe(moods.length);
+    }
+  });
+
+  it("leaves out what the bot holds when the face is too small for it", () => {
+    const look = { ...LOOK, item: "mail" } as const;
+    const plain = pathsOf(render(<BotFace look={LOOK} />).container).length;
+    expect(pathsOf(render(<BotFace look={look} size={40} />).container).length).toBeGreaterThan(
+      plain,
+    );
+    expect(pathsOf(render(<BotFace look={look} size={20} />).container)).toHaveLength(plain);
   });
 
   it("turns the eyes toward the pointer only when asked", async () => {
@@ -54,17 +91,28 @@ describe("botFaceFor", () => {
     expect(botFaceFor("scout")).toEqual(botFaceFor("scout"));
   });
 
-  it("reaches every shape and every color", () => {
+  it("gives the faces it gave in 0.7.0, so an update changes no bot", () => {
+    expect(["scout", "quill", "gauge", "inbox", "patch"].map(botFaceFor)).toEqual([
+      { shape: "round", color: "pink" },
+      { shape: "pixel", color: "teal" },
+      { shape: "round", color: "amber" },
+      { shape: "round", color: "blue" },
+      { shape: "pixel", color: "green" },
+    ]);
+  });
+
+  it("reaches seven shapes and every color", () => {
     const looks = Array.from({ length: 600 }, (_, i) => botFaceFor(`bot-${i}`));
-    expect(new Set(looks.map((look) => look.shape)).size).toBe(BOT_FACE_SHAPES.length);
+    expect(new Set(looks.map((look) => look.shape)).size).toBe(7);
     expect(new Set(looks.map((look) => look.color)).size).toBe(BOT_FACE_COLORS.length);
   });
 });
 
 describe("botFaceSvg", () => {
   it("draws the face the component draws", () => {
-    const { container } = render(<BotFace look={LOOK} still />);
-    const file = new DOMParser().parseFromString(botFaceSvg(LOOK), "image/svg+xml");
+    const look = { ...LOOK, eyes: "glasses", item: "chart", finish: "shaded" } as const;
+    const { container } = render(<BotFace look={look} still />);
+    const file = new DOMParser().parseFromString(botFaceSvg(look), "image/svg+xml");
     expect(pathsOf(file)).toEqual(pathsOf(container));
   });
 

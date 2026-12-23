@@ -2,19 +2,20 @@ import type { SVGProps } from "react";
 import {
   type BotFaceLook,
   type BotFaceMood,
-  FACE_VIEW_BOX,
   type FacePath,
   drawFace,
+  viewBoxOf,
 } from "./drawing.js";
 
 export function FacePaths({ paths }: { paths: FacePath[] }) {
-  return paths.map(({ d, fill = "none", stroke, strokeWidth }) => (
+  return paths.map(({ d, fill = "none", stroke, strokeWidth, transform }) => (
     <path
-      key={d}
+      key={`${d}${fill}${stroke}${transform}`}
       d={d}
       fill={fill}
       stroke={stroke}
       strokeWidth={strokeWidth}
+      transform={transform}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -29,10 +30,10 @@ interface StillFaceProps extends SVGProps<SVGSVGElement> {
 
 /** A face without motion, beside a name that already says whose it is. */
 export function StillFace({ look, size, mood, ...props }: StillFaceProps) {
-  const { head, eyes, mouth } = drawFace(look, mood);
+  const { box, head, eyewear, eyes, mouth, item } = drawFace(look, mood, size);
   return (
-    <svg viewBox={FACE_VIEW_BOX} width={size} height={size} aria-hidden="true" {...props}>
-      <FacePaths paths={[...head, ...eyes, ...mouth]} />
+    <svg viewBox={viewBoxOf(box)} width={size} height={size} aria-hidden="true" {...props}>
+      <FacePaths paths={[...head, ...eyewear, ...eyes, ...mouth, ...item]} />
     </svg>
   );
 }

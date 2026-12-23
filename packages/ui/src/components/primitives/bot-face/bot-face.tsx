@@ -5,9 +5,9 @@ import type { CSSProperties, SVGProps } from "react";
 import {
   type BotFaceLook,
   type BotFaceMood,
-  FACE_VIEW_BOX,
   drawFace,
   hashText,
+  viewBoxOf,
 } from "../../../lib/bot-face/drawing.js";
 import { FacePaths } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
@@ -16,7 +16,7 @@ import { cn } from "../../../lib/cn.js";
 const GAZE_REACH = 2.6;
 
 export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "children"> {
-  /** Shape and color. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
+  /** Shape, color, eyes, finish and what it holds. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
   look: BotFaceLook;
   /** What the bot is doing. Default `idle`. */
   mood?: BotFaceMood;
@@ -26,7 +26,7 @@ export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "chi
   still?: boolean;
   /** Turns the eyes toward the pointer. */
   followPointer?: boolean;
-  /** Springs into a new shape or color, for a preview beside a picker. */
+  /** Springs into a new look, for a preview beside a picker. */
   morph?: boolean;
   /** Sets the rhythm of blinks. Pass the bot's handle so faces side by side do not blink together. */
   seed?: string;
@@ -86,7 +86,8 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       };
     }, [tracking]);
 
-    const { head, eyes, mouth, fill, line } = drawFace(look, mood);
+    const { box, head, eyewear, eyes, mouth, item, fill, line } = drawFace(look, mood, size);
+    const drawn = [look.shape, fill, look.eyes, look.item, look.finish].join();
     const rhythm = hashText(seed ?? `${look.shape}-${look.color}`);
     return (
       // biome-ignore lint/a11y/noSvgWithoutTitle: named by `aria-label` when `label` is given, hidden otherwise
@@ -95,7 +96,7 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
         data-mood={mood}
         data-still={still || undefined}
         ref={svg}
-        viewBox={FACE_VIEW_BOX}
+        viewBox={viewBoxOf(box)}
         width={size}
         height={size}
         {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
@@ -109,17 +110,19 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
         }
         {...props}
       >
-        <g key={morph ? `${look.shape}-${fill}` : "head"} data-part={morph ? "morph" : undefined}>
+        <g key={morph ? drawn : "head"} data-part={morph ? "morph" : undefined}>
           <g data-part="body">
             <FacePaths paths={head} />
             <g ref={gaze} data-part="gaze">
               <g data-part="look">
+                <FacePaths paths={eyewear} />
                 <g data-part="eyes">
                   <FacePaths paths={eyes} />
                 </g>
                 <FacePaths paths={mouth} />
               </g>
             </g>
+            <FacePaths paths={item} />
           </g>
         </g>
         {mood === "thinking" && !still ? (

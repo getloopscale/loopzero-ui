@@ -639,6 +639,12 @@ export { PreviewPanel } from "./components/composites/preview-panel/index.js";
 export { BotFace, type BotFaceProps } from "./components/primitives/bot-face/index.js";
 export {
   BOT_FACE_COLORS,
+  BOT_FACE_EYES,
+  BOT_FACE_FINISHES,
+  BOT_FACE_ITEMS,
+  type BotFaceEyes,
+  type BotFaceFinish,
+  type BotFaceItem,
   BOT_FACE_SHAPES,
   type BotFaceColor,
   type BotFaceLook,

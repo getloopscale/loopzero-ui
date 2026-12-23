@@ -844,7 +844,7 @@
       "name": "bot-face-drawing",
       "type": "registry:lib",
       "title": "Bot face drawing",
-      "description": "Shapes, colors and moods of a bot's face, `botFaceSvg` for a picture of it, and the still face."
+      "description": "Shapes, colors, eyes, items, finishes and moods of a bot's face, `botFaceSvg` for a picture of it, and the still face."
     },
     {
       "name": "use-async-action",
@@ -862,7 +862,7 @@
       "name": "bot-face-picker",
       "type": "registry:ui",
       "title": "BotFacePicker",
-      "description": "Chooses the shape and the color of a bot's face."
+      "description": "Chooses the shape, color, eyes, item and finish of a bot's face."
     },
     {
       "name": "bot-status",

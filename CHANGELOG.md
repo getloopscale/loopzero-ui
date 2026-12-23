@@ -667,6 +667,8 @@
 
 ### Added
 
+- Eight more `BotFace` shapes: heart, flower, star, cloud, egg, capsule, pebble and cat. `botFaceFor` keeps dealing the first seven, so a bot with no picked face keeps the one it has
+- `eyes`, `item` and `finish` on `BotFaceLook`: six eye styles, eight things a bot can hold to tell its job, and a shaded, outline or sticker finish. `BotFacePicker` sets them under "More options"
 - `BotFace`: a bot's face with 7 shapes, 10 colors and 8 moods, moved by what the bot is doing and still under reduced motion. `botFaceFor(handle)` gives a stable face, and `botFaceSvg(look)` returns the same drawing as SVG text
 - Components for a team of bots: `BotFacePicker`, `BotRoster`, `BotRosterItem`, `BotStatus`, `BotMessage`, `BotProfileForm`, `NewBotDialog`, `TeamRulesDialog`, `AutopilotSwitch`, `DeleteBotButton`, `BotRoutineList`, `BotRoutineForm` and `BotComputerPanel`
 - `face` on the descriptors of `AgentProfile` and `AgentHandoff` draws a bot's face in place of the initials, and `requestedBy` on `ApprovalCard` names the bot that asks

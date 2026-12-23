@@ -18,6 +18,33 @@ describe("BotFacePicker", () => {
     expect(onChange).toHaveBeenLastCalledWith({ shape: "round", color: "violet" });
   });
 
+  it("sets the eyes, what the bot holds and the finish", async () => {
+    const onChange = vi.fn();
+    render(<BotFacePicker value={{ ...LOOK, item: "mail" }} onChange={onChange} />);
+    await userEvent.click(screen.getByText("More options"));
+    expect(screen.getByRole("radio", { name: "Oval" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Mail" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Flat" })).toBeChecked();
+    await userEvent.click(screen.getByRole("radio", { name: "Visor" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, item: "mail", eyes: "visor" });
+    await userEvent.click(screen.getByRole("radio", { name: "Sticker" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, item: "mail", finish: "sticker" });
+    await userEvent.click(screen.getByRole("radio", { name: "Nothing" }));
+    expect(onChange).toHaveBeenLastCalledWith(LOOK);
+  });
+
+  it("keeps the default name of an option the app did not translate", () => {
+    render(
+      <BotFacePicker
+        value={LOOK}
+        onChange={() => undefined}
+        labels={{ shapes: { round: "Redondo" } }}
+      />,
+    );
+    expect(screen.getByRole("radio", { name: "Redondo" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Heart" })).toBeInTheDocument();
+  });
+
   it("does not share a selection with another picker on the page", () => {
     render(
       <>
@@ -25,7 +52,8 @@ describe("BotFacePicker", () => {
         <BotFacePicker value={{ ...LOOK, shape: "dome" }} onChange={() => undefined} />
       </>,
     );
-    expect(screen.getAllByRole("radio", { checked: true })).toHaveLength(4);
+    expect(screen.getAllByRole("radio", { name: "Round", checked: true })).toHaveLength(1);
+    expect(screen.getAllByRole("radio", { name: "Blue", checked: true })).toHaveLength(2);
   });
 
   it("ignores clicks while disabled", async () => {

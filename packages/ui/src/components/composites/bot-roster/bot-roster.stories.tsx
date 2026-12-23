@@ -10,7 +10,7 @@ const BOTS: BotSummary[] = [
   {
     handle: "scout",
     name: "Scout",
-    face: { shape: "round", color: "blue" },
+    face: { shape: "heart", color: "pink", item: "search" },
     mood: "thinking",
     lastMessage: "Three launches this week mention background agents",
     lastMessageAt: "09:12",
@@ -19,7 +19,7 @@ const BOTS: BotSummary[] = [
   {
     handle: "quill",
     name: "Quill",
-    face: { shape: "drop", color: "violet" },
+    face: { shape: "drop", color: "violet", item: "pen" },
     mood: "waiting",
     lastMessage: "The draft is ready for you",
     lastMessageAt: "08:40",

@@ -10,19 +10,19 @@ const TEMPLATES: BotTemplate[] = [
     id: "scout",
     name: "Scout",
     role: "Watches the market for news",
-    face: { shape: "round", color: "blue" },
+    face: { shape: "heart", color: "pink", item: "search" },
   },
   {
     id: "quill",
     name: "Quill",
     role: "Turns findings into posts",
-    face: { shape: "drop", color: "violet" },
+    face: { shape: "drop", color: "violet", item: "pen" },
   },
   {
     id: "gauge",
     name: "Gauge",
     role: "Reads the numbers every Monday",
-    face: { shape: "dome", color: "green" },
+    face: { shape: "flower", color: "amber", eyes: "glasses", item: "chart" },
   },
 ];
 
