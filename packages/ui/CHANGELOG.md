@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0
+
+### Minor Changes
+
+- 3347027: `ChatComposer` and `AgentComposer` have one look: no divider, a round send button and a box that grows with its text up to `composerMaxHeight(window.innerHeight)`. `variant` only sets how tall it starts, two rows with `"default"` or one with `"compact"`, and `AgentComposer` now starts at one. `ModelSelector` takes `variant="quiet"`, the model name in small mono text for a composer's action row, and `ModelSelectorVariant` is exported. `ProgressChecklist` names the status of each step for screen readers (`statusLabels` translates the words) and reports the progress of the running step.
+
+  Fixes: Enter on an open `AgentComposer` menu picks the item without also sending it. A composer that was mounted hidden fits its text when it is shown. The Tailwind v3 preset no longer tints near-neutral colors pink. `Badge`, `DiffViewer` and the list `QuickActionChips` reach 4.5:1 in the default theme. Long titles in `TaskHeader` and labels in `RunningTasksPanel` wrap, long `DiffViewer` lines scroll, and `Sidebar` scrolls under its header and footer.
+
+- 66683d9: Add the components of a team of bots. `BotFace` draws a face with 7 shapes, 10 colors and 8 moods; `botFaceFor(handle)` gives a stable one and `botFaceSvg(look)` returns the same drawing as SVG text. Around it: `BotFacePicker`, `BotRoster`, `BotRosterItem`, `BotStatus`, `BotMessage`, `BotProfileForm`, `NewBotDialog`, `TeamRulesDialog`, `AutopilotSwitch`, `DeleteBotButton`, `BotRoutineList`, `BotRoutineForm` and `BotComputerPanel`. Every component takes data and callbacks, and its texts through `labels`. The motion is part of `styles.css` and is exported as `loopzero-ui/bot-face/animations.css`.
+
+  `AgentProfile` and `AgentHandoff` accept a `face` in place of initials, and `ApprovalCard` accepts `requestedBy`. `AgentComposer` accepts `menuTitles`, so an `@` that lists bots does not open a menu titled Files.
+
 ## 0.6.1
 
 ### Patch Changes
