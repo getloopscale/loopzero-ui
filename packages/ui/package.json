@@ -531,6 +531,10 @@
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"
     },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
     "./bot-face": {
       "types": "./dist/components/primitives/bot-face/index.d.ts",
       "import": "./dist/primitives/bot-face/index.js"

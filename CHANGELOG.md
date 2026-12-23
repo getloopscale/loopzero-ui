@@ -667,6 +667,7 @@
 
 ### Added
 
+- `loopzero-ui/theme`, an entry with the LoopScale theme, `ThemeProvider`, `ThemeScript`, `useTheme` and `defineTheme` and nothing else, for an app that mounts its own toasts
 - `stickToBottom` on `ChatThread`: the conversation follows its end, stops when the person scrolls up and offers a way back to the latest message. `virtualized` mounts only the messages near the screen (#50)
 - `locale` on `I18nProvider` reaches components that are already on the page. The built-in words of every component are in its catalogue, in English and Swedish, with plural forms (#51)
 - `preloadMarkdown()`, so a complete document is formatted on the first render (#49)

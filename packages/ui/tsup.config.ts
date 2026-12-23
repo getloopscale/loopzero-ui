@@ -313,6 +313,8 @@ export default defineConfig({
     // The app-level provider and the theme API without the barrel, whose slide and
     // whiteboard schemas build zod objects on load (getloopscale/loop-console#474).
     provider: "src/provider.ts",
+    // The brand theme alone, for an app that mounts its own toasts.
+    theme: "src/theme.ts",
     // Per-component entries (auto-discovered) — Brief #4 subpath
     // tree-shaking plan. The map is built from src/components/{primitives,
     // composites}/<name>/index.ts at config-load time so new components
