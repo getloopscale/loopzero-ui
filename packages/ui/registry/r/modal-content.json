@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "modal-content",
+  "type": "registry:lib",
+  "title": "ModalContent",
+  "description": "The content of a modal, which gives the focus back to what opened it.",
+  "dependencies": [
+    "@radix-ui/react-dialog"
+  ],
+  "files": [
+    {
+      "path": "lib/modal-content.client.tsx",
+      "type": "registry:lib",
+      "target": "lib/modal-content.client.tsx",
+      "content": "\"use client\";\n\nimport * as DialogPrimitive from \"@radix-ui/react-dialog\";\nimport { type ComponentPropsWithoutRef, type ElementRef, forwardRef, useRef } from \"react\";\n\n/**\n * The content of a modal, which gives the focus back to what had it before the modal opened.\n *\n * Radix returns the focus to its `Trigger` only. A modal opened by state has none, so the focus\n * fell to the page and a keyboard user started over from the top.\n */\nexport const ModalContent = forwardRef<\n  ElementRef<typeof DialogPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof DialogPrimitive.Content>\n>(({ onOpenAutoFocus, onCloseAutoFocus, ...props }, ref) => {\n  const opener = useRef<Element | null>(null);\n  return (\n    <DialogPrimitive.Content\n      ref={ref}\n      onOpenAutoFocus={(event) => {\n        opener.current = document.activeElement;\n        onOpenAutoFocus?.(event);\n      }}\n      onCloseAutoFocus={(event) => {\n        onCloseAutoFocus?.(event);\n        const target = opener.current;\n        if (event.defaultPrevented || !(target instanceof HTMLElement)) return;\n        if (target === document.body || !target.isConnected) return;\n        event.preventDefault();\n        target.focus();\n      }}\n      {...props}\n    />\n  );\n});\nModalContent.displayName = \"ModalContent\";\n"
+    }
+  ]
+}

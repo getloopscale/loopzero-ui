@@ -708,6 +708,7 @@
 
 ### Fixed
 
+- `Dialog`, `Sheet` and `ExportChatDialog` opened by state, with no `Trigger`, give the focus back to what opened them. It used to fall to the page, so a keyboard user started over from the top (#53)
 - `npx shadcn add` installs every registry item again. Items that use `env`, such as `chat-message`, stopped on a dependency named `node:fs`, and nine items listed packages they do not use. (#52)
 - `Markdown` shows a text that grows without `isStreaming` as one document again. In 0.11.0 each addition became a paragraph of its own
 - `lucide-react` 1.95 is accepted, for installers that hold back releases younger than a day

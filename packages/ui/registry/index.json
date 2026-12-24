@@ -955,6 +955,12 @@
       "description": "Multi-metric stacked usage card for PaaS dashboards. Renders N metrics (data transfer, requests, build minutes, seats, …) each with label + value/max + Progress bar. Supports custom per-metric formatter, over-quota warning, and a compact bars-only mode. PaaS-shape sibling of CostMeter."
     },
     {
+      "name": "modal-content",
+      "type": "registry:lib",
+      "title": "ModalContent",
+      "description": "The content of a modal, which gives the focus back to what opened it."
+    },
+    {
       "name": "use-async-action",
       "type": "registry:lib",
       "title": "useAsyncAction",

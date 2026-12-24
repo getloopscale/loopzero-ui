@@ -5,6 +5,7 @@ import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from "react
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { LabelText } from "../../../lib/i18n/label-text.client.js";
+import { ModalContent } from "../../../lib/modal-content.client.js";
 
 /**
  * Sheet — slide-in side panel built on Radix Dialog.
@@ -78,7 +79,7 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
   ({ className, children, hideCloseButton, closeLabel, side = "right", ...props }, ref) => (
     <DialogPrimitive.Portal>
       <Overlay />
-      <DialogPrimitive.Content
+      <ModalContent
         data-slot="sheet-content"
         ref={ref}
         className={cn(sheetVariants({ side }), className)}
@@ -98,7 +99,7 @@ const Content = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentPr
             <span className="sr-only">{closeLabel ?? <LabelText id="sheet.close" />}</span>
           </DialogPrimitive.Close>
         ) : null}
-      </DialogPrimitive.Content>
+      </ModalContent>
     </DialogPrimitive.Portal>
   ),
 );

@@ -7,6 +7,7 @@ import { forwardRef, useEffect, useId, useState } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { MessageKey } from "../../../lib/i18n/i18n.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { ModalContent } from "../../../lib/modal-content.client.js";
 import { useAsyncAction } from "../../../lib/use-async-action.js";
 
 /**
@@ -85,7 +86,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
       <DialogPrimitive.Root open={open} onOpenChange={close}>
         <DialogPrimitive.Portal>
           {/* It fills the screen, as the backdrop of its own card. */}
-          <DialogPrimitive.Content
+          <ModalContent
             data-slot="export-chat-dialog"
             ref={ref}
             aria-modal="true"
@@ -170,7 +171,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
                 </button>
               </div>
             </div>
-          </DialogPrimitive.Content>
+          </ModalContent>
         </DialogPrimitive.Portal>
       </DialogPrimitive.Root>
     );
