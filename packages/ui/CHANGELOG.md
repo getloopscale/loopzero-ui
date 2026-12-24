@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.2
+
+### Patch Changes
+
+- 75f5843: `Dialog`, `Sheet` and `ExportChatDialog` opened by state, with no `Trigger`, give the focus back to what opened them.
+
 ## 0.12.1
 
 ### Patch Changes
