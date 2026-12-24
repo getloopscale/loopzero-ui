@@ -7,7 +7,6 @@
   "dependencies": [
     "@radix-ui/react-dropdown-menu",
     "clsx",
-    "loopzero-ui",
     "lucide-react",
     "tailwind-merge",
     "valibot"

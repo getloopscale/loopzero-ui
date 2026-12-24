@@ -8,7 +8,6 @@
     "@types/hast"
   ],
   "dependencies": [
-    "hast",
     "hast-util-from-html",
     "katex",
     "unist-util-visit"

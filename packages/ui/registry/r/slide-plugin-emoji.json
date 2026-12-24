@@ -8,7 +8,6 @@
     "@types/hast"
   ],
   "dependencies": [
-    "hast",
     "unist-util-visit-parents"
   ],
   "registryDependencies": [

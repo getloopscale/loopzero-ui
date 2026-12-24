@@ -9,12 +9,9 @@
     "@types/mdast"
   ],
   "dependencies": [
-    "hast",
     "hast-util-from-html",
     "hast-util-sanitize",
     "hast-util-to-jsx-runtime",
-    "loopzero-ui",
-    "mdast",
     "mdast-util-from-markdown",
     "mdast-util-gfm",
     "mdast-util-to-hast",

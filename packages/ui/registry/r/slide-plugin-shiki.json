@@ -8,9 +8,7 @@
     "@types/hast"
   ],
   "dependencies": [
-    "hast",
     "hast-util-from-html",
-    "loopzero-ui",
     "shiki",
     "unist-util-visit"
   ],

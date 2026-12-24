@@ -708,6 +708,7 @@
 
 ### Fixed
 
+- `npx shadcn add` installs every registry item again. Items that use `env`, such as `chat-message`, stopped on a dependency named `node:fs`, and nine items listed packages they do not use. (#52)
 - `Markdown` shows a text that grows without `isStreaming` as one document again. In 0.11.0 each addition became a paragraph of its own
 - `lucide-react` 1.95 is accepted, for installers that hold back releases younger than a day
 - The published declarations resolve in a project with React 19 that checks its libraries, on TypeScript 5.9 and 7 (#45, #46, #47)

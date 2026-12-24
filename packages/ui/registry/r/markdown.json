@@ -9,11 +9,9 @@
     "@types/mdast"
   ],
   "dependencies": [
-    "hast",
     "hast-util-sanitize",
     "hast-util-to-jsx-runtime",
     "lucide-react",
-    "mdast",
     "mdast-util-from-markdown",
     "mdast-util-gfm",
     "mdast-util-to-hast",

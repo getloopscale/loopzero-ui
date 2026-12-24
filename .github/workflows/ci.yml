@@ -121,6 +121,23 @@ jobs:
               --lib es2023,dom,dom.iterable --module nodenext --moduleResolution nodenext \
               --skipLibCheck false --noUncheckedSideEffectImports consumer.ts
           done
+      # The copy-paste path has its own dependency lists, which nothing above installs. One name the
+      # package manager refuses stops `shadcn add` before it writes a file (#52). The items point at
+      # the published registry, so a local copy of this commit points at itself instead.
+      - name: Every registry item installs with shadcn add # zizmor: ignore[adhoc-packages]
+        run: |
+          site="$RUNNER_TEMP/registry" && mkdir -p "$RUNNER_TEMP/registry-app/src"
+          cp -r packages/ui/registry "$site"
+          sed -i 's|https://getloopscale.github.io/loopzero-ui/r/|http://127.0.0.1:4873/r/|g' "$site"/r/*.json
+          python3 -m http.server 4873 --bind 127.0.0.1 --directory "$site" > /dev/null 2>&1 &
+          cd "$RUNNER_TEMP/registry-app"
+          printf '%s' '{"private":true,"type":"module","dependencies":{"react":"^19.0.0","react-dom":"^19.0.0","tailwindcss":"^4.0.0"}}' > package.json
+          printf '%s' '{"compilerOptions":{"jsx":"react-jsx","paths":{"@/*":["./src/*"]}}}' > tsconfig.json
+          printf '%s' '@import "tailwindcss";' > src/index.css
+          printf '%s' '{"style":"new-york","rsc":false,"tsx":true,"tailwind":{"config":"","css":"src/index.css","baseColor":"neutral","cssVariables":true},"aliases":{"components":"@/components","utils":"@/lib/utils","ui":"@/components/ui","lib":"@/lib","hooks":"@/hooks"}}' > components.json
+          curl --silent --fail --retry 10 --retry-connrefused --output /dev/null http://127.0.0.1:4873/index.json
+          find "$site/r" -name '*.json' -printf 'http://127.0.0.1:4873/r/%f\n' | sort \
+            | npm_config_ignore_scripts=true xargs npx --yes shadcn@4.24.1 add --yes --overwrite
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-dist
