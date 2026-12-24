@@ -97,8 +97,8 @@ describe("UsageMeter — edge cases", () => {
     render(<UsageMeter metrics={[{ label: "X", value: 5, max: 0 }]} />);
     const bar = screen.getByRole("progressbar");
     const fill = bar.firstElementChild as HTMLElement;
-    expect(fill.style.width).toBe("0%");
-    expect(fill.style.width).not.toMatch(/NaN|Infinity/);
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("100%");
+    expect(fill.style.cssText).not.toMatch(/NaN|Infinity/);
   });
 
   it("compact mode hides label + value rows but keeps Progress bars", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Coins, TrendingDown, TrendingUp } from "lucide-react";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { type I18n, useI18n } from "../../../lib/i18n/index.js";
@@ -107,7 +107,7 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
           ) : null}
         </header>
         <div className="flex flex-wrap items-baseline gap-x-1.5">
-          <span className="font-display text-display-md text-foreground leading-none font-bold tabular-nums">
+          <span className="font-display text-display-md text-foreground leading-none font-semibold tabular-nums">
             {formatUsd(cost, formatNumber)}
           </span>
           {budget !== undefined ? (
@@ -129,10 +129,10 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
             >
               <div
                 className={cn(
-                  "h-full rounded-full transition-[width,background-color]",
+                  "h-full translate-x-[calc(var(--bar-rest)*-1)] rounded-full transition-[transform,translate,background-color] rtl:translate-x-[var(--bar-rest)]",
                   overBudget ? "bg-destructive" : ratio > 0.75 ? "bg-warning" : "bg-primary",
                 )}
-                style={{ width: `${Math.min(100, percent)}%` }}
+                style={{ "--bar-rest": `${Math.max(0, 100 - percent)}%` } as CSSProperties}
               />
             </div>
             <span className="text-label text-muted-foreground font-mono tabular-nums">

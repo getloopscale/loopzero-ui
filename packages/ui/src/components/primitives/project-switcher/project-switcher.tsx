@@ -67,7 +67,7 @@ const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(
     const content = (
       <>
         <span
-          className="bg-primary font-display text-primary-foreground grid size-8 shrink-0 place-items-center rounded-lg font-black"
+          className="bg-primary font-display text-primary-foreground grid size-8 shrink-0 place-items-center rounded-lg font-semibold"
           aria-hidden="true"
         >
           {inferredBrand}

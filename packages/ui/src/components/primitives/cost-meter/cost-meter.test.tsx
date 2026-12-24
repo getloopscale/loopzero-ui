@@ -24,7 +24,7 @@ describe("CostMeter", () => {
 
   it("marks over-budget state", () => {
     render(<CostMeter cost={120} budget={100} />);
-    expect(screen.getByText(/over!/)).toBeInTheDocument();
+    expect(screen.getByText(/of budget · over$/)).toBeInTheDocument();
   });
 
   it("names the budget bar", () => {
@@ -34,7 +34,7 @@ describe("CostMeter", () => {
 
   it("tells how far over the budget the cost is", () => {
     render(<CostMeter cost={120} budget={100} />);
-    expect(screen.getByText("120% of budget · over!")).toBeInTheDocument();
+    expect(screen.getByText("120% of budget · over")).toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
   });
 
@@ -56,5 +56,12 @@ describe("CostMeter", () => {
       </I18nProvider>,
     );
     expect(screen.getByRole("progressbar", { name: "Använd budget" })).toBeInTheDocument();
+  });
+
+  it("moves the fill of the budget bar without changing its width", () => {
+    render(<CostMeter cost={25} budget={100} />);
+    const fill = screen.getByRole("progressbar").firstElementChild as HTMLElement;
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("75%");
+    expect(fill.style.width).toBe("");
   });
 });

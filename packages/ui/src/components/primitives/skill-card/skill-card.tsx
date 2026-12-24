@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Sparkles, User, Users } from "lucide-react";
+import { BookOpen, Package, User, Users } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -15,7 +15,7 @@ export type SkillState = "enabled" | "disabled";
 
 const SOURCE_CONFIG: Record<SkillSource, { label: MessageKey; icon: IconComponent; tone: string }> =
   {
-    builtin: { label: "skillCard.builtin", icon: Sparkles, tone: "text-primary" },
+    builtin: { label: "skillCard.builtin", icon: Package, tone: "text-primary" },
     project: {
       label: "skillCard.project",
       icon: BookOpen,

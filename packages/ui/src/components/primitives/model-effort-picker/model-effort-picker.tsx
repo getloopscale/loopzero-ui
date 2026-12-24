@@ -1,7 +1,7 @@
 "use client";
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown, Sparkles } from "lucide-react";
+import { Check, ChevronDown, Cpu } from "lucide-react";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -73,7 +73,7 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
             {...props}
           >
             <span className="bg-primary/15 text-primary flex size-4 shrink-0 items-center justify-center rounded">
-              <Sparkles className="size-3" aria-hidden="true" />
+              <Cpu className="size-3" aria-hidden="true" />
             </span>
             <span className="text-foreground min-w-0 truncate font-medium" title={active?.name}>
               {activeName}
@@ -100,7 +100,7 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
               "data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out",
             )}
           >
-            <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 text-xs tracking-wide uppercase">
+            <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 font-mono text-xs tracking-wide uppercase">
               {t("modelEffortPicker.model")}
             </DropdownMenu.Label>
             {models.length === 0 ? (
@@ -138,7 +138,7 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
               ))}
             </DropdownMenu.RadioGroup>
             <DropdownMenu.Separator className="bg-border/60 my-1 h-px" />
-            <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 text-xs tracking-wide uppercase">
+            <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 font-mono text-xs tracking-wide uppercase">
               {t("modelEffortPicker.effort")}
             </DropdownMenu.Label>
             <DropdownMenu.RadioGroup

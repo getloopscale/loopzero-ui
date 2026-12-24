@@ -1,7 +1,7 @@
 "use client";
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown, Sparkles } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import type { BotFaceLook } from "../../../lib/bot-face/drawing.js";
@@ -75,7 +75,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ) : (
               <span
                 className={cn(
-                  "text-label grid size-7 shrink-0 place-items-center rounded-full font-mono font-bold",
+                  "text-label grid size-7 shrink-0 place-items-center rounded-full font-mono font-semibold",
                   TONE_CLASS[active.tone ?? "primary"],
                 )}
                 aria-hidden="true"
@@ -123,7 +123,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                   ) : (
                     <span
                       className={cn(
-                        "text-label mt-0.5 grid size-8 shrink-0 place-items-center rounded-full font-mono font-bold",
+                        "text-label mt-0.5 grid size-8 shrink-0 place-items-center rounded-full font-mono font-semibold",
                         TONE_CLASS[agent.tone ?? "muted"],
                       )}
                       aria-hidden="true"
@@ -135,8 +135,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-body-sm min-w-0 font-medium">{agent.name}</span>
                       {agent.badge ? (
-                        <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-1.5 py-0 font-mono uppercase">
-                          <Sparkles className="size-2.5" aria-hidden="true" />
+                        <span className="bg-accent text-accent-foreground text-label inline-flex items-center rounded-full px-1.5 py-0 font-mono uppercase">
                           {agent.badge}
                         </span>
                       ) : null}

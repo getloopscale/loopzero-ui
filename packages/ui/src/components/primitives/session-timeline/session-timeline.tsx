@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Clock, Coins, MessageSquare, Sparkles } from "lucide-react";
+import { ChevronRight, Clock, Coins, Cpu, MessageSquare } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -114,7 +114,7 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                       </span>
                       {s.model ? (
                         <span className="inline-flex min-w-0 items-center gap-1">
-                          <Sparkles className="size-3 shrink-0" aria-hidden="true" /> {s.model}
+                          <Cpu className="size-3 shrink-0" aria-hidden="true" /> {s.model}
                         </span>
                       ) : null}
                       {s.tokens ? (

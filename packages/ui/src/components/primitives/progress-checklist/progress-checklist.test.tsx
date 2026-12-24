@@ -74,4 +74,11 @@ describe("ProgressChecklist", () => {
     );
     expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("Klar: Read files");
   });
+
+  it("moves the fill of the running step without changing its width", () => {
+    render(<ProgressChecklist steps={steps} />);
+    const fill = screen.getByRole("progressbar").firstElementChild as HTMLElement;
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("40%");
+    expect(fill.style.width).toBe("");
+  });
 });

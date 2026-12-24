@@ -694,6 +694,8 @@
 
 ### Changed
 
+- The default look follows the LoopScale brand again: no sparkle icon stands for AI, uppercase labels are mono, bold stops at weight 600, `Badge.Dot` with `pulse` fades without a halo, "Copied" and "over" lost their exclamation marks
+- `Progress`, `CostMeter`, `ContextWindowBar` and `ProgressChecklist` move the fill of the bar with a transform and no longer set `width` on it
 - `lucide-react` is accepted from 1.16, for installers that hold back releases younger than a week
 - An app that renders a component without `I18nProvider` no longer downloads the Swedish words, about 11 kB compressed, and `ThemeProvider` from `loopzero-ui/provider` weighs 5 kB compressed instead of 50
 - The menus of approval mode, intent, model and theme use `menuitemradio`, and a row without a handler is text and not a disabled button

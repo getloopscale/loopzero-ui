@@ -22,7 +22,7 @@ describe("Progress — clamping", () => {
     const bar = screen.getByRole("progressbar");
     expect(bar).toHaveAttribute("aria-valuenow", "100");
     const fill = bar.firstElementChild as HTMLElement;
-    expect(fill.style.width).toBe("100%");
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("0%");
   });
 
   it("clamps value < 0 to 0", () => {
@@ -30,15 +30,15 @@ describe("Progress — clamping", () => {
     const bar = screen.getByRole("progressbar");
     expect(bar).toHaveAttribute("aria-valuenow", "0");
     const fill = bar.firstElementChild as HTMLElement;
-    expect(fill.style.width).toBe("0%");
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("100%");
   });
 
   it("max=0 produces no NaN in style", () => {
     render(<Progress value={5} max={0} aria-label="x" />);
     const bar = screen.getByRole("progressbar");
     const fill = bar.firstElementChild as HTMLElement;
-    expect(fill.style.width).toBe("0%");
-    expect(fill.style.width).not.toMatch(/NaN|Infinity/);
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("100%");
+    expect(fill.style.cssText).not.toMatch(/NaN|Infinity/);
   });
 });
 

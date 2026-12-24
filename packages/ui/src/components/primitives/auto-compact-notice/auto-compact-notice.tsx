@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, X } from "lucide-react";
+import { FoldVertical, X } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -58,7 +58,7 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
         )}
         {...props}
       >
-        <Sparkles className="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <FoldVertical className="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <div className="grid gap-1">
           <p className="text-body-sm text-foreground flex flex-wrap items-baseline gap-x-2 gap-y-1 font-medium">
             {title === undefined ? t("autoCompactNotice.title") : title}

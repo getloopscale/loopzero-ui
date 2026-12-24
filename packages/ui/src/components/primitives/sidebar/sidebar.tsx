@@ -74,7 +74,7 @@ const Section = forwardRef<HTMLDivElement, SectionProps>(
       {...props}
     >
       {title ? (
-        <p className="text-label-caps text-muted-foreground px-2 pb-1 font-sans [overflow-wrap:anywhere] uppercase">
+        <p className="text-label-caps text-muted-foreground px-2 pb-1 font-mono [overflow-wrap:anywhere] uppercase">
           {title}
         </p>
       ) : null}

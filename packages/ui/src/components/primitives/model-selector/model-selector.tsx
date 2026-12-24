@@ -1,7 +1,7 @@
 "use client";
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown, Sparkles } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -115,9 +115,6 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
                   <span className="flex shrink-0 items-center gap-2">
                     {opt.tag ? (
                       <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
-                        {opt.tag === "smart" ? (
-                          <Sparkles className="size-3" aria-hidden="true" />
-                        ) : null}
                         {opt.tag}
                       </span>
                     ) : null}

@@ -62,7 +62,7 @@ const TerminalPanel = forwardRef<HTMLDivElement, TerminalPanelProps>(
       >
         <header className="border-border/40 flex items-center gap-2 border-b px-3 py-2">
           <TerminalIcon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
-          <span className="text-label-caps text-muted-foreground min-w-0 font-sans tracking-wider [overflow-wrap:anywhere] uppercase">
+          <span className="text-label-caps text-muted-foreground min-w-0 font-mono tracking-wider [overflow-wrap:anywhere] uppercase">
             {title === undefined ? t("terminalPanel.title") : title}
           </span>
         </header>

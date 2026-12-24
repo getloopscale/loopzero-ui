@@ -288,7 +288,7 @@ const ChoicePrompt = forwardRef<HTMLElement, ChoicePromptProps>(
 
           {hasPreview ? (
             <div className="border-border/60 bg-muted/40 min-w-0 rounded-lg border p-3 [overflow-wrap:anywhere]">
-              <p className="text-label-caps text-muted-foreground mb-2 font-sans tracking-wider uppercase">
+              <p className="text-label-caps text-muted-foreground mb-2 font-mono tracking-wider uppercase">
                 {t("prompt.preview")}
               </p>
               {selectedPreview != null ? (

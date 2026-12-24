@@ -1,7 +1,7 @@
 "use client";
 
 import { TriangleAlert } from "lucide-react";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { type I18n, useI18n } from "../../../lib/i18n/index.js";
@@ -145,10 +145,10 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
         >
           <div
             className={cn(
-              "duration-base ease-out-soft h-full rounded-full transition-[width,background-color]",
+              "duration-base ease-out-soft h-full translate-x-[calc(var(--bar-rest)*-1)] rounded-full transition-[transform,translate,background-color] rtl:translate-x-[var(--bar-rest)]",
               barColor,
             )}
-            style={{ width: `${percent}%` }}
+            style={{ "--bar-rest": `${100 - percent}%` } as CSSProperties}
           />
         </div>
         {trailing ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { Bot } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -47,7 +47,7 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
           className="bg-primary/15 text-primary grid size-7 shrink-0 place-items-center rounded-full"
           aria-hidden="true"
         >
-          <Sparkles className="size-3.5" />
+          <Bot className="size-3.5" />
         </span>
         <span className="sr-only">{t("agentStreaming.responding")}</span>
         <div className="grid min-w-0 flex-1 gap-1">

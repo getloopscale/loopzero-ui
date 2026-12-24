@@ -1,11 +1,11 @@
 import {
   AlertCircle,
   Ban,
+  Bot,
   Eye,
   Network,
   Pencil,
   Rocket,
-  Sparkles,
   Terminal,
   Trash2,
 } from "lucide-react";
@@ -65,7 +65,7 @@ export const capabilityPresets = {
   bash: { id: "bash", label: "Run shell", icon: Terminal } as const,
   network: { id: "network", label: "Network", icon: Network } as const,
   deploy: { id: "deploy", label: "Deploy", icon: Rocket } as const,
-  llm: { id: "llm", label: "Sub-agents", icon: Sparkles } as const,
+  llm: { id: "llm", label: "Sub-agents", icon: Bot } as const,
 };
 
 const presetLabel = {

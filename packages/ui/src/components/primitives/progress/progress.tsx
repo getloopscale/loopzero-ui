@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
@@ -95,11 +95,11 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         ) : (
           <div
             className={cn(
-              "duration-base ease-out-soft h-full rounded-full transition-[width]",
+              "duration-base ease-out-soft h-full translate-x-[calc(var(--bar-rest)*-1)] rounded-full transition-transform rtl:translate-x-[var(--bar-rest)]",
               "motion-reduce:transition-none",
               fillClass,
             )}
-            style={{ width: `${percent}%` }}
+            style={{ "--bar-rest": `${100 - percent}%` } as CSSProperties}
           />
         )}
       </div>

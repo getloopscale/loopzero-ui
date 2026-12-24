@@ -23,7 +23,7 @@ describe("Badge", () => {
     );
     const dot = screen.getByText("Running").parentElement?.querySelector("span[aria-hidden]");
     expect(dot).not.toBeNull();
-    expect(dot?.className).toContain("animate-pulse-glow");
+    expect(dot).toHaveClass("animate-pulse");
     expect(dot?.className).toContain("bg-success");
   });
 

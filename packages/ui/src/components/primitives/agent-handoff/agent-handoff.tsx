@@ -46,7 +46,7 @@ function Avatar({ party }: { party: HandoffParty }) {
       ) : (
         <span
           className={cn(
-            "text-label grid size-7 shrink-0 place-items-center rounded-full font-mono font-bold",
+            "text-label grid size-7 shrink-0 place-items-center rounded-full font-mono font-semibold",
             TONE_CLASS[party.tone ?? "primary"],
           )}
           aria-hidden="true"

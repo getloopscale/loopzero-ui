@@ -84,4 +84,11 @@ describe("ContextWindowBar", () => {
     expect(screen.getByRole("progressbar")).toHaveAccessibleName(/av kontextfönstret används/);
     expect(screen.getByText("Kontext")).toBeInTheDocument();
   });
+
+  it("moves the fill without changing its width", () => {
+    render(<ContextWindowBar used={25} total={100} />);
+    const fill = screen.getByRole("progressbar").firstElementChild as HTMLElement;
+    expect(fill.style.getPropertyValue("--bar-rest")).toBe("75%");
+    expect(fill.style.width).toBe("");
+  });
 });

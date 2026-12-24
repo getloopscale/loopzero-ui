@@ -43,7 +43,7 @@ export const agent = {
   "contextWindowBar.used": "{percent} of context window used",
   "costMeter.budgetUsed": "Budget used",
   "costMeter.ofBudget": "of {budget}",
-  "costMeter.overBudget": "{percent} of budget · over!",
+  "costMeter.overBudget": "{percent} of budget · over",
   "costMeter.title": "Spend",
   "costMeter.withinBudget": "{percent} of budget used",
   "gatewayStatus.degraded": "Degraded",

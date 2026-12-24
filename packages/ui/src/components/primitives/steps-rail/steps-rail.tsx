@@ -65,7 +65,7 @@ const StepsRail = forwardRef<HTMLElement, StepsRailProps>(
                   <span className="sr-only">{t(STATE_LABEL[state])}: </span>
                   <span
                     className={cn(
-                      "text-code-sm grid min-h-7 min-w-7 place-items-center rounded-full border-2 text-center font-mono font-bold",
+                      "text-code-sm grid min-h-7 min-w-7 place-items-center rounded-full border-2 text-center font-mono font-semibold",
                       state === "complete" && "border-primary bg-primary text-primary-foreground",
                       state === "current" &&
                         "border-foreground bg-foreground text-background ring-foreground ring-offset-background ring-1 ring-offset-2",

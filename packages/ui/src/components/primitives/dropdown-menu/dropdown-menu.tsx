@@ -145,7 +145,7 @@ const Label = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Label>, LabelPr
       data-slot="dropdown-menu-label"
       ref={ref}
       className={cn(
-        "text-label-caps text-muted-foreground px-2 py-1.5 font-sans font-medium tracking-wider uppercase",
+        "text-label-caps text-muted-foreground px-2 py-1.5 font-mono font-medium tracking-wider uppercase",
         inset && "pl-8",
         className,
       )}

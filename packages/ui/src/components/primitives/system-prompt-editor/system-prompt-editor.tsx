@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Sparkles } from "lucide-react";
+import { RotateCcw, ScrollText } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId, useRef, useState } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -55,7 +55,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
       >
         <header className="border-border/40 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Sparkles className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <ScrollText className="text-primary size-4 shrink-0" aria-hidden="true" />
             <h3 id={titleId} className="font-display text-title-md min-w-0 tracking-tight">
               {title === undefined ? t("systemPromptEditor.title") : title}
             </h3>

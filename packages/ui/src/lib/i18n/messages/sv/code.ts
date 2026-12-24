@@ -61,7 +61,7 @@ export const code: Record<keyof typeof en, string> = {
   "codeReviewPanel.review": "Granskning",
   "codeReviewPanel.unknownFile": "{path} ingår inte i den här granskningen.",
   "codeReviewPanel.unstaged": "Ej köade",
-  "copyButton.copied": "Kopierat!",
+  "copyButton.copied": "Kopierat",
   "copyButton.copiedAnnouncement": "Kopierat till urklipp",
   "copyButton.copy": "Kopiera",
   "copyButton.failed": "Misslyckades",

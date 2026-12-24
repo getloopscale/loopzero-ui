@@ -236,7 +236,7 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
                   className="hover:bg-muted/30 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-3 px-4 py-1.5 leading-relaxed"
                 >
                   <span className="text-muted-foreground select-none">{line.timestamp}</span>
-                  <span className={cn("font-bold select-none", levelClasses[line.level])}>
+                  <span className={cn("font-semibold select-none", levelClasses[line.level])}>
                     [{t(levelTagKeys[line.level])}]
                   </span>
                   <span className={cn("[overflow-wrap:anywhere]", levelClasses[line.level])}>

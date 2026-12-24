@@ -126,7 +126,7 @@ const Header = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSecti
       data-slot="table-header"
       ref={ref}
       className={cn(
-        "border-border/40 text-label-caps text-muted-foreground border-b tracking-wider uppercase",
+        "border-border/40 text-label-caps text-muted-foreground border-b font-mono tracking-wider uppercase",
         className,
       )}
       {...props}

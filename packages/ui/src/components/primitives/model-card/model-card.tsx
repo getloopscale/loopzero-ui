@@ -1,4 +1,4 @@
-import { CalendarDays, Eye, GitBranch, Image, Sparkles, Wrench } from "lucide-react";
+import { Brain, CalendarDays, Eye, GitBranch, Image, Wrench } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -130,9 +130,6 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
           </div>
           {model.tag ? (
             <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
-              {typeof model.tag === "string" && model.tag.toLowerCase() === "smart" ? (
-                <Sparkles className="size-3 shrink-0" aria-hidden="true" />
-              ) : null}
               {model.tag}
             </span>
           ) : null}
@@ -236,7 +233,7 @@ ModelCard.displayName = "ModelCard";
 export const modelCapabilityPresets = {
   vision: { id: "vision", label: "Vision", icon: Image as IconComponent } as const,
   tools: { id: "tools", label: "Tool use", icon: Wrench } as const,
-  reasoning: { id: "reasoning", label: "Reasoning", icon: Sparkles } as const,
+  reasoning: { id: "reasoning", label: "Reasoning", icon: Brain } as const,
   fineTuning: { id: "ft", label: "Fine-tuning", icon: GitBranch } as const,
   multimodal: { id: "multimodal", label: "Multimodal", icon: Eye } as const,
 };

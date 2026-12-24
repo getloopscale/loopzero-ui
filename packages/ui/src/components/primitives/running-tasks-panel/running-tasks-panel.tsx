@@ -96,7 +96,7 @@ function Group({
   const t = useLabels();
   return (
     <div>
-      <h4 className="text-label-caps text-muted-foreground mb-2 font-sans tracking-wider uppercase">
+      <h4 className="text-label-caps text-muted-foreground mb-2 font-mono tracking-wider uppercase">
         {title}
       </h4>
       {items.length === 0 ? (

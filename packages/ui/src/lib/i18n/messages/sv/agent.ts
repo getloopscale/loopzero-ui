@@ -45,7 +45,7 @@ export const agent: Record<keyof typeof en, string> = {
   "contextWindowBar.used": "{percent} av kontextfönstret används",
   "costMeter.budgetUsed": "Använd budget",
   "costMeter.ofBudget": "av {budget}",
-  "costMeter.overBudget": "{percent} av budgeten · överskriden!",
+  "costMeter.overBudget": "{percent} av budgeten · överskriden",
   "costMeter.title": "Kostnad",
   "costMeter.withinBudget": "{percent} av budgeten använd",
   "gatewayStatus.degraded": "Störningar",

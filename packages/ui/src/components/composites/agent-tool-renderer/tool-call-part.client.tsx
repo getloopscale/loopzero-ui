@@ -123,7 +123,7 @@ export function ToolCallPart({ part }: ToolCallPartProps): JSX.Element {
         </div>
         <span
           className={cn(
-            "text-label-caps inline-flex shrink-0 items-center gap-1 tracking-wider uppercase",
+            "text-label-caps inline-flex shrink-0 items-center gap-1 font-mono tracking-wider uppercase",
             badge.tone,
           )}
         >

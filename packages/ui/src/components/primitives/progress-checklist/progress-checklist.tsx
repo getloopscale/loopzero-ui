@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, CircleDashed, Loader2 } from "lucide-react";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { MessageKey } from "../../../lib/i18n/index.js";
@@ -112,8 +112,8 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
                         aria-valuenow={percent}
                       >
                         <div
-                          className="bg-primary duration-base ease-out-soft h-full transition-[width]"
-                          style={{ width: `${percent}%` }}
+                          className="bg-primary duration-base ease-out-soft h-full translate-x-[calc(var(--bar-rest)*-1)] transition-transform rtl:translate-x-[var(--bar-rest)]"
+                          style={{ "--bar-rest": `${100 - percent}%` } as CSSProperties}
                         />
                       </div>
                     ) : null}

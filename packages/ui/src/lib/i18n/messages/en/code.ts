@@ -59,7 +59,7 @@ export const code = {
   "codeReviewPanel.review": "Review",
   "codeReviewPanel.unknownFile": "{path} is not part of this review.",
   "codeReviewPanel.unstaged": "Unstaged",
-  "copyButton.copied": "Copied!",
+  "copyButton.copied": "Copied",
   "copyButton.copiedAnnouncement": "Copied to clipboard",
   "copyButton.copy": "Copy",
   "copyButton.failed": "Failed",

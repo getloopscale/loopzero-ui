@@ -12,7 +12,7 @@ import { useLabels } from "../../../lib/i18n/use-labels.js";
  * Wraps the Clipboard API behind a button that:
  *   - Calls `navigator.clipboard.writeText(value)` on click
  *   - Swaps the icon (Copy → Check on success, Copy → X on failure)
- *   - Optionally swaps the visible `label` to "Copied!" / "Failed"
+ *   - Optionally swaps the visible `label` to "Copied" / "Failed"
  *   - Announces the state change via an `aria-live="polite"` sr-only region
  *   - Is named by `aria-label`, which defaults to "Copy" when there is no `label`
  *   - Reverts to idle after `feedbackDuration` ms (default 1500)

@@ -24,7 +24,7 @@ import { cn } from "../../../lib/cn.js";
 const badgeVariants = cva(
   [
     "inline-flex max-w-full items-center gap-1.5 overflow-clip rounded-full border whitespace-nowrap",
-    "font-sans tracking-wider uppercase",
+    "font-mono tracking-wider uppercase",
     "transition-colors",
   ],
   {
@@ -96,7 +96,7 @@ const Dot = forwardRef<HTMLSpanElement, BadgeDotProps>(
       className={cn(
         "inline-block size-1.5 rounded-full",
         toneClass[tone],
-        pulse && "animate-pulse-glow",
+        pulse && "animate-pulse",
         className,
       )}
       {...props}
