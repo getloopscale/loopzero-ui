@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.1
+
+### Patch Changes
+
+- f0ba686: `TopNav.ModeSwitcher` animates only its colors when the mode changes. It used to animate every property that changed, its shadow included.
+- f0ba686: A `ChatThread` with a fixed height no longer makes the page around it scroll. With `virtualized` and a long conversation, the page used to grow to the height of every message.
+
 ## 0.13.0
 
 ### Minor Changes
