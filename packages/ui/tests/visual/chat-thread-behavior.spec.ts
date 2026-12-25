@@ -36,6 +36,7 @@ const STYLE = `
   p { margin: 0; font: 16px/24px monospace }
   .thread { display: flex; flex-direction: column; position: relative; width: 500px; height: 400px }
   [role=log] { flex: 1; min-height: 0; overflow-y: auto }
+  .relative { position: relative }
   .flex.gap-6 { display: flex; flex-direction: column; gap: 24px }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden }
   button { position: absolute; bottom: 8px }
@@ -104,6 +105,14 @@ for (const virtualized of [false, true]) {
       const answer = page.locator("[role=log] p:not(.sr-only p)", { hasText: "word119" });
       await expect(answer).toBeInViewport();
       await expect(jump(page)).toHaveCount(0);
+    });
+
+    test("does not make the page around it scroll", async ({ page }) => {
+      await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollHeight - window.innerHeight,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
     });
 
     test("stops when the reader scrolls up, and the button goes back", async ({ page }) => {

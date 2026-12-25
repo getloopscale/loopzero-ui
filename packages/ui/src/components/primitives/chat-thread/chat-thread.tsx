@@ -116,7 +116,9 @@ function ScrollingThread({
           tabIndex={0}
           {...props}
           data-slot="chat-thread-scroller"
-          className="focus-visible:ring-ring min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-md focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+          // `relative` keeps visually hidden text inside the scroll area. Without it that text is
+          // placed at the end of the whole conversation and the page around the thread scrolls.
+          className="focus-visible:ring-ring relative min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-md focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
         >
           <div
             ref={contentRef}

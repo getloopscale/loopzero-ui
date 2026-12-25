@@ -51,7 +51,15 @@ export default defineConfig({
       animations: "disabled",
     },
   },
+  // The Ladle build, for `stories.spec.ts`.
+  webServer: {
+    command: "node_modules/.bin/ladle preview --host 127.0.0.1 --port 61100",
+    url: "http://127.0.0.1:61100",
+  },
   use: {
+    baseURL: "http://127.0.0.1:61100",
+    timezoneId: "UTC",
+    locale: "en-US",
     viewport: { width: 1280, height: 720 },
     actionTimeout: 5_000,
     navigationTimeout: 10_000,

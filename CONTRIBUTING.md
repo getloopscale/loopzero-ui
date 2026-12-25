@@ -125,8 +125,13 @@ pnpm test                # Vitest run
 pnpm build               # tsup → dist/
 pnpm test:contract       # tests that read the built dist/
 pnpm quality:a11y        # axe over every Ladle story
-pnpm ladle:build         # Ladle build (story smoke)
+pnpm ladle:build         # Ladle build, read by the visual tests
+pnpm quality:visual:docker  # screenshots of every story and theme, after ladle:build and build
 ```
+
+A change of look fails the visual tests. Run `pnpm ladle:build` and `pnpm quality:visual:update`,
+look at the images that changed, and commit them with the change. When CI fails, the `visual-diffs`
+artifact of the run has the expected image, the actual one and the difference.
 
 ---
 

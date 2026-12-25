@@ -226,7 +226,7 @@ const ModeSwitcher = forwardRef<HTMLDivElement, ModeSwitcherProps>(
               onClick={() => onChange?.(opt.value)}
               className={cn(
                 "text-body-sm rounded-md px-3 py-1.5 font-sans font-medium",
-                "duration-base ease-out-soft transition-all",
+                "duration-base ease-out-soft transition-colors",
                 "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                 isActive
                   ? "bg-card text-foreground shadow-sm"

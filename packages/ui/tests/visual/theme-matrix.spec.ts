@@ -6,13 +6,13 @@ import { expect, test } from "@playwright/test";
  * 5 surface fixtures × 10 built-in themes × 2 modes = 100 snapshots.
  *
  * Surfaces are inlined HTML pages that exercise the most representative
- * LoopZero UI token combinations. No Ladle dev server boot required — keeps
- * the gate self-contained, fast, and deterministic.
+ * LoopZero UI token combinations. They show the tokens of each theme and not the
+ * components, which `stories.spec.ts` covers.
  *
  * EC-1: `document.fonts.ready` awaited before each snapshot.
  * EC-2: `animations: 'disabled'` (set globally in playwright.config.ts).
  * EC-13: snapshots come from the Playwright image pinned in CI; run them with
- *   `pnpm quality:visual:docker` (see `tests/visual/README.md`).
+ *   `pnpm quality:visual:docker`.
  */
 
 interface ThemeScale {
