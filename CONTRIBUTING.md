@@ -130,7 +130,7 @@ pnpm quality:visual:docker  # screenshots of every story and theme, after ladle:
 ```
 
 A change of look fails the visual tests. Run `pnpm ladle:build` and `pnpm quality:visual:update`,
-look at the images that changed, and commit them with the change. When CI fails, the `visual-diffs`
+look at the images that changed, and commit them with the change. When CI fails, the `visual-diffs-<n>`
 artifact of the run has the expected image, the actual one and the difference.
 
 ---

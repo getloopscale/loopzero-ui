@@ -151,6 +151,11 @@ jobs:
     needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # The screenshots of every story took 8.5 minutes in one job (run 51766458584).
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     # The screenshots in tests/visual are only comparable when they come from the same fonts and
     # the same Chromium build. On the bare runner `system-ui` resolved to other fonts than on the
     # machine that wrote the baselines, and 80 of the 100 theme-matrix snapshots failed on text
@@ -175,14 +180,17 @@ jobs:
       # No `playwright install` step: the container image already holds the browsers and their
       # system libraries.
       - run: pnpm --filter=loopzero-ui quality:a11y
+        if: matrix.shard == 1
       # Before the screenshots: `tests/visual/stories.spec.ts` opens every story of this build.
       - run: pnpm --filter=loopzero-ui ladle:build
-      - run: pnpm --filter=loopzero-ui quality:visual
+      - run: pnpm --filter=loopzero-ui quality:visual --shard="${SHARD}/3"
+        env:
+          SHARD: ${{ matrix.shard }}
       # The expected, actual and diff images of each screenshot that failed.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: visual-diffs
+          name: visual-diffs-${{ matrix.shard }}
           path: packages/ui/test-results
           if-no-files-found: ignore
           retention-days: 7
