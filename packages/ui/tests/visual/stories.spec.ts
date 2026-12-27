@@ -43,6 +43,11 @@ for (const story of stories) {
       await page.locator("html[data-storyloaded]").waitFor();
       if (LATE[story]) await page.locator(LATE[story]).waitFor();
       await page.evaluate(() => document.fonts.ready);
+      // A release changes the number and nothing else on the page.
+      await page.evaluate(() => {
+        for (const version of document.querySelectorAll("[data-package-version]"))
+          version.textContent = "0.0.0";
+      });
 
       await expect.soft(page).toHaveScreenshot(`${story}-${mode}.png`, {
         fullPage: true,

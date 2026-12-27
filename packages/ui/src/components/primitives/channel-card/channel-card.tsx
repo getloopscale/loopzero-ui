@@ -180,7 +180,6 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
                 className={cn(
                   "border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60",
                   togglePending && "cursor-not-allowed opacity-60",
-                  enabled && "text-success hover:border-success hover:bg-card",
                 )}
               >
                 <Power className="size-3 shrink-0" aria-hidden="true" />

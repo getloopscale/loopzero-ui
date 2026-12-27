@@ -70,9 +70,11 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
         {heading ? (
           <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 border-b px-4 py-3">
             <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
-            <span className="text-label text-muted-foreground min-w-0 font-mono">
-              {t("sessionTimeline.count", { count: sessions.length })}
-            </span>
+            {sessions.length > 0 ? (
+              <span className="text-label text-muted-foreground min-w-0 font-mono">
+                {t("sessionTimeline.count", { count: sessions.length })}
+              </span>
+            ) : null}
           </header>
         ) : null}
         <ul className="divide-border/30 divide-y">
@@ -109,7 +111,12 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                         <Clock className="size-3 shrink-0" aria-hidden="true" />{" "}
                         <span className="min-w-0">
                           {s.startedAt}
-                          {s.duration ? <> · {s.duration}</> : null}
+                          {s.duration ? (
+                            <>
+                              {" "}
+                              <span className="ms-2">{s.duration}</span>
+                            </>
+                          ) : null}
                         </span>
                       </span>
                       {s.model ? (

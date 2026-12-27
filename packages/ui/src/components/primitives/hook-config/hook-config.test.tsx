@@ -16,6 +16,12 @@ describe("HookConfig", () => {
     expect(screen.getByText("say done")).toBeInTheDocument();
   });
 
+  it("says once that there are no hooks", () => {
+    render(<HookConfig hooks={[]} />);
+    expect(screen.getByText(/^No hooks yet/)).toBeInTheDocument();
+    expect(screen.queryByText("0 hooks")).not.toBeInTheDocument();
+  });
+
   it("does not fire onAdd with an empty command", async () => {
     const user = userEvent.setup();
     const onAdd = vi.fn();

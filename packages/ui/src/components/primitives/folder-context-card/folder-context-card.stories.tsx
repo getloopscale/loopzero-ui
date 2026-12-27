@@ -15,7 +15,7 @@ export const Tree: Story = () => (
         kind: "folder",
         open: true,
         children: [
-          { id: "claude", name: "Instructions · CLAUDE.md", kind: "file" },
+          { id: "claude", name: "Instructions, CLAUDE.md", kind: "file" },
           {
             id: "draft",
             name: "Drafts",

@@ -107,7 +107,7 @@ describe("TokenUsageChart props (M5-7)", () => {
 
   it("derives the header total via toUsageMetrics", () => {
     render(<TokenUsageChart points={[{ label: "x", input: 1000, output: 1000 }]} />);
-    expect(screen.getByText(/total · 2\.0k/)).toBeInTheDocument();
+    expect(screen.getByText(/total 2\.0k/)).toBeInTheDocument();
   });
 
   it("renders full-width stacked bars sharing the same x by default", () => {

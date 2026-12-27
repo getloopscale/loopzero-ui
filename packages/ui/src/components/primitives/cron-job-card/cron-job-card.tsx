@@ -94,25 +94,31 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
           </span>
         </header>
 
-        {/* The clamp sits inside the padding, or the third line shows through it. */}
-        <div className="bg-muted/60 text-code-sm text-foreground rounded-md px-3 py-2 font-mono">
-          <p className="line-clamp-2" title={job.prompt}>
-            {job.prompt}
-          </p>
-        </div>
+        <p className="text-body-sm text-foreground line-clamp-2" title={job.prompt}>
+          {job.prompt}
+        </p>
 
         <div className="text-label text-muted-foreground grid grid-cols-2 gap-3 font-mono">
           <span>
             {t("cronJobCard.last")}{" "}
             <span className="text-foreground">{job.lastRun ?? t("cronJobCard.never")}</span>
           </span>
-          <span>
-            {t("cronJobCard.next")} <span className="text-foreground">{job.nextRun ?? "—"}</span>
-          </span>
+          {job.nextRun ? (
+            <span>
+              {t("cronJobCard.next")} <span className="text-foreground">{job.nextRun}</span>
+            </span>
+          ) : null}
         </div>
 
         {job.lastResult ? (
-          <p className="text-body-sm text-muted-foreground">{job.lastResult}</p>
+          <p
+            className={cn(
+              "text-body-sm",
+              job.status === "failed" ? "text-destructive" : "text-muted-foreground",
+            )}
+          >
+            {job.lastResult}
+          </p>
         ) : null}
 
         {error ? (

@@ -7,8 +7,8 @@ export default { title: "Primitives / Files / ArtifactPreview" };
 export const Spreadsheet: Story = () => (
   <ArtifactPreview
     className="h-[420px] w-full max-w-3xl"
-    title="expense-report · XLSX"
-    source="Google Drive · synced 2m ago"
+    title="expense-report, XLSX"
+    source="Google Drive, synced 2m ago"
     onRefresh={() => undefined}
     onMaximize={() => undefined}
     onClose={() => undefined}

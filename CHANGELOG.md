@@ -694,6 +694,12 @@
 
 ### Changed
 
+- `ChatMessage` with `variant="contained"`, system messages and `SubAgentDispatch` no longer have a thick colored left edge
+- `ModelCard`, `RuleCard`, `MCPServerCard` and `SkillCard` keep the brand color for the selected item, and "Disconnect" in `ChannelCard` is neutral
+- Pieces of metadata are separated by space instead of a middle dot, in the components and in the built-in English and Swedish words
+- `HookConfig` and `SessionTimeline` explain what they are for when empty and no longer show a count of 0
+- `CronJobCard` shows the prompt in the interface font and leaves out the next run when there is none
+- `MCPServerCard` no longer offers to disconnect a server that is disconnected
 - The default look follows the LoopScale brand again: no sparkle icon stands for AI, uppercase labels are mono, bold stops at weight 600, `Badge.Dot` with `pulse` fades without a halo, "Copied" and "over" lost their exclamation marks
 - `TopNav.ModeSwitcher` animates only its colors when the mode changes
 - `Progress`, `CostMeter`, `ContextWindowBar` and `ProgressChecklist` move the fill of the bar with a transform and no longer set `width` on it
@@ -711,6 +717,8 @@
 
 ### Fixed
 
+- `CostMeter` writes the cents of amounts under $100 in full: "$42.20", where it showed "$42.2"
+- `CronJobCard` shows the result of a failed run, and `MCPServerCard` the message of a disconnected server, in the error color
 - `Progress`, `CostMeter`, `ContextWindowBar` and `ProgressChecklist` show the right share in an app without the package's classes in its CSS. Since 0.13.0 the bar was drawn full there (#54)
 - A `ChatThread` with a fixed height no longer makes the page around it scroll. With `virtualized` the page grew to the height of every message
 - `Dialog`, `Sheet` and `ExportChatDialog` opened by state, with no `Trigger`, give the focus back to what opened them. It used to fall to the page, so a keyboard user started over from the top (#53)

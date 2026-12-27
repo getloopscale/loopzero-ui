@@ -169,10 +169,9 @@ function MemoryRow({
           {memory.text}
         </p>
         {memory.source || memory.learnedAt ? (
-          <p className="text-body-sm text-muted-foreground">
-            {memory.source}
-            {memory.source && memory.learnedAt ? " · " : null}
-            {memory.learnedAt}
+          <p className="text-body-sm text-muted-foreground flex flex-wrap gap-x-3">
+            {memory.source ? <span>{memory.source}</span> : null}{" "}
+            {memory.learnedAt ? <span>{memory.learnedAt}</span> : null}
           </p>
         ) : null}
       </div>

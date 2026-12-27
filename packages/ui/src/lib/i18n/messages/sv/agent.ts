@@ -45,7 +45,7 @@ export const agent: Record<keyof typeof en, string> = {
   "contextWindowBar.used": "{percent} av kontextfönstret används",
   "costMeter.budgetUsed": "Använd budget",
   "costMeter.ofBudget": "av {budget}",
-  "costMeter.overBudget": "{percent} av budgeten · överskriden",
+  "costMeter.overBudget": "Över budget: {percent} använt",
   "costMeter.title": "Kostnad",
   "costMeter.withinBudget": "{percent} av budgeten använd",
   "gatewayStatus.degraded": "Störningar",
@@ -80,7 +80,8 @@ export const agent: Record<keyof typeof en, string> = {
   "sessionTimeline.completed": "Slutförd",
   "sessionTimeline.count.one": "{count} session",
   "sessionTimeline.count.other": "{count} sessioner",
-  "sessionTimeline.empty": "Inga sessioner ännu.",
+  "sessionTimeline.empty":
+    "Inga sessioner än. Tidigare körningar visas här med status och kostnad.",
   "sessionTimeline.failed": "Misslyckad",
   "sessionTimeline.messages.one": "{count} meddelande",
   "sessionTimeline.messages.other": "{count} meddelanden",
@@ -128,7 +129,7 @@ export const agent: Record<keyof typeof en, string> = {
   "tokenUsageChart.periods.other": "Tokenanvändning över {count} perioder",
   "tokenUsageChart.table": "Tokenanvändning per period",
   "tokenUsageChart.title": "Tokenanvändning",
-  "tokenUsageChart.total": "totalt · {total}",
+  "tokenUsageChart.total": "totalt {total}",
   "usageMeter.metric": "mått",
   "workLog.workedFor": "Arbetade i {duration}",
 };

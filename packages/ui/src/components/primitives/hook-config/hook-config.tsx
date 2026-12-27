@@ -153,9 +153,11 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               {title === undefined ? t("hookConfig.title") : title}
             </h3>
           </div>
-          <span className="text-label text-muted-foreground font-mono">
-            {t("hookConfig.count", { count: hooks.length })}
-          </span>
+          {hooks.length > 0 ? (
+            <span className="text-label text-muted-foreground font-mono">
+              {t("hookConfig.count", { count: hooks.length })}
+            </span>
+          ) : null}
         </header>
 
         {onAdd ? (

@@ -49,7 +49,7 @@ export const Scale: Story = () => (
 
     <section className="bg-card grid gap-3 rounded-2xl border p-6">
       <p className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
-        font-mono · code-md / code-sm
+        font-mono, code-md and code-sm
       </p>
       <pre
         {...scrollRegion("Code sample")}

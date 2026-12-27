@@ -78,9 +78,6 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
             <span className="text-foreground min-w-0 truncate font-medium" title={active?.name}>
               {activeName}
             </span>
-            <span className="text-muted-foreground" aria-hidden="true">
-              ·
-            </span>
             <span className="text-muted-foreground shrink-0">{effortLabel(effort)}</span>
             <ChevronDown
               className="text-muted-foreground size-3 shrink-0 transition-transform group-data-[state=open]:rotate-180"

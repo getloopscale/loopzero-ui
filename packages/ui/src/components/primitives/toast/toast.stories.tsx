@@ -17,7 +17,7 @@ function Trigger() {
           toast({
             variant: "info",
             title: "New deployment available",
-            description: "main · v1.4.2 ready to ship.",
+            description: "main, v1.4.2 ready to ship.",
           })
         }
       >

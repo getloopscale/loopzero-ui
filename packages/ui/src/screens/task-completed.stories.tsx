@@ -196,7 +196,7 @@ export const ExpenseReport: Story = () => {
         <ArtifactPreview
           className="rounded-none border-0"
           title="expense-report.csv"
-          source="Google Drive · /Reports"
+          source="Google Drive, /Reports"
           toolbar={
             <Button asChild size="sm" variant="secondary">
               <a

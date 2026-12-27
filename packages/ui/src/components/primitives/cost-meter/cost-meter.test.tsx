@@ -24,7 +24,7 @@ describe("CostMeter", () => {
 
   it("marks over-budget state", () => {
     render(<CostMeter cost={120} budget={100} />);
-    expect(screen.getByText(/of budget · over$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Over budget/)).toBeInTheDocument();
   });
 
   it("names the budget bar", () => {
@@ -34,7 +34,7 @@ describe("CostMeter", () => {
 
   it("tells how far over the budget the cost is", () => {
     render(<CostMeter cost={120} budget={100} />);
-    expect(screen.getByText("120% of budget · over")).toBeInTheDocument();
+    expect(screen.getByText("Over budget: 120% used")).toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
   });
 
@@ -44,9 +44,14 @@ describe("CostMeter", () => {
     expect(container).not.toHaveTextContent(/NaN|Infinity|∞/);
   });
 
+  it("writes the cents of an amount under 100 in full", () => {
+    render(<CostMeter cost={42.2} budget={50} />);
+    expect(screen.getByText("$42.20")).toBeInTheDocument();
+  });
+
   it("writes the sign of a falling cost", () => {
     render(<CostMeter cost={5} delta={{ value: -12.5, period: "vs last month" }} />);
-    expect(screen.getByText(/-\$12\.5/)).toBeInTheDocument();
+    expect(screen.getByText(/-\$12\.50/)).toBeInTheDocument();
   });
 
   it("speaks Swedish", () => {

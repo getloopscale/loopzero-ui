@@ -66,6 +66,6 @@ describe("MCPServerList empty and Swedish", () => {
       </I18nProvider>,
     );
     expect(screen.getByRole("group", { name: "Filtrera efter status" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "anslutna · 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "anslutna 1" })).toBeInTheDocument();
   });
 });

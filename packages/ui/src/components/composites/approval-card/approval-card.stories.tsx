@@ -8,7 +8,7 @@ export const Severities: Story = () => (
     <ApprovalCard
       severity="info"
       title="Run a new tool?"
-      request="Bash · git status"
+      request="git status"
       description="The agent wants to use a tool it has not used in this session yet."
       onApprove={() => undefined}
       onDeny={() => undefined}
@@ -17,7 +17,7 @@ export const Severities: Story = () => (
     <ApprovalCard
       severity="warning"
       title="Edit outside the workspace?"
-      request="Edit · ~/.zshrc"
+      request="~/.zshrc"
       description="This file is outside the project directory."
       onApprove={() => undefined}
       onDeny={() => undefined}
@@ -25,7 +25,7 @@ export const Severities: Story = () => (
     <ApprovalCard
       severity="destructive"
       title="Run destructive command?"
-      request="Bash · rm -rf node_modules"
+      request="rm -rf node_modules"
       description="This will permanently delete files."
       details={
         <code className="text-code-sm block font-mono whitespace-pre">

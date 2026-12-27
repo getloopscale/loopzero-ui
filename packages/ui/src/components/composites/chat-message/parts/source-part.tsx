@@ -63,9 +63,6 @@ export function SourceDocumentPart({ part }: SourceDocumentPartProps): JSX.Eleme
       <span className="text-foreground truncate" title={part.title}>
         {part.title}
       </span>
-      <span className="text-muted-foreground" aria-hidden="true">
-        ·
-      </span>
       <span className="text-muted-foreground max-w-[40%] truncate" title={part.mediaType}>
         {part.mediaType}
       </span>

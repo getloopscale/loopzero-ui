@@ -47,7 +47,7 @@ const AttachmentChip = forwardRef<HTMLDivElement, AttachmentChipProps>(
         </span>
         {attachment.size ? (
           <span className="max-w-[50%] shrink-0 truncate" title={attachment.size}>
-            · {attachment.size}
+            {attachment.size}
           </span>
         ) : null}
         {onRemove ? (

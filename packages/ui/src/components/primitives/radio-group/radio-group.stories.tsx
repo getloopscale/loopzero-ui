@@ -10,9 +10,9 @@ export const Plans: Story = () => {
   return (
     <RadioGroup value={v} onValueChange={setV} aria-label="Plan" className="max-w-sm">
       {[
-        { id: "starter", label: "Starter", hint: "Free · 1 project · 3 members" },
-        { id: "pro", label: "Pro", hint: "$29/mo · 3 projects · 10 members" },
-        { id: "team", label: "Team", hint: "$79/mo · 10 projects · 25 members" },
+        { id: "starter", label: "Starter", hint: "Free, 1 project, 3 members" },
+        { id: "pro", label: "Pro", hint: "$29/mo, 3 projects, 10 members" },
+        { id: "team", label: "Team", hint: "$79/mo, 10 projects, 25 members" },
       ].map((opt) => (
         <div key={opt.id} className="border-border/40 flex items-start gap-3 rounded-lg border p-3">
           <RadioGroup.Item value={opt.id} id={opt.id} className="mt-0.5" />

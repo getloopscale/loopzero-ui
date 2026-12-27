@@ -10,7 +10,7 @@ export const Basic: Story = () => (
   <Card className="max-w-md">
     <Card.Header>
       <Card.Title>acme-api</Card.Title>
-      <Card.Description>Production · main</Card.Description>
+      <Card.Description>Production, main</Card.Description>
     </Card.Header>
     <Card.Body>
       <p className="text-body-sm text-muted-foreground">

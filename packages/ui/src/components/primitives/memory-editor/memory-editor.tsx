@@ -114,7 +114,7 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
                 </span>
                 {active.modifiedAt ? (
                   <span className="text-label text-muted-foreground min-w-0 font-mono">
-                    · {active.modifiedAt}
+                    {active.modifiedAt}
                   </span>
                 ) : null}
               </div>

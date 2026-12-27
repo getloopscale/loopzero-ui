@@ -8,7 +8,7 @@ const SERVERS: MCPServer[] = [
   {
     id: "fs",
     name: "filesystem",
-    endpoint: "stdio · npx @modelcontextprotocol/server-filesystem",
+    endpoint: "npx @modelcontextprotocol/server-filesystem",
     status: "connected",
     tools: ["read_file", "write_file", "list_directory", "search_files"],
     resources: ["file:///workspace/**"],
@@ -16,7 +16,7 @@ const SERVERS: MCPServer[] = [
   {
     id: "pg",
     name: "postgres",
-    endpoint: "stdio · npx @modelcontextprotocol/server-postgres",
+    endpoint: "npx @modelcontextprotocol/server-postgres",
     status: "connected",
     tools: ["query", "schema", "explain"],
   },
@@ -31,7 +31,7 @@ const SERVERS: MCPServer[] = [
   {
     id: "linear",
     name: "linear",
-    endpoint: "stdio · npx @linear/mcp-server",
+    endpoint: "npx @linear/mcp-server",
     status: "disconnected",
     tools: [],
     message: "process exited with code 127 (binary not found)",

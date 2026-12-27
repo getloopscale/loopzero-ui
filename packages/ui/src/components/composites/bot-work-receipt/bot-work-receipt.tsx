@@ -106,9 +106,8 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
             >
               {summary}
             </h3>
-            <p className="text-muted-foreground">
-              {botName}
-              {time ? <> · {time}</> : null}
+            <p className="text-muted-foreground flex flex-wrap gap-x-3">
+              <span>{botName}</span> {time ? <span>{time}</span> : null}
             </p>
           </div>
           <div

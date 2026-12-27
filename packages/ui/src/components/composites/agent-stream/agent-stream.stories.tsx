@@ -56,7 +56,7 @@ const items: AgentStreamItem[] = [
     id: "p1",
     severity: "warning",
     title: "Edit outside default sandbox?",
-    request: "Edit · ~/.config/loopzero/tokens.css",
+    request: "~/.config/loopzero/tokens.css",
     description: "This file lives in your home directory.",
     onApprove: () => undefined,
     onDeny: () => undefined,

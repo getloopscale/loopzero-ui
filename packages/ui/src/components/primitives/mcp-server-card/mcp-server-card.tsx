@@ -29,7 +29,7 @@ export interface MCPServer {
 
 const STATUS_CONFIG: Record<MCPServerStatus, { label: MessageKey; class: string }> = {
   connected: { label: "mcpServerCard.connected", class: "border-success/40 text-success" },
-  starting: { label: "mcpServerCard.starting", class: "border-primary/40 text-primary" },
+  starting: { label: "mcpServerCard.starting", class: "border-info/40 text-info" },
   degraded: { label: "mcpServerCard.degraded", class: "border-warning/40 text-warning" },
   disconnected: {
     label: "mcpServerCard.disconnected",
@@ -56,6 +56,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
     const nameId = useId();
     const { pending, error, run } = useAsyncAction();
     const cfg = STATUS_CONFIG[server.status];
+    const canDisconnect = onDisconnect !== undefined && server.status !== "disconnected";
     return (
       <article
         data-slot="mcp-server-card"
@@ -68,7 +69,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
       >
         <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
           <div className="flex min-w-0 flex-1 basis-40 items-center gap-2">
-            <Server className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <Server className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <h4 id={nameId} className="text-body-sm text-foreground font-mono font-medium">
                 {server.name}
@@ -91,7 +92,12 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
         </header>
 
         {server.message ? (
-          <p className="border-warning/40 text-code-sm text-warning rounded-md border px-3 py-2 font-mono">
+          <p
+            className={cn(
+              "text-body-sm",
+              server.status === "disconnected" ? "text-destructive" : "text-warning",
+            )}
+          >
             {server.message}
           </p>
         ) : null}
@@ -123,7 +129,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
               {server.resources.map((r) => (
                 <span
                   key={r}
-                  className="bg-accent text-accent-foreground text-label inline-flex items-center rounded-md px-2 py-0.5 font-mono"
+                  className="bg-muted text-foreground text-label inline-flex items-center rounded-md px-2 py-0.5 font-mono"
                 >
                   {r}
                 </span>
@@ -138,7 +144,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
           </p>
         ) : null}
 
-        {onRestart || onDisconnect ? (
+        {onRestart || canDisconnect ? (
           <footer className="flex flex-wrap items-center justify-end gap-1.5">
             {onRestart ? (
               <button
@@ -152,7 +158,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
                 {t("mcpServerCard.restart")}
               </button>
             ) : null}
-            {onDisconnect ? (
+            {canDisconnect ? (
               <button
                 type="button"
                 onClick={() => run(() => onDisconnect(server.id))}

@@ -18,7 +18,7 @@ export const Default: Story = () => (
     </p>
     <ThemeScript />
     <p className="text-code-sm text-muted-foreground font-mono">
-      Default args: defaultTheme="loopscale" · defaultMode="dark" · storageKey="loopzero-ui:theme"
+      Default args: defaultTheme="loopscale", defaultMode="dark", storageKey="loopzero-ui:theme"
     </p>
   </div>
 );

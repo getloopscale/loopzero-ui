@@ -14,7 +14,7 @@ export const Default: Story = () => (
         name: "expense-report.xlsx",
         icon: FileSpreadsheet,
         size: "42 KB",
-        destination: "Google Drive · /Reports",
+        destination: "Google Drive, /Reports",
         href: "#",
       },
       {
@@ -22,7 +22,7 @@ export const Default: Story = () => (
         name: "summary.md",
         icon: FileText,
         size: "3 KB",
-        destination: "Local · ~/Downloads",
+        destination: "Local, ~/Downloads",
       },
     ]}
     cta={<Button size="sm">Open all</Button>}

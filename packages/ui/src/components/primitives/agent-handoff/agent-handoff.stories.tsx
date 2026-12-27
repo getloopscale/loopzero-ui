@@ -8,8 +8,8 @@ export const Chain: Story = () => (
     <AgentHandoff
       from={{ name: "planner", tone: "accent", initials: "PL" }}
       to={{ name: "coder", tone: "primary", initials: "CD" }}
-      reason="Plan complete · 7 steps · ready for implementation."
-      footer="10:01:32 · token budget transferred: 120k"
+      reason="Plan complete, 7 steps, ready for implementation."
+      footer="10:01:32, token budget transferred: 120k"
     />
     <AgentHandoff
       from={{ name: "coder", tone: "primary", initials: "CD" }}
@@ -21,7 +21,7 @@ export const Chain: Story = () => (
       from={{ name: "reviewer", tone: "info", initials: "RV" }}
       to={{ name: "deployer", tone: "success", initials: "OP" }}
       reason="LGTM. Ship it to staging."
-      footer="10:58:02 · gate passed"
+      footer="10:58:02, gate passed"
     />
   </div>
 );

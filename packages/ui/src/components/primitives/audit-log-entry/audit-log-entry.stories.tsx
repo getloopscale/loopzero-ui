@@ -28,7 +28,7 @@ const ENTRIES: AuditEntry[] = [
     target: "rm -rf /etc/secrets",
     timestamp: "10:02:14",
     severity: "warning",
-    detail: 'Matched permission rule "Bash · rm -rf* · deny".',
+    detail: 'Matched permission rule "deny Bash(rm -rf*)".',
   },
   {
     id: "4",

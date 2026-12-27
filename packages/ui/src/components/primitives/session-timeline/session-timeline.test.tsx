@@ -32,6 +32,12 @@ describe("SessionTimeline", () => {
     expect(screen.getByText("Debug deploy")).toBeInTheDocument();
   });
 
+  it("says once that there are no sessions", () => {
+    render(<SessionTimeline sessions={[]} />);
+    expect(screen.getByText(/^No sessions yet/)).toBeInTheDocument();
+    expect(screen.queryByText("0 sessions")).not.toBeInTheDocument();
+  });
+
   it("renders the status labels", () => {
     render(<SessionTimeline sessions={sessions} />);
     expect(screen.getByText("Completed")).toBeInTheDocument();

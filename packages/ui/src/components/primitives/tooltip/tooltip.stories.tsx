@@ -26,7 +26,7 @@ export const Sides: Story = () => (
       label={
         <div className="grid gap-1">
           <p className="font-bold">acme-api</p>
-          <p className="opacity-80">Production · main · v1.2.0</p>
+          <p className="opacity-80">Production, main, v1.2.0</p>
         </div>
       }
       side="left"

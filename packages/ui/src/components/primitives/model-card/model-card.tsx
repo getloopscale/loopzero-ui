@@ -129,7 +129,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
             </p>
           </div>
           {model.tag ? (
-            <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
+            <span className="border-border text-muted-foreground text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase">
               {model.tag}
             </span>
           ) : null}
@@ -195,7 +195,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
                   className={cn(
                     "text-label inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono",
                     cap.enabled
-                      ? "border-success/40 text-success"
+                      ? "border-border text-foreground"
                       : "bg-muted text-muted-foreground border-transparent",
                   )}
                 >

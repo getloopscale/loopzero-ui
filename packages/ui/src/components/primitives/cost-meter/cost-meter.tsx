@@ -25,7 +25,7 @@ const formatUsd = (
   signDisplay: "auto" | "always" = "auto",
 ) => {
   const size = Math.abs(n);
-  const digits = size >= 100 ? 0 : size >= 10 ? 1 : 2;
+  const digits = size >= 100 ? 0 : 2;
   return formatNumber(n, {
     style: "currency",
     currency: "USD",

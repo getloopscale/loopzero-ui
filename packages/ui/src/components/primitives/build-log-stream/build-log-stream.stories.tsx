@@ -61,7 +61,7 @@ const lines: LogLine[] = [
     id: "11",
     timestamp: "10:01:58",
     level: "success",
-    message: "deploy succeeded · 24s total",
+    message: "deploy succeeded, 24s total",
     source: "loopzero",
   },
 ];

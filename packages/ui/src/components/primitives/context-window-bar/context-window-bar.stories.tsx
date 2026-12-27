@@ -8,12 +8,12 @@ export const Levels: Story = () => (
     <ContextWindowBar
       used={32_400}
       total={200_000}
-      label="Context · Sonnet 4.6"
-      trailing="20% used, ~167k tokens remaining"
+      label="Context, Sonnet 4.6"
+      trailing="~168k tokens left"
     />
-    <ContextWindowBar used={156_000} total={200_000} label="Context · approaching warning" />
-    <ContextWindowBar used={186_000} total={200_000} label="Context · danger zone" />
-    <ContextWindowBar used={56_000} total={1_000_000} label="Context · Opus 4.7 (1M)" />
+    <ContextWindowBar used={156_000} total={200_000} label="Context near the warning" />
+    <ContextWindowBar used={186_000} total={200_000} label="Context almost full" />
+    <ContextWindowBar used={56_000} total={1_000_000} label="Context, Opus 4.7 (1M)" />
     <ContextWindowBar used={12_000} total={200_000} compact />
   </div>
 );

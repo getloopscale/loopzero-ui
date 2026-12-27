@@ -16,11 +16,11 @@ export const States: Story = () => {
       </div>
       <div className="flex items-center gap-2">
         <Checkbox id="on" checked={a} onCheckedChange={(v) => setA(v === true)} />
-        <Label htmlFor="on">Controlled · checked</Label>
+        <Label htmlFor="on">Controlled, checked</Label>
       </div>
       <div className="flex items-center gap-2">
         <Checkbox id="indet" checked={b} onCheckedChange={(v) => setB(v)} />
-        <Label htmlFor="indet">Tri-state · indeterminate</Label>
+        <Label htmlFor="indet">Tri-state, indeterminate</Label>
       </div>
       <div className="flex items-center gap-2">
         <Checkbox id="disabled" disabled />

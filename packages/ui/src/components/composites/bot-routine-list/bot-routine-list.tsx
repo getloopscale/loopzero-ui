@@ -145,10 +145,10 @@ function RoutineRow({ routine, held, onRun, onEnabledChange, onRemove, text }: R
       </p>
       <p className="text-body-sm text-muted-foreground flex min-w-0 items-start gap-1.5">
         {StartIcon ? <StartIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> : null}
-        <span className="min-w-0">
-          {[routine.schedule, routine.timezone, enabled ? undefined : text.paused]
-            .filter(Boolean)
-            .join(" · ")}
+        <span className="flex min-w-0 flex-wrap gap-x-3">
+          <span>{routine.schedule}</span>{" "}
+          {routine.timezone ? <span>{routine.timezone}</span> : null}{" "}
+          {enabled ? null : <span>{text.paused}</span>}
         </span>
       </p>
       {routine.webhookUrl ? (

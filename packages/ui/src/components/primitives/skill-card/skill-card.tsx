@@ -15,13 +15,13 @@ export type SkillState = "enabled" | "disabled";
 
 const SOURCE_CONFIG: Record<SkillSource, { label: MessageKey; icon: IconComponent; tone: string }> =
   {
-    builtin: { label: "skillCard.builtin", icon: Package, tone: "text-primary" },
+    builtin: { label: "skillCard.builtin", icon: Package, tone: "text-muted-foreground" },
     project: {
       label: "skillCard.project",
       icon: BookOpen,
-      tone: "bg-accent text-accent-foreground",
+      tone: "text-muted-foreground",
     },
-    user: { label: "skillCard.user", icon: User, tone: "text-info" },
+    user: { label: "skillCard.user", icon: User, tone: "text-muted-foreground" },
     plugin: { label: "skillCard.plugin", icon: Users, tone: "text-muted-foreground" },
   };
 

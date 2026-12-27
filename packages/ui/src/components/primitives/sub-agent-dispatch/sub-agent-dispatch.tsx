@@ -72,7 +72,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
         data-slot="sub-agent-dispatch"
         ref={ref}
         className={cn(
-          "border-primary/30 border-l-primary bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border border-l-2 px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
@@ -87,7 +87,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
             <span className="text-code-sm text-primary min-w-0 font-mono">{run.agent}</span>
             {run.duration ? (
               <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
-                · {run.duration}
+                {run.duration}
               </span>
             ) : null}
           </div>

@@ -10,7 +10,7 @@ export const Default: Story = () => (
     <ContextCard
       icon={Wrench}
       title="Tools used"
-      description="bash · read_file · edit_file · search"
+      description="bash, read_file, edit_file, search"
     />
     <ContextCard
       icon={BookOpen}

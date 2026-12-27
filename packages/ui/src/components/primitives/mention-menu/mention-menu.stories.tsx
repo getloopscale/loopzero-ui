@@ -32,7 +32,7 @@ export const Files: Story = () => (
         {
           id: "1",
           label: "src/components/AlignmentGrid.tsx",
-          description: "modified · +85 −12",
+          description: "modified +85 −12",
           icon: FileText,
         },
         {
@@ -44,7 +44,7 @@ export const Files: Story = () => (
         {
           id: "3",
           label: "src/styles/tokens.css",
-          description: "modified · +2 −1",
+          description: "modified +2 −1",
           icon: FileText,
         },
       ]}

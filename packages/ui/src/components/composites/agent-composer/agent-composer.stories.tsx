@@ -21,11 +21,11 @@ const FILES = [
   {
     id: "1",
     label: "src/components/AlignmentGrid.tsx",
-    description: "modified · +85 −12",
+    description: "modified +85 −12",
     icon: FileText,
   },
   { id: "2", label: "src/components/PanelGrid.tsx", description: "new", icon: FileText },
-  { id: "3", label: "src/styles/tokens.css", description: "modified · +2 −1", icon: FileText },
+  { id: "3", label: "src/styles/tokens.css", description: "modified +2 −1", icon: FileText },
 ];
 
 const MEMORIES = [

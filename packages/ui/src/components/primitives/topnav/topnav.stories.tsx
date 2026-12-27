@@ -34,7 +34,7 @@ export const Default: Story = () => {
         </TopNav.Center>
         <TopNav.Right>
           <Badge variant="success" className="hidden sm:inline-flex">
-            <Badge.Dot tone="success" pulse /> production · main
+            <Badge.Dot tone="success" pulse /> production, main
           </Badge>
           <Button size="icon" variant="ghost" aria-label="Branch">
             <GitBranch />

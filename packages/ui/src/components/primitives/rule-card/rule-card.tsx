@@ -20,12 +20,12 @@ const SCOPE_CONFIG: Record<RuleScope, { label: MessageKey; icon: IconComponent; 
   global: {
     label: "ruleCard.global",
     icon: Globe,
-    class: "border-primary/40 bg-card text-primary",
+    class: "border-border bg-card text-muted-foreground",
   },
   project: {
     label: "ruleCard.project",
     icon: FolderOpen,
-    class: "border-accent bg-accent text-accent-foreground",
+    class: "border-border bg-card text-muted-foreground",
   },
 };
 
@@ -111,7 +111,7 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
           </p>
         ) : null}
         <footer className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             {rule.tags?.map((tag) => (
               <span
                 key={tag}
@@ -122,7 +122,6 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
             ))}
             {rule.updatedAt ? (
               <span className="text-label text-muted-foreground font-mono tabular-nums">
-                {rule.tags?.length ? "· " : null}
                 {rule.updatedAt}
               </span>
             ) : null}

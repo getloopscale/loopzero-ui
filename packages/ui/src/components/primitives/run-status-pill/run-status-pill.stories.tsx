@@ -22,7 +22,7 @@ export const AllStates: Story = () => (
 );
 
 export const WithDetail: Story = () => (
-  <RunStatusPill status="finished" detail="3.2s · 1.4k tokens" />
+  <RunStatusPill status="finished" detail="3.2s, 1.4k tokens" />
 );
 
 export const LongDetail: Story = () => (

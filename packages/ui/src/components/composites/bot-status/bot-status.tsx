@@ -63,8 +63,9 @@ const BotStatus = forwardRef<HTMLDivElement, BotStatusProps>(
             {sentence}
           </span>
           {detail ? (
-            <span className={cn("text-muted-foreground", !badge && "block")}>
-              {badge ? ` · ${detail}` : detail}
+            <span className={cn("text-muted-foreground", badge ? "ms-2" : "block")}>
+              {badge ? " " : null}
+              {detail}
             </span>
           ) : null}
         </p>

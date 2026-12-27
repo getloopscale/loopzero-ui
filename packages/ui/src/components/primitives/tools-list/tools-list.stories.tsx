@@ -50,7 +50,7 @@ const INITIAL: ToolEntry[] = [
   {
     id: "mcp_pg",
     name: "postgres.query",
-    source: "mcp · postgres",
+    source: "postgres (MCP)",
     icon: Wrench,
     description: "Query the Postgres MCP server.",
     enablement: "ask",

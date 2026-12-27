@@ -94,13 +94,12 @@ export const RunStatusPill = forwardRef<HTMLSpanElement, RunStatusPillProps>(
         {...rest}
       >
         <Icon className={cn("size-3 shrink-0", meta.spin && "animate-spin")} aria-hidden />
-        <span>{t(meta.label)}</span>
+        <span>{t(meta.label)}</span>{" "}
         {detail !== undefined && detail.length > 0 && (
           <span
             className="text-muted-foreground min-w-0 shrink-[999]"
             data-testid="run-status-detail"
           >
-            {" · "}
             {detail}
           </span>
         )}

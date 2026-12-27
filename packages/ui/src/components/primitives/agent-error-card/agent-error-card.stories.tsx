@@ -35,7 +35,7 @@ export const Kinds: Story = () => (
     <AgentErrorCard
       kind="tool-failure"
       title="Tool failed"
-      detail="Bash · exit 137 — process killed (OOM)"
+      detail="Bash, exit 137 — process killed (OOM)"
       actions={<Button size="sm">Retry</Button>}
     />
     <AgentErrorCard
