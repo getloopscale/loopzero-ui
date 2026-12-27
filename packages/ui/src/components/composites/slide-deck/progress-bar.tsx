@@ -1,9 +1,10 @@
 "use client";
 
+import type { FC } from "react";
 /**
  * `<SlideDeck.ProgressBar>` — horizontal HTML5 progress element.
  */
-import type { FC } from "react";
+import { cn } from "../../../lib/cn.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { useDeckContext } from "./context.js";
 
@@ -20,12 +21,15 @@ export const ProgressBar: FC<ProgressBarProps> = ({ className }) => {
   return (
     <progress
       data-slot="progress-bar"
-      className={["loopzero-slide-deck-progress", className].filter(Boolean).join(" ")}
+      // The browser's own bar is green on gray in every theme, so each engine's parts get a color here.
+      className={cn(
+        "loopzero-slide-deck-progress bg-muted h-1 appearance-none overflow-hidden rounded-full border-0",
+        "[&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary [&::-moz-progress-bar]:bg-primary",
+        className,
+      )}
       data-loopzero-slide-deck-progress
       value={value}
       max={max}
-      // The browser draws this element, and its own green is not a color of any theme.
-      style={{ accentColor: "var(--primary, currentColor)" }}
       aria-label={t("slideDeck.progress")}
     />
   );

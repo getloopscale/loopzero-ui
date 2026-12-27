@@ -167,9 +167,11 @@ export function MentionMenu({
           <TriggerIcon className="size-3" aria-hidden="true" />
           {resolvedTitle}
         </span>
-        <span className="text-label text-muted-foreground font-mono tabular-nums">
-          {items.length}
-        </span>
+        {items.length > 0 ? (
+          <span className="text-label text-muted-foreground font-mono tabular-nums">
+            {items.length}
+          </span>
+        ) : null}
       </div>
       {items.length === 0 ? (
         <div role="status" className="text-body-sm text-muted-foreground px-3 py-4">

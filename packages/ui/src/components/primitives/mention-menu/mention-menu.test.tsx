@@ -52,6 +52,7 @@ describe("MentionMenu", () => {
       />,
     );
     expect(screen.getByText("Nothing here")).toBeInTheDocument();
+    expect(screen.queryByText("0")).not.toBeInTheDocument();
   });
 
   it("calls onSelect when an item is clicked", async () => {

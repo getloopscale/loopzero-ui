@@ -21,6 +21,12 @@ describe("TokenUsageChart", () => {
     expect(screen.getByText("Output")).toBeInTheDocument();
   });
 
+  it("says there is no usage once, without a total of 0", () => {
+    render(<TokenUsageChart points={[]} />);
+    expect(screen.getByText("No usage yet.")).toBeInTheDocument();
+    expect(screen.queryByText(/total/i)).not.toBeInTheDocument();
+  });
+
   it("can hide the legend via showLegend=false", () => {
     render(<TokenUsageChart points={points} showLegend={false} />);
     // Legend text disappears; the sr-only table header "Input tokens" is the

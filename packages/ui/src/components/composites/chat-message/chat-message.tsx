@@ -138,8 +138,8 @@ export const ChatMessageContent = forwardRef<HTMLDivElement, ChatMessageContentP
         // Assistant card
         variant === "contained" &&
           "group-[.is-assistant]:border-border/40 group-[.is-assistant]:bg-card group-[.is-assistant]:rounded-2xl group-[.is-assistant]:rounded-tl-md group-[.is-assistant]:border group-[.is-assistant]:px-5 group-[.is-assistant]:py-4 group-[.is-assistant]:shadow-sm",
-        // System callout — accent-deep border
-        "group-[.is-system]:border-accent-deep/40 group-[.is-system]:bg-accent/10 group-[.is-system]:text-body-sm group-[.is-system]:rounded-lg group-[.is-system]:border group-[.is-system]:px-4 group-[.is-system]:py-2",
+        // System callout: neutral, because the brand color marks what is selected or running
+        "group-[.is-system]:border-border/40 group-[.is-system]:bg-muted/40 group-[.is-system]:text-body-sm group-[.is-system]:rounded-lg group-[.is-system]:border group-[.is-system]:px-4 group-[.is-system]:py-2",
         "group-[.is-assistant]:text-foreground group-[.is-user]:text-secondary-foreground",
         className,
       )}

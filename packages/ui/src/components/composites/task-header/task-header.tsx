@@ -73,7 +73,7 @@ const TaskHeader = forwardRef<HTMLElement, TaskHeaderProps>(
         )}
         {...props}
       >
-        <div className="flex min-w-0 flex-1 basis-40 items-center gap-2">
+        <div className="flex min-w-0 flex-1 basis-56 items-center gap-2">
           <h2 className="font-display text-title-md min-w-0 tracking-tight">{title}</h2>
           {onToggle ? (
             <button

@@ -139,9 +139,11 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
           ) : (
             <span />
           )}
-          <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
-            {t("tokenUsageChart.total", { total: tokens(total) })}
-          </span>
+          {barCount > 0 ? (
+            <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
+              {t("tokenUsageChart.total", { total: tokens(total) })}
+            </span>
+          ) : null}
         </header>
         {barCount === 0 ? (
           <p className="text-body-sm text-muted-foreground py-8 text-center">{t("usage.empty")}</p>

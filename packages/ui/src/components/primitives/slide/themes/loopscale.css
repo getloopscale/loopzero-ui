@@ -98,6 +98,15 @@
   margin: 0 0 0.75em 0;
   padding-left: 1.5em;
 }
+/* A CSS reset, such as Tailwind's, removes the markers. */
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] ul {
+  list-style: disc;
+}
+
+.loopzero-slide[data-loopzero-slide-theme="loopscale"] ol {
+  list-style: decimal;
+}
+
 .loopzero-slide[data-loopzero-slide-theme="loopscale"] li {
   margin: 0.25em 0;
 }
