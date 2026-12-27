@@ -145,10 +145,16 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
         >
           <div
             className={cn(
-              "duration-base ease-out-soft h-full translate-x-[calc(var(--bar-rest)*-1)] rounded-full transition-[transform,translate,background-color] rtl:translate-x-[var(--bar-rest)]",
+              "duration-base ease-out-soft h-full rounded-full transition-[transform,translate,background-color] rtl:[--bar-side:1]",
               barColor,
             )}
-            style={{ "--bar-rest": `${100 - percent}%` } as CSSProperties}
+            // The position is inline so that an app without the class still shows the right share.
+            style={
+              {
+                "--bar-rest": `${100 - percent}%`,
+                translate: "calc(var(--bar-rest) * var(--bar-side, -1))",
+              } as CSSProperties
+            }
           />
         </div>
         {trailing ? (

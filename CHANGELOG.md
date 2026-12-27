@@ -711,6 +711,7 @@
 
 ### Fixed
 
+- `Progress`, `CostMeter`, `ContextWindowBar` and `ProgressChecklist` show the right share in an app without the package's classes in its CSS. Since 0.13.0 the bar was drawn full there (#54)
 - A `ChatThread` with a fixed height no longer makes the page around it scroll. With `virtualized` the page grew to the height of every message
 - `Dialog`, `Sheet` and `ExportChatDialog` opened by state, with no `Trigger`, give the focus back to what opened them. It used to fall to the page, so a keyboard user started over from the top (#53)
 - `npx shadcn add` installs every registry item again. Items that use `env`, such as `chat-message`, stopped on a dependency named `node:fs`, and nine items listed packages they do not use. (#52)

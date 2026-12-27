@@ -112,8 +112,14 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
                         aria-valuenow={percent}
                       >
                         <div
-                          className="bg-primary duration-base ease-out-soft h-full translate-x-[calc(var(--bar-rest)*-1)] transition-transform rtl:translate-x-[var(--bar-rest)]"
-                          style={{ "--bar-rest": `${100 - percent}%` } as CSSProperties}
+                          className="bg-primary duration-base ease-out-soft h-full transition-transform rtl:[--bar-side:1]"
+                          // The position is inline so that an app without the class still shows the right share.
+                          style={
+                            {
+                              "--bar-rest": `${100 - percent}%`,
+                              translate: "calc(var(--bar-rest) * var(--bar-side, -1))",
+                            } as CSSProperties
+                          }
                         />
                       </div>
                     ) : null}

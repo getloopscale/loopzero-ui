@@ -129,10 +129,16 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
             >
               <div
                 className={cn(
-                  "h-full translate-x-[calc(var(--bar-rest)*-1)] rounded-full transition-[transform,translate,background-color] rtl:translate-x-[var(--bar-rest)]",
+                  "h-full rounded-full transition-[transform,translate,background-color] rtl:[--bar-side:1]",
                   overBudget ? "bg-destructive" : ratio > 0.75 ? "bg-warning" : "bg-primary",
                 )}
-                style={{ "--bar-rest": `${Math.max(0, 100 - percent)}%` } as CSSProperties}
+                // The position is inline so that an app without the class still shows the right share.
+                style={
+                  {
+                    "--bar-rest": `${Math.max(0, 100 - percent)}%`,
+                    translate: "calc(var(--bar-rest) * var(--bar-side, -1))",
+                  } as CSSProperties
+                }
               />
             </div>
             <span className="text-label text-muted-foreground font-mono tabular-nums">
