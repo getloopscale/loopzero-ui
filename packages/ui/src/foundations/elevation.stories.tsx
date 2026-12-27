@@ -13,9 +13,6 @@ const SHADOWS = [
 export const Levels: Story = () => (
   <div className="grid grid-cols-[minmax(0,1fr)] gap-8 [overflow-wrap:anywhere]">
     <header className="grid gap-1">
-      <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
-        foundations / elevation
-      </p>
       <h1 className="font-display text-display-md tracking-tight">Elevation</h1>
       <p className="text-body-md text-muted-foreground">
         Surfaces are flat. Depth comes from two background steps (background, card) and a 1px

@@ -47,9 +47,9 @@ const MODE_KEY = {
 } as const satisfies Record<SessionMode, MessageKey>;
 
 const MODE_CLASS: Record<SessionMode, string> = {
-  chat: "bg-primary/15 text-primary",
-  code: "bg-success/15 text-success",
-  infra: "bg-accent text-accent-foreground",
+  chat: "bg-muted text-muted-foreground",
+  code: "bg-muted text-muted-foreground",
+  infra: "bg-muted text-muted-foreground",
 };
 
 function StatusMark({ status, label }: { status: SessionRunStatus; label: string }) {

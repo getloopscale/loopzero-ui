@@ -53,9 +53,11 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
         {heading ? (
           <header className="border-border/40 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
             <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
-            <span className="text-label text-muted-foreground font-mono">
-              <LabelText id="toolsList.count" params={{ count: tools.length }} />
-            </span>
+            {tools.length > 0 ? (
+              <span className="text-label text-muted-foreground font-mono">
+                <LabelText id="toolsList.count" params={{ count: tools.length }} />
+              </span>
+            ) : null}
           </header>
         ) : null}
         <ul className="divide-border/30 divide-y">

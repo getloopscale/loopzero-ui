@@ -114,7 +114,7 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
                     {opt.tag ? (
-                      <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
+                      <span className="border-border text-muted-foreground text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase">
                         {opt.tag}
                       </span>
                     ) : null}

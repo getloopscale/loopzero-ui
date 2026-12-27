@@ -77,8 +77,8 @@ describe("IntentSelector", () => {
     const chip = container.querySelector(".bg-sky-500\\/15");
     expect(chip).not.toBeNull();
     expect(chip).toHaveClass("text-sky-400");
-    // an option without an override keeps the default primary chip
-    expect(container.querySelector(".bg-primary\\/15")).not.toBeNull();
+    // an option without an override keeps the neutral chip
+    expect(container.querySelector(".bg-muted.text-muted-foreground")).not.toBeNull();
   });
 });
 

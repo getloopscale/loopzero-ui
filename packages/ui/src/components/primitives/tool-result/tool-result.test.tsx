@@ -15,11 +15,11 @@ describe("ToolResult", () => {
     expect(container.querySelector("pre")?.textContent).toBe("npm test");
   });
 
-  it("renders json variant inside a pre block with tinted color class", () => {
+  it("renders json variant inside a pre block in the color of the text", () => {
     const { container } = render(<ToolResult variant="json">{`{"k":1}`}</ToolResult>);
     const pre = container.querySelector("pre");
     expect(pre).not.toBeNull();
-    expect(pre?.className).toMatch(/(^|\s)text-primary(\s|$)/);
+    expect(pre?.className).toMatch(/(^|\s)text-foreground(\s|$)/);
   });
 });
 

@@ -54,6 +54,14 @@ for (const story of stories) {
         // The config's allowance of 200 pixels is larger than a whole icon.
         maxDiffPixels: 0,
       });
+      // A whole page also has to work on a phone.
+      if (!story.startsWith("screens--")) continue;
+      await page.setViewportSize({ width: 400, height: 800 });
+      await expect.soft(page).toHaveScreenshot(`${story}-${mode}-400px.png`, {
+        fullPage: true,
+        maxDiffPixels: 0,
+      });
+      await page.setViewportSize({ width: 1280, height: 720 });
     }
   });
 }

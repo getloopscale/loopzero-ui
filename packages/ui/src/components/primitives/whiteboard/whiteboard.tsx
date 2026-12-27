@@ -9,6 +9,7 @@ import rough from "roughjs";
 import type { RoughGenerator } from "roughjs/bin/generator.js";
 import { cn } from "../../../lib/cn.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
+import { relativeLuminance } from "../../../themes/contrast.js";
 import { renderScene } from "./render/scene.js";
 import type { WhiteboardScene, WhiteboardSceneInput } from "./schema.js";
 import { type ValidationError, validateScene } from "./validate.js";
@@ -118,6 +119,10 @@ function computeBounds(scene: WhiteboardScene): {
 }
 
 /** How far one press of a key moves (in scene units at zoom 1) and zooms (as an exponent). */
+// The ink and the bone of the LoopScale palette.
+const DARK_INK = "#16191a";
+const LIGHT_INK = "#e7e6e0";
+
 const KEY_PAN = 40;
 const KEY_ZOOM = 0.2;
 
@@ -159,6 +164,9 @@ export function Whiteboard({
   const sceneWidth = scene?.width ?? 400;
   const sceneHeight = scene?.height ?? 300;
   const sceneBackground = scene?.background;
+  // Lines without a color of their own follow the page, which may be light on a light background.
+  const brightness = sceneBackground ? relativeLuminance(sceneBackground) : null;
+  const ink = brightness === null ? undefined : brightness > 0.18 ? DARK_INK : LIGHT_INK;
 
   const viewport = useViewport({
     width: sceneWidth,
@@ -231,8 +239,14 @@ export function Whiteboard({
       xmlns="http://www.w3.org/2000/svg"
       data-whiteboard-state={scene ? "ok" : "invalid"}
       {...(interactive
-        ? { ...pointer, onKeyDown, style: { touchAction: "none", userSelect: "none" } }
-        : undefined)}
+        ? {
+            ...pointer,
+            onKeyDown,
+            style: { color: ink, touchAction: "none", userSelect: "none" },
+          }
+        : ink
+          ? { style: { color: ink } }
+          : undefined)}
     >
       <title>{label}</title>
       {interactive ? <desc id={helpId}>{t("whiteboard.help")}</desc> : null}

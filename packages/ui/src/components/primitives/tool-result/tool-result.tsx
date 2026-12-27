@@ -50,7 +50,7 @@ const ToolResult = forwardRef<HTMLDivElement, ToolResultProps>(
           className={cn(
             "text-code-sm overflow-x-auto font-mono whitespace-pre",
             SCROLL_REGION_FOCUS,
-            variant === "json" ? "text-primary" : "text-foreground",
+            "text-foreground",
           )}
         >
           {children}

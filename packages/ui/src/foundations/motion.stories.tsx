@@ -19,9 +19,6 @@ export const Tokens: Story = () => {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-10 [overflow-wrap:anywhere]">
       <header className="grid gap-1">
-        <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
-          foundations / motion
-        </p>
         <h1 className="font-display text-display-md tracking-tight">Motion tokens</h1>
         <p className="text-body-md text-muted-foreground">
           Click anywhere on a card to replay the animation. Stagger of 60ms used for cards in chat

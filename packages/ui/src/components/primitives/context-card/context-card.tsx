@@ -35,7 +35,7 @@ const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
         {illustration ? (
           <div className="flex justify-center">{illustration}</div>
         ) : (
-          <Icon className="text-primary size-5" aria-hidden="true" />
+          <Icon className="text-muted-foreground size-5" aria-hidden="true" />
         )}
         {title ? (
           <h3 className="font-display text-title-md tracking-tight [overflow-wrap:anywhere]">

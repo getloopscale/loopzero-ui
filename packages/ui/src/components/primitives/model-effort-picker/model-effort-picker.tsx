@@ -72,7 +72,7 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
             )}
             {...props}
           >
-            <span className="bg-primary/15 text-primary flex size-4 shrink-0 items-center justify-center rounded">
+            <span className="text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded">
               <Cpu className="size-3" aria-hidden="true" />
             </span>
             <span className="text-foreground min-w-0 truncate font-medium" title={active?.name}>

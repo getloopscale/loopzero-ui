@@ -52,7 +52,7 @@ const toastVariants = cva(
 
 const iconForVariant: Record<NonNullable<ToastVariant>, ReactNode> = {
   default: <Info className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />,
-  info: <Info className="text-primary size-4 shrink-0" aria-hidden="true" />,
+  info: <Info className="text-info size-4 shrink-0" aria-hidden="true" />,
   success: <CheckCircle2 className="text-success size-4 shrink-0" aria-hidden="true" />,
   warning: <TriangleAlert className="text-warning size-4 shrink-0" aria-hidden="true" />,
   destructive: <AlertCircle className="text-destructive size-4 shrink-0" aria-hidden="true" />,

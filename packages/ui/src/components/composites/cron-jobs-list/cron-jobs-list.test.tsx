@@ -46,13 +46,20 @@ describe("CronJobsList", () => {
 
 describe("CronJobsList in Swedish", () => {
   it("translates its name, count and empty text", () => {
-    render(
+    const { rerender } = render(
+      <I18nProvider locale="sv">
+        <CronJobsList jobs={jobs} />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("region", { name: "Agentens schemalagda jobb" })).toBeInTheDocument();
+    expect(screen.getByText(`${jobs.length} jobb`)).toBeInTheDocument();
+
+    rerender(
       <I18nProvider locale="sv">
         <CronJobsList jobs={[]} />
       </I18nProvider>,
     );
-    expect(screen.getByRole("region", { name: "Agentens schemalagda jobb" })).toBeInTheDocument();
-    expect(screen.getByText("0 jobb")).toBeInTheDocument();
+    expect(screen.queryByText("0 jobb")).not.toBeInTheDocument();
     expect(screen.getByText("Inga schemalagda jobb än.")).toBeInTheDocument();
   });
 });

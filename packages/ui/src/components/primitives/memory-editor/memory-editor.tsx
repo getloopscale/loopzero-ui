@@ -65,7 +65,7 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
       >
         <header className="border-border/40 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Brain className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <Brain className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <h3 className="font-display text-title-md min-w-0 tracking-tight">
               {title === undefined ? t("memoryEditor.title") : title}
             </h3>

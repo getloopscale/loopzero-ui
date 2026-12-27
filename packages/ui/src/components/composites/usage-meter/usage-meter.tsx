@@ -32,7 +32,7 @@ export interface UsageMeterProps extends Omit<UsageMeterViewProps, "metrics"> {
  *
  *   <UsageMeter
  *     title="Last 30 days"
- *     action={<Badge variant="outline">Upgrade</Badge>}
+ *     action={<Button size="sm" variant="secondary">Upgrade</Button>}
  *     metrics={[
  *       { label: "Fast Data Transfer", value: 0, max: 100, unit: "GB" },
  *       { label: "Edge Requests", value: 0, max: 1_000_000, unit: "req",

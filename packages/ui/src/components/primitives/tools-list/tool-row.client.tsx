@@ -77,7 +77,7 @@ export function ToolRow({ tool, icon, onEnablementChange }: ToolRowProps) {
             </span>
           ) : null}
           {tool.badge ? (
-            <span className="bg-accent text-accent-foreground text-label inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono uppercase">
+            <span className="border-border text-muted-foreground text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase">
               {tool.badge}
             </span>
           ) : null}

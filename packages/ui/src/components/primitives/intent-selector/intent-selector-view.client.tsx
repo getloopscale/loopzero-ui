@@ -78,7 +78,7 @@ export const IntentSelectorView = forwardRef<HTMLButtonElement, IntentSelectorVi
                   <span
                     className={cn(
                       "flex size-7 items-center justify-center rounded-lg",
-                      opt.tileClassName ?? "bg-primary/15 text-primary",
+                      opt.tileClassName ?? "bg-muted text-muted-foreground",
                     )}
                   >
                     {sized(opt.icon, "size-4")}
@@ -116,7 +116,7 @@ export const IntentSelectorView = forwardRef<HTMLButtonElement, IntentSelectorVi
             )}
             {...props}
           >
-            {sized(current?.icon ?? <Pencil />, "text-primary size-3.5 shrink-0")}
+            {sized(current?.icon ?? <Pencil />, "text-muted-foreground size-3.5 shrink-0")}
             <span className="min-w-0 truncate" title={current?.label}>
               {current?.label ?? t("intentSelector.placeholder")}
             </span>
@@ -153,7 +153,7 @@ export const IntentSelectorView = forwardRef<HTMLButtonElement, IntentSelectorVi
                       "data-[highlighted]:bg-muted",
                     )}
                   >
-                    {sized(opt.icon, "text-primary mt-0.5 size-4 shrink-0")}
+                    {sized(opt.icon, "text-muted-foreground mt-0.5 size-4 shrink-0")}
                     <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
                       <span className="font-medium">{opt.label}</span>
                       {opt.description ? (

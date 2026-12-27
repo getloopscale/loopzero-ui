@@ -119,7 +119,7 @@ function PermissionModal({
       />
       <span className="min-w-0 [overflow-wrap:anywhere]">
         {beforePath}
-        <code className="bg-muted text-code-md text-primary rounded-md box-decoration-clone px-1.5 py-0.5 font-mono">
+        <code className="bg-muted text-code-md text-foreground rounded-md box-decoration-clone px-1.5 py-0.5 font-mono">
           {request.path}
         </code>
         {afterPath}

@@ -113,10 +113,7 @@ function Tree({
                 <span className="w-3 shrink-0" aria-hidden="true" />
               )}
               <IconComp
-                className={cn(
-                  "size-4 shrink-0",
-                  entry.kind === "folder" ? "text-primary" : "text-muted-foreground",
-                )}
+                className={cn("size-4 shrink-0", "text-muted-foreground")}
                 aria-hidden="true"
               />
               <span className="min-w-0 flex-1 truncate text-left" title={entry.name}>

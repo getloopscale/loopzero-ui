@@ -44,9 +44,9 @@ const INTENT: Record<
 > = {
   info: {
     icon: Info,
-    border: "border-primary/30",
-    bg: "bg-primary/[0.04]",
-    iconColor: "text-primary",
+    border: "border-info/30",
+    bg: "bg-info/[0.04]",
+    iconColor: "text-info",
   },
   success: {
     icon: CheckCircle2,

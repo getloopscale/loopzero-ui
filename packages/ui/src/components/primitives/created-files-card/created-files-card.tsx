@@ -85,13 +85,13 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
         ref={ref}
         className={cn(
           "rounded-xl border p-4",
-          edited ? "border-border/40 bg-card/60" : "border-primary/40 bg-primary/5",
+          edited ? "border-border/40 bg-card/60" : "border-border bg-card",
           className,
         )}
         {...props}
       >
         <header className="mb-3 flex flex-wrap items-center gap-2">
-          <HeaderIcon className="text-primary size-4 shrink-0" aria-hidden="true" />
+          <HeaderIcon className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
           <h3 className="font-display text-title-md min-w-0 tracking-tight [overflow-wrap:anywhere]">
             {resolvedTitle}
           </h3>
@@ -125,7 +125,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
                       "hover:border-primary/40 hover:bg-muted focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   )}
                 >
-                  <Icon className="text-primary size-5 shrink-0" aria-hidden="true" />
+                  <Icon className="text-muted-foreground size-5 shrink-0" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <p
                       className="text-code-md text-foreground truncate font-mono"

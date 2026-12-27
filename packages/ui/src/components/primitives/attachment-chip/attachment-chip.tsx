@@ -41,7 +41,7 @@ const AttachmentChip = forwardRef<HTMLDivElement, AttachmentChipProps>(
         )}
         {...props}
       >
-        <Icon className="text-primary size-3.5 shrink-0" aria-hidden="true" />
+        <Icon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
         <span className="text-foreground min-w-0 truncate" title={attachment.name}>
           {attachment.name}
         </span>

@@ -24,6 +24,8 @@ export const ProgressBar: FC<ProgressBarProps> = ({ className }) => {
       data-loopzero-slide-deck-progress
       value={value}
       max={max}
+      // The browser draws this element, and its own green is not a color of any theme.
+      style={{ accentColor: "var(--primary, currentColor)" }}
       aria-label={t("slideDeck.progress")}
     />
   );

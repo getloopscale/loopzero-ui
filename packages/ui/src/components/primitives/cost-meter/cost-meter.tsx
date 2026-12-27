@@ -56,7 +56,7 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
           )}
           {...props}
         >
-          <Coins className="text-primary size-3" aria-hidden="true" />
+          <Coins className="text-muted-foreground size-3" aria-hidden="true" />
           <span className="text-foreground tabular-nums">{formatUsd(cost, formatNumber)}</span>
           {budget !== undefined ? (
             <span className="text-muted-foreground">/ {formatUsd(budget, formatNumber)}</span>

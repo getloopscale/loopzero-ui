@@ -52,7 +52,7 @@ function HookRow({ hook, onRemove, onToggle }: RowProps) {
         id={nameId}
         className="text-code-sm flex min-w-0 shrink-0 basis-64 flex-wrap gap-x-3 font-mono"
       >
-        <span className={cn("w-36", enabled ? "text-primary" : "text-muted-foreground")}>
+        <span className={cn("w-36", enabled ? "text-foreground" : "text-muted-foreground")}>
           {hook.event}
         </span>{" "}
         <span className="text-muted-foreground min-w-0 flex-1">{hook.matcher}</span>
@@ -148,7 +148,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
       >
         <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Zap className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <Zap className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <h3 className="font-display text-title-md min-w-0 tracking-tight">
               {title === undefined ? t("hookConfig.title") : title}
             </h3>
@@ -200,7 +200,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               type="submit"
               disabled={!command.trim()}
               aria-disabled={pending || undefined}
-              className="bg-primary text-label text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 aria-disabled:opacity-60"
+              className="bg-foreground text-label text-background hover:bg-foreground/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 aria-disabled:opacity-60"
             >
               <Plus className="size-3.5 shrink-0" aria-hidden="true" /> {t("hookConfig.add")}
             </button>

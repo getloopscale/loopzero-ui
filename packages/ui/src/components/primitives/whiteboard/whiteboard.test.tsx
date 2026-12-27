@@ -47,6 +47,20 @@ describe("Whiteboard", () => {
     expect(bg?.getAttribute("fill")).toBe("#fef3c7");
   });
 
+  it("draws dark lines on a light background, whatever the theme of the page", () => {
+    render(
+      <div style={{ color: "#ffffff" }}>
+        <Whiteboard data={{ ...sampleScene, background: "#fff" }} aria-label="On white" />
+        <Whiteboard data={{ ...sampleScene, background: "#101010" }} aria-label="On black" />
+        <Whiteboard data={sampleScene} aria-label="No background" />
+      </div>,
+    );
+    const ink = (name: string) => screen.getByRole("img", { name }).style.color;
+    expect(ink("On white")).toBe("#16191a");
+    expect(ink("On black")).toBe("#e7e6e0");
+    expect(ink("No background")).toBe("");
+  });
+
   it("data-whiteboard-state=ok when valid", () => {
     const { container } = render(<Whiteboard data={emptyScene} />);
     expect(container.querySelector("svg")?.getAttribute("data-whiteboard-state")).toBe("ok");

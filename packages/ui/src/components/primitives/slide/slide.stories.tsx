@@ -1,4 +1,6 @@
 import type { Story } from "@ladle/react";
+import "./themes/default.css";
+import "./themes/loopscale.css";
 import { useState } from "react";
 import type { SlideValidationError } from "./schema.js";
 import { Slide } from "./slide.js";

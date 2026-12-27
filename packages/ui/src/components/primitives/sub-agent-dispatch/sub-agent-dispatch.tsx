@@ -79,12 +79,15 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
       >
         <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
           <div className="flex min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-2">
-            <CornerDownRight className="text-primary size-3.5 shrink-0" aria-hidden="true" />
-            <Bot className="text-primary size-4 shrink-0" aria-hidden="true" />
+            <CornerDownRight
+              className="text-muted-foreground size-3.5 shrink-0"
+              aria-hidden="true"
+            />
+            <Bot className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <span className="text-code-sm text-foreground min-w-0 font-mono font-medium">
               {t("subAgentDispatch.dispatch")}
             </span>
-            <span className="text-code-sm text-primary min-w-0 font-mono">{run.agent}</span>
+            <span className="text-code-sm text-foreground min-w-0 font-mono">{run.agent}</span>
             {run.duration ? (
               <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
                 {run.duration}

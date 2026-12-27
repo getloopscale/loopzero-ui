@@ -40,7 +40,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       {...props}
     >
       {Icon ? (
-        <span className="bg-primary/10 text-primary grid size-12 place-items-center rounded-2xl">
+        <span className="bg-muted text-muted-foreground grid size-12 place-items-center rounded-2xl">
           <Icon className="size-6" aria-hidden="true" />
         </span>
       ) : null}

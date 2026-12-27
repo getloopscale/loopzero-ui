@@ -1,5 +1,6 @@
 import type { Story } from "@ladle/react";
 import { Badge } from "../../primitives/badge/index.js";
+import { Button } from "../../primitives/button/index.js";
 import { UsageMeter } from "./usage-meter.js";
 
 export default { title: "Composites / Feedback / UsageMeter" };
@@ -8,7 +9,11 @@ export const Default: Story = () => (
   <div className="max-w-80">
     <UsageMeter
       title="Last 30 days"
-      action={<Badge variant="outline">Upgrade</Badge>}
+      action={
+        <Button size="sm" variant="secondary">
+          Upgrade
+        </Button>
+      }
       metrics={[
         { label: "Fast Data Transfer", value: 12, max: 100, unit: "GB" },
         { label: "Fast Origin Transfer", value: 1, max: 10, unit: "GB" },

@@ -1,4 +1,5 @@
 import type { Story } from "@ladle/react";
+import "../../primitives/slide/themes/default.css";
 import { useState } from "react";
 import { SlideDeck } from "./slide-deck.js";
 

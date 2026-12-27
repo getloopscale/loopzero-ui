@@ -148,7 +148,7 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
             {skill.triggers.map((trigger) => (
               <span
                 key={trigger}
-                className="border-primary/40 text-label text-primary inline-flex items-center rounded-md border px-2 py-0.5 font-mono"
+                className="border-border text-label text-muted-foreground inline-flex items-center rounded-md border px-2 py-0.5 font-mono"
               >
                 {trigger}
               </span>

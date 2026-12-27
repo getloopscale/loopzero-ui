@@ -178,9 +178,11 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
         {heading ? (
           <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
             <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
-            <span className="text-label text-muted-foreground font-mono">
-              {t("permissionMatrix.count", { count: rules.length })}
-            </span>
+            {rules.length > 0 ? (
+              <span className="text-label text-muted-foreground font-mono">
+                {t("permissionMatrix.count", { count: rules.length })}
+              </span>
+            ) : null}
           </header>
         ) : null}
 
@@ -225,7 +227,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
               type="submit"
               disabled={!newPath.trim()}
               aria-disabled={pending || undefined}
-              className="bg-primary text-label text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 aria-disabled:opacity-60"
+              className="bg-foreground text-label text-background hover:bg-foreground/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 aria-disabled:opacity-60"
             >
               <Plus className="size-3.5 shrink-0" aria-hidden="true" /> {t("permissionMatrix.add")}
             </button>

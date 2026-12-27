@@ -74,14 +74,14 @@ const AgentHandoff = forwardRef<HTMLElement, AgentHandoffProps>(
         data-slot="agent-handoff"
         ref={ref}
         className={cn(
-          "border-primary/30 bg-primary/5 grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border border-dashed px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
       >
         <header className="flex flex-wrap items-center gap-2">
           <Avatar party={from} />
-          <ArrowRight className="text-primary size-4 shrink-0" aria-hidden="true" />
+          <ArrowRight className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
           <span className="sr-only">{t("agentHandoff.to")}</span>
           <Avatar party={to} />
           <span className="text-label-caps text-muted-foreground ml-auto font-mono tracking-wider uppercase">

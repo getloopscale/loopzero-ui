@@ -85,7 +85,7 @@ const ConfirmPrompt = forwardRef<HTMLElement, ConfirmPromptProps>(
           </h3>
           {badge != null ? (
             <Badge
-              variant={isDestructive ? "destructive" : "primary"}
+              variant={isDestructive ? "destructive" : "outline"}
               size="sm"
               className="max-w-[50%] shrink-0 [overflow-wrap:anywhere] whitespace-normal"
             >

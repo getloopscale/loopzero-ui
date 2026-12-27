@@ -7,7 +7,6 @@ import {
 } from "../components/composites/chat-message/chat-message.js";
 import { TaskHeader } from "../components/composites/task-header/index.js";
 import { ArtifactPreview } from "../components/primitives/artifact-preview/artifact-preview.js";
-import { Badge } from "../components/primitives/badge/index.js";
 import { Button } from "../components/primitives/button/index.js";
 import { ChatThread } from "../components/primitives/chat-thread/chat-thread.js";
 import { Table } from "../components/primitives/table/index.js";
@@ -247,9 +246,6 @@ export const ExpenseReport: Story = () => {
             <ul className="divide-border/40 border-border/40 divide-y border-y">
               {TO_CHECK.map((row) => (
                 <li key={row.id} className="flex items-start gap-3 py-2">
-                  <Badge variant="warning" size="sm">
-                    Check
-                  </Badge>
                   <p className="flex min-w-0 flex-wrap gap-x-3">
                     <span>{row.vendor}</span>
                     <span className="text-muted-foreground">{row.check}</span>

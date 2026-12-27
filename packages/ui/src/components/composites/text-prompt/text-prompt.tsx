@@ -131,7 +131,7 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
           </Label>
           {badge != null ? (
             <Badge
-              variant="primary"
+              variant="outline"
               size="sm"
               className="max-w-[50%] shrink-0 [overflow-wrap:anywhere] whitespace-normal"
             >

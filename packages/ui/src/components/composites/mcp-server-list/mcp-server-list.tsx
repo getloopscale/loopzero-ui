@@ -77,7 +77,8 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
             <div
               role="group"
               aria-label={t("mcpServerList.filter")}
-              className="border-border/60 bg-muted inline-flex max-w-full flex-wrap rounded-lg border p-0.5"
+              hidden={servers.length === 0}
+              className="border-border/60 bg-muted inline-flex max-w-full flex-wrap rounded-lg border p-0.5 [&[hidden]]:hidden"
             >
               <button
                 type="button"
@@ -113,7 +114,7 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
               <button
                 type="button"
                 onClick={onAdd}
-                className="bg-primary text-label text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex min-h-6 items-center gap-1 rounded-md px-2.5 py-1 font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="bg-foreground text-label text-background hover:bg-foreground/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex min-h-6 items-center gap-1 rounded-md px-2.5 py-1 font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <Plus className="size-3.5 shrink-0" aria-hidden="true" /> {t("mcpServerList.add")}
               </button>

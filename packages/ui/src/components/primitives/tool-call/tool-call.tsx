@@ -57,7 +57,7 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
           )}
         >
           {!hideIcon ? (
-            <Wrench className="text-primary size-3.5 shrink-0" aria-hidden="true" />
+            <Wrench className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
           ) : null}
           {name ? (
             <span

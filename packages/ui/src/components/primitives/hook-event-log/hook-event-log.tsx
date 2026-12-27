@@ -58,9 +58,11 @@ const HookEventLog = forwardRef<HTMLDivElement, HookEventLogProps>(
           <h3 className="font-display text-title-md min-w-0 tracking-tight">
             {title === undefined ? t("hookEventLog.title") : title}
           </h3>
-          <span className="text-label text-muted-foreground font-mono">
-            {t("hookEventLog.count", { count: events.length })}
-          </span>
+          {events.length > 0 ? (
+            <span className="text-label text-muted-foreground font-mono">
+              {t("hookEventLog.count", { count: events.length })}
+            </span>
+          ) : null}
         </header>
         <ol className="divide-border/30 divide-y">
           {events.map((evt) => {
@@ -75,7 +77,7 @@ const HookEventLog = forwardRef<HTMLDivElement, HookEventLogProps>(
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-baseline gap-x-2">
                     <span className="sr-only">{t(cfg.label)}</span>
-                    <span className="text-code-sm text-primary font-mono">{evt.event}</span>
+                    <span className="text-code-sm text-foreground font-mono">{evt.event}</span>
                     <span className="text-code-sm text-muted-foreground font-mono">
                       matcher={evt.matcher}
                     </span>

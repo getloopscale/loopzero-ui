@@ -135,7 +135,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-body-sm min-w-0 font-medium">{agent.name}</span>
                       {agent.badge ? (
-                        <span className="bg-accent text-accent-foreground text-label inline-flex items-center rounded-full px-1.5 py-0 font-mono uppercase">
+                        <span className="border-border text-muted-foreground text-label inline-flex items-center rounded-full border px-1.5 py-0 font-mono uppercase">
                           {agent.badge}
                         </span>
                       ) : null}

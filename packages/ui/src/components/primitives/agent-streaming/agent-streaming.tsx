@@ -44,7 +44,7 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
         {...props}
       >
         <span
-          className="bg-primary/15 text-primary grid size-7 shrink-0 place-items-center rounded-full"
+          className="bg-muted text-muted-foreground grid size-7 shrink-0 place-items-center rounded-full"
           aria-hidden="true"
         >
           <Bot className="size-3.5" />

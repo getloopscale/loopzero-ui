@@ -32,7 +32,7 @@ const lineBg: Record<DiffLineKind, string> = {
   added: "bg-success/[0.08]",
   removed: "bg-destructive/[0.08]",
   unchanged: "",
-  meta: "bg-muted/60 text-primary",
+  meta: "bg-muted/60 text-muted-foreground",
 };
 
 const sign: Record<DiffLineKind, string> = {
@@ -111,7 +111,9 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
                   {hunk.collapsed && !opened.has(hunk.id) ? null : (
                     <>
                       {hunk.header ? (
-                        <div className="bg-muted/60 text-primary px-3 py-1">{hunk.header}</div>
+                        <div className="bg-muted/60 text-muted-foreground px-3 py-1">
+                          {hunk.header}
+                        </div>
                       ) : null}
                       <table
                         className="w-full border-collapse"
@@ -132,7 +134,7 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
                                   "pr-1 pl-2 select-none",
                                   line.kind === "added" && "text-success",
                                   line.kind === "removed" && "text-destructive",
-                                  line.kind === "meta" && "text-primary",
+                                  line.kind === "meta" && "text-muted-foreground",
                                 )}
                               >
                                 {sign[line.kind]}

@@ -695,9 +695,11 @@
 ### Changed
 
 - `ChatMessage` with `variant="contained"`, system messages and `SubAgentDispatch` no longer have a thick colored left edge
-- `ModelCard`, `RuleCard`, `MCPServerCard` and `SkillCard` keep the brand color for the selected item, and "Disconnect" in `ChannelCard` is neutral
+- The brand color marks the selected item, what is running, links and focus. Icons, tags, file cards, tool names, diff headers and the badge of a prompt are neutral, and so is "Disconnect" in `ChannelCard`
+- The buttons that add a hook, a rule, a job or a server, and the highlighted `QuickActionChips`, look like the primary `Button`
+- `Alert` and `Toast` of kind `info` use the info color
 - Pieces of metadata are separated by space instead of a middle dot, in the components and in the built-in English and Swedish words
-- `HookConfig` and `SessionTimeline` explain what they are for when empty and no longer show a count of 0
+- `HookConfig` and `SessionTimeline` explain what they are for when empty. They, `HookEventLog`, `ToolsList`, `PermissionMatrix` and `CronJobsList` no longer show a count of 0, and `MCPServerList` hides its filters when there is no server
 - `CronJobCard` shows the prompt in the interface font and leaves out the next run when there is none
 - `MCPServerCard` no longer offers to disconnect a server that is disconnected
 - The default look follows the LoopScale brand again: no sparkle icon stands for AI, uppercase labels are mono, bold stops at weight 600, `Badge.Dot` with `pulse` fades without a halo, "Copied" and "over" lost their exclamation marks
@@ -717,6 +719,9 @@
 
 ### Fixed
 
+- Radio buttons, date and time pickers and scrollbars drawn by the browser follow the dark theme. The clock of a time field was black on black
+- `Whiteboard` draws dark lines on a light background and light lines on a dark one. In the dark theme a drawing with a white background was almost invisible
+- The progress bar of `SlideDeck` uses the color of the theme instead of the browser's green
 - `CostMeter` writes the cents of amounts under $100 in full: "$42.20", where it showed "$42.2"
 - `CronJobCard` shows the result of a failed run, and `MCPServerCard` the message of a disconnected server, in the error color
 - `Progress`, `CostMeter`, `ContextWindowBar` and `ProgressChecklist` show the right share in an app without the package's classes in its CSS. Since 0.13.0 the bar was drawn full there (#54)

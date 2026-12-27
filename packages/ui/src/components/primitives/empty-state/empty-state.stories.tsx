@@ -9,9 +9,8 @@ export const NoProjects: Story = () => (
   <EmptyState
     className="max-w-xl"
     icon={Rocket}
-    eyebrow="No projects yet"
-    title="Forge your first deployment"
-    description="Connect a GitHub repo to deploy on every push. LoopZero handles previews, secrets, and rollback for you."
+    title="No projects yet"
+    description="Connect a GitHub repo to deploy on every push. Each pull request gets a preview."
     action={
       <Button>
         <Plus /> New project

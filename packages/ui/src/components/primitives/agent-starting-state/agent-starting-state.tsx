@@ -31,7 +31,7 @@ const AgentStartingState = forwardRef<HTMLOutputElement, AgentStartingStateProps
         ref={ref}
         aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "border-primary/30 bg-primary/5 flex items-center gap-3 rounded-xl border border-dashed px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card flex items-center gap-3 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}

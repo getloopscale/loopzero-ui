@@ -29,7 +29,7 @@ function Swatch({ token, label, note }: { token: string; label: string; note: st
     <div className="bg-card overflow-hidden rounded-xl border shadow-sm">
       <div
         className="border-border/40 h-20 w-full border-b"
-        style={{ backgroundColor: `hsl(var(--${token}))` }}
+        style={{ backgroundColor: `var(--${token})` }}
       />
       <div className="space-y-1 p-3">
         <p className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
@@ -45,13 +45,10 @@ function Swatch({ token, label, note }: { token: string; label: string; note: st
 export const Palette: Story = () => (
   <div className="grid gap-6">
     <header className="grid gap-1">
-      <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
-        foundations / colors
-      </p>
       <h1 className="font-display text-display-md tracking-tight">Color tokens</h1>
       <p className="text-body-md text-muted-foreground">
-        Use the theme picker (top-right) to swap palettes. All tokens are HSL triplets so utilities
-        like <code className="text-primary font-mono">bg-primary/20</code> work.
+        Use the theme picker (top-right) to swap palettes. Utilities such as{" "}
+        <code className="text-primary font-mono">bg-primary/20</code> work with every token.
       </p>
     </header>
     <section className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">

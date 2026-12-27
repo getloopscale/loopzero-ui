@@ -31,9 +31,6 @@ const RADII = [
 export const Scale: Story = () => (
   <div className="grid grid-cols-[minmax(0,1fr)] gap-10 [overflow-wrap:anywhere]">
     <header className="grid gap-1">
-      <p className="text-label-caps text-primary font-mono tracking-wider uppercase">
-        foundations / spacing
-      </p>
       <h1 className="font-display text-display-md tracking-tight">Spacing & radii</h1>
       <p className="text-body-md text-muted-foreground">
         4px base scale. Use Tailwind utilities like <code className="font-mono">p-4</code>,
