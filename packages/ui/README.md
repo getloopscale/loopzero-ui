@@ -8,7 +8,7 @@
 
 # The UI your agent already needs.
 
-A React component library built for AI-agent surfaces, coding agents and chat. **153 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
+A React component library built for AI-agent surfaces, coding agents and chat. **154 components**: the agent surfaces and the generic chrome they are built from. The visual surface verb of **Chat. Build. Deploy.**
 
 _The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible registry. Apache-2.0._
 
@@ -55,7 +55,7 @@ The agent UI gap is real — most teams reach for shadcn for the primitives and 
 | ESM-only, tree-shake via barrel                                       | **Yes**                                                                                 | Yes                   | Yes     | DIY               |
 | a11y enforced as a quality gate                                       | **Yes** — axe over every story, plus a gate-enforced floor of 30 interactive primitives | Per-component, manual | Manual  | Often skipped     |
 
-Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 153 components cover what an agent app would otherwise write by hand.
+Same Radix UI underneath as shadcn, so there is no second design system to reconcile. The 154 components cover what an agent app would otherwise write by hand.
 
 ## What you'd build
 
@@ -189,7 +189,7 @@ message. The motion ships in `styles.css`; an app that imports only part of the 
 ## Component catalog
 
 <!-- BEGIN:component-catalog-intro -->
-**153 components**, organized by mechanical rule: a _primitive_ imports no other `loopzero-ui` component; a _composite_ does.
+**154 components**, organized by mechanical rule: a _primitive_ imports no other `loopzero-ui` component; a _composite_ does.
 <!-- END:component-catalog-intro -->
 
 <details>
@@ -208,7 +208,7 @@ message. The motion ships in `styles.css`; an app that imports only part of the 
 `CronJobCard` · `Dialog` · `DiffViewer` · `DropdownMenu` · `EmptyState` · `ExportChatDialog`
 `FolderContextCard` · `FolderSelector` · `FormField` · `GatewayStatusIndicator` · `HookConfig` · `HookEventLog`
 `Input` · `IntentSelector` · `Label` · `LaneBoard` · `MCPServerCard` · `MemoryEditor`
-`MentionMenu` · `ModelCard` · `ModelEffortPicker` · `ModelSelector` · `Pagination` · `PermissionMatrix`
+`MentionMenu` · `MetaLine` · `ModelCard` · `ModelEffortPicker` · `ModelSelector` · `Pagination` · `PermissionMatrix`
 `Progress` · `ProgressChecklist` · `ProjectSwitcher` · `QuickActionChips` · `RadioGroup` · `RecentFoldersList`
 `ResizableHandle` · `ResizablePanel` · `ResizablePanelGroup` · `RuleCard` · `RunStats` · `RunStatusPill`
 `RunningTasksPanel` · `Select` · `SessionListItem` · `SessionTimeline` · `Sheet` · `Sidebar`
@@ -399,7 +399,7 @@ registry/          index.json and r/, the shadcn-compatible registry items
 Honest claims only.
 
 <!-- BEGIN:production-stats -->
-- **Production.** 153 components, 2737 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
+- **Production.** 154 components, 2737 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
 <!-- END:production-stats -->
 - **Registry distribution.** Served at [`https://getloopscale.github.io/loopzero-ui/r/`](https://getloopscale.github.io/loopzero-ui/r/) (GitHub Pages, auto-deploy on every push to `main`). The branded `https://ui.getloopscale.com/r/` URL is a single DNS CNAME away — point `ui.getloopscale.com` at `getloopscale.github.io` and add it as a custom domain in Pages settings.
 - **ESM-only.** Modern bundlers only. Consumers on CommonJS Node need to transpile or use a bundler.

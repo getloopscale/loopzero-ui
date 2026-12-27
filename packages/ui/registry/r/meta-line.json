@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meta-line",
+  "type": "registry:ui",
+  "title": "MetaLine",
+  "description": "Short facts about one thing on one line, separated by space.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
+  ],
+  "files": [
+    {
+      "path": "components/primitives/meta-line/meta-line.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/meta-line.tsx",
+      "content": "import { Fragment, forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/cn\";\n\nexport interface MetaLineProps extends Omit<HTMLAttributes<HTMLSpanElement>, \"children\"> {\n  /** The facts, in order. `null`, `undefined`, booleans and empty strings are left out. */\n  items: ReactNode[];\n}\n\n/**\n * MetaLine: short facts about one thing on one line, separated by space.\n *\n * It is a `span`, so it fits in a paragraph, a button or a badge, and it takes the size and the\n * color of the text around it. A fact that does not fit moves to the next line whole.\n *\n * @example\n *   <p className=\"text-muted-foreground text-xs\">\n *     <MetaLine items={[model, duration, failed && \"Failed\"]} />\n *   </p>\n */\nconst MetaLine = forwardRef<HTMLSpanElement, MetaLineProps>(\n  ({ className, items, ...props }, ref) => {\n    const shown = items.filter((item) => item != null && typeof item !== \"boolean\" && item !== \"\");\n    return (\n      <span\n        data-slot=\"meta-line\"\n        ref={ref}\n        className={cn(\"inline-flex max-w-full flex-wrap gap-x-3 gap-y-0.5\", className)}\n        {...props}\n      >\n        {shown.map((item, index) => (\n          // biome-ignore lint/suspicious/noArrayIndexKey: a fact has no identity beyond its place\n          <Fragment key={index}>\n            {/* The space keeps the facts apart for a screen reader and in copied text. */}\n            {index > 0 ? \" \" : null}\n            <span className=\"min-w-0 [overflow-wrap:anywhere]\">{item}</span>\n          </Fragment>\n        ))}\n      </span>\n    );\n  },\n);\nMetaLine.displayName = \"MetaLine\";\n\nexport { MetaLine };\n"
+    }
+  ]
+}

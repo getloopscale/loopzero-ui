@@ -398,6 +398,7 @@ export {
   MentionMenu,
   type MentionTrigger,
 } from "./components/primitives/mention-menu/index.js";
+export { MetaLine, type MetaLineProps } from "./components/primitives/meta-line/index.js";
 export {
   type ModelOption,
   ModelSelector,

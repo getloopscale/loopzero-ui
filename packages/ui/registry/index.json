@@ -517,6 +517,12 @@
       "description": "Keyboard-navigable popover for slash-command / @file / #memory"
     },
     {
+      "name": "meta-line",
+      "type": "registry:ui",
+      "title": "MetaLine",
+      "description": "Short facts about one thing on one line, separated by space."
+    },
+    {
       "name": "mode-types",
       "type": "registry:lib",
       "title": "LoopZero UI mode types",

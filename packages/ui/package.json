@@ -283,6 +283,10 @@
       "types": "./dist/components/primitives/mention-menu/index.d.ts",
       "import": "./dist/primitives/mention-menu/index.js"
     },
+    "./meta-line": {
+      "types": "./dist/components/primitives/meta-line/index.d.ts",
+      "import": "./dist/primitives/meta-line/index.js"
+    },
     "./model-card": {
       "types": "./dist/components/primitives/model-card/index.d.ts",
       "import": "./dist/primitives/model-card/index.js"
