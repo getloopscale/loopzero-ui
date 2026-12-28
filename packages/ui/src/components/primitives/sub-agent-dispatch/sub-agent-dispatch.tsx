@@ -78,7 +78,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
         {...props}
       >
         <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-          <div className="flex min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-2">
+          <div className="flex min-w-0 grow basis-40 flex-wrap items-center gap-x-2">
             <CornerDownRight
               className="text-muted-foreground size-3.5 shrink-0"
               aria-hidden="true"

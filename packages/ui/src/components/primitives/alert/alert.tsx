@@ -95,7 +95,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         <div className="flex items-start gap-3">
           <Icon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", config.iconColor)} />
           <div className="flex min-w-0 flex-1 flex-wrap items-start gap-x-3 gap-y-2">
-            <div className="min-w-0 flex-1 basis-40">
+            <div className="min-w-0 grow basis-40">
               {hasTitle ? (
                 <div className="text-body-sm text-foreground font-sans font-medium">{title}</div>
               ) : null}

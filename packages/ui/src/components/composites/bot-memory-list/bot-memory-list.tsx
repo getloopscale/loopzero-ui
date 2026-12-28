@@ -164,7 +164,7 @@ function MemoryRow({
   }
   return (
     <li className="flex min-w-0 flex-wrap items-start gap-x-4 gap-y-2 py-4">
-      <div className="grid min-w-0 flex-1 basis-60 grid-cols-1 gap-1">
+      <div className="grid min-w-0 grow basis-60 grid-cols-1 gap-1">
         <p id={id} className="text-body-md whitespace-pre-wrap">
           {memory.text}
         </p>

@@ -677,7 +677,7 @@ function ThemeEditor({
       )}
     >
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1 basis-48">
+        <div className="min-w-0 grow basis-48">
           <h3 className="font-display text-title-md tracking-tight">{labels.heading}</h3>
           <p className="text-body-sm text-muted-foreground">{labels.subtitle(mode)}</p>
         </div>

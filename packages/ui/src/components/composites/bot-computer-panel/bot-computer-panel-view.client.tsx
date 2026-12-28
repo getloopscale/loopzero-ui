@@ -152,7 +152,7 @@ export const BotComputerPanelView = forwardRef<HTMLElement, BotComputerPanelView
         {...props}
       >
         <div className="flex min-h-9 flex-wrap items-center gap-2">
-          <p role="status" className="text-body-sm min-w-0 flex-1 basis-48 font-medium">
+          <p role="status" className="text-body-sm min-w-0 grow basis-48 font-medium">
             {status}
           </p>
           {/* One button for the three, so it keeps the focus when the control changes hands. */}

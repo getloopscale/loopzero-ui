@@ -54,7 +54,7 @@ export const UsageMeterView = forwardRef<HTMLDivElement, UsageMeterViewProps>(
             {title ? (
               <span
                 className={cn(
-                  "text-label-caps text-muted-foreground min-w-0 flex-1 basis-24 font-mono tracking-wider uppercase",
+                  "text-label-caps text-muted-foreground min-w-0 grow basis-24 font-mono tracking-wider uppercase",
                 )}
               >
                 {title}

@@ -149,12 +149,12 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="focus-visible:ring-ring -my-1 min-w-0 flex-1 basis-40 rounded-sm py-1 underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
+                      className="focus-visible:ring-ring -my-1 min-w-0 grow basis-40 rounded-sm py-1 underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
                     >
                       {item.label}
                     </a>
                   ) : (
-                    <span className="min-w-0 flex-1 basis-40">{item.label}</span>
+                    <span className="min-w-0 grow basis-40">{item.label}</span>
                   )}
                   {item.detail ? (
                     <span className="text-muted-foreground min-w-0">{item.detail}</span>

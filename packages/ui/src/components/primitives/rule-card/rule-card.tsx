@@ -75,7 +75,7 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
           <h4
             id={titleId}
             className={cn(
-              "font-display text-title-md min-w-0 flex-1 basis-48 tracking-tight",
+              "font-display text-title-md min-w-0 grow basis-48 tracking-tight",
               enabled ? "text-foreground" : "text-muted-foreground",
             )}
           >
