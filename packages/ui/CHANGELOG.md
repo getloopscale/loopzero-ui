@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0
+
+### Minor Changes
+
+- 7a69785: `BotComputerPanel` takes `actions` for the product's own buttons and `size="fill"`, which gives the screen the height its parent has left. `BotProfileForm` takes `maxLengths`, and its voice field has more than one line. `NewBotDialog` takes `minDescriptionLength`.
+- 535c1a3: `I18nProvider` brings the words of every component in Brazilian Portuguese. `locale="pt-BR"` finds them, and the catalogue is exported as `pt`.
+
 ## 0.15.0
 
 ### Minor Changes
