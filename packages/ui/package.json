@@ -303,6 +303,10 @@
       "types": "./dist/components/composites/multi-select-prompt/index.d.ts",
       "import": "./dist/composites/multi-select-prompt/index.js"
     },
+    "./native-select": {
+      "types": "./dist/components/primitives/native-select/index.d.ts",
+      "import": "./dist/primitives/native-select/index.js"
+    },
     "./pagination": {
       "types": "./dist/components/primitives/pagination/index.d.ts",
       "import": "./dist/primitives/pagination/index.js"

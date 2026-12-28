@@ -405,6 +405,10 @@ export {
   type ModelSelectorVariant,
 } from "./components/primitives/model-selector/index.js";
 export {
+  NativeSelect,
+  type NativeSelectProps,
+} from "./components/primitives/native-select/index.js";
+export {
   type ProjectStatus,
   ProjectSwitcher,
 } from "./components/primitives/project-switcher/index.js";

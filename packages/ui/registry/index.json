@@ -523,6 +523,12 @@
       "description": "Short facts about one thing on one line, separated by space."
     },
     {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "NativeSelect",
+      "description": "The browser's own select, drawn like Input."
+    },
+    {
       "name": "mode-types",
       "type": "registry:lib",
       "title": "LoopZero UI mode types",

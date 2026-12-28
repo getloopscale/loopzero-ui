@@ -667,6 +667,7 @@
 
 ### Added
 
+- `NativeSelect` draws the browser's own `<select>` like `Input`, in the same three sizes. It takes `<option>` children, posts with a form and opens the phone's picker
 - `MetaLine` writes short facts about one thing on one line, separated by space. It leaves out empty values and wraps whole facts
 - `loopzero-ui/theme`, an entry with the LoopScale theme, `ThemeProvider`, `ThemeScript`, `useTheme` and `defineTheme` and nothing else, for an app that mounts its own toasts
 - `stickToBottom` on `ChatThread`: the conversation follows its end, stops when the person scrolls up and offers a way back to the latest message. `virtualized` mounts only the messages near the screen (#50)

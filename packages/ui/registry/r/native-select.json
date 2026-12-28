@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "title": "NativeSelect",
+  "description": "The browser's own select, drawn like Input.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://getloopscale.github.io/loopzero-ui/r/cn.json",
+    "https://getloopscale.github.io/loopzero-ui/r/tailwind-preset.json"
+  ],
+  "files": [
+    {
+      "path": "components/primitives/native-select/native-select.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/native-select.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport { ChevronDown } from \"lucide-react\";\nimport type { SelectHTMLAttributes } from \"react\";\nimport { forwardRef } from \"react\";\nimport { cn } from \"@/lib/cn\";\n\nconst nativeSelectVariants = cva(\n  [\n    \"border-muted-foreground/75 bg-card w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border\",\n    \"text-foreground\",\n    \"duration-base ease-out-soft transition-[box-shadow,border-color]\",\n    \"focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none\",\n    \"focus-visible:border-primary\",\n    \"aria-[invalid=true]:border-destructive\",\n    \"disabled:cursor-not-allowed disabled:opacity-50\",\n    // The list takes these colors where the browser draws it with the page's.\n    \"[&>optgroup]:bg-card [&>optgroup]:text-foreground [&_option]:bg-card [&_option]:text-foreground\",\n  ],\n  {\n    variants: {\n      size: {\n        sm: \"text-body-sm h-8 py-1 pr-8 pl-2.5\",\n        md: \"text-body-sm h-[var(--loopscale-control-h,2rem)] py-1.5 pr-9 pl-[var(--loopscale-control-px,0.75rem)]\",\n        lg: \"text-body-md h-11 py-2.5 pr-10 pl-4\",\n      },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport interface NativeSelectProps\n  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, \"size\" | \"multiple\">,\n    VariantProps<typeof nativeSelectVariants> {}\n\n/**\n * NativeSelect: the browser's own `<select>`, drawn like `Input`.\n *\n * Takes `<option>` children and posts with a form, and a phone opens its own picker. Choose `Select`\n * when an option needs more than text.\n *\n * It fills its container. `className` goes on the wrapper that also holds the arrow, so give it a\n * width there: `className=\"w-auto\"` or `className=\"max-w-48\"`. The ref and every other prop go on the\n * `<select>`.\n */\nconst NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(\n  ({ className, size, children, ...props }, ref) => (\n    <span\n      data-slot=\"native-select\"\n      className={cn(\"relative inline-flex w-full min-w-0 items-center\", className)}\n    >\n      <select\n        data-slot=\"native-select-control\"\n        data-size={size}\n        ref={ref}\n        className={nativeSelectVariants({ size })}\n        {...props}\n      >\n        {children}\n      </select>\n      <ChevronDown\n        className=\"text-muted-foreground pointer-events-none absolute right-2.5 size-4\"\n        aria-hidden=\"true\"\n      />\n    </span>\n  ),\n);\nNativeSelect.displayName = \"NativeSelect\";\n\nexport { NativeSelect };\n"
+    }
+  ]
+}
