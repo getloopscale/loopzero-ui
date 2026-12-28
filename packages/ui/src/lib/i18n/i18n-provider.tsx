@@ -10,21 +10,25 @@ import {
   type TranslateParams,
   translate,
 } from "./i18n.js";
+import { ptMessages } from "./messages/pt/index.js";
 import { svMessages } from "./messages/sv/index.js";
+
+/** The components' own words in Brazilian Portuguese, used for `pt-BR` and any other `pt`. */
+export const pt: Messages = ptMessages;
 
 /** The components' own words in Swedish. */
 export const sv: Messages = svMessages;
 
 /**
  * The catalogues `I18nProvider` starts from. They live beside it, and not beside `useI18n`, so an
- * app that renders a component without the provider does not download the Swedish words.
+ * app that renders a component without the provider does not download the other languages.
  */
-export const defaultCatalogues: Catalogues = { en, sv };
+export const defaultCatalogues: Catalogues = { en, pt, sv };
 
 export interface I18nProviderProps {
   /** Locale of the components' own words. A new value replaces what `setLocale` chose. Default "en". */
   locale?: string;
-  /** Extra or overriding catalogues, merged over the built-in en/sv. */
+  /** Extra or overriding catalogues, merged over the built-in en/pt/sv. */
   catalogues?: Catalogues;
   children?: ReactNode;
 }

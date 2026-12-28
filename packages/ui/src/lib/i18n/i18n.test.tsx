@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { en, formatNumber, translate, useI18n } from "./i18n.js";
-import { I18nProvider, sv } from "./i18n-provider.js";
+import { I18nProvider, pt, sv } from "./i18n-provider.js";
 
 function Page() {
   const { t, locale, setLocale } = useI18n();
@@ -71,10 +71,22 @@ describe("i18n", () => {
     expect(translate(c, "sv", "n", { count: 1 })).toBe("1 file");
   });
 
-  it("translates every built-in key, with the same placeholders", () => {
+  it("has Brazilian Portuguese words for a regional locale", () => {
+    render(
+      <I18nProvider locale="pt-BR">
+        <Page />
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("heading").textContent).toBe("Configurações");
+  });
+
+  it.each([
+    ["Portuguese", pt],
+    ["Swedish", sv],
+  ])("translates every built-in key to %s, with the same placeholders", (_, words) => {
     const names = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
-    expect(Object.keys(sv).sort()).toEqual(Object.keys(en).sort());
+    expect(Object.keys(words).sort()).toEqual(Object.keys(en).sort());
     for (const key of Object.keys(en))
-      expect([key, names(sv[key] ?? "")]).toEqual([key, names(en[key] ?? "")]);
+      expect([key, names(words[key] ?? "")]).toEqual([key, names(en[key] ?? "")]);
   });
 });

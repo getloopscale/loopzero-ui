@@ -413,12 +413,12 @@ language while the app runs, pass another `locale`:
 ```tsx
 import { I18nProvider } from "loopzero-ui";
 
-<I18nProvider locale={locale} catalogues={{ "pt-BR": { "chatComposer.send": "Enviar" } }}>
+<I18nProvider locale={locale} catalogues={{ es: { "chatComposer.send": "Enviar" } }}>
   {children}
 </I18nProvider>;
 ```
 
-English and Swedish ship with the package. A key your catalogue leaves out stays in English, counts
+English, Brazilian Portuguese (`pt`, which `pt-BR` finds) and Swedish ship with the package. A key your catalogue leaves out stays in English, counts
 follow the plural rules of the locale, and a `labels` prop still wins over the catalogue.
 
 ## Long conversations
