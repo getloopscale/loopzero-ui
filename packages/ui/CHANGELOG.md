@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1
+
+### Patch Changes
+
+- 1a9e7bf: Rows that wrap on a narrow card wrap again in an app that compiles its own Tailwind. The app's `flex-1` came after the kit's `basis-*` and cancelled it, so the text of `BotComputerPanel`, `Alert`, `TaskHeader`, `ModelCard`, `BotWorkReceipt` and eight more was squeezed beside the buttons instead of moving to its own line.
+
 ## 0.16.0
 
 ### Minor Changes
