@@ -1,13 +1,13 @@
 "use client";
 
 import {
-  AlertCircle,
+  Ban,
   CheckCircle2,
+  CircleX,
   Clock,
   Loader2,
   type LucideIcon,
   PauseCircle,
-  XCircle,
 } from "lucide-react";
 import { forwardRef, type HTMLAttributes } from "react";
 
@@ -56,12 +56,12 @@ const STATUS_META: Record<RunStatus, StatusMeta> = {
     className: "border-success/40 bg-card text-success",
   },
   error: {
-    icon: AlertCircle,
+    icon: CircleX,
     label: "runStatusPill.error",
     className: "border-destructive/40 bg-card text-destructive",
   },
   cancelled: {
-    icon: XCircle,
+    icon: Ban,
     label: "runStatusPill.cancelled",
     className: "border-border bg-muted text-muted-foreground",
   },
@@ -93,7 +93,7 @@ export const RunStatusPill = forwardRef<HTMLSpanElement, RunStatusPillProps>(
         data-status={status}
         {...rest}
       >
-        <Icon className={cn("size-3 shrink-0", meta.spin && "animate-spin")} aria-hidden />
+        <Icon className={cn("size-3.5 shrink-0", meta.spin && "animate-spin")} aria-hidden />
         <span>{t(meta.label)}</span>{" "}
         {detail !== undefined && detail.length > 0 && (
           <span

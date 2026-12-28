@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, CheckCircle2, Loader2, Terminal, XCircle } from "lucide-react";
+import { Bot, CheckCircle2, CircleX, Loader2, Terminal } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -34,7 +34,7 @@ const sourceLabel = {
 const statusIcon = {
   running: Loader2,
   completed: CheckCircle2,
-  failed: XCircle,
+  failed: CircleX,
 } as const;
 const statusLabel = {
   running: "runningTasksPanel.statusRunning",
@@ -126,7 +126,7 @@ function Group({
                   aria-hidden="true"
                 />
                 <span className="min-w-0 flex-1">{task.label}</span>
-                <span className="text-label text-muted-foreground max-w-2/5 text-right font-mono uppercase">
+                <span className="text-label text-muted-foreground max-w-2/5 text-right">
                   {t(sourceLabel[task.source])}
                 </span>
               </li>

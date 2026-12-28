@@ -48,7 +48,7 @@ Overlay.displayName = "Sheet.Overlay";
 
 const sheetVariants = cva(
   [
-    "border-border/40 bg-card text-card-foreground fixed z-50 flex flex-col gap-3 [overflow-wrap:anywhere] shadow-lg",
+    "border-border bg-card text-card-foreground fixed z-50 flex flex-col gap-3 [overflow-wrap:anywhere] shadow-lg",
     "duration-base ease-out-soft transition",
     "data-[state=closed]:animate-out data-[state=open]:animate-in",
   ],
@@ -108,7 +108,7 @@ Content.displayName = "Sheet.Content";
 const Header = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "border-border/40 flex flex-col gap-1.5 border-b py-5 pr-12 pl-6 text-left",
+      "border-border flex flex-col gap-1.5 border-b py-5 pr-12 pl-6 text-left",
       className,
     )}
     {...props}
@@ -127,7 +127,7 @@ Body.displayName = "Sheet.Body";
 const Footer = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "border-border/40 flex flex-col-reverse gap-2 border-t px-6 py-4 sm:flex-row sm:justify-end",
+      "border-border flex flex-col-reverse gap-2 border-t px-6 py-4 sm:flex-row sm:justify-end",
       className,
     )}
     {...props}

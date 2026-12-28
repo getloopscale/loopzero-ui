@@ -34,7 +34,7 @@ const Root = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       data-slot="sidebar"
       ref={ref}
       className={cn(
-        "border-border/40 bg-card text-card-foreground flex h-full w-64 max-w-full flex-col overflow-y-auto border-r",
+        "border-border bg-card text-card-foreground flex h-full w-64 max-w-full flex-col overflow-y-auto border-r",
         // Keeps a focused item clear of the sticky header and footer.
         "scroll-pt-16 scroll-pb-20",
         className,
@@ -51,7 +51,7 @@ const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       data-slot="sidebar-header"
       ref={ref}
       className={cn(
-        "border-border/40 sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b bg-inherit px-5",
+        "border-border sticky top-0 z-10 flex h-16 shrink-0 items-center gap-3 border-b bg-inherit px-5",
         "[overflow-wrap:anywhere]",
         className,
       )}
@@ -169,7 +169,7 @@ const Item = forwardRef<HTMLElement, ItemProps>(
     ref,
   ) => {
     const classes = cn(
-      "group flex w-full min-w-0 items-center gap-3 rounded-lg px-2 py-2 [overflow-wrap:anywhere]",
+      "group flex w-full min-w-0 items-center gap-3 rounded-md px-2 py-2 [overflow-wrap:anywhere]",
       "text-body-sm font-sans font-medium",
       "duration-base ease-out-soft transition-colors",
       "focus-visible:ring-ring focus-visible:ring-offset-card focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
@@ -200,7 +200,7 @@ const Item = forwardRef<HTMLElement, ItemProps>(
         {count !== undefined ? (
           <span
             className={cn(
-              "text-label ml-auto rounded-full px-1.5 py-0.5 font-mono",
+              "text-label ml-auto rounded-full px-1.5 py-0.5",
               active ? "bg-primary text-primary-foreground" : "bg-muted-foreground/15",
             )}
           >
@@ -235,7 +235,7 @@ const Item = forwardRef<HTMLElement, ItemProps>(
           {count !== undefined ? (
             <span
               className={cn(
-                "text-label ml-auto rounded-full px-1.5 py-0.5 font-mono",
+                "text-label ml-auto rounded-full px-1.5 py-0.5",
                 active ? "bg-primary text-primary-foreground" : "bg-muted-foreground/15",
               )}
             >
@@ -286,7 +286,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
       data-slot="sidebar-footer"
       ref={ref}
       className={cn(
-        "border-border/40 sticky bottom-0 z-10 mt-auto shrink-0 border-t bg-inherit px-5 py-4",
+        "border-border sticky bottom-0 z-10 mt-auto shrink-0 border-t bg-inherit px-5 py-4",
         "[overflow-wrap:anywhere]",
         className,
       )}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as LabelPrimitive from "@radix-ui/react-label";
-import { AlertCircle } from "lucide-react";
+import { CircleX } from "lucide-react";
 import type {
   AriaAttributes,
   ComponentPropsWithoutRef,
@@ -253,7 +253,7 @@ const FormFieldError = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParag
         className={cn("text-destructive flex items-start gap-1", hintFontBySize[size], className)}
         {...props}
       >
-        <AlertCircle className="mt-[calc((1lh-0.875rem)/2)] size-3.5 shrink-0" aria-hidden="true" />
+        <CircleX className="mt-[calc((1lh-0.875rem)/2)] size-3.5 shrink-0" aria-hidden="true" />
         <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
       </p>
     );

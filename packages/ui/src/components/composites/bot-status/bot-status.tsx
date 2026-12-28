@@ -18,7 +18,7 @@ const VARIANT: Record<BotStatusVariant, { root: string; face: number }> = {
     root: "inline-flex max-w-full gap-1.5 rounded-full border border-border py-1 pr-3 pl-1.5",
     face: 24,
   },
-  card: { root: "flex gap-4 rounded-lg border border-border bg-card p-4", face: 56 },
+  card: { root: "flex gap-4 rounded-xl border border-border bg-card p-4", face: 56 },
 };
 
 export interface BotStatusProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {

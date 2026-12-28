@@ -1,4 +1,4 @@
-import { Settings2 } from "lucide-react";
+import { Wrench } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -51,17 +51,17 @@ const ToolsList = forwardRef<HTMLDivElement, ToolsListProps>(
         {...props}
       >
         {heading ? (
-          <header className="border-border/40 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
+          <header className="border-border flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
             <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
             {tools.length > 0 ? (
-              <span className="text-label text-muted-foreground font-mono">
+              <span className="text-label text-muted-foreground">
                 <LabelText id="toolsList.count" params={{ count: tools.length }} />
               </span>
             ) : null}
           </header>
         ) : null}
-        <ul className="divide-border/30 divide-y">
-          {tools.map(({ icon: Icon = Settings2, ...tool }) => (
+        <ul className="divide-border divide-y">
+          {tools.map(({ icon: Icon = Wrench, ...tool }) => (
             <ToolRow
               key={tool.id}
               tool={tool}

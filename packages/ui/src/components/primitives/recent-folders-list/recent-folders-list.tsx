@@ -41,7 +41,7 @@ const RecentFoldersList = forwardRef<HTMLDivElement, RecentFoldersListProps>(
         {...props}
       >
         {heading ? (
-          <p className="border-border/40 text-label-caps text-muted-foreground border-b px-3 py-2 font-mono tracking-wider [overflow-wrap:anywhere] uppercase">
+          <p className="border-border text-label-caps text-muted-foreground border-b px-3 py-2 font-mono tracking-wider [overflow-wrap:anywhere] uppercase">
             {heading}
           </p>
         ) : null}

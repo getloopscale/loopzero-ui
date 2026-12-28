@@ -40,7 +40,7 @@ const AgentTimeline = forwardRef<HTMLOListElement, AgentTimelineProps>(
           "grid grid-cols-[minmax(0,1fr)] gap-1 [overflow-wrap:anywhere]",
           showLine &&
             events.length > 0 &&
-            "before:bg-border/60 relative pl-4 before:absolute before:top-1 before:bottom-1 before:left-[11px] before:w-px",
+            "before:bg-border relative pl-4 before:absolute before:top-1 before:bottom-1 before:left-[11px] before:w-px",
           className,
         )}
         {...props}

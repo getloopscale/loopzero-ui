@@ -78,14 +78,14 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
               role="group"
               aria-label={t("mcpServerList.filter")}
               hidden={servers.length === 0}
-              className="border-border/60 bg-muted inline-flex max-w-full flex-wrap rounded-lg border p-0.5 [&[hidden]]:hidden"
+              className="border-border bg-muted inline-flex max-w-full flex-wrap rounded-lg border p-0.5 [&[hidden]]:hidden"
             >
               <button
                 type="button"
                 onClick={() => setFilter(null)}
                 aria-pressed={filter === null}
                 className={cn(
-                  "text-label min-h-6 rounded-md px-2.5 py-1 font-mono focus-visible:[outline:2px_solid_var(--ring)]",
+                  "text-label min-h-6 rounded-md px-2.5 py-1 focus-visible:[outline:2px_solid_var(--ring)]",
                   filter === null ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
                 )}
               >
@@ -99,7 +99,7 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
                   aria-pressed={filter === status}
                   disabled={counts[status] === 0}
                   className={cn(
-                    "text-label min-h-6 rounded-md px-2.5 py-1 font-mono uppercase focus-visible:[outline:2px_solid_var(--ring)]",
+                    "text-label min-h-6 rounded-md px-2.5 py-1 focus-visible:[outline:2px_solid_var(--ring)]",
                     filter === status
                       ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground",
@@ -125,7 +125,7 @@ const MCPServerList = forwardRef<HTMLDivElement, MCPServerListProps>(
         {filtered.length === 0 ? (
           <p
             role="status"
-            className="border-border/60 bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans"
+            className="border-border bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans"
           >
             {t(servers.length === 0 ? "mcpServerList.empty" : "mcpServerList.noMatch")}
           </p>

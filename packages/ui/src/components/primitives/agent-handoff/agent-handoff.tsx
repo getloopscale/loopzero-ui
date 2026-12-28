@@ -74,7 +74,7 @@ const AgentHandoff = forwardRef<HTMLElement, AgentHandoffProps>(
         data-slot="agent-handoff"
         ref={ref}
         className={cn(
-          "border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
@@ -89,7 +89,7 @@ const AgentHandoff = forwardRef<HTMLElement, AgentHandoffProps>(
           </span>
         </header>
         <p className="text-body-sm text-foreground">{reason}</p>
-        {footer ? <p className="text-label text-muted-foreground font-mono">{footer}</p> : null}
+        {footer ? <p className="text-label text-muted-foreground">{footer}</p> : null}
       </article>
     );
   },

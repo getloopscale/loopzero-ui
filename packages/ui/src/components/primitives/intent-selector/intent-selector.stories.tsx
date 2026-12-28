@@ -29,7 +29,7 @@ const OPTIONS = [
 export const Interactive: Story = () => {
   const [value, setValue] = useState("edit");
   return (
-    <div className="border-border/40 bg-card flex max-w-xs flex-col gap-3 rounded-xl border p-4">
+    <div className="border-border bg-card flex max-w-xs flex-col gap-3 rounded-xl border p-4">
       <p className="text-label text-muted-foreground font-mono [overflow-wrap:anywhere]">
         Active intent: {value}
       </p>

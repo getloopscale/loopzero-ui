@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize2, RefreshCw, X } from "lucide-react";
+import { Maximize2, RotateCw, X } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -53,7 +53,7 @@ const ArtifactPreview = forwardRef<HTMLElement, ArtifactPreviewProps>(
         )}
         {...props}
       >
-        <header className="border-border/40 flex shrink-0 items-center gap-3 border-b px-3 py-2">
+        <header className="border-border flex shrink-0 items-center gap-3 border-b px-3 py-2">
           <div className="min-w-0 flex-1">
             <p
               id={titleId}
@@ -79,7 +79,7 @@ const ArtifactPreview = forwardRef<HTMLElement, ArtifactPreviewProps>(
                   aria-label={t("artifactPreview.refresh")}
                   aria-busy={refresh.pending}
                 >
-                  <RefreshCw
+                  <RotateCw
                     className={cn("size-3.5", refresh.pending && "animate-spin")}
                     aria-hidden="true"
                   />
@@ -101,7 +101,7 @@ const ArtifactPreview = forwardRef<HTMLElement, ArtifactPreviewProps>(
         {refresh.error !== undefined ? (
           <p
             role="alert"
-            className="border-border/40 text-body-sm text-destructive shrink-0 border-b px-3 py-2 [overflow-wrap:anywhere]"
+            className="border-border text-body-sm text-destructive shrink-0 border-b px-3 py-2 [overflow-wrap:anywhere]"
           >
             {t("artifactPreview.refreshFailed", { error: refresh.error })}
           </p>
@@ -116,7 +116,7 @@ const ArtifactPreview = forwardRef<HTMLElement, ArtifactPreviewProps>(
           )}
         </section>
         {tabs ? (
-          <footer className="border-border/40 flex shrink-0 flex-wrap items-center gap-1 border-t px-2 py-1">
+          <footer className="border-border flex shrink-0 flex-wrap items-center gap-1 border-t px-2 py-1">
             {tabs}
           </footer>
         ) : null}

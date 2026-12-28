@@ -100,7 +100,7 @@ export const UsageMeterView = forwardRef<HTMLDivElement, UsageMeterViewProps>(
                 <span className="text-muted-foreground min-w-0">{metric.label}</span>
                 <span
                   className={cn(
-                    "min-w-0 font-mono tabular-nums",
+                    "min-w-0 tabular-nums",
                     overQuota ? "text-warning" : "text-foreground",
                   )}
                 >

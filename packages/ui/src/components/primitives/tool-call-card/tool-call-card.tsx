@@ -75,7 +75,7 @@ export function ToolCallCard({
     <article
       data-slot="tool-call-card"
       className={cn(
-        "border-border/40 bg-card/40 text-card-foreground overflow-hidden rounded-lg border",
+        "border-border bg-card text-card-foreground overflow-hidden rounded-xl border",
         className,
       )}
       {...props}
@@ -130,7 +130,7 @@ export function ToolCallCard({
           {STATUS_ICON[status]}
         </span>
         {timestamp ? (
-          <span className="text-label text-muted-foreground shrink-0 font-mono tabular-nums">
+          <span className="text-label text-muted-foreground shrink-0 tabular-nums">
             {timestamp}
           </span>
         ) : null}
@@ -140,7 +140,7 @@ export function ToolCallCard({
           {...scrollRegion(t("toolCallCard.output"))}
           className={cn(
             SCROLL_REGION_FOCUS,
-            "border-border/40 bg-muted/20 text-code-sm overflow-x-auto border-t px-3 py-2 font-mono",
+            "border-border bg-muted/20 text-code-sm overflow-x-auto border-t px-3 py-2 font-mono",
           )}
         >
           {output}

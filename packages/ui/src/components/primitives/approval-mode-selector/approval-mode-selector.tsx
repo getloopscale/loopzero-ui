@@ -53,7 +53,7 @@ const ApprovalModeSelector = forwardRef<HTMLButtonElement, ApprovalModeSelectorP
             <span className="min-w-0 truncate" title={current}>
               {current}
             </span>
-            <ChevronDown className="size-3 shrink-0" aria-hidden="true" />
+            <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>

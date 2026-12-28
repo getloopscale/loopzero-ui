@@ -43,8 +43,8 @@ interface LaneBoardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
 }
 
 const TONES: Record<LaneTone, { headerClass: string; cardClass: string }> = {
-  neutral: { headerClass: "text-foreground", cardClass: "border-border/40 bg-muted/30" },
-  primary: { headerClass: "text-primary", cardClass: "border-primary/30 bg-primary/5" },
+  neutral: { headerClass: "text-foreground", cardClass: "border-border bg-muted/30" },
+  primary: { headerClass: "text-primary", cardClass: "border-primary/40 bg-primary/5" },
   warning: { headerClass: "text-warning", cardClass: "border-warning/40 bg-warning/5" },
   destructive: {
     headerClass: "text-destructive",
@@ -86,7 +86,7 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
       >
         {title ? <h3 className="font-display text-title-md tracking-tight">{title}</h3> : null}
         {lanes.length === 0 ? (
-          <p className="border-border/60 bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans">
+          <p className="border-border bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans">
             {t("laneBoard.empty")}
           </p>
         ) : null}
@@ -97,7 +97,7 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
             return (
               <div
                 key={id}
-                className="border-border/40 bg-card grid auto-rows-max grid-cols-1 gap-2 rounded-xl border p-3"
+                className="border-border bg-card grid auto-rows-max grid-cols-1 gap-2 rounded-xl border p-3"
               >
                 <header className="flex items-center justify-between gap-2 px-1">
                   <span
@@ -108,12 +108,12 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
                   >
                     {label}
                   </span>
-                  <span className="text-label text-muted-foreground font-mono tabular-nums">
+                  <span className="text-label text-muted-foreground tabular-nums">
                     {lane.cards.length}
                   </span>
                 </header>
                 {lane.cards.length === 0 ? (
-                  <p className="border-border/40 text-body-sm text-muted-foreground rounded-md border border-dashed px-3 py-4 text-center font-sans">
+                  <p className="border-border text-body-sm text-muted-foreground rounded-md border border-dashed px-3 py-4 text-center font-sans">
                     {t("laneBoard.emptyLane")}
                   </p>
                 ) : (
@@ -131,9 +131,7 @@ const LaneBoard = forwardRef<HTMLDivElement, LaneBoardProps>(
                           <p className="text-body-sm text-muted-foreground">{card.description}</p>
                         ) : null}
                         {card.footer ? (
-                          <p className="text-label text-muted-foreground font-mono">
-                            {card.footer}
-                          </p>
+                          <p className="text-label text-muted-foreground">{card.footer}</p>
                         ) : null}
                       </li>
                     ))}

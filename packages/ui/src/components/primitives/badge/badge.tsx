@@ -24,13 +24,13 @@ import { cn } from "../../../lib/cn.js";
 const badgeVariants = cva(
   [
     "inline-flex max-w-full items-center gap-1.5 overflow-clip rounded-full border whitespace-nowrap",
-    "font-mono tracking-wider uppercase",
+    "font-mono",
     "transition-colors",
   ],
   {
     variants: {
       variant: {
-        default: "border-border/40 bg-muted text-muted-foreground",
+        default: "border-border bg-muted text-muted-foreground",
         primary: "border-primary/40 bg-card text-primary",
         accent: "border-accent bg-accent text-accent-foreground",
         success: "border-success/40 bg-card text-success",
@@ -39,8 +39,8 @@ const badgeVariants = cva(
         outline: "border-border text-foreground bg-transparent",
       },
       size: {
-        sm: "text-label-caps px-2 py-0.5",
-        md: "text-label px-2.5 py-0.5",
+        sm: "text-label-caps px-2 py-0.5 tracking-normal",
+        md: "text-label-caps px-2.5 py-0.5 tracking-normal",
         lg: "text-body-md px-3 py-1",
       },
     },

@@ -27,7 +27,7 @@ const Content = forwardRef<
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={cn(
-        "border-border/40 bg-foreground z-50 overflow-hidden rounded-md border px-2.5 py-1.5",
+        "border-border bg-foreground z-50 overflow-hidden rounded-md border px-2.5 py-1.5",
         "max-w-[min(20rem,calc(100vw-1rem))] [overflow-wrap:anywhere]",
         "text-background text-body-sm shadow-md",
         "data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-[state=delayed-open]:animate-in",

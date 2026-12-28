@@ -89,7 +89,7 @@ const BotWorkReceipt = forwardRef<HTMLElement, BotWorkReceiptProps>(
         ref={ref}
         aria-labelledby={`${id}-summary`}
         className={cn(
-          "border-border bg-card text-body-sm grid min-w-0 grid-cols-1 gap-3 rounded-lg border p-4 [overflow-wrap:anywhere]",
+          "border-border bg-card text-body-sm grid min-w-0 grid-cols-1 gap-3 rounded-xl border p-4 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}

@@ -40,7 +40,7 @@ export const Scale: Story = () => (
 
     <section className="grid gap-3">
       <h2 className="font-display text-title-lg">Spacing scale</h2>
-      <div className="divide-border/40 bg-card grid divide-y rounded-2xl border">
+      <div className="divide-border bg-card grid divide-y rounded-2xl border">
         {SPACES.map((s) => (
           <div
             key={s.token}

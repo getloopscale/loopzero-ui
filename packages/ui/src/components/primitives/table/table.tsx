@@ -126,7 +126,7 @@ const Header = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSecti
       data-slot="table-header"
       ref={ref}
       className={cn(
-        "border-border/40 text-label-caps text-muted-foreground border-b font-mono tracking-wider uppercase",
+        "border-border text-label-caps text-muted-foreground border-b font-mono tracking-wider uppercase",
         className,
       )}
       {...props}
@@ -153,7 +153,7 @@ const Row = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTableRowElement>>
       data-slot="table-row"
       ref={ref}
       className={cn(
-        "border-border/20 hover:bg-muted/40 border-b transition-colors last:border-0",
+        "border-border hover:bg-muted/40 border-b transition-colors last:border-0",
         className,
       )}
       {...props}
@@ -205,11 +205,11 @@ const HeaderCell = forwardRef<HTMLTableCellElement, TableHeaderCellProps>(
         <span className="text-foreground ml-1 inline-flex shrink-0 flex-col">
           <ChevronUp
             aria-hidden="true"
-            className={cn("-mb-1 size-3", sortDirection === "asc" ? "opacity-100" : "opacity-50")}
+            className={cn("-mb-1 size-3.5", sortDirection === "asc" ? "opacity-100" : "opacity-50")}
           />
           <ChevronDown
             aria-hidden="true"
-            className={cn("size-3", sortDirection === "desc" ? "opacity-100" : "opacity-50")}
+            className={cn("size-3.5", sortDirection === "desc" ? "opacity-100" : "opacity-50")}
           />
         </span>
       ) : null;

@@ -232,7 +232,7 @@ export function ChatMessageBranchPage({
       data-slot="chat-message-branch-page"
       aria-live="polite"
       className={cn(
-        "text-label-caps text-muted-foreground inline-flex items-center px-2 font-mono",
+        "text-label-caps text-muted-foreground inline-flex items-center px-2",
         className,
       )}
       {...props}

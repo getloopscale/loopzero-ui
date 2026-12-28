@@ -53,7 +53,7 @@ const WorkLog = forwardRef<HTMLDivElement, WorkLogProps>(
           <p className="text-muted-foreground flex min-h-6 items-center gap-1 text-xs">{label}</p>
         )}
         {open && steps.length > 0 ? (
-          <ol className="border-border/40 mt-2 space-y-1 border-l pl-3">
+          <ol className="border-border mt-2 space-y-1 border-l pl-3">
             {steps.map((step, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: two steps may carry the same text
               <li key={index} className="text-muted-foreground text-xs [overflow-wrap:anywhere]">

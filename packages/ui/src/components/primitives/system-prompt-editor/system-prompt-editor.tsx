@@ -53,7 +53,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
         )}
         {...props}
       >
-        <header className="border-border/40 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+        <header className="border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <ScrollText className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <h3 id={titleId} className="font-display text-title-md min-w-0 tracking-tight">
@@ -61,10 +61,10 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
             </h3>
             <span
               className={cn(
-                "text-label inline-flex items-center rounded-full border px-2 py-0.5 font-mono tracking-wider uppercase",
+                "text-label-caps inline-flex items-center rounded-full border px-2 py-0.5 font-mono tracking-normal",
                 usingOverride
                   ? "border-primary/40 bg-card text-primary"
-                  : "border-border/40 bg-muted text-muted-foreground",
+                  : "border-border bg-muted text-muted-foreground",
               )}
             >
               {t(usingOverride ? "systemPromptEditor.override" : "systemPromptEditor.default")}
@@ -72,7 +72,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
           </div>
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             {tokenEstimate !== undefined ? (
-              <span className="text-label text-muted-foreground font-mono tabular-nums">
+              <span className="text-label text-muted-foreground tabular-nums">
                 {t("systemPromptEditor.tokens", {
                   count: tokenEstimate,
                   amount: formatNumber(tokenEstimate, { maximumFractionDigits: 0 }),
@@ -83,7 +83,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
               type="button"
               onClick={() => setShowDefault((v) => !v)}
               aria-expanded={showDefault}
-              className="text-label text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring min-h-6 rounded-md px-2 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="text-label text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring min-h-6 rounded-md px-2 py-1 focus-visible:ring-2 focus-visible:outline-none"
             >
               {t(showDefault ? "systemPromptEditor.hideDefault" : "systemPromptEditor.showDefault")}
             </button>
@@ -95,9 +95,9 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
                   // This button goes away with the override, and would drop the focus.
                   fieldRef.current?.focus();
                 }}
-                className="text-label text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-flex min-h-6 items-center gap-1 rounded-md px-2 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none"
+                className="text-label text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-flex min-h-6 items-center gap-1 rounded-md px-2 py-1 focus-visible:ring-2 focus-visible:outline-none"
               >
-                <RotateCcw className="size-3 shrink-0" aria-hidden="true" />{" "}
+                <RotateCcw className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                 {t("systemPromptEditor.reset")}
               </button>
             ) : null}
@@ -109,7 +109,7 @@ const SystemPromptEditor = forwardRef<HTMLDivElement, SystemPromptEditorProps>(
             // biome-ignore lint/a11y/noNoninteractiveTabindex: a long prompt scrolls, and the keyboard has to reach it
             tabIndex={0}
             aria-label={t("systemPromptEditor.default")}
-            className="border-border/40 bg-muted/40 text-code-sm text-muted-foreground focus-visible:ring-ring max-h-48 overflow-auto border-b px-4 py-3 font-mono focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+            className="border-border bg-muted/40 text-code-sm text-muted-foreground focus-visible:ring-ring max-h-48 overflow-auto border-b px-4 py-3 font-mono focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
           >
             <pre className="whitespace-pre-wrap">{defaultPrompt}</pre>
           </section>

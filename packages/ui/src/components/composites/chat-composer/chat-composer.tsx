@@ -365,7 +365,7 @@ const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(
                 aria-label={t("chatComposer.stop")}
                 className="size-8 shrink-0 rounded-full"
               >
-                <Square className="!size-3 fill-current" aria-hidden="true" />
+                <Square className="!size-3.5 fill-current" aria-hidden="true" />
               </Button>
             ) : (
               <Button

@@ -69,7 +69,7 @@ const ConfirmPrompt = forwardRef<HTMLElement, ConfirmPromptProps>(
         aria-labelledby={questionId}
         aria-describedby={descriptionId}
         className={cn(
-          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-5 shadow-md",
+          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-4 shadow-md",
           "duration-base ease-out-soft transition-shadow",
           isDestructive && "border-destructive/40 bg-destructive/5",
           className,

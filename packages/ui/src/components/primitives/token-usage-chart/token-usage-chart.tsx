@@ -140,7 +140,7 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
             <span />
           )}
           {barCount > 0 ? (
-            <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
+            <span className="text-label text-muted-foreground min-w-0 tabular-nums">
               {t("tokenUsageChart.total", { total: tokens(total) })}
             </span>
           ) : null}
@@ -309,16 +309,16 @@ const TokenUsageChart = forwardRef<HTMLDivElement, TokenUsageChartProps>(
               </table>
             </section>
             {showLegend ? (
-              <footer className="text-label text-muted-foreground mt-3 flex flex-wrap items-center gap-x-4 font-mono">
+              <footer className="text-label text-muted-foreground mt-3 flex flex-wrap items-center gap-x-4">
                 <span className="inline-flex items-center gap-1.5">
                   <span
-                    className="bg-muted border-primary size-2 rounded-xs border"
+                    className="bg-muted border-primary size-2 rounded-sm border"
                     aria-hidden="true"
                   />
                   {t("tokenUsageChart.input")}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="bg-primary size-2 rounded-xs" aria-hidden="true" />
+                  <span className="bg-primary size-2 rounded-sm" aria-hidden="true" />
                   {t("tokenUsageChart.output")}
                 </span>
               </footer>

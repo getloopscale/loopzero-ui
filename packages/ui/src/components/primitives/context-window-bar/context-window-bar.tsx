@@ -103,7 +103,7 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
             <span className="text-label-caps text-muted-foreground min-w-0 font-mono tracking-wider uppercase">
               {label === undefined ? t("contextWindowBar.label") : label}
             </span>
-            <span className={cn("text-body-sm min-w-0 font-mono tabular-nums", textColor)}>
+            <span className={cn("text-body-sm min-w-0 tabular-nums", textColor)}>
               {tone === "warning" || tone === "destructive" ? (
                 <span
                   role="img"
@@ -157,9 +157,7 @@ const ContextWindowBar = forwardRef<HTMLDivElement, ContextWindowBarProps>(
             }
           />
         </div>
-        {trailing ? (
-          <div className="text-label text-muted-foreground font-mono">{trailing}</div>
-        ) : null}
+        {trailing ? <div className="text-label text-muted-foreground">{trailing}</div> : null}
       </div>
     );
   },

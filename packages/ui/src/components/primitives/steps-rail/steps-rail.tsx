@@ -43,7 +43,7 @@ const StepsRail = forwardRef<HTMLElement, StepsRailProps>(
         data-slot="steps-rail"
         ref={ref}
         className={cn(
-          "border-border/40 flex w-14 flex-col items-center gap-6 border-l py-6 [overflow-wrap:anywhere]",
+          "border-border flex w-14 flex-col items-center gap-6 border-l py-6 [overflow-wrap:anywhere]",
           className,
         )}
         aria-label={t("stepsRail.name")}
@@ -57,7 +57,7 @@ const StepsRail = forwardRef<HTMLElement, StepsRailProps>(
         {steps.length === 0 ? (
           <p className="text-label text-muted-foreground px-1 text-center">{t("steps.empty")}</p>
         ) : (
-          <ol className="before:bg-border/60 relative grid max-w-full place-items-center gap-6 before:absolute before:top-3 before:bottom-3 before:left-1/2 before:w-px before:-translate-x-1/2">
+          <ol className="before:bg-border relative grid max-w-full place-items-center gap-6 before:absolute before:top-3 before:bottom-3 before:left-1/2 before:w-px before:-translate-x-1/2">
             {steps.map((step, idx) => {
               const state = step.state ?? (idx === 0 ? "current" : "pending");
               return (

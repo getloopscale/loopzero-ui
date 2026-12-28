@@ -50,7 +50,7 @@ const STATE_CONFIG: Record<SubAgentState, { label: MessageKey; class: string }> 
   },
   cancelled: {
     label: "subAgentDispatch.cancelled",
-    class: "border-border/40 bg-muted text-muted-foreground",
+    class: "border-border bg-muted text-muted-foreground",
   },
 };
 
@@ -72,7 +72,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
         data-slot="sub-agent-dispatch"
         ref={ref}
         className={cn(
-          "border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
@@ -89,7 +89,7 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
             </span>
             <span className="text-code-sm text-foreground min-w-0 font-mono">{run.agent}</span>
             {run.duration ? (
-              <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
+              <span className="text-label text-muted-foreground min-w-0 tabular-nums">
                 {run.duration}
               </span>
             ) : null}
@@ -97,12 +97,12 @@ const SubAgentDispatch = forwardRef<HTMLElement, SubAgentDispatchProps>(
           <span
             className={cn(
               "inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-0.5",
-              "text-label font-mono tracking-wider uppercase",
+              "text-label-caps font-mono tracking-normal",
               cfg.class,
             )}
           >
             {isLive ? (
-              <Loader2 className="size-3 shrink-0 animate-spin" aria-hidden="true" />
+              <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
             ) : null}
             {t(cfg.label)}
           </span>

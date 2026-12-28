@@ -1,14 +1,4 @@
-import {
-  AlertCircle,
-  Ban,
-  Bot,
-  Eye,
-  Network,
-  Pencil,
-  Rocket,
-  Terminal,
-  Trash2,
-} from "lucide-react";
+import { Ban, Bot, Eye, Info, Network, Pencil, Rocket, Terminal, Trash2 } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -52,8 +42,8 @@ const stateLabel = {
  */
 const stateClasses: Record<CapabilityState, string> = {
   enabled: "border-success/40 bg-card text-success",
-  active: "border-primary/50 bg-card text-primary",
-  disabled: "border-border/40 bg-muted text-muted-foreground line-through",
+  active: "border-primary/40 bg-card text-primary",
+  disabled: "border-border bg-muted text-muted-foreground line-through",
   blocked: "border-destructive/40 bg-card text-destructive",
 };
 
@@ -101,7 +91,7 @@ const CapabilityIndicator = forwardRef<HTMLUListElement, CapabilityIndicatorProp
         </li>
       ) : null}
       {capabilities.map((c) => {
-        const Icon = c.icon ?? AlertCircle;
+        const Icon = c.icon ?? Info;
         const state = c.state ?? "enabled";
         const preset = presetKey(c);
         const chip = cn(
@@ -114,10 +104,10 @@ const CapabilityIndicator = forwardRef<HTMLUListElement, CapabilityIndicatorProp
           <>
             <Icon
               aria-hidden="true"
-              className={cn("size-3 shrink-0", state === "active" && "animate-pulse")}
+              className={cn("size-3.5 shrink-0", state === "active" && "animate-pulse")}
             />
             <span className="min-w-0">{preset ? <LabelText id={preset} /> : c.label}</span>
-            {state === "blocked" ? <Ban className="size-3 shrink-0" aria-hidden="true" /> : null}
+            {state === "blocked" ? <Ban className="size-3.5 shrink-0" aria-hidden="true" /> : null}
             {state === "active" ? (
               <span className="bg-primary size-1.5 shrink-0 rounded-full" aria-hidden="true" />
             ) : null}

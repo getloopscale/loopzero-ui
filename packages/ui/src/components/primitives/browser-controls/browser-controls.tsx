@@ -34,7 +34,7 @@ const BrowserControls = forwardRef<HTMLDivElement, BrowserControlsProps>(
         data-slot="browser-controls"
         ref={ref}
         className={cn(
-          "border-border/40 bg-card flex flex-wrap items-center gap-1 border-b px-3 py-2",
+          "border-border bg-card flex flex-wrap items-center gap-1 border-b px-3 py-2",
           className,
         )}
         {...props}
@@ -65,7 +65,7 @@ const BrowserControls = forwardRef<HTMLDivElement, BrowserControlsProps>(
           readOnly={readOnlyUrl ?? !onUrlChange}
           aria-label={t("browserControls.address")}
           className={cn(
-            "border-border/40 bg-muted/40 ml-2 h-7 min-w-0 flex-1 rounded-md border px-2",
+            "border-border bg-muted/40 ml-2 h-7 min-w-0 flex-1 rounded-md border px-2",
             "text-code-sm text-foreground font-mono",
             "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
           )}
@@ -103,7 +103,7 @@ function NavBtn({
       aria-busy={ariaBusy}
       disabled={!onClick}
       className={cn(
-        "text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors",
+        "text-muted-foreground hover:bg-muted hover:text-foreground inline-grid size-7 shrink-0 place-items-center rounded-md transition-colors",
         "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
         "enabled:cursor-pointer disabled:opacity-50 disabled:hover:bg-transparent",
       )}

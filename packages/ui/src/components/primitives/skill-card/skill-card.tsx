@@ -102,7 +102,7 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
               aria-disabled={pending || undefined}
               className={cn(
                 "inline-flex min-h-6 shrink-0 items-center rounded-full border px-2.5 py-0.5",
-                "text-label font-mono tracking-wider uppercase transition-colors",
+                "text-label-caps font-mono tracking-normal transition-colors",
                 "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60",
                 enabled
                   ? "border-success/40 bg-card text-success hover:border-success"
@@ -112,7 +112,7 @@ const SkillCard = forwardRef<HTMLDivElement, SkillCardProps>(
               {t(enabled ? "skillCard.enabled" : "skillCard.disabled")}
             </button>
           ) : enabled ? null : (
-            <span className="border-border bg-muted text-label text-muted-foreground inline-flex min-h-6 shrink-0 items-center rounded-full border px-2.5 py-0.5 font-mono tracking-wider uppercase">
+            <span className="border-border bg-muted text-label-caps text-muted-foreground inline-flex min-h-6 shrink-0 items-center rounded-full border px-2.5 py-0.5 font-mono tracking-normal">
               {t("skillCard.disabled")}
             </span>
           )}

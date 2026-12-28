@@ -50,13 +50,13 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
           data-slot="cost-meter"
           ref={ref}
           className={cn(
-            "border-border/60 bg-card inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1",
-            "text-label font-mono [overflow-wrap:anywhere]",
+            "border-border bg-card inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1",
+            "text-label [overflow-wrap:anywhere]",
             className,
           )}
           {...props}
         >
-          <Coins className="text-muted-foreground size-3" aria-hidden="true" />
+          <Coins className="text-muted-foreground size-3.5" aria-hidden="true" />
           <span className="text-foreground tabular-nums">{formatUsd(cost, formatNumber)}</span>
           {budget !== undefined ? (
             <span className="text-muted-foreground">/ {formatUsd(budget, formatNumber)}</span>
@@ -92,14 +92,14 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
           {delta ? (
             <span
               className={cn(
-                "text-body-sm inline-flex min-w-0 flex-wrap items-center gap-x-1 font-mono tabular-nums",
+                "text-body-sm inline-flex min-w-0 flex-wrap items-center gap-x-1 tabular-nums",
                 delta.value >= 0 ? "text-warning" : "text-success",
               )}
             >
               {delta.value >= 0 ? (
-                <TrendingUp className="size-3 shrink-0" aria-hidden="true" />
+                <TrendingUp className="size-3.5 shrink-0" aria-hidden="true" />
               ) : (
-                <TrendingDown className="size-3 shrink-0" aria-hidden="true" />
+                <TrendingDown className="size-3.5 shrink-0" aria-hidden="true" />
               )}
               {formatUsd(delta.value, formatNumber, "always")}{" "}
               <span className="text-muted-foreground">{delta.period}</span>
@@ -111,7 +111,7 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
             {formatUsd(cost, formatNumber)}
           </span>
           {budget !== undefined ? (
-            <span className="text-body-sm text-muted-foreground font-mono">
+            <span className="text-body-sm text-muted-foreground">
               {t("costMeter.ofBudget", { budget: formatUsd(budget, formatNumber) })}
             </span>
           ) : null}
@@ -141,7 +141,7 @@ const CostMeter = forwardRef<HTMLDivElement, CostMeterProps>(
                 }
               />
             </div>
-            <span className="text-label text-muted-foreground font-mono tabular-nums">
+            <span className="text-label text-muted-foreground tabular-nums">
               {t(overBudget ? "costMeter.overBudget" : "costMeter.withinBudget", {
                 percent: shareText,
               })}

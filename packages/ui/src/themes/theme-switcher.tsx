@@ -65,7 +65,7 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
             type="button"
             aria-label={t("themeSwitcher.theme", { theme: theme.label })}
             className={cn(
-              "border-border/60 bg-card inline-flex h-9 min-w-0 items-center gap-2 rounded-lg border px-3",
+              "border-border bg-card inline-flex h-9 min-w-0 items-center gap-2 rounded-lg border px-3",
               "text-body-sm text-foreground font-sans font-medium",
               "hover:bg-muted transition-colors",
               "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
@@ -151,7 +151,7 @@ function ThemeSwitcher({ className, showModeToggle = true }: ThemeSwitcherProps)
               : t("themeSwitcher.toggleMode")
           }
           className={cn(
-            "border-border/60 bg-card inline-flex size-9 shrink-0 items-center justify-center rounded-lg border",
+            "border-border bg-card inline-flex size-9 shrink-0 items-center justify-center rounded-lg border",
             "text-foreground hover:bg-muted transition-colors",
             "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
           )}

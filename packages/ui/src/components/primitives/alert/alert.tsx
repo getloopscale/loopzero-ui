@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
+import { CheckCircle2, CircleX, Info, TriangleAlert, X } from "lucide-react";
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -44,25 +44,25 @@ const INTENT: Record<
 > = {
   info: {
     icon: Info,
-    border: "border-info/30",
+    border: "border-info/40",
     bg: "bg-info/[0.04]",
     iconColor: "text-info",
   },
   success: {
     icon: CheckCircle2,
-    border: "border-success/30",
+    border: "border-success/40",
     bg: "bg-success/[0.04]",
     iconColor: "text-success",
   },
   warning: {
     icon: TriangleAlert,
-    border: "border-warning/30",
+    border: "border-warning/40",
     bg: "bg-warning/[0.04]",
     iconColor: "text-warning",
   },
   destructive: {
-    icon: AlertCircle,
-    border: "border-destructive/30",
+    icon: CircleX,
+    border: "border-destructive/40",
     bg: "bg-destructive/[0.04]",
     iconColor: "text-destructive",
   },
@@ -83,11 +83,11 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         ref={ref}
         role={role}
         className={cn(
-          "rounded-lg border",
+          "rounded-xl border",
           config.border,
           config.bg,
           "[overflow-wrap:anywhere]",
-          hasTitle && hasDescription ? "p-4" : "p-3",
+          "px-4 py-3",
           className,
         )}
         {...props}
@@ -120,7 +120,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
               onClick={onDismiss}
               aria-label={t("alert.dismiss")}
               className={cn(
-                "text-muted-foreground -my-0.5 grid size-6 shrink-0 place-items-center rounded transition-colors",
+                "text-muted-foreground -my-0.5 grid size-6 shrink-0 place-items-center rounded-sm transition-colors",
                 "hover:text-foreground",
                 "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               )}

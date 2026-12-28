@@ -68,7 +68,7 @@ const TaskHeader = forwardRef<HTMLElement, TaskHeaderProps>(
         data-slot="task-header"
         ref={ref}
         className={cn(
-          "border-border/40 bg-card flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}

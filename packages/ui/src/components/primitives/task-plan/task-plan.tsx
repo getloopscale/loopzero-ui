@@ -92,7 +92,7 @@ const TaskNode = forwardRef<HTMLLIElement, TaskNodeProps>(
           </div>
         </div>
         {node.children && node.children.length > 0 ? (
-          <ul className="border-border/30 grid grid-cols-[minmax(0,1fr)] gap-1 border-l pl-2">
+          <ul className="border-border grid grid-cols-[minmax(0,1fr)] gap-1 border-l pl-2">
             {node.children.map((child) => (
               // The parent already carries its own indent, so a child adds one step, not `depth` steps.
               <TaskNode
@@ -154,7 +154,7 @@ const TaskPlan = forwardRef<HTMLElement, TaskPlanProps>(
           ) : (
             <span />
           )}
-          <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
+          <span className="text-label text-muted-foreground min-w-0 tabular-nums">
             {computedSummary}
           </span>
         </header>

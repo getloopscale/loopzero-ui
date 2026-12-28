@@ -113,7 +113,7 @@ const TextPrompt = forwardRef<HTMLElement, TextPromptProps>(
         ref={ref}
         aria-labelledby={questionId}
         className={cn(
-          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-5 shadow-md",
+          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-4 shadow-md",
           "duration-base ease-out-soft transition-shadow",
           className,
         )}

@@ -55,8 +55,8 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
             className={cn(
               "duration-base ease-out-soft inline-flex max-w-full min-w-0 items-center whitespace-nowrap transition-colors",
               isQuiet
-                ? "text-muted-foreground hover:bg-muted hover:text-foreground h-7 gap-1 rounded-md px-2 font-mono text-xs"
-                : "border-border/60 bg-card text-body-sm text-foreground hover:bg-muted h-8 gap-2 rounded-full border px-3 font-sans font-medium",
+                ? "text-muted-foreground hover:bg-muted hover:text-foreground h-7 gap-1 rounded-md px-2 text-xs"
+                : "border-border bg-card text-body-sm text-foreground hover:bg-muted h-8 gap-2 rounded-full border px-3 font-sans font-medium",
               "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               "disabled:cursor-not-allowed disabled:opacity-50",
               className,
@@ -107,14 +107,12 @@ const ModelSelector = forwardRef<HTMLButtonElement, ModelSelectorProps>(
                   <span className="flex min-w-0 flex-col [overflow-wrap:anywhere]">
                     <span className="font-medium">{opt.label}</span>
                     {opt.vendor ? (
-                      <span className="text-label text-muted-foreground font-mono">
-                        {opt.vendor}
-                      </span>
+                      <span className="text-label text-muted-foreground">{opt.vendor}</span>
                     ) : null}
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
                     {opt.tag ? (
-                      <span className="border-border text-muted-foreground text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase">
+                      <span className="border-border text-muted-foreground text-label-caps inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono tracking-normal">
                         {opt.tag}
                       </span>
                     ) : null}

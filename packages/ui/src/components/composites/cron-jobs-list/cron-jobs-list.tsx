@@ -40,7 +40,7 @@ const CronJobsList = forwardRef<HTMLDivElement, CronJobsListProps>(
           )}
           <div className="flex items-center gap-3">
             {jobs.length > 0 ? (
-              <span className="text-label text-muted-foreground font-mono">
+              <span className="text-label text-muted-foreground">
                 {t("cronJobsList.count", { count: jobs.length })}
               </span>
             ) : null}
@@ -56,7 +56,7 @@ const CronJobsList = forwardRef<HTMLDivElement, CronJobsListProps>(
           </div>
         </header>
         {jobs.length === 0 ? (
-          <p className="border-border/60 bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans">
+          <p className="border-border bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans">
             {t("cronJobsList.empty")}
           </p>
         ) : (

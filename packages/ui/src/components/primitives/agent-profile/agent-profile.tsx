@@ -63,7 +63,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             ref={ref}
             type="button"
             className={cn(
-              "border-border/60 bg-card inline-flex h-[var(--loopscale-control-h,2.25rem)] max-w-full min-w-0 items-center gap-2 rounded-full border pr-3 pl-1",
+              "border-border bg-card inline-flex h-[var(--loopscale-control-h,2.25rem)] max-w-full min-w-0 items-center gap-2 rounded-full border pr-3 pl-1",
               "hover:bg-muted transition-colors",
               "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               className,
@@ -89,7 +89,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
             >
               {active.name}
             </span>
-            <ChevronDown className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+            <ChevronDown className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
@@ -135,7 +135,7 @@ const AgentProfile = forwardRef<HTMLButtonElement, AgentProfileProps>(
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-body-sm min-w-0 font-medium">{agent.name}</span>
                       {agent.badge ? (
-                        <span className="border-border text-muted-foreground text-label inline-flex items-center rounded-full border px-1.5 py-0 font-mono uppercase">
+                        <span className="border-border text-muted-foreground text-label-caps inline-flex items-center rounded-full border px-1.5 py-0 font-mono tracking-normal">
                           {agent.badge}
                         </span>
                       ) : null}

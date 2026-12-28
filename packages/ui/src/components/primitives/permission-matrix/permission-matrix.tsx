@@ -50,9 +50,9 @@ const DECISION_LABEL = {
 } as const satisfies Record<PermissionDecisionKind, MessageKey>;
 
 const DECISION_ICON: Record<PermissionDecisionKind, ReactNode> = {
-  allow: <Check className="size-3" aria-hidden="true" />,
-  ask: <ShieldQuestion className="size-3" aria-hidden="true" />,
-  deny: <Lock className="size-3" aria-hidden="true" />,
+  allow: <Check className="size-3.5" aria-hidden="true" />,
+  ask: <ShieldQuestion className="size-3.5" aria-hidden="true" />,
+  deny: <Lock className="size-3.5" aria-hidden="true" />,
 };
 
 const cycle = (cur: PermissionDecisionKind): PermissionDecisionKind =>
@@ -68,7 +68,7 @@ function PermissionRow({ rule, onRemove, onDecisionChange }: RowProps) {
   const nameId = useId();
   const { pending, error, run } = useAsyncAction();
   const pill = cn(
-    "bg-card text-label inline-flex min-h-6 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono tracking-wider uppercase",
+    "bg-card text-label-caps inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono tracking-normal",
     DECISION_CLASS[rule.decision],
   );
   const decision = (
@@ -109,7 +109,7 @@ function PermissionRow({ rule, onRemove, onDecisionChange }: RowProps) {
             onClick={() => run(() => onRemove(rule.id))}
             aria-label={t("permissionMatrix.remove", { tool: rule.tool, path: rule.path })}
             aria-disabled={pending || undefined}
-            className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md p-1.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+            className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-grid size-7 shrink-0 place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
           >
             <Trash2 className="size-3.5" aria-hidden="true" />
           </button>
@@ -176,10 +176,10 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
         {...props}
       >
         {heading ? (
-          <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
+          <header className="border-border flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
             <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
             {rules.length > 0 ? (
-              <span className="text-label text-muted-foreground font-mono">
+              <span className="text-label text-muted-foreground">
                 {t("permissionMatrix.count", { count: rules.length })}
               </span>
             ) : null}
@@ -187,7 +187,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
         ) : null}
 
         {onAdd && toolOptions && toolOptions.length > 0 ? (
-          <form className="border-border/40 flex flex-wrap gap-2 border-b p-3" onSubmit={submit}>
+          <form className="border-border flex flex-wrap gap-2 border-b px-4 py-3" onSubmit={submit}>
             <select
               value={newTool}
               onChange={(e) => setNewTool(e.target.value)}
@@ -215,7 +215,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
               value={newDecision}
               onChange={(e) => setNewDecision(e.target.value as PermissionDecisionKind)}
               aria-label={t("permissionMatrix.decision")}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono uppercase focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               {(["allow", "ask", "deny"] as const).map((decision) => (
                 <option key={decision} value={decision}>
@@ -239,7 +239,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
           </form>
         ) : null}
 
-        <ul className="divide-border/30 divide-y">
+        <ul className="divide-border divide-y">
           {rules.map((rule) => (
             <PermissionRow
               key={rule.id}

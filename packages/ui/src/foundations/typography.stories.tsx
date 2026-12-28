@@ -30,7 +30,7 @@ export const Scale: Story = () => (
       </p>
     </header>
 
-    <section className="divide-border/40 bg-card grid divide-y rounded-2xl border">
+    <section className="divide-border bg-card grid divide-y rounded-2xl border">
       {SCALE.map((s) => (
         <div
           key={s.name}

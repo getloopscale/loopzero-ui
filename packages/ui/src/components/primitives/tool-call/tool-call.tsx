@@ -41,7 +41,7 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
       <div
         data-slot="tool-call"
         ref={ref}
-        className={cn("border-border/40 bg-muted/30 min-w-0 rounded-md border", className)}
+        className={cn("border-border bg-card min-w-0 rounded-xl border", className)}
         {...props}
       >
         <button
@@ -50,7 +50,7 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
           aria-expanded={expandable ? open : undefined}
           disabled={!expandable}
           className={cn(
-            "flex w-full items-center gap-2 rounded-md px-3 py-2 text-left",
+            "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left",
             "text-body-sm text-foreground font-sans",
             "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             expandable && "hover:bg-muted/60 cursor-pointer",
@@ -84,7 +84,7 @@ const ToolCall = forwardRef<HTMLDivElement, ToolCallProps>(
           ) : null}
         </button>
         {expandable && open ? (
-          <div className="border-border/40 bg-card rounded-b-md border-t px-3 py-2">{detail}</div>
+          <div className="border-border bg-card rounded-b-xl border-t px-3 py-2">{detail}</div>
         ) : null}
       </div>
     );

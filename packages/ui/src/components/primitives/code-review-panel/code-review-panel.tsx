@@ -85,11 +85,11 @@ function FileDiff({ file }: { file: ReviewFile }) {
   const t = useLabels();
   return (
     <div
-      className="border-border/40 bg-card shrink-0 overflow-hidden rounded-xl border"
+      className="border-border bg-card shrink-0 overflow-hidden rounded-xl border"
       data-testid="review-file-diff"
       data-path={file.path}
     >
-      <div className="border-border/40 flex items-center gap-2 border-b px-3 py-1.5 font-mono text-xs">
+      <div className="border-border flex items-center gap-2 border-b px-3 py-1.5 font-mono text-xs">
         <span className="text-foreground min-w-0 truncate" title={file.path}>
           {file.path}
         </span>
@@ -108,7 +108,7 @@ function FileDiff({ file }: { file: ReviewFile }) {
               data-testid={`diff-line-${row.kind}`}
               className={cn("flex", DIFF_ROW_CLASS[row.kind])}
             >
-              <span className="border-border/30 text-muted-foreground w-10 shrink-0 border-r px-1 text-right select-none">
+              <span className="border-border text-muted-foreground w-10 shrink-0 border-r px-1 text-right select-none">
                 {row.kind === "meta" ? "" : (row.newNo ?? row.oldNo)}
               </span>
               <span className="flex-1 px-2 whitespace-pre">{row.text || " "}</span>
@@ -138,12 +138,12 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
         data-slot="code-review-panel"
         ref={ref}
         className={cn(
-          "border-border/40 flex min-h-0 w-full flex-col overflow-hidden rounded-xl border",
+          "border-border flex min-h-0 w-full flex-col overflow-hidden rounded-xl border",
           className,
         )}
         {...props}
       >
-        <div className="border-border/40 bg-card/80 flex flex-wrap items-center gap-1 border-b px-3 py-2">
+        <div className="border-border bg-card/80 flex flex-wrap items-center gap-1 border-b px-3 py-2">
           <span className="bg-muted/50 text-foreground flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-medium">
             {t("codeReviewPanel.review")}
             {onClose ? (
@@ -153,7 +153,7 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
                 onClick={onClose}
                 className="text-muted-foreground hover:text-foreground focus-visible:ring-ring -my-0.5 -mr-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
-                <X className="size-3" aria-hidden="true" />
+                <X className="size-3.5" aria-hidden="true" />
               </button>
             ) : null}
           </span>
@@ -176,7 +176,7 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
         {commit.error !== undefined ? (
           <p
             role="alert"
-            className="border-border/40 text-body-sm text-destructive border-b px-3 py-2 [overflow-wrap:anywhere]"
+            className="border-border text-body-sm text-destructive border-b px-3 py-2 [overflow-wrap:anywhere]"
           >
             {t("codeReviewPanel.commitFailed", { error: commit.error })}
           </p>
@@ -195,7 +195,7 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
             ) : null}
           </div>
           {files.length > 0 ? (
-            <div className="border-border/40 max-h-36 shrink-0 overflow-auto border-t px-2 py-2.5 sm:max-h-none sm:w-36 sm:border-t-0 sm:border-l">
+            <div className="border-border max-h-36 shrink-0 overflow-auto border-t px-2 py-2.5 sm:max-h-none sm:w-36 sm:border-t-0 sm:border-l">
               <button
                 type="button"
                 onClick={() => onSelect?.(null)}
@@ -205,7 +205,7 @@ const CodeReviewPanel = forwardRef<HTMLDivElement, CodeReviewPanelProps>(
                   selectedPath == null ? "bg-muted/50 text-foreground" : "text-muted-foreground",
                 )}
               >
-                <ChevronDown className="size-3 shrink-0" aria-hidden="true" />
+                <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
                 {t("codeReviewPanel.allFiles")}
               </button>
               <ul aria-label={t("codeReviewPanel.files")} className="mt-1 space-y-0.5">

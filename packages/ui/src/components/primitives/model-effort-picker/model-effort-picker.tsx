@@ -1,7 +1,7 @@
 "use client";
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown, Cpu } from "lucide-react";
+import { Brain, Check, ChevronDown } from "lucide-react";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -64,7 +64,7 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
               effort: effortLabel(effort),
             })}
             className={cn(
-              "group border-border/60 bg-background inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-lg border px-2 py-1 text-xs",
+              "group border-border bg-background inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-md border px-2 py-1 text-xs",
               "hover:border-primary/40 transition-colors",
               "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               "disabled:cursor-not-allowed disabled:opacity-50",
@@ -72,15 +72,15 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
             )}
             {...props}
           >
-            <span className="text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded">
-              <Cpu className="size-3" aria-hidden="true" />
+            <span className="text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded-sm">
+              <Brain className="size-3.5" aria-hidden="true" />
             </span>
             <span className="text-foreground min-w-0 truncate font-medium" title={active?.name}>
               {activeName}
             </span>
             <span className="text-muted-foreground shrink-0">{effortLabel(effort)}</span>
             <ChevronDown
-              className="text-muted-foreground size-3 shrink-0 transition-transform group-data-[state=open]:rotate-180"
+              className="text-muted-foreground size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180"
               aria-hidden="true"
             />
           </button>
@@ -134,7 +134,7 @@ const ModelEffortPicker = forwardRef<HTMLButtonElement, ModelEffortPickerProps>(
                 </DropdownMenu.RadioItem>
               ))}
             </DropdownMenu.RadioGroup>
-            <DropdownMenu.Separator className="bg-border/60 my-1 h-px" />
+            <DropdownMenu.Separator className="bg-border my-1 h-px" />
             <DropdownMenu.Label className="text-muted-foreground px-2 py-1.5 font-mono text-xs tracking-wide uppercase">
               {t("modelEffortPicker.effort")}
             </DropdownMenu.Label>

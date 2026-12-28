@@ -7,7 +7,7 @@
  *
  * Uses our `<Card>` primitive (composite-layer dep is allowed).
  */
-import { AlertCircleIcon, CheckCircleIcon, LoaderIcon, ShieldIcon, WrenchIcon } from "lucide-react";
+import { CheckCircle2, CircleX, Loader2, ShieldIcon, WrenchIcon } from "lucide-react";
 import type { JSX, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { MessageKey } from "../../../lib/i18n/i18n.js";
@@ -35,7 +35,7 @@ function stateBadge(state: ToolUIPart["state"]): {
   switch (state) {
     case "input-streaming":
       return {
-        icon: <LoaderIcon className="size-3.5 animate-spin" aria-hidden="true" />,
+        icon: <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />,
         label: "agentToolRenderer.streamingInput",
         tone: "text-muted-foreground",
       };
@@ -59,13 +59,13 @@ function stateBadge(state: ToolUIPart["state"]): {
       };
     case "output-available":
       return {
-        icon: <CheckCircleIcon className="size-3.5" aria-hidden="true" />,
+        icon: <CheckCircle2 className="size-3.5" aria-hidden="true" />,
         label: "agentToolRenderer.completed",
         tone: "text-success",
       };
     case "output-error":
       return {
-        icon: <AlertCircleIcon className="size-3.5" aria-hidden="true" />,
+        icon: <CircleX className="size-3.5" aria-hidden="true" />,
         label: "agentToolRenderer.error",
         tone: "text-destructive",
       };
@@ -109,7 +109,7 @@ export function ToolCallPart({ part }: ToolCallPartProps): JSX.Element {
     <div
       data-slot="tool-call-part"
       className={cn(
-        "divide-border border-border bg-card my-3 divide-y overflow-hidden rounded-lg border",
+        "divide-border border-border bg-card my-3 divide-y overflow-hidden rounded-xl border",
         "shadow-sm",
       )}
       data-loopzero-tool-call={part.state}

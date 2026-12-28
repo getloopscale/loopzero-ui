@@ -5,11 +5,11 @@ import {
   CheckCircle2,
   ChevronRight,
   CircleDot,
-  Edit3,
   FilePlus,
   FileSearch,
   Hammer,
   Loader2,
+  Pencil,
   ShieldCheck,
   Terminal,
   Wrench,
@@ -30,7 +30,7 @@ const typeIcon: Record<AgentEventType, IconComponent> = {
   command: Terminal,
   file_read: FileSearch,
   file_write: FilePlus,
-  edit: Edit3,
+  edit: Pencil,
   lint: ShieldCheck,
   typecheck: ShieldCheck,
   build: Hammer,
@@ -117,7 +117,7 @@ const AgentEvent = forwardRef<HTMLDivElement, AgentEventProps>(
             ) : null}
           </span>
           {event.timestamp ? (
-            <span className="text-label text-muted-foreground font-mono">{event.timestamp}</span>
+            <span className="text-label text-muted-foreground">{event.timestamp}</span>
           ) : null}
         </span>
         <span className="flex items-center gap-1.5">
@@ -150,7 +150,7 @@ const AgentEvent = forwardRef<HTMLDivElement, AgentEventProps>(
         ref={ref}
         className={cn(
           "rounded-md border border-transparent [overflow-wrap:anywhere]",
-          isExpandable && "hover:border-border/40 hover:bg-muted/40",
+          isExpandable && "hover:border-border hover:bg-muted/40",
           className,
         )}
         {...props}
@@ -174,7 +174,7 @@ const AgentEvent = forwardRef<HTMLDivElement, AgentEventProps>(
           </div>
         )}
         {isExpandable && open ? (
-          <div className="border-border/40 bg-muted/20 text-code-sm text-muted-foreground border-t px-3 py-2 font-mono">
+          <div className="border-border bg-muted/20 text-code-sm text-muted-foreground border-t px-3 py-2 font-mono">
             {event.detail}
           </div>
         ) : null}

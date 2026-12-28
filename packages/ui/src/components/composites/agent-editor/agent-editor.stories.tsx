@@ -16,7 +16,7 @@ const SKILLS = [
 ];
 
 export const NewAgent: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <AgentEditor
       models={MODELS}
       skills={SKILLS}
@@ -27,7 +27,7 @@ export const NewAgent: Story = () => (
 );
 
 export const EditExisting: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <AgentEditor
       initial={{
         id: "a1",
@@ -51,7 +51,7 @@ export const EditExisting: Story = () => (
 );
 
 export const SaveFails: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <AgentEditor
       initial={{ id: "a1", name: "Reviewer", modes: ["code"] }}
       onSave={() => Promise.reject(new Error("The connection dropped"))}

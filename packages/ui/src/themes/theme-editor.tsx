@@ -685,7 +685,7 @@ function ThemeEditor({
           type="button"
           onClick={reset}
           className={cn(
-            "border-border/60 inline-flex h-9 items-center gap-2 rounded-lg border px-3",
+            "border-border inline-flex h-9 items-center gap-2 rounded-lg border px-3",
             "text-body-sm hover:bg-muted font-medium transition-colors",
             "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
           )}
@@ -705,7 +705,7 @@ function ThemeEditor({
             defaultValue={asSwatch(origin[mode].primary)}
             onChange={onSeedChange}
             aria-label={labels.brandColour}
-            className="border-border/60 focus-visible:ring-ring size-9 shrink-0 cursor-pointer rounded-md border bg-transparent focus-visible:ring-2 focus-visible:outline-none"
+            className="border-border focus-visible:ring-ring size-9 shrink-0 cursor-pointer rounded-md border bg-transparent focus-visible:ring-2 focus-visible:outline-none"
           />
           <span className="text-muted-foreground min-w-0">{labels.brandHint}</span>
         </label>
@@ -728,7 +728,7 @@ function ThemeEditor({
             onToggle={(event) => {
               if (event.currentTarget.open) setOpenGroup(group.id);
             }}
-            className="border-border/60 rounded-lg border"
+            className="border-border rounded-lg border"
           >
             <summary className="text-body-sm marker:text-muted-foreground focus-visible:ring-ring cursor-pointer rounded-lg px-3 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none">
               {labels.groups[group.id]}
@@ -744,7 +744,7 @@ function ThemeEditor({
                     value={asSwatch(colors[token])}
                     onChange={onColorChange(token)}
                     aria-label={labels.colours[token]}
-                    className="border-border/60 focus-visible:ring-ring size-7 shrink-0 cursor-pointer rounded-md border bg-transparent focus-visible:ring-2 focus-visible:outline-none"
+                    className="border-border focus-visible:ring-ring size-7 shrink-0 cursor-pointer rounded-md border bg-transparent focus-visible:ring-2 focus-visible:outline-none"
                   />
                   <span className="min-w-0 truncate" title={labels.colours[token]}>
                     {labels.colours[token]}
@@ -779,7 +779,7 @@ function ThemeEditor({
                 "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
                 radius === value
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-border/60 hover:bg-muted",
+                  : "border-border hover:bg-muted",
               )}
               style={{ borderRadius: value }}
             >
@@ -817,7 +817,7 @@ function ThemeEditor({
                 "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
                 spacing === value
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-border/60 hover:bg-muted",
+                  : "border-border hover:bg-muted",
               )}
             >
               <input
@@ -882,11 +882,11 @@ function ThemeEditor({
           Per slot, so a custom display face can sit over a preset's body and mono. Blank means
           unused — the preset stays in charge until somebody types.
         */}
-        <details className="border-border/60 rounded-lg border">
+        <details className="border-border rounded-lg border">
           <summary className="text-body-sm marker:text-muted-foreground focus-visible:ring-ring cursor-pointer rounded-lg px-3 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none">
             {labels.customFont}
           </summary>
-          <div className="border-border/40 flex flex-col gap-2 border-t px-3 py-3">
+          <div className="border-border flex flex-col gap-2 border-t px-3 py-3">
             {FONT_SLOTS.map((slot) => (
               <label key={slot} className="text-body-sm flex items-center gap-2">
                 <span className="text-label text-muted-foreground w-20 shrink-0 font-mono uppercase">
@@ -983,7 +983,7 @@ function PresetRow<T extends string>({
             "has-[:focus-visible]:ring-ring border has-[:focus-visible]:ring-2",
             value === option
               ? "border-primary bg-primary/10 text-primary"
-              : "border-border/60 hover:bg-muted",
+              : "border-border hover:bg-muted",
           )}
         >
           <input

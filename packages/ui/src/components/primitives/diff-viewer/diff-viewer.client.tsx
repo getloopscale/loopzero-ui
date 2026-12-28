@@ -74,7 +74,7 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
         )}
         {...props}
       >
-        <header className="border-border/40 bg-muted/30 flex shrink-0 items-center justify-between gap-3 border-b px-3 py-2">
+        <header className="border-border bg-muted/30 flex shrink-0 items-center justify-between gap-3 border-b px-3 py-2">
           <span className="text-code-sm text-foreground min-w-0 break-all">{path}</span>
           {stats ? (
             <span className="text-code-sm shrink-0 font-mono">
@@ -102,7 +102,7 @@ const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(
                       className="text-muted-foreground enabled:hover:bg-muted/60 focus-visible:ring-ring flex min-h-6 w-full items-center gap-1.5 px-3 py-1 text-left italic focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
                     >
                       <ChevronRight
-                        className={cn("size-3 shrink-0", opened.has(hunk.id) && "rotate-90")}
+                        className={cn("size-3.5 shrink-0", opened.has(hunk.id) && "rotate-90")}
                         aria-hidden="true"
                       />
                       {t("diffViewer.unmodified", { count: hunk.lines.length })}

@@ -91,7 +91,7 @@ const ProgressChecklist = forwardRef<HTMLDivElement, ProgressChecklistProps>(
                     )}
                     aria-hidden="true"
                   >
-                    <Icon className={cn("size-3", step.status === "running" && "animate-spin")} />
+                    <Icon className={cn("size-3.5", step.status === "running" && "animate-spin")} />
                   </span>
                   <div className="min-w-0">
                     <p className={cn("text-body-sm", statusToneText[step.status])}>

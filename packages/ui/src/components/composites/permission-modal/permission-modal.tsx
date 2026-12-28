@@ -137,7 +137,7 @@ function PermissionModal({
           </Dialog.Description>
         </Dialog.Header>
         <Dialog.Body>
-          <div className="border-border/40 bg-muted/40 flex items-start gap-3 rounded-md border p-3">
+          <div className="border-border bg-muted/40 flex items-start gap-3 rounded-md border p-3">
             <FolderOpen
               className="text-muted-foreground mt-0.5 size-4 shrink-0"
               aria-hidden="true"
@@ -146,7 +146,7 @@ function PermissionModal({
               <p className="text-code-sm text-foreground font-mono">{request.path}</p>
               <p className="text-label text-warning flex items-start gap-1.5 font-sans">
                 <AlertTriangle
-                  className="mt-[calc((1lh-0.75rem)/2)] size-3 shrink-0"
+                  className="mt-[calc((1lh-0.75rem)/2)] size-3.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span className="min-w-0">

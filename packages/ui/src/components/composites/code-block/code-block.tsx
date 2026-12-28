@@ -54,13 +54,13 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
         data-slot="code-block"
         ref={ref}
         className={cn(
-          "border-border/40 bg-muted/40 text-body-sm relative min-w-0 rounded-lg border font-mono",
+          "border-border bg-muted/40 text-body-sm relative min-w-0 rounded-xl border font-mono",
           className,
         )}
         {...props}
       >
         {caption !== undefined ? (
-          <div className="border-border/40 text-label text-muted-foreground flex items-start gap-2 border-b py-1.5 pr-2 pl-3 font-sans">
+          <div className="border-border text-label text-muted-foreground flex items-start gap-2 border-b py-1.5 pr-2 pl-3 font-sans">
             <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">{caption}</div>
             {copy}
           </div>

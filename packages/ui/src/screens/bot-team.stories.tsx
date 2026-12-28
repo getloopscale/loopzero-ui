@@ -290,7 +290,7 @@ export const Default: Story = () => {
       <nav
         aria-label="Team"
         className={cn(
-          "border-border/40 w-full shrink-0 flex-col md:flex md:w-80 md:border-r",
+          "border-border w-full shrink-0 flex-col md:flex md:w-80 md:border-r",
           showBot ? "hidden" : "flex",
         )}
       >
@@ -341,7 +341,7 @@ export const Default: Story = () => {
       <main className={cn("min-w-0 flex-1 flex-col md:flex", showBot ? "flex" : "hidden")}>
         {browsing ? (
           <>
-            <header className="border-border/40 flex min-h-14 shrink-0 items-center gap-3 border-b px-4 py-2 sm:px-6">
+            <header className="border-border flex min-h-14 shrink-0 items-center gap-3 border-b px-4 py-2 sm:px-6">
               <Button
                 variant="ghost"
                 size="icon"
@@ -380,7 +380,7 @@ export const Default: Story = () => {
           </>
         ) : current ? (
           <>
-            <header className="border-border/40 flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2 sm:px-6">
+            <header className="border-border flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2 sm:px-6">
               <Button
                 variant="ghost"
                 size="icon"

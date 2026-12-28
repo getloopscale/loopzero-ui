@@ -23,7 +23,7 @@ import { cn } from "../../../lib/cn.js";
  */
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 rounded-lg whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-md whitespace-nowrap",
     "font-sans font-medium tracking-tight",
     "duration-base ease-out-soft transition-[box-shadow,background-color,color,transform]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",

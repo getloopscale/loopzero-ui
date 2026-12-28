@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertOctagon, AlertTriangle, ChevronDown, Info, type LucideIcon } from "lucide-react";
+import { AlertTriangle, ChevronDown, CircleX, Info, type LucideIcon } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useState } from "react";
 
@@ -42,7 +42,7 @@ const SEVERITY_META: Record<
   { icon: LucideIcon; className: string; label: MessageKey }
 > = {
   fatal: {
-    icon: AlertOctagon,
+    icon: CircleX,
     className: "text-destructive",
     label: "stabilityBundleViewer.fatal",
   },
@@ -73,11 +73,11 @@ function CollapsibleSection({
 }: CollapsibleSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="border-border rounded border" data-testid={testId}>
+    <section className="border-border rounded-sm border" data-testid={testId}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="hover:bg-muted/30 focus-visible:ring-ring flex w-full items-center justify-between gap-2 rounded px-3 py-2 text-left text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
+        className="hover:bg-muted/30 focus-visible:ring-ring flex w-full items-center justify-between gap-2 rounded-sm px-3 py-2 text-left text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
         aria-expanded={open}
         data-testid={`${testId}-toggle`}
       >
@@ -105,7 +105,7 @@ function CodeRegion({
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a long line scrolls, and the keyboard has to reach it
       tabIndex={0}
       aria-label={label}
-      className="bg-muted/30 focus-visible:ring-ring overflow-x-auto rounded p-2 text-xs [overflow-wrap:normal] focus-visible:ring-2 focus-visible:outline-none"
+      className="bg-muted/30 focus-visible:ring-ring overflow-x-auto rounded-sm p-2 text-xs [overflow-wrap:normal] focus-visible:ring-2 focus-visible:outline-none"
     >
       <pre {...props}>{children}</pre>
     </section>
@@ -129,7 +129,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
         className={cn("flex min-w-0 flex-col gap-3 [overflow-wrap:anywhere]", className)}
         data-testid={dataTestId ?? "stability-bundle-viewer"}
       >
-        <header className="border-border bg-card flex items-start gap-3 rounded border p-3">
+        <header className="border-border bg-card flex items-start gap-3 rounded-sm border p-3">
           <Icon className={cn("size-5 shrink-0", meta.className)} aria-hidden />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2">
@@ -161,7 +161,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
               type="button"
               onClick={() => run(onCopy)}
               aria-disabled={pending || undefined}
-              className="border-border hover:bg-muted/30 focus-visible:ring-ring shrink-0 rounded border px-2 py-1 text-xs focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+              className="border-border hover:bg-muted/30 focus-visible:ring-ring shrink-0 rounded-sm border px-2 py-1 text-xs focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               data-testid="stability-copy"
             >
               {t("stabilityBundleViewer.copy")}
@@ -206,7 +206,7 @@ export const StabilityBundleViewer = forwardRef<HTMLDivElement, StabilityBundleV
               </thead>
               <tbody>
                 {envEntries.map(([k, v]) => (
-                  <tr key={k} className="border-border/40 border-t">
+                  <tr key={k} className="border-border border-t">
                     <td className="py-1 pr-2 font-mono">{k}</td>
                     <td className="py-1 font-mono">{v}</td>
                   </tr>

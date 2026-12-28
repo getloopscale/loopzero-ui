@@ -170,7 +170,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
         aria-labelledby={questionId}
         onKeyDown={handleKeyDown}
         className={cn(
-          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-5 shadow-md",
+          "border-border bg-card text-card-foreground grid w-full grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border p-4 shadow-md",
           "duration-base ease-out-soft transition-shadow",
           className,
         )}
@@ -204,7 +204,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
 
         <div
           className={cn(
-            "grid grid-cols-[minmax(0,1fr)] gap-5",
+            "grid grid-cols-[minmax(0,1fr)] gap-4",
             hasPreview && "md:grid-cols-[repeat(2,minmax(0,1fr))]",
           )}
         >
@@ -234,7 +234,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
                 {numbersVisible && index < 9 ? (
                   <span
                     aria-hidden="true"
-                    className="border-border bg-muted text-label text-muted-foreground mt-0.5 shrink-0 rounded border px-1.5 font-mono"
+                    className="border-border bg-muted text-label text-muted-foreground mt-0.5 shrink-0 rounded-sm border px-1.5 font-mono"
                   >
                     {index + 1}
                   </span>
@@ -249,7 +249,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
             ) : null}
 
             {allowOther ? (
-              <div className="border-border/40 flex flex-col gap-2 border-t pt-2">
+              <div className="border-border flex flex-col gap-2 border-t pt-2">
                 <div className="flex items-start gap-3">
                   <Checkbox
                     id={optionId(OTHER_OPTION_VALUE)}
@@ -285,7 +285,7 @@ const MultiSelectPrompt = forwardRef<HTMLElement, MultiSelectPromptProps>(
           </fieldset>
 
           {hasPreview ? (
-            <div className="border-border/60 bg-muted/40 min-w-0 rounded-lg border p-3 [overflow-wrap:anywhere]">
+            <div className="border-border bg-muted/40 min-w-0 rounded-md border p-3 [overflow-wrap:anywhere]">
               <p className="text-label-caps text-muted-foreground mb-2 font-mono tracking-wider uppercase">
                 {t("prompt.preview")}
               </p>

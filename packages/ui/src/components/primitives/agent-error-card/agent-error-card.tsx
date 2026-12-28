@@ -1,11 +1,4 @@
-import {
-  AlertOctagon,
-  Database,
-  KeyRound,
-  type LucideIcon,
-  Network,
-  ShieldOff,
-} from "lucide-react";
+import { CircleX, Database, KeyRound, type LucideIcon, Network, ShieldOff } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -27,9 +20,9 @@ const ICON_FOR_KIND: Record<AgentErrorKind, LucideIcon> = {
   "rate-limit": Database,
   "context-overflow": ShieldOff,
   auth: KeyRound,
-  "tool-failure": AlertOctagon,
+  "tool-failure": CircleX,
   network: Network,
-  generic: AlertOctagon,
+  generic: CircleX,
 };
 
 /**
@@ -124,7 +117,7 @@ const AgentErrorCard = forwardRef<HTMLElement, AgentErrorCardProps>(
                 {title}
               </h4>
               {timestamp ? (
-                <span className="text-label text-muted-foreground min-w-0 font-mono tabular-nums">
+                <span className="text-label text-muted-foreground min-w-0 tabular-nums">
                   {timestamp}
                 </span>
               ) : null}

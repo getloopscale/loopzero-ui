@@ -61,14 +61,14 @@ describe("PermissionMatrix rows and form", () => {
   it("shows the decision as text, not as a button, when it cannot change", () => {
     render(<PermissionMatrix rules={rules} />);
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByText("allow")).toBeInTheDocument();
+    expect(screen.getByText("Allow")).toBeInTheDocument();
   });
 
   it("tells the decisions apart and shows why a change failed", async () => {
     const user = userEvent.setup();
     const onDecisionChange = vi.fn().mockRejectedValue(new Error("managed by the admin"));
     render(<PermissionMatrix rules={rules} onDecisionChange={onDecisionChange} />);
-    const pill = screen.getByRole("button", { name: "allow" });
+    const pill = screen.getByRole("button", { name: "Allow" });
     expect(pill).toHaveAccessibleDescription("Write src/**");
     await user.click(pill);
     expect(await screen.findByRole("alert")).toHaveTextContent("managed by the admin");
@@ -90,7 +90,7 @@ describe("PermissionMatrix rows and form", () => {
         <PermissionMatrix rules={rules} />
       </I18nProvider>,
     );
-    expect(screen.getByText("tillåt")).toBeInTheDocument();
+    expect(screen.getByText("Tillåt")).toBeInTheDocument();
     expect(screen.getByText("2 regler")).toBeInTheDocument();
   });
 });

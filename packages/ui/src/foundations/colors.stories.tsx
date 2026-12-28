@@ -28,7 +28,7 @@ function Swatch({ token, label, note }: { token: string; label: string; note: st
   return (
     <div className="bg-card overflow-hidden rounded-xl border shadow-sm">
       <div
-        className="border-border/40 h-20 w-full border-b"
+        className="border-border h-20 w-full border-b"
         style={{ backgroundColor: `var(--${token})` }}
       />
       <div className="space-y-1 p-3">

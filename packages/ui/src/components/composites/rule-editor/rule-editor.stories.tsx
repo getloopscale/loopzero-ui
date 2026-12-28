@@ -17,7 +17,7 @@ const sample: Rule = {
 export const NewRule: Story = () => {
   const [saved, setSaved] = useState<unknown>(null);
   return (
-    <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+    <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
       <RuleEditor onSave={(d) => setSaved(d)} onCancel={() => undefined} />
       {saved ? (
         <pre className="bg-muted/40 text-code-sm mt-4 overflow-x-auto rounded p-3 font-mono">
@@ -29,7 +29,7 @@ export const NewRule: Story = () => {
 };
 
 export const EditExisting: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <RuleEditor
       initial={sample}
       onSave={() => undefined}
@@ -40,7 +40,7 @@ export const EditExisting: Story = () => (
 );
 
 export const SaveFails: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <RuleEditor
       initial={sample}
       onSave={() => Promise.reject(new Error("The connection dropped"))}

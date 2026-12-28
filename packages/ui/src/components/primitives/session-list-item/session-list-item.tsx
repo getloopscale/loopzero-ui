@@ -1,4 +1,4 @@
-import { Ban, Check, CircleAlert, Clock, type LucideIcon, Pin } from "lucide-react";
+import { Ban, Check, CircleX, Clock, type LucideIcon, Pin } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -36,7 +36,7 @@ const STATUS: Record<SessionRunStatus, { key: MessageKey; icon?: LucideIcon; cla
       icon: Check,
       className: "text-muted-foreground",
     },
-    failed: { key: "sessionListItem.failed", icon: CircleAlert, className: "text-destructive" },
+    failed: { key: "sessionListItem.failed", icon: CircleX, className: "text-destructive" },
     cancelled: { key: "sessionListItem.cancelled", icon: Ban, className: "text-muted-foreground" },
   };
 
@@ -147,11 +147,11 @@ const SessionListItem = forwardRef<HTMLButtonElement, SessionListItemProps>(
             </span>
           </span>
           {(mode || timestamp) && (
-            <span className="text-label text-muted-foreground mt-0.5 flex items-center gap-1.5 font-mono">
+            <span className="text-label text-muted-foreground mt-0.5 flex items-center gap-1.5">
               {mode ? (
                 <span
                   className={cn(
-                    "text-label-caps inline-flex h-3.5 shrink-0 items-center rounded px-1 font-medium tracking-wider uppercase",
+                    "text-label-caps inline-flex h-3.5 shrink-0 items-center rounded-sm px-1 font-medium tracking-wider uppercase",
                     MODE_CLASS[mode],
                   )}
                 >
@@ -163,7 +163,7 @@ const SessionListItem = forwardRef<HTMLButtonElement, SessionListItemProps>(
           )}
         </span>
         {unread && unread > 0 ? (
-          <span className="bg-primary text-label text-primary-foreground relative inline-flex min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1.5 font-mono tabular-nums">
+          <span className="bg-primary text-label text-primary-foreground relative inline-flex min-w-[1.25rem] shrink-0 items-center justify-center rounded-full px-1.5 tabular-nums">
             <span aria-hidden="true">{unread > 99 ? "99+" : unread}</span>
             <span className="sr-only">{t("sessionListItem.unread", { count: unread })}</span>
           </span>

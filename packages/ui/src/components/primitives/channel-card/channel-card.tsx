@@ -104,18 +104,16 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
           <div className="flex min-w-0 grow basis-40 items-center gap-2">
             <Icon className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <h4 id={nameId} className="text-body-sm text-foreground font-mono font-medium">
+              <h4 id={nameId} className="text-body-sm text-foreground font-medium">
                 {channel.name}
               </h4>
-              <p className="text-label text-muted-foreground font-mono">
-                {PLATFORM_LABEL[channel.platform]}
-              </p>
+              <p className="text-label text-muted-foreground">{PLATFORM_LABEL[channel.platform]}</p>
             </div>
           </div>
           <span
             className={cn(
               "bg-card inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5",
-              "text-label font-mono tracking-wider uppercase",
+              "text-label-caps font-mono tracking-normal",
               cfg.class,
             )}
           >
@@ -131,10 +129,10 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
         ) : null}
 
         {(channel.lastSeen !== undefined || channel.messageCount !== undefined) && (
-          <dl className="text-label grid grid-cols-2 gap-2 font-mono">
+          <dl className="text-label grid grid-cols-2 gap-2">
             {channel.lastSeen !== undefined ? (
               <div>
-                <dt className="text-muted-foreground tracking-wider uppercase">
+                <dt className="text-muted-foreground font-mono tracking-wider uppercase">
                   {t("channelCard.lastSeen")}
                 </dt>
                 <dd className="text-foreground">{channel.lastSeen}</dd>
@@ -142,7 +140,7 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
             ) : null}
             {channel.messageCount !== undefined ? (
               <div>
-                <dt className="text-muted-foreground tracking-wider uppercase">
+                <dt className="text-muted-foreground font-mono tracking-wider uppercase">
                   {t("channelCard.messages")}
                 </dt>
                 <dd className="text-foreground">{formatNumber(channel.messageCount)}</dd>
@@ -164,9 +162,9 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
                 type="button"
                 onClick={() => onConfigure(channel.id)}
                 aria-describedby={nameId}
-                className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+                className="border-border bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-0.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               >
-                <Settings className="size-3 shrink-0" aria-hidden="true" />{" "}
+                <Settings className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                 {t("channelCard.configure")}
               </button>
             ) : null}
@@ -178,11 +176,11 @@ const ChannelCard = forwardRef<HTMLElement, ChannelCardProps>(
                 aria-disabled={pending || undefined}
                 disabled={togglePending}
                 className={cn(
-                  "border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60",
+                  "border-border bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-0.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60",
                   togglePending && "cursor-not-allowed opacity-60",
                 )}
               >
-                <Power className="size-3 shrink-0" aria-hidden="true" />
+                <Power className="size-3.5 shrink-0" aria-hidden="true" />
                 {t(enabled ? "channelCard.disconnect" : "channelCard.connect")}
               </button>
             ) : null}

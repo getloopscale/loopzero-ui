@@ -129,7 +129,7 @@ export const ApprovalCardView = forwardRef<HTMLElement, ApprovalCardViewProps>(
           </div>
         </header>
         {details ? (
-          <details className="border-border/40 bg-background/40 text-body-sm min-w-0 rounded-md border px-3 py-2 [overflow-wrap:anywhere]">
+          <details className="border-border bg-background/40 text-body-sm min-w-0 rounded-md border px-3 py-2 [overflow-wrap:anywhere]">
             <summary className="text-label text-muted-foreground focus-visible:ring-ring cursor-pointer rounded-sm py-1 select-none focus-visible:ring-2 focus-visible:outline-none">
               {t("approvalCard.showDetails")}
             </summary>

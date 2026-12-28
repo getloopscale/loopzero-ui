@@ -123,7 +123,7 @@ function NewBotForm({
 
   const choice = (picked: boolean) =>
     cn(
-      "relative flex min-w-0 items-center gap-3 rounded-lg border p-3 transition-colors",
+      "relative flex min-w-0 items-center gap-3 rounded-md border p-3 transition-colors",
       "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 has-[:enabled]:cursor-pointer",
       "has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2",
       picked ? "border-foreground bg-muted" : "border-border has-[:enabled]:hover:bg-muted",

@@ -41,7 +41,7 @@ const DEFAULT_FORMATS: ExportFormat[] = ["markdown", "json", "jsonl", "sharegpt"
 
 /** The look of `Button`, which a primitive does not import. */
 const BUTTON = cn(
-  "text-body-sm inline-flex h-[var(--loopscale-control-h,2rem)] items-center gap-2 rounded-lg px-3 font-sans font-medium transition-colors",
+  "text-body-sm inline-flex h-[var(--loopscale-control-h,2rem)] items-center gap-2 rounded-md px-3 font-sans font-medium transition-colors",
   "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
   "disabled:pointer-events-none disabled:opacity-50",
 );
@@ -104,7 +104,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
               <DialogPrimitive.Title className="font-display text-foreground text-title-lg tracking-tight">
                 {t("exportChatDialog.title")}
                 {sessionLabel !== undefined && sessionLabel.length > 0 && (
-                  <span className="text-muted-foreground text-label ml-2 font-mono tracking-normal">
+                  <span className="text-muted-foreground text-label ml-2 tracking-normal">
                     {sessionLabel}
                   </span>
                 )}

@@ -76,7 +76,7 @@ const SkillsList = forwardRef<HTMLDivElement, SkillsListProps>(
         {filtered.length === 0 ? (
           <p
             role="status"
-            className="border-border/60 bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans"
+            className="border-border bg-muted/30 text-body-sm text-muted-foreground rounded-xl border border-dashed px-4 py-8 text-center font-sans"
           >
             {skills.length === 0 ? t("skillsList.empty") : t("skillsList.noMatch", { query: q })}
           </p>

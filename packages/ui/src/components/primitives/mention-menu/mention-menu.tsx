@@ -162,15 +162,13 @@ export function MentionMenu({
       )}
       data-state="open"
     >
-      <div className="border-border/40 bg-muted/30 flex items-center justify-between gap-2 border-b px-3 py-2">
-        <span className="text-label text-muted-foreground inline-flex items-center gap-1.5 font-mono tracking-wider uppercase">
+      <div className="border-border bg-muted/30 flex items-center justify-between gap-2 border-b px-3 py-2">
+        <span className="text-label text-muted-foreground inline-flex items-center gap-1.5">
           <TriggerIcon className="size-3" aria-hidden="true" />
           {resolvedTitle}
         </span>
         {items.length > 0 ? (
-          <span className="text-label text-muted-foreground font-mono tabular-nums">
-            {items.length}
-          </span>
+          <span className="text-label text-muted-foreground tabular-nums">{items.length}</span>
         ) : null}
       </div>
       {items.length === 0 ? (

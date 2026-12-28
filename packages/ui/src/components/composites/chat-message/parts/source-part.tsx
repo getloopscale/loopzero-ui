@@ -24,7 +24,7 @@ export function SourceUrlPart({ part }: SourceUrlPartProps): JSX.Element {
       )}
       data-loopzero-source="url"
     >
-      <ExternalLinkIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+      <ExternalLinkIcon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
       {safe ? (
         <a
           href={safe}
@@ -59,7 +59,7 @@ export function SourceDocumentPart({ part }: SourceDocumentPartProps): JSX.Eleme
       )}
       data-loopzero-source="document"
     >
-      <FileTextIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+      <FileTextIcon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
       <span className="text-foreground truncate" title={part.title}>
         {part.title}
       </span>

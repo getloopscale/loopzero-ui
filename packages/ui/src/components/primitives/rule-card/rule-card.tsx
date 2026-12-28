@@ -63,7 +63,7 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
         data-slot="rule-card"
         ref={ref}
         className={cn(
-          "border-border/40 bg-card/40 relative grid grid-cols-1 content-start gap-2 rounded-lg border p-3 [overflow-wrap:anywhere]",
+          "border-border bg-card relative grid grid-cols-1 content-start gap-3 rounded-xl border p-4 [overflow-wrap:anywhere]",
           "duration-base ease-out-soft transition-colors",
           onSelect &&
             "hover:border-border hover:bg-card/70 has-[[data-rule-open]:focus-visible]:ring-ring has-[[data-rule-open]:focus-visible]:ring-2",
@@ -95,7 +95,7 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
           </h4>
           <span
             className={cn(
-              "text-label inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 font-mono font-medium tracking-tight",
+              "text-label-caps inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 font-mono font-medium tracking-normal tracking-tight",
               scope.class,
             )}
           >
@@ -115,13 +115,13 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
             {rule.tags?.map((tag) => (
               <span
                 key={tag}
-                className="bg-muted text-label-caps text-muted-foreground inline-flex min-h-4 items-center rounded px-1.5 font-mono tracking-wider uppercase"
+                className="bg-muted text-label-caps text-muted-foreground inline-flex min-h-4 items-center rounded-sm px-1.5 font-mono tracking-wider uppercase"
               >
                 {tag}
               </span>
             ))}
             {rule.updatedAt ? (
-              <span className="text-label text-muted-foreground font-mono tabular-nums">
+              <span className="text-label text-muted-foreground tabular-nums">
                 {rule.updatedAt}
               </span>
             ) : null}
@@ -138,7 +138,7 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
                 aria-describedby={titleId}
                 aria-disabled={pending || undefined}
                 className={cn(
-                  "text-label inline-flex min-h-6 items-center rounded-full border px-2.5 font-mono transition-colors",
+                  "text-label-caps inline-flex min-h-6 items-center rounded-full border px-2.5 font-mono tracking-normal transition-colors",
                   "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60",
                   enabled
                     ? "border-success/40 bg-card text-success hover:border-success"
@@ -148,7 +148,7 @@ const RuleCard = forwardRef<HTMLElement, RuleCardProps>(
                 {t(enabled ? "ruleCard.enabled" : "ruleCard.disabled")}
               </button>
             ) : enabled ? null : (
-              <span className="border-border bg-muted text-label text-muted-foreground inline-flex min-h-6 items-center rounded-full border px-2.5 font-mono">
+              <span className="border-border bg-muted text-label-caps text-muted-foreground inline-flex min-h-6 items-center rounded-full border px-2.5 font-mono tracking-normal">
                 {t("ruleCard.disabled")}
               </span>
             )}

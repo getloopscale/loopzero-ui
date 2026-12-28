@@ -27,7 +27,7 @@ const ContextCard = forwardRef<HTMLElement, ContextCardProps>(
         data-slot="context-card"
         ref={ref}
         className={cn(
-          "border-border/40 bg-muted/30 grid grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-xl border p-4",
+          "border-border bg-muted/30 grid grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-xl border p-4",
           className,
         )}
         {...props}

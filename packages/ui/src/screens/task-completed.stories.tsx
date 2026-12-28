@@ -243,7 +243,7 @@ export const ExpenseReport: Story = () => {
               The report has {EXPENSES.length} items. {TO_CHECK.length} of them need a check from
               you before you send it:
             </p>
-            <ul className="divide-border/40 border-border/40 divide-y border-y">
+            <ul className="divide-border border-border divide-y border-y">
               {TO_CHECK.map((row) => (
                 <li key={row.id} className="flex items-start gap-3 py-2">
                   <p className="flex min-w-0 flex-wrap gap-x-3">

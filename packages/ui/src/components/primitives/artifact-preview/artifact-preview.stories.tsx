@@ -24,7 +24,7 @@ export const Spreadsheet: Story = () => (
     }
   >
     <div className="text-code-sm min-w-[32rem] p-4 font-mono">
-      <header className="border-border/40 mb-2 grid grid-cols-5 gap-3 border-b pb-1 font-bold">
+      <header className="border-border mb-2 grid grid-cols-5 gap-3 border-b pb-1 font-bold">
         <span>Date</span>
         <span>Vendor</span>
         <span>Category</span>
@@ -38,7 +38,7 @@ export const Spreadsheet: Story = () => (
       ].map((row) => (
         <div
           key={`${row[0]}-${row[1]}`}
-          className="border-border/20 grid grid-cols-5 gap-3 border-b py-1"
+          className="border-border grid grid-cols-5 gap-3 border-b py-1"
         >
           {row.map((cell, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: fixed sample data

@@ -54,17 +54,17 @@ const HookEventLog = forwardRef<HTMLDivElement, HookEventLogProps>(
         )}
         {...props}
       >
-        <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
+        <header className="border-border flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
           <h3 className="font-display text-title-md min-w-0 tracking-tight">
             {title === undefined ? t("hookEventLog.title") : title}
           </h3>
           {events.length > 0 ? (
-            <span className="text-label text-muted-foreground font-mono">
+            <span className="text-label text-muted-foreground">
               {t("hookEventLog.count", { count: events.length })}
             </span>
           ) : null}
         </header>
-        <ol className="divide-border/30 divide-y">
+        <ol className="divide-border divide-y">
           {events.map((evt) => {
             const cfg = RESULT_CONFIG[evt.result];
             const Icon = cfg.icon;
@@ -82,11 +82,11 @@ const HookEventLog = forwardRef<HTMLDivElement, HookEventLogProps>(
                       matcher={evt.matcher}
                     </span>
                     {evt.duration ? (
-                      <span className="text-label text-muted-foreground font-mono tabular-nums">
+                      <span className="text-label text-muted-foreground tabular-nums">
                         {evt.duration}
                       </span>
                     ) : null}
-                    <span className="text-label text-muted-foreground ml-auto font-mono tabular-nums">
+                    <span className="text-label text-muted-foreground ml-auto tabular-nums">
                       {evt.timestamp}
                     </span>
                   </p>

@@ -1,4 +1,4 @@
-import { Cloud, File, Folder, SquarePen } from "lucide-react";
+import { Cloud, File, Folder, Pencil } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -29,7 +29,7 @@ interface CreatedFilesCardProps extends Omit<HTMLAttributes<HTMLElement>, "title
   files: CreatedFile[];
   /**
    * `created` (default) — files produced by a task (Cloud icon, "Files created").
-   * `edited` — files a coding agent changed (SquarePen icon, "Edited N files", per-file +/-).
+   * `edited` — files a coding agent changed (Pencil icon, "Edited N files", per-file +/-).
    */
   variant?: "created" | "edited";
   /**
@@ -70,7 +70,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
     ref,
   ) => {
     const edited = variant === "edited";
-    const HeaderIcon = edited ? SquarePen : Cloud;
+    const HeaderIcon = edited ? Pencil : Cloud;
     const resolvedTitle =
       title ??
       (edited ? (
@@ -85,7 +85,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
         ref={ref}
         className={cn(
           "rounded-xl border p-4",
-          edited ? "border-border/40 bg-card/60" : "border-border bg-card",
+          edited ? "border-border bg-card/60" : "border-border bg-card",
           className,
         )}
         {...props}
@@ -120,7 +120,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
                   target={href ? "_blank" : undefined}
                   rel={href ? "noreferrer" : undefined}
                   className={cn(
-                    "border-border/40 bg-card flex items-center gap-3 rounded-md border px-3 py-2",
+                    "border-border bg-card flex items-center gap-3 rounded-md border px-3 py-2",
                     href &&
                       "hover:border-primary/40 hover:bg-muted focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   )}
@@ -135,7 +135,7 @@ const CreatedFilesCard = forwardRef<HTMLElement, CreatedFilesCardProps>(
                     </p>
                     {file.destination ? (
                       <p className="text-body-sm text-muted-foreground flex items-center gap-1">
-                        <Folder className="size-3 shrink-0" aria-hidden="true" />
+                        <Folder className="size-3.5 shrink-0" aria-hidden="true" />
                         <span
                           className="min-w-0 truncate"
                           title={

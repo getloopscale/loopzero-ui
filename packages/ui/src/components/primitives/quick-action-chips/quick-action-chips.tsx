@@ -96,7 +96,7 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
                 focusRing,
                 a.primary
                   ? "bg-foreground text-background hover:bg-foreground/90 border-transparent"
-                  : "border-border/60 bg-card text-foreground hover:border-primary/40 hover:bg-muted",
+                  : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted",
               )}
             >
               {Icon ? <Icon className="size-4 shrink-0" aria-hidden /> : null}

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, ChevronsUpDown, CircleSlash, GitBranch } from "lucide-react";
+import { ChevronsUpDown, CircleSlash, CircleX, GitBranch } from "lucide-react";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -32,8 +32,8 @@ export type ProjectStatus = "idle" | "running" | "error" | "offline";
 const STATUS_MARK: Record<ProjectStatus, ReactNode> = {
   idle: <span className="border-muted-foreground size-2 rounded-full border" />,
   running: <span className="bg-success size-2 animate-pulse rounded-full" />,
-  error: <AlertCircle className="text-destructive size-3" aria-hidden="true" />,
-  offline: <CircleSlash className="text-muted-foreground size-3" aria-hidden="true" />,
+  error: <CircleX className="text-destructive size-3.5" aria-hidden="true" />,
+  offline: <CircleSlash className="text-muted-foreground size-3.5" aria-hidden="true" />,
 };
 
 const STATUS_LABEL = {
@@ -88,7 +88,7 @@ const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(
           </span>
           {branch ? (
             <span className="text-label text-muted-foreground mt-0.5 flex min-w-0 items-center gap-1 font-mono">
-              <GitBranch className="size-3 shrink-0" aria-hidden="true" />
+              <GitBranch className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0 truncate" title={tooltip(branch)}>
                 {branch}
               </span>

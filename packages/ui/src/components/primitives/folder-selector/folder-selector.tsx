@@ -32,7 +32,7 @@ const FolderSelector = forwardRef<HTMLButtonElement, FolderSelectorProps>(
         ref={ref}
         type="button"
         className={cn(
-          "border-border/60 bg-card inline-flex max-w-full min-w-0 items-center gap-2 rounded-lg border",
+          "border-border bg-card inline-flex max-w-full min-w-0 items-center gap-2 rounded-md border",
           "text-code-sm text-foreground font-mono",
           "duration-base ease-out-soft transition-colors",
           "hover:border-primary/40 hover:bg-muted",
@@ -50,7 +50,7 @@ const FolderSelector = forwardRef<HTMLButtonElement, FolderSelectorProps>(
         >
           {path || t("folderSelector.empty")}
         </span>
-        <ChevronDown className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+        <ChevronDown className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
       </button>
     );
   },

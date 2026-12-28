@@ -176,12 +176,12 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
                   onClick={() => toggle(level)}
                   aria-pressed={active}
                   className={cn(
-                    "text-label inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 font-mono tracking-wider uppercase",
+                    "text-label inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1",
                     "duration-base ease-out-soft transition-colors",
                     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
                     active
                       ? "border-border bg-muted text-foreground"
-                      : "border-border/40 text-muted-foreground hover:text-foreground",
+                      : "border-border text-muted-foreground hover:text-foreground",
                   )}
                 >
                   <span
@@ -202,7 +202,7 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
           {...scrollRegion(t("buildLogStream.label"))}
           ref={follow ? tail.scrollRef : undefined}
           className={cn(
-            "border-border bg-card overflow-y-auto rounded-lg border",
+            "border-border bg-card overflow-y-auto rounded-xl border",
             SCROLL_REGION_FOCUS,
             "text-code-sm font-mono",
           )}
@@ -210,7 +210,7 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
         >
           {truncated ? (
             // Not a status: it changes with every new line, and a build log is quiet by default.
-            <p className="border-border/30 bg-muted/40 text-label text-muted-foreground border-b px-4 py-1.5">
+            <p className="border-border bg-muted/40 text-label text-muted-foreground border-b px-4 py-1.5">
               {t("buildLogStream.truncated", {
                 count: hiddenCount,
                 shown: formatNumber(maxLines),
@@ -226,7 +226,7 @@ const BuildLogStream = forwardRef<HTMLDivElement, BuildLogStreamProps>(
           ) : (
             <ol
               ref={follow ? tail.contentRef : undefined}
-              className="divide-border/30 divide-y"
+              className="divide-border divide-y"
               aria-live={effectiveLive}
               aria-atomic="false"
             >

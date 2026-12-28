@@ -172,7 +172,7 @@ export function ScreenShell({
         </TopNav>
 
         {panel ? (
-          <div className="border-border/40 flex shrink-0 justify-center border-b py-2 xl:hidden">
+          <div className="border-border flex shrink-0 justify-center border-b py-2 xl:hidden">
             <TopNav.ModeSwitcher
               ariaLabel="View"
               value={view}
@@ -202,7 +202,7 @@ export function ScreenShell({
             <section
               aria-label={viewLabels.panel}
               className={cn(
-                "border-border/40 min-w-0 flex-1 flex-col overflow-y-auto xl:flex xl:border-l",
+                "border-border min-w-0 flex-1 flex-col overflow-y-auto xl:flex xl:border-l",
                 panelWidth === "inspector" && "xl:w-80 xl:flex-none",
                 view === "panel" ? "flex" : "hidden",
               )}

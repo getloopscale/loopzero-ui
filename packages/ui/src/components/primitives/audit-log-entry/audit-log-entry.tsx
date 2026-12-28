@@ -58,7 +58,7 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
         data-slot="audit-log-entry"
         ref={ref}
         className={cn(
-          "border-border/30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b px-3 py-2 [overflow-wrap:anywhere]",
+          "border-border grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b px-3 py-2 [overflow-wrap:anywhere]",
           "last:border-b-0",
           className,
         )}
@@ -103,7 +103,7 @@ const AuditLogEntry = forwardRef<HTMLElement, AuditLogEntryProps>(
             </div>
           ) : null}
         </div>
-        <span className="text-label text-muted-foreground max-w-28 text-right font-mono tabular-nums">
+        <span className="text-label text-muted-foreground max-w-28 text-right tabular-nums">
           {entry.timestamp}
         </span>
       </article>

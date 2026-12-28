@@ -35,7 +35,7 @@ const AttachmentChip = forwardRef<HTMLDivElement, AttachmentChipProps>(
         data-slot="attachment-chip"
         ref={ref}
         className={cn(
-          "border-border/40 bg-muted/60 inline-flex max-w-[min(18rem,100%)] items-center gap-2 rounded-md border px-2 py-1",
+          "border-border bg-muted/60 inline-flex max-w-[min(18rem,100%)] items-center gap-2 rounded-md border px-2 py-1",
           "text-code-sm text-muted-foreground font-mono",
           className,
         )}
@@ -60,7 +60,7 @@ const AttachmentChip = forwardRef<HTMLDivElement, AttachmentChipProps>(
               "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
             )}
           >
-            <X className="size-3" aria-hidden="true" />
+            <X className="size-3.5" aria-hidden="true" />
           </button>
         ) : null}
       </div>

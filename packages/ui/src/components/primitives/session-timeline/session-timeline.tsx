@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Clock, Coins, Cpu, MessageSquare } from "lucide-react";
+import { Brain, ChevronRight, Clock, Coins, MessageSquare } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -38,7 +38,7 @@ const STATUS_CLASS: Record<SessionStatus, string> = {
   active: "border-primary/40 bg-card text-primary",
   completed: "border-success/40 bg-card text-success",
   failed: "border-destructive/40 bg-card text-destructive",
-  aborted: "border-border/40 bg-muted text-muted-foreground",
+  aborted: "border-border bg-muted text-muted-foreground",
 };
 
 const STATUS_LABEL = {
@@ -68,16 +68,16 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
         {...props}
       >
         {heading ? (
-          <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 border-b px-4 py-3">
+          <header className="border-border flex flex-wrap items-baseline justify-between gap-x-3 border-b px-4 py-3">
             <h3 className="font-display text-title-md min-w-0 tracking-tight">{heading}</h3>
             {sessions.length > 0 ? (
-              <span className="text-label text-muted-foreground min-w-0 font-mono">
+              <span className="text-label text-muted-foreground min-w-0">
                 {t("sessionTimeline.count", { count: sessions.length })}
               </span>
             ) : null}
           </header>
         ) : null}
-        <ul className="divide-border/30 divide-y">
+        <ul className="divide-border divide-y">
           {sessions.map((s) => {
             const RowTag = onOpen ? "button" : "div";
             return (
@@ -99,16 +99,16 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                       <span
                         className={cn(
                           "inline-flex max-w-full items-center rounded-full border px-2 py-0.5",
-                          "text-label font-mono tracking-wider uppercase",
+                          "text-label-caps font-mono tracking-normal",
                           STATUS_CLASS[s.status],
                         )}
                       >
                         {t(STATUS_LABEL[s.status])}
                       </span>
                     </span>
-                    <span className="text-label text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono">
+                    <span className="text-label text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="inline-flex min-w-0 items-center gap-1">
-                        <Clock className="size-3 shrink-0" aria-hidden="true" />{" "}
+                        <Clock className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                         <span className="min-w-0">
                           {s.startedAt}
                           {s.duration ? (
@@ -121,12 +121,12 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                       </span>
                       {s.model ? (
                         <span className="inline-flex min-w-0 items-center gap-1">
-                          <Cpu className="size-3 shrink-0" aria-hidden="true" /> {s.model}
+                          <Brain className="size-3.5 shrink-0" aria-hidden="true" /> {s.model}
                         </span>
                       ) : null}
                       {s.tokens ? (
                         <span className="inline-flex min-w-0 items-center gap-1">
-                          <Coins className="size-3 shrink-0" aria-hidden="true" />{" "}
+                          <Coins className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                           {t("sessionTimeline.tokens", { tokens: s.tokens })}
                         </span>
                       ) : null}
@@ -141,7 +141,7 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                       ) : null}
                       {s.messageCount !== undefined ? (
                         <span className="inline-flex min-w-0 items-center gap-1">
-                          <MessageSquare className="size-3 shrink-0" aria-hidden="true" />{" "}
+                          <MessageSquare className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                           <span aria-hidden="true">{s.messageCount}</span>
                           <span className="sr-only">
                             {t("sessionTimeline.messages", { count: s.messageCount })}

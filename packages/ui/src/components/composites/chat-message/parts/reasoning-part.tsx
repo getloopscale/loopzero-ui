@@ -6,7 +6,7 @@
  * Native `<details>` (vs a JS-driven Collapsible) — zero JS for the toggle,
  * keyboard accessible by default, persists state via the DOM.
  */
-import { BrainCircuitIcon } from "lucide-react";
+import { Brain } from "lucide-react";
 import type { JSX } from "react";
 import { cn } from "../../../../lib/cn.js";
 import { useLabels } from "../../../../lib/i18n/use-labels.js";
@@ -41,7 +41,7 @@ export function ReasoningPart({ part, defaultOpen }: ReasoningPartProps): JSX.El
           "focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none",
         )}
       >
-        <BrainCircuitIcon className="size-3.5" aria-hidden="true" />
+        <Brain className="size-3.5" aria-hidden="true" />
         <span>{t("chatMessage.reasoning")}</span>
         {isStreaming ? <span aria-hidden="true">…</span> : null}
       </summary>

@@ -38,7 +38,7 @@ const AgentStreaming = forwardRef<HTMLDivElement, AgentStreamingProps>(
         // A status is atomic by default, which would read the whole text again on every token.
         aria-atomic={inLiveRegion ? undefined : false}
         className={cn(
-          "border-border/40 bg-card/40 flex w-full items-start gap-3 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
+          "border-border bg-card flex w-full items-start gap-3 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}

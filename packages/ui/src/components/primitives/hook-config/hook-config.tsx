@@ -74,7 +74,7 @@ function HookRow({ hook, onRemove, onToggle }: RowProps) {
             aria-describedby={nameId}
             aria-disabled={pending || undefined}
             className={cn(
-              "text-label min-h-6 rounded-full border px-2.5 py-0.5 font-mono uppercase transition-colors",
+              "text-label-caps min-h-7 rounded-full border px-2.5 py-0.5 font-mono tracking-normal transition-colors",
               "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60",
               enabled
                 ? "border-success/40 bg-card text-success hover:border-success"
@@ -84,7 +84,7 @@ function HookRow({ hook, onRemove, onToggle }: RowProps) {
             {t(enabled ? "hookConfig.on" : "hookConfig.off")}
           </button>
         ) : enabled ? null : (
-          <span className="border-border bg-muted text-label text-muted-foreground rounded-full border px-2.5 py-0.5 font-mono uppercase">
+          <span className="border-border bg-muted text-label-caps text-muted-foreground rounded-full border px-2.5 py-0.5 font-mono tracking-normal">
             {t("hookConfig.off")}
           </span>
         )}
@@ -94,7 +94,7 @@ function HookRow({ hook, onRemove, onToggle }: RowProps) {
             onClick={() => run(() => onRemove(hook.id))}
             aria-label={t("hookConfig.remove", { event: hook.event, matcher: hook.matcher })}
             aria-disabled={pending || undefined}
-            className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md p-1.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+            className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-grid size-7 shrink-0 place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
           >
             <Trash2 className="size-3.5" aria-hidden="true" />
           </button>
@@ -146,7 +146,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
         )}
         {...props}
       >
-        <header className="border-border/40 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
+        <header className="border-border flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
             <Zap className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <h3 className="font-display text-title-md min-w-0 tracking-tight">
@@ -154,7 +154,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
             </h3>
           </div>
           {hooks.length > 0 ? (
-            <span className="text-label text-muted-foreground font-mono">
+            <span className="text-label text-muted-foreground">
               {t("hookConfig.count", { count: hooks.length })}
             </span>
           ) : null}
@@ -162,7 +162,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
 
         {onAdd ? (
           <form
-            className="border-border/40 flex flex-wrap items-center gap-2 border-b p-3"
+            className="border-border flex flex-wrap items-center gap-2 border-b px-4 py-3"
             onSubmit={submit}
           >
             <select
@@ -212,7 +212,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
           </form>
         ) : null}
 
-        <ul className="divide-border/30 divide-y">
+        <ul className="divide-border divide-y">
           {hooks.map((hook) => (
             <HookRow
               key={hook.id}

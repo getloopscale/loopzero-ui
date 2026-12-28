@@ -129,7 +129,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
             </p>
           </div>
           {model.tag ? (
-            <span className="border-border text-muted-foreground text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase">
+            <span className="border-border text-muted-foreground text-label-caps inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono tracking-normal">
               {model.tag}
             </span>
           ) : null}
@@ -139,9 +139,9 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
           <p className="text-body-sm text-muted-foreground">{model.description}</p>
         ) : null}
 
-        <dl className="border-border/30 grid grid-cols-2 gap-3 border-t pt-3 font-mono">
+        <dl className="border-border grid grid-cols-2 gap-3 border-t pt-3">
           <div className="grid gap-0.5">
-            <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
+            <dt className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               <LabelText id="modelCard.context" />
             </dt>
             <dd className="text-body-sm font-medium tabular-nums">
@@ -149,7 +149,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
             </dd>
           </div>
           <div className="grid gap-0.5">
-            <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
+            <dt className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
               <LabelText id="modelCard.maxOutput" />
             </dt>
             <dd className="text-body-sm font-medium tabular-nums">
@@ -158,7 +158,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
           </div>
           {model.pricePerMInput !== undefined ? (
             <div className="grid gap-0.5">
-              <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
+              <dt className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
                 <LabelText id="modelCard.input" />
               </dt>
               <dd className="text-body-sm font-medium tabular-nums">
@@ -171,7 +171,7 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
           ) : null}
           {model.pricePerMOutput !== undefined ? (
             <div className="grid gap-0.5">
-              <dt className="text-label-caps text-muted-foreground tracking-wider uppercase">
+              <dt className="text-label-caps text-muted-foreground font-mono tracking-wider uppercase">
                 <LabelText id="modelCard.output" />
               </dt>
               <dd className="text-body-sm font-medium tabular-nums">
@@ -193,13 +193,13 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
                 <span
                   key={cap.id}
                   className={cn(
-                    "text-label inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono",
+                    "text-label inline-flex items-center gap-1 rounded-md border px-2 py-0.5",
                     cap.enabled
                       ? "border-border text-foreground"
                       : "bg-muted text-muted-foreground border-transparent",
                   )}
                 >
-                  <Icon className="size-3 shrink-0" aria-hidden="true" />
+                  <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                   <span className={cap.enabled ? undefined : "line-through"}>
                     {/* A label of the app's own wins over the translated preset. */}
                     {preset?.en === cap.label ? <LabelText id={preset.key} /> : cap.label}
@@ -216,8 +216,8 @@ const ModelCard = forwardRef<HTMLElement, ModelCardProps>(
         ) : null}
 
         {model.cutoff ? (
-          <p className="text-label text-muted-foreground flex items-center gap-1 font-mono">
-            <CalendarDays className="size-3 shrink-0" aria-hidden="true" />{" "}
+          <p className="text-label text-muted-foreground flex items-center gap-1">
+            <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />{" "}
             <span className="min-w-0">
               <LabelText id="modelCard.cutoff" params={{ date: model.cutoff }} />
             </span>

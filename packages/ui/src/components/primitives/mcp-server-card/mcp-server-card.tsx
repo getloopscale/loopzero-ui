@@ -1,6 +1,6 @@
 "use client";
 
-import { Plug, RotateCcw, Server } from "lucide-react";
+import { Plug, RotateCw, Server } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -80,7 +80,7 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
           <span
             className={cn(
               "bg-card inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5",
-              "text-label font-mono tracking-wider uppercase",
+              "text-label-caps font-mono tracking-normal",
               cfg.class,
             )}
           >
@@ -152,9 +152,9 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
                 onClick={() => run(() => onRestart(server.id))}
                 aria-describedby={nameId}
                 aria-disabled={pending || undefined}
-                className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+                className="border-border bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-0.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               >
-                <RotateCcw className="size-3 shrink-0" aria-hidden="true" />{" "}
+                <RotateCw className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                 {t("mcpServerCard.restart")}
               </button>
             ) : null}
@@ -164,9 +164,9 @@ const MCPServerCard = forwardRef<HTMLElement, MCPServerCardProps>(
                 onClick={() => run(() => onDisconnect(server.id))}
                 aria-describedby={nameId}
                 aria-disabled={pending || undefined}
-                className="border-border/60 bg-card text-label hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+                className="border-border bg-card text-label hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-0.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               >
-                <Plug className="size-3 shrink-0" aria-hidden="true" />{" "}
+                <Plug className="size-3.5 shrink-0" aria-hidden="true" />{" "}
                 {t("mcpServerCard.disconnect")}
               </button>
             ) : null}

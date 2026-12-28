@@ -83,7 +83,7 @@ export const BotRosterItemView = forwardRef<HTMLButtonElement, BotRosterItemView
       "aria-current": active ? "true" : undefined,
     } as const;
     const look = cn(
-      "relative min-w-0 rounded-lg transition-colors",
+      "relative min-w-0 rounded-md transition-colors",
       "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
       active ? "bg-muted" : "hover:bg-muted",
     );

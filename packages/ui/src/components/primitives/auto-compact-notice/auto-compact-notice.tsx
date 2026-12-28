@@ -53,7 +53,7 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
         ref={ref}
         aria-live={inLiveRegion ? undefined : "polite"}
         className={cn(
-          "border-warning/40 bg-warning/10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-lg border px-4 py-3 [overflow-wrap:anywhere]",
+          "border-warning/40 bg-warning/10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-xl border px-4 py-3 [overflow-wrap:anywhere]",
           className,
         )}
         {...props}
@@ -63,7 +63,7 @@ const AutoCompactNotice = forwardRef<HTMLElement, AutoCompactNoticeProps>(
           <p className="text-body-sm text-foreground flex flex-wrap items-baseline gap-x-2 gap-y-1 font-medium">
             {title === undefined ? t("autoCompactNotice.title") : title}
             {turnsRemaining !== undefined ? (
-              <span className="border-warning/40 bg-card text-label text-warning inline-flex items-center rounded-full border px-2 py-0.5 font-mono tabular-nums">
+              <span className="border-warning/40 bg-card text-label-caps text-warning inline-flex items-center rounded-full border px-2 py-0.5 font-mono tracking-normal tabular-nums">
                 {t("autoCompactNotice.turns", { count: turnsRemaining })}
               </span>
             ) : null}

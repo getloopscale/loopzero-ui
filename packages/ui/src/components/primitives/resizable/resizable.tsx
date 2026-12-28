@@ -69,7 +69,7 @@ function ResizableHandle({ withHandle, className, ...props }: ResizableHandlePro
       {withHandle ? (
         <div
           data-slot="resizable-handle-grip"
-          className="border-border bg-muted z-10 flex h-4 w-3 items-center justify-center rounded-xs border"
+          className="border-border bg-muted z-10 flex h-4 w-3 items-center justify-center rounded-sm border"
         >
           <GripVertical aria-hidden="true" className="text-muted-foreground size-2.5" />
         </div>

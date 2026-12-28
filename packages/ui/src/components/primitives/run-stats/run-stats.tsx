@@ -35,18 +35,18 @@ const RunStats = forwardRef<HTMLDivElement, RunStatsProps>(
       >
         {duration ? (
           <span className="inline-flex min-w-0 items-center gap-1.5">
-            <Clock className="size-3 shrink-0" aria-hidden="true" /> {duration}
+            <Clock className="size-3.5 shrink-0" aria-hidden="true" /> {duration}
           </span>
         ) : null}
         {tokens ? (
           <span className="inline-flex min-w-0 items-center gap-1.5">
-            <Coins className="size-3 shrink-0" aria-hidden="true" />{" "}
+            <Coins className="size-3.5 shrink-0" aria-hidden="true" />{" "}
             {t("runStats.tokens", { tokens })}
           </span>
         ) : null}
         {filesChanged !== undefined ? (
           <span className="inline-flex min-w-0 items-center gap-1.5">
-            <FileEdit className="size-3 shrink-0" aria-hidden="true" />{" "}
+            <FileEdit className="size-3.5 shrink-0" aria-hidden="true" />{" "}
             {t("runStats.files", { count: filesChanged })}
           </span>
         ) : null}

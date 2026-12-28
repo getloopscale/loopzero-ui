@@ -232,7 +232,7 @@ export function SkillEditor({
                   onClick={() => toggleMode(m)}
                   aria-pressed={on}
                   className={cn(
-                    "text-body-sm inline-flex min-h-7 max-w-full items-center gap-1.5 rounded-full border px-3 py-0.5 text-left font-mono [overflow-wrap:anywhere] transition-colors",
+                    "text-body-sm inline-flex min-h-7 max-w-full items-center gap-1.5 rounded-full border px-3 py-0.5 text-left [overflow-wrap:anywhere] transition-colors",
                     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
                     "disabled:cursor-not-allowed disabled:opacity-50",
                     on
@@ -276,7 +276,7 @@ export function SkillEditor({
           {t("editor.deleteFailed", { reason: removing.error })}
         </p>
       ) : null}
-      <footer className="border-border/40 flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+      <footer className="border-border flex flex-wrap items-center justify-between gap-2 border-t pt-4">
         <div>
           {onDelete ? (
             <Button

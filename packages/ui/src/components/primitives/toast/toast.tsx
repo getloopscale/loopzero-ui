@@ -1,6 +1,6 @@
 import * as ToastPrimitive from "@radix-ui/react-toast";
 import { cva, type VariantProps } from "class-variance-authority";
-import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
+import { CheckCircle2, CircleX, Info, TriangleAlert, X } from "lucide-react";
 import type { ComponentPropsWithoutRef, ElementRef, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -34,11 +34,11 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-border/40 bg-popover text-popover-foreground",
+        default: "border-border bg-popover text-popover-foreground",
         info: "border-primary/40 bg-popover text-popover-foreground",
         success: "border-success/40 bg-popover text-popover-foreground",
         warning: "border-warning/40 bg-popover text-popover-foreground",
-        destructive: "border-destructive/50 bg-popover text-popover-foreground",
+        destructive: "border-destructive/40 bg-popover text-popover-foreground",
       },
       size: {
         sm: "text-body-sm p-3",
@@ -55,7 +55,7 @@ const iconForVariant: Record<NonNullable<ToastVariant>, ReactNode> = {
   info: <Info className="text-info size-4 shrink-0" aria-hidden="true" />,
   success: <CheckCircle2 className="text-success size-4 shrink-0" aria-hidden="true" />,
   warning: <TriangleAlert className="text-warning size-4 shrink-0" aria-hidden="true" />,
-  destructive: <AlertCircle className="text-destructive size-4 shrink-0" aria-hidden="true" />,
+  destructive: <CircleX className="text-destructive size-4 shrink-0" aria-hidden="true" />,
 };
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>["variant"]>;
@@ -139,7 +139,7 @@ const ToastAction = forwardRef<
     data-slot="toast-action"
     ref={ref}
     className={cn(
-      "border-border/60 bg-card text-foreground text-label mt-2 inline-flex h-7 items-center rounded-md border px-2 font-sans",
+      "border-border bg-card text-foreground text-label mt-2 inline-flex h-7 items-center rounded-md border px-2 font-sans",
       "hover:bg-muted focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
       className,
     )}

@@ -59,7 +59,7 @@ const PreviewPanel = forwardRef<HTMLElement, PreviewPanelProps>(
             {...scrollRegion(t("previewPanel.logs"))}
             className={cn(
               SCROLL_REGION_FOCUS,
-              "border-border/40 bg-card max-h-48 shrink-0 overflow-auto border-t",
+              "border-border bg-card max-h-48 shrink-0 overflow-auto border-t",
             )}
           >
             {logsSlot}

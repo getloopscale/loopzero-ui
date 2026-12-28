@@ -1,6 +1,6 @@
 "use client";
 
-import { Brain, Folder, FolderOpen, User } from "lucide-react";
+import { Folder, FolderOpen, NotebookText, User } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef, useId } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -52,7 +52,7 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
     const t = useLabels();
     const hintId = useId();
     const active = layers.find((l) => l.scope === activeScope);
-    const ActiveIcon = active ? SCOPE_META[active.scope].icon : Brain;
+    const ActiveIcon = active ? SCOPE_META[active.scope].icon : NotebookText;
     return (
       <section
         data-slot="memory-editor"
@@ -63,9 +63,9 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
         )}
         {...props}
       >
-        <header className="border-border/40 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+        <header className="border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Brain className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
+            <NotebookText className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
             <h3 className="font-display text-title-md min-w-0 tracking-tight">
               {title === undefined ? t("memoryEditor.title") : title}
             </h3>
@@ -74,7 +74,7 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
           <div
             role="group"
             aria-label={t("memoryEditor.scope")}
-            className="border-border/60 bg-muted inline-flex max-w-full flex-wrap items-center rounded-lg border p-0.5"
+            className="border-border bg-muted inline-flex max-w-full flex-wrap items-center rounded-lg border p-0.5"
           >
             {(["global", "project", "session"] as const).map((scope) => {
               const meta = SCOPE_META[scope];
@@ -96,7 +96,7 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <Icon className="size-3 shrink-0" aria-hidden="true" />
+                  <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                   {t(meta.label)}
                 </button>
               );
@@ -106,14 +106,17 @@ const MemoryEditor = forwardRef<HTMLDivElement, MemoryEditorProps>(
 
         {active ? (
           <>
-            <div className="border-border/40 bg-muted/30 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-2">
+            <div className="border-border bg-muted/30 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-4 py-2">
               <div className="flex min-w-0 items-center gap-2">
-                <ActiveIcon className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+                <ActiveIcon
+                  className="text-muted-foreground size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
                 <span className="text-code-sm text-foreground min-w-0 font-mono">
                   {active.path}
                 </span>
                 {active.modifiedAt ? (
-                  <span className="text-label text-muted-foreground min-w-0 font-mono">
+                  <span className="text-label text-muted-foreground min-w-0">
                     {active.modifiedAt}
                   </span>
                 ) : null}

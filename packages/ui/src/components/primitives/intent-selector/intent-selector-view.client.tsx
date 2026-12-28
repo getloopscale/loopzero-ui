@@ -67,7 +67,7 @@ export const IntentSelectorView = forwardRef<HTMLButtonElement, IntentSelectorVi
                 aria-pressed={selected}
                 disabled={disabled}
                 className={cn(
-                  "border-border/40 bg-card/60 flex min-h-24 min-w-0 flex-col justify-between rounded-xl border p-3 text-left",
+                  "border-border bg-card/60 flex min-h-24 min-w-0 flex-col justify-between rounded-xl border p-3 text-left",
                   "hover:border-primary/40 transition-colors",
                   "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                   "disabled:cursor-not-allowed disabled:opacity-50",
@@ -106,7 +106,7 @@ export const IntentSelectorView = forwardRef<HTMLButtonElement, IntentSelectorVi
             type="button"
             disabled={disabled}
             className={cn(
-              "border-border/60 bg-card inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border px-3",
+              "border-border bg-card inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-full border px-3",
               "text-body-sm text-foreground font-sans font-medium",
               "duration-base ease-out-soft transition-colors",
               "hover:bg-muted",
@@ -120,7 +120,7 @@ export const IntentSelectorView = forwardRef<HTMLButtonElement, IntentSelectorVi
             <span className="min-w-0 truncate" title={current?.label}>
               {current?.label ?? t("intentSelector.placeholder")}
             </span>
-            <ChevronDown className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+            <ChevronDown className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>

@@ -109,7 +109,7 @@ function GalleryCard({
   const { target, watch } = useKeptFocus<HTMLSpanElement>(bot.added === true);
   const author = bot.author ? text.author(bot.author) : undefined;
   return (
-    <li className="border-border bg-card flex min-w-0 flex-col gap-3 rounded-lg border p-4">
+    <li className="border-border bg-card flex min-w-0 flex-col gap-3 rounded-xl border p-4">
       <div className="flex min-w-0 items-start gap-3">
         <BotFace look={bot.face ?? botFaceFor(bot.id)} size={56} still className="shrink-0" />
         <div className="grid min-w-0 flex-1 grid-cols-1 gap-0.5">
@@ -189,7 +189,7 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
         <div role="status" className={GRID}>
           <span className="sr-only">{text.loading}</span>
           {["a", "b", "c", "d"].map((card) => (
-            <Skeleton key={card} className="h-36 rounded-lg" aria-hidden="true" />
+            <Skeleton key={card} className="h-36 rounded-xl" aria-hidden="true" />
           ))}
         </div>
       );

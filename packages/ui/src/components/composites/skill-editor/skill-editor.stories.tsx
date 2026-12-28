@@ -4,13 +4,13 @@ import { SkillEditor } from "./skill-editor.js";
 export default { title: "Composites / Agent / SkillEditor" };
 
 export const NewSkill: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <SkillEditor onSave={() => undefined} onCancel={() => undefined} />
   </div>
 );
 
 export const EditExisting: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <SkillEditor
       initial={{
         id: "s1",
@@ -31,7 +31,7 @@ export const EditExisting: Story = () => (
 );
 
 export const SaveFails: Story = () => (
-  <div className="border-border/40 bg-card max-w-2xl rounded-xl border p-6">
+  <div className="border-border bg-card max-w-2xl rounded-xl border p-6">
     <SkillEditor
       initial={{ id: "s1", name: "diff-explainer", modes: ["code"] }}
       onSave={() => Promise.reject(new Error("The connection dropped"))}

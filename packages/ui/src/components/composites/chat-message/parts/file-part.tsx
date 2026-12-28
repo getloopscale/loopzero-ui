@@ -43,7 +43,7 @@ export function FilePart({ part }: FilePartProps): JSX.Element {
     }
     return (
       <figure
-        className="border-border my-3 overflow-hidden rounded-lg border"
+        className="border-border my-3 overflow-hidden rounded-xl border"
         data-loopzero-file="image"
       >
         <img src={safeUrl} alt={label} className="block max-w-full" loading="lazy" />

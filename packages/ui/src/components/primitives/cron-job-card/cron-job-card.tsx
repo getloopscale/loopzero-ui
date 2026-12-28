@@ -77,13 +77,13 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
               {job.name}
             </h4>
             <p className="text-code-sm text-muted-foreground mt-0.5 inline-flex items-center gap-2 font-mono">
-              <Clock className="size-3 shrink-0" aria-hidden="true" /> {job.schedule}
+              <Clock className="size-3.5 shrink-0" aria-hidden="true" /> {job.schedule}
             </p>
           </div>
           <span
             className={cn(
               "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5",
-              "text-label font-mono tracking-wider uppercase",
+              "text-label-caps font-mono tracking-normal",
               cfg.class,
             )}
           >
@@ -98,7 +98,7 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
           {job.prompt}
         </p>
 
-        <div className="text-label text-muted-foreground grid grid-cols-2 gap-3 font-mono">
+        <div className="text-label text-muted-foreground grid grid-cols-2 gap-3">
           <span>
             {t("cronJobCard.last")}{" "}
             <span className="text-foreground">{job.lastRun ?? t("cronJobCard.never")}</span>
@@ -135,9 +135,9 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
                 onClick={() => run(() => onRunNow(job.id))}
                 aria-describedby={nameId}
                 aria-disabled={pending || undefined}
-                className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+                className="border-border bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-0.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               >
-                <Play className="size-3 shrink-0" aria-hidden="true" /> {t("cronJobCard.runNow")}
+                <Play className="size-3.5 shrink-0" aria-hidden="true" /> {t("cronJobCard.runNow")}
               </button>
             ) : null}
             {onToggle ? (
@@ -146,12 +146,12 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
                 onClick={() => run(() => onToggle(job.id, !enabled))}
                 aria-describedby={nameId}
                 aria-disabled={pending || undefined}
-                className="border-border/60 bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-6 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+                className="border-border bg-card text-label hover:bg-muted focus-visible:ring-ring inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-0.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               >
                 {enabled ? (
-                  <Pause className="size-3 shrink-0" aria-hidden="true" />
+                  <Pause className="size-3.5 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Power className="size-3 shrink-0" aria-hidden="true" />
+                  <Power className="size-3.5 shrink-0" aria-hidden="true" />
                 )}
                 {t(enabled ? "cronJobCard.pause" : "cronJobCard.enable")}
               </button>
@@ -162,7 +162,7 @@ const CronJobCard = forwardRef<HTMLElement, CronJobCardProps>(
                 onClick={() => run(() => onRemove(job.id))}
                 aria-disabled={pending || undefined}
                 aria-label={t("cronJobCard.remove", { name: job.name })}
-                className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring rounded-md p-1.5 focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
+                className="text-muted-foreground hover:bg-muted hover:text-destructive focus-visible:ring-ring inline-grid size-7 shrink-0 place-items-center rounded-md focus-visible:ring-2 focus-visible:outline-none aria-disabled:opacity-60"
               >
                 <Trash2 className="size-3.5" aria-hidden="true" />
               </button>

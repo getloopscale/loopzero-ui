@@ -35,7 +35,7 @@ export function DataPart({ part, renderers }: DataPartProps): JSX.Element {
       data-loopzero-data={name}
     >
       <summary className="text-label-caps text-muted-foreground focus-visible:ring-ring flex cursor-pointer items-center gap-1.5 rounded-sm font-mono tracking-wider uppercase focus-visible:ring-2 focus-visible:outline-none">
-        <CodeIcon className="size-3" aria-hidden="true" />
+        <CodeIcon className="size-3.5" aria-hidden="true" />
         <span>data-{name}</span>
       </summary>
       <pre

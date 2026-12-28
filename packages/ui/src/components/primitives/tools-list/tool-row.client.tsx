@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Lock, Settings2 } from "lucide-react";
+import { Check, Lock, ShieldQuestion } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { MessageKey } from "../../../lib/i18n/i18n.js";
@@ -16,8 +16,8 @@ const ENABLEMENT_LABEL = {
 } as const satisfies Record<ToolEnablement, MessageKey>;
 
 const ENABLEMENT_ICON: Record<ToolEnablement, IconComponent> = {
-  enabled: Eye,
-  ask: Settings2,
+  enabled: Check,
+  ask: ShieldQuestion,
   denied: Lock,
 };
 
@@ -44,7 +44,7 @@ export function ToolRow({ tool, icon, onEnablementChange }: ToolRowProps) {
   const StateIcon = ENABLEMENT_ICON[state];
   const label = t(ENABLEMENT_LABEL[state]);
   const chip = cn(
-    "bg-card text-label ml-auto inline-flex min-h-6 max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono tracking-wider uppercase",
+    "bg-card text-label-caps ml-auto inline-flex min-h-6 max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono tracking-normal",
     ENABLEMENT_CLASS[state],
   );
   const chipContent = (
@@ -77,7 +77,7 @@ export function ToolRow({ tool, icon, onEnablementChange }: ToolRowProps) {
             </span>
           ) : null}
           {tool.badge ? (
-            <span className="border-border text-muted-foreground text-label inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono uppercase">
+            <span className="border-border text-muted-foreground text-label-caps inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono tracking-normal">
               {tool.badge}
             </span>
           ) : null}
