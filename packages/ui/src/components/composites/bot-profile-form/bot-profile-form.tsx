@@ -62,6 +62,8 @@ export interface BotProfileFormProps
   defaultValue: BotProfile;
   /** Saves the profile. A rejected promise shows its message and keeps what was typed. */
   onSave: (profile: BotProfile) => unknown;
+  /** The most characters each field takes. Default 40, 120, 300 and no limit. */
+  maxLengths?: Partial<Record<"name" | "role" | "voice" | "instructions", number>>;
   /** The product's own fields, placed before the button. */
   children?: ReactNode;
   labels?: Partial<BotProfileFormLabels>;
@@ -70,7 +72,10 @@ export interface BotProfileFormProps
 
 /** BotProfileForm: edits who a bot is, from its face to its instructions. */
 const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
-  ({ className, defaultValue, onSave, children, labels, faceLabels, ...props }, ref) => {
+  (
+    { className, defaultValue, onSave, maxLengths, children, labels, faceLabels, ...props },
+    ref,
+  ) => {
     const id = useId();
     const text = { ...defaultLabels(useLabels()), ...labels };
     const [profile, setProfile] = useState(defaultValue);
@@ -122,7 +127,7 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
             <Input
               value={profile.name}
               onChange={(event) => change({ name: event.target.value })}
-              maxLength={40}
+              maxLength={maxLengths?.name ?? 40}
               disabled={pending}
               required
             />
@@ -134,7 +139,7 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
             <Input
               value={profile.role}
               onChange={(event) => change({ role: event.target.value })}
-              maxLength={120}
+              maxLength={maxLengths?.role ?? 120}
               disabled={pending}
             />
           </FormField.Control>
@@ -143,10 +148,11 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
         <FormField>
           <FormField.Label>{text.voice}</FormField.Label>
           <FormField.Control>
-            <Input
+            <Textarea
               value={profile.voice}
               onChange={(event) => change({ voice: event.target.value })}
-              maxLength={300}
+              rows={2}
+              maxLength={maxLengths?.voice ?? 300}
               disabled={pending}
             />
           </FormField.Control>
@@ -159,6 +165,7 @@ const BotProfileForm = forwardRef<HTMLFormElement, BotProfileFormProps>(
               value={profile.instructions}
               onChange={(event) => change({ instructions: event.target.value })}
               rows={6}
+              maxLength={maxLengths?.instructions}
               disabled={pending}
             />
           </FormField.Control>

@@ -33,6 +33,22 @@ describe("BotComputerPanel", () => {
     expect(actions.onTakeOver).toHaveBeenCalledOnce();
   });
 
+  it("shows the buttons of the product after its own", () => {
+    render(
+      <BotComputerPanel
+        botName="Scout"
+        state="watching"
+        {...handlers()}
+        actions={<button type="button">Expand</button>}
+      />,
+    );
+    expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "Take control",
+      "Stop watching",
+      "Expand",
+    ]);
+  });
+
   it("shows the screen only while someone may see it", () => {
     const live = <p>Live screen</p>;
     const { rerender } = render(

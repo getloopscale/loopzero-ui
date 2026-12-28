@@ -64,6 +64,18 @@ describe("NewBotDialog", () => {
     );
   });
 
+  it("waits for a description as long as the product asks", async () => {
+    render(
+      <NewBotDialog open onOpenChange={vi.fn()} onCreate={vi.fn()} minDescriptionLength={10} />,
+    );
+    await userEvent.type(screen.getByRole("textbox", { name: /Name/ }), "Ada");
+    const job = screen.getByRole("textbox", { name: /What should it do/ });
+    await userEvent.type(job, "Read mail ");
+    expect(screen.getByRole("button", { name: "Create bot" })).toBeDisabled();
+    await userEvent.type(job, "daily");
+    expect(screen.getByRole("button", { name: "Create bot" })).toBeEnabled();
+  });
+
   it("stays open while it creates and after a failure", async () => {
     let fail = (_: Error) => {};
     const { onOpenChange } = setup(

@@ -26,9 +26,10 @@ export interface BotComputerPanelProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
   /**
    * `thumbnail` shows the screen small and out of reach of the mouse and the keyboard, with one
-   * button over it that calls `onOpen`. Default `full`.
+   * button over it that calls `onOpen`. `fill` gives the screen the height its parent has left, and
+   * `full` keeps it at 16:9. Default `full`.
    */
-  size?: "full" | "thumbnail";
+  size?: "full" | "fill" | "thumbnail";
   onOpen?: () => void | Promise<void>;
   /**
    * Each action shows its button in the states it applies to, when it is given. The buttons wait for
@@ -38,6 +39,8 @@ export interface BotComputerPanelProps extends HTMLAttributes<HTMLElement> {
   onTakeOver?: () => void | Promise<void>;
   onGiveBack?: () => void | Promise<void>;
   onStop?: () => void | Promise<void>;
+  /** More buttons of the product, after the ones of the panel. The thumbnail has no room for them. */
+  actions?: ReactNode;
   /** An action is on its way, for an app that keeps track itself. The buttons wait. */
   pending?: boolean;
   /** Why the last action failed. Shown in place of a rejection. */

@@ -1,5 +1,6 @@
 import type { Story } from "@ladle/react";
 import { useState } from "react";
+import { Button } from "../../primitives/button/index.js";
 import { BotComputerPanel, type BotComputerState } from "./bot-computer-panel.js";
 
 export default { title: "Composites / Bot / BotComputerPanel" };
@@ -67,6 +68,27 @@ export const States: Story = () => (
         <Screen />
       </BotComputerPanel>
     ))}
+  </div>
+);
+
+/** The screen takes the height that is left, and the product adds a button of its own. */
+export const Fill: Story = () => (
+  <div className="flex h-96 max-w-2xl">
+    <BotComputerPanel
+      className="flex-1"
+      size="fill"
+      botName="Scout"
+      state="watching"
+      onTakeOver={() => undefined}
+      onStop={() => undefined}
+      actions={
+        <Button size="sm" variant="ghost">
+          Show beside the chat
+        </Button>
+      }
+    >
+      <Screen />
+    </BotComputerPanel>
   </div>
 );
 

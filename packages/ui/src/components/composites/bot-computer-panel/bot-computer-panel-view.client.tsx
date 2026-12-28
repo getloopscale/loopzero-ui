@@ -48,6 +48,7 @@ export const BotComputerPanelView = forwardRef<HTMLElement, BotComputerPanelView
       onTakeOver,
       onGiveBack,
       onStop,
+      actions,
       pending = false,
       error,
       labels,
@@ -140,9 +141,14 @@ export const BotComputerPanelView = forwardRef<HTMLElement, BotComputerPanelView
       <section
         data-slot="bot-computer-panel"
         data-state={state}
+        data-size={size}
         ref={ref}
         aria-label={`${botName}: ${status}`}
-        className={cn("flex min-w-0 flex-col gap-3 [overflow-wrap:anywhere]", className)}
+        className={cn(
+          "flex min-w-0 flex-col gap-3 [overflow-wrap:anywhere]",
+          size === "fill" && "h-full min-h-0",
+          className,
+        )}
         {...props}
       >
         <div className="flex min-h-9 flex-wrap items-center gap-2">
@@ -169,11 +175,13 @@ export const BotComputerPanelView = forwardRef<HTMLElement, BotComputerPanelView
               {text.stop}
             </Button>
           ) : null}
+          {actions}
         </div>
         {failure}
         <div
           className={cn(
-            "bg-muted grid aspect-video w-full overflow-hidden rounded-lg border",
+            "bg-muted grid w-full overflow-hidden rounded-lg border",
+            size === "fill" ? "min-h-48 flex-1" : "aspect-video",
             state === "person" ? "border-primary ring-primary ring-2" : "border-border",
           )}
         >

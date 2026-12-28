@@ -667,6 +667,8 @@
 
 ### Added
 
+- `BotComputerPanel` takes `actions` for the product's own buttons and `size="fill"`, which gives the screen the height its parent has left
+- `maxLengths` on `BotProfileForm` and `minDescriptionLength` on `NewBotDialog`, for a product that stores less or asks for more
 - `NativeSelect` draws the browser's own `<select>` like `Input`, in the same three sizes. It takes `<option>` children, posts with a form and opens the phone's picker
 - `MetaLine` writes short facts about one thing on one line, separated by space. It leaves out empty values and wraps whole facts
 - `loopzero-ui/theme`, an entry with the LoopScale theme, `ThemeProvider`, `ThemeScript`, `useTheme` and `defineTheme` and nothing else, for an app that mounts its own toasts

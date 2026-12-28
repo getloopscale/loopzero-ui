@@ -35,6 +35,28 @@ describe("BotProfileForm", () => {
     expect(screen.queryByText("Saved")).toBeNull();
   });
 
+  it("keeps the lines of the voice", async () => {
+    const onSave = vi.fn();
+    const voice = "Short sentences.\nNo jokes.";
+    render(<BotProfileForm defaultValue={{ ...PROFILE, voice }} onSave={onSave} />);
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSave).toHaveBeenCalledWith({ ...PROFILE, voice });
+    expect(screen.getByRole("textbox", { name: "Voice" })).toHaveValue(voice);
+  });
+
+  it("takes as many characters as the product allows", async () => {
+    render(
+      <BotProfileForm
+        defaultValue={{ ...PROFILE, role: "" }}
+        onSave={vi.fn()}
+        maxLengths={{ role: 3 }}
+      />,
+    );
+    const role = screen.getByRole("textbox", { name: "Role" });
+    await userEvent.type(role, "Writer");
+    expect(role).toHaveValue("Wri");
+  });
+
   it("keeps what was typed when saving fails", async () => {
     render(
       <BotProfileForm

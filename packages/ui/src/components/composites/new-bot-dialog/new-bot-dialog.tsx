@@ -70,6 +70,8 @@ export interface NewBotDialogProps {
   /** Creates the bot. The dialog closes when it resolves; a rejection shows its message. */
   onCreate: (request: NewBotRequest) => unknown;
   templates?: BotTemplate[];
+  /** The fewest characters a description needs before the bot can be created. Default 1. */
+  minDescriptionLength?: number;
   labels?: Partial<NewBotDialogLabels>;
   faceLabels?: Partial<BotFacePickerLabels>;
 }
@@ -83,6 +85,7 @@ function NewBotForm({
   onOpenChange,
   onCreate,
   templates = [],
+  minDescriptionLength = 1,
   text,
   faceLabels,
   action,
@@ -93,7 +96,8 @@ function NewBotForm({
   const [face, setFace] = useState(FIRST_FACE);
   const [description, setDescription] = useState("");
   const template = templates.find((candidate) => candidate.id === templateId);
-  const ready = name.trim() !== "" && (template !== undefined || description.trim() !== "");
+  const described = description.trim().length >= Math.max(1, minDescriptionLength);
+  const ready = name.trim() !== "" && (template !== undefined || described);
 
   function pick(next: BotTemplate | undefined) {
     // A name the person typed stays; one that came from a template goes with it.
