@@ -260,16 +260,16 @@ Ten themes ship out of the box, all driven by the same token set. `loopscale`, t
 
 Eight more come in a separate list, `extraThemes`, so an app that passes `builtinThemes` does not carry them. Add the list, or import one theme by name.
 
-| Theme            | Vibe                                         |
-| ---------------- | -------------------------------------------- |
-| `catppuccin`     | Soft pastels, Latte and Mocha                |
-| `solarized`      | Cream paper in light, deep teal in dark      |
-| `gruvbox`        | Warm retro contrast, orange accent           |
-| `tokyo-night`    | Neon blues and violets on night indigo       |
-| `supabase-style` | Emerald on neutral grays                     |
-| `stripe-style`   | Violet on white, deep navy in dark           |
-| `cursor-style`   | Orange on warm grays                         |
-| `airbnb-style`   | Coral on white, charcoal in dark             |
+| Theme            | Vibe                                    |
+| ---------------- | --------------------------------------- |
+| `catppuccin`     | Soft pastels, Latte and Mocha           |
+| `solarized`      | Cream paper in light, deep teal in dark |
+| `gruvbox`        | Warm retro contrast, orange accent      |
+| `tokyo-night`    | Neon blues and violets on night indigo  |
+| `supabase-style` | Emerald on neutral grays                |
+| `stripe-style`   | Violet on white, deep navy in dark      |
+| `cursor-style`   | Orange on warm grays                    |
+| `airbnb-style`   | Coral on white, charcoal in dark        |
 
 The palettes start from [Catppuccin](https://github.com/catppuccin/catppuccin), [Solarized](https://github.com/altercation/solarized), [Gruvbox](https://github.com/morhetz/gruvbox), [Tokyo Night](https://github.com/folke/tokyonight.nvim) and [awesome-design-md](https://github.com/voltagent/awesome-design-md). Some colors were made lighter or darker so that text reaches a contrast of 4.5:1. The four `-style` themes are inspired by those companies and not affiliated with them.
 
