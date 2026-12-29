@@ -11,20 +11,30 @@ test("a search in the gallery leads to the component's page", async ({ page }) =
   await page.getByLabel("Search components").fill("bots roster");
   await page.getByRole("link", { name: "BotRoster" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "BotRoster" })).toBeVisible();
-  await expect(page.frameLocator("iframe").getByText("Scout").first()).toBeVisible();
+  await expect(page.frameLocator("iframe").first().getByText("Scout").first()).toBeVisible();
 });
 
-test("every card of the gallery has its two pictures", async ({ page, request }) => {
+test("the pictures of the gallery take the theme of the page", async ({ page }) => {
+  await page.goto("/components/");
+  const picture = page.frameLocator("main iframe").first().locator("html");
+  await page.getByRole("button", { name: /^Theme/ }).click();
+  await page.getByRole("menuitemradio", { name: /^Gruvbox/ }).click();
+  await expect(picture).toHaveAttribute("data-theme", "gruvbox");
+  const colorOf = (root: HTMLElement) => getComputedStyle(root).getPropertyValue("--background");
+  expect(await picture.evaluate(colorOf)).toBe(await page.locator("html").evaluate(colorOf));
+});
+
+test("every card of the gallery has its picture", async ({ page, request }) => {
   await page.goto("/components/");
   const pictures = await page
-    .locator("main img")
-    .evaluateAll((images) => images.map((image) => image.getAttribute("src") ?? ""));
+    .locator("main iframe")
+    .evaluateAll((frames) => frames.map((frame) => frame.getAttribute("src") ?? ""));
   const missing: string[] = [];
   for (const picture of pictures) {
-    const response = await request.get(picture);
-    if (response.headers()["content-type"] !== "image/webp") missing.push(picture);
+    const text = await (await request.get(picture)).text();
+    if (!text.includes("data-snapshot")) missing.push(picture);
   }
-  expect(pictures.length).toBeGreaterThan(0);
+  expect(pictures.length).toBeGreaterThan(100);
   expect(missing).toEqual([]);
 });
 

@@ -55,6 +55,11 @@
     --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.18)) c h);
     --primary-foreground: #fbfaf7;
 
+    /* The main button and the selected item: ink on paper, bone on ink. A theme
+     * may set its own pair. Both modes read it from the text and the page. */
+    --action: var(--foreground);
+    --action-foreground: var(--background);
+
     /* Secondary: one step below paper ----------------------------------- */
     --secondary: #eae8e2;
     --secondary-foreground: #16191a;
@@ -175,6 +180,9 @@
     --primary-deep: oklch(from var(--primary) max(0.05, calc(l - 0.08)) c h);
     --primary-glow: oklch(from var(--primary) min(0.95, calc(l + 0.08)) c h);
     --primary-foreground: #111415;
+
+    --action: var(--foreground);
+    --action-foreground: var(--background);
 
     --secondary: #202526;
     --secondary-foreground: #e7e6e0;

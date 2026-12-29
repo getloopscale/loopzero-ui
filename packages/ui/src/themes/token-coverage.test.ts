@@ -87,7 +87,7 @@ const EMITTED_ELSEWHERE = ["--font-", "--color-"];
 
 /** Colour tokens, by name, all of which `ColorScale` carries. */
 const COLOR_TOKENS =
-  /^--(background|foreground|card|popover|primary|secondary|accent|muted|border|input|ring|success|warning|destructive|info|status)/;
+  /^--(background|foreground|card|popover|primary|action|secondary|accent|muted|border|input|ring|success|warning|destructive|info|status)/;
 
 describe("token coverage", () => {
   it("has tokens to check", () => {

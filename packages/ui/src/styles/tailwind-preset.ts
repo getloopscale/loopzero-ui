@@ -66,6 +66,10 @@ export const loopZeroUIPreset: Partial<Config> = {
           glow: tokenColor("--primary-glow"),
           foreground: tokenColor("--primary-foreground"),
         },
+        action: {
+          DEFAULT: tokenColor("--action"),
+          foreground: tokenColor("--action-foreground"),
+        },
         secondary: {
           DEFAULT: tokenColor("--secondary"),
           foreground: tokenColor("--secondary-foreground"),

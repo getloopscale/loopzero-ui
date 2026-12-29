@@ -43,6 +43,9 @@
   --color-primary-glow: var(--primary-glow);
   --color-primary-foreground: var(--primary-foreground);
 
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
 

@@ -48,7 +48,7 @@ const CronJobsList = forwardRef<HTMLDivElement, CronJobsListProps>(
               <button
                 type="button"
                 onClick={onAdd}
-                className="bg-foreground text-label text-background hover:bg-foreground/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex min-h-6 items-center gap-1 rounded-md px-2.5 py-1 font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="bg-action text-label text-action-foreground hover:bg-action/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex min-h-6 items-center gap-1 rounded-md px-2.5 py-1 font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <Plus className="size-3.5 shrink-0" aria-hidden="true" /> {t("cronJobsList.add")}
               </button>

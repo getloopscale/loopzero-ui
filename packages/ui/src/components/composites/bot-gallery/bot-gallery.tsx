@@ -227,7 +227,7 @@ const BotGallery = forwardRef<HTMLDivElement, BotGalleryProps>(
                       "text-body-sm min-h-8 max-w-full rounded-full border px-3 transition-colors",
                       "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
                       option === current
-                        ? "border-foreground bg-foreground text-background"
+                        ? "border-action bg-action text-action-foreground"
                         : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >

@@ -63,7 +63,6 @@ const architecture: WhiteboardData = {
   version: 1,
   width: 800,
   height: 360,
-  background: "#fff",
   elements: [
     {
       type: "rect",

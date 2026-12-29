@@ -24,6 +24,12 @@ export interface ColorScale {
   "primary-deep"?: string;
   "primary-glow"?: string;
   "primary-foreground": string;
+  /**
+   * The main button and the selected item. Left out, both take `foreground` on `background`.
+   * A theme that wants its brand color there sets `"var(--primary)"`.
+   */
+  action?: string;
+  "action-foreground"?: string;
   secondary: string;
   "secondary-foreground": string;
   accent: string;

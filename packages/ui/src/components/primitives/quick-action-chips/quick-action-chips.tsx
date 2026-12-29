@@ -95,7 +95,7 @@ const QuickActionChips = forwardRef<HTMLDivElement, QuickActionChipsProps>(
                 "duration-base ease-out-soft transition-[box-shadow,background-color,border-color,color]",
                 focusRing,
                 a.primary
-                  ? "bg-foreground text-background hover:bg-foreground/90 border-transparent"
+                  ? "bg-action text-action-foreground hover:bg-action/90 border-transparent"
                   : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted",
               )}
             >

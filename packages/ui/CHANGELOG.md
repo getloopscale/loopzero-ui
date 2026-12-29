@@ -5,9 +5,11 @@
 ### Minor Changes
 
 - 65b1e19: Add eight themes in a new `extraThemes` list: Catppuccin, Solarized, Gruvbox, Tokyo Night, and four inspired by Supabase, Stripe, Cursor and Airbnb. `builtinThemes` keeps its ten themes, so apps that pass it stay the same size.
+- The main button and the selected item take the color of the theme, through the new tokens `action` and `action-foreground`. In LoopScale and Vercel Mono they stay in the color of the text. In the other built-in themes, and in a palette made by `deriveColorScale`, they take the primary color. A theme of your own keeps its buttons until you set `action: "var(--primary)"`.
 
 ### Patch Changes
 
+- Secondary text in Aurora Terminal (light), Dracula (dark), One Dark and OpenAI-style (light) reaches a contrast of 4.5:1.
 - 88b2aef: Reword twelve component descriptions in the shadcn registry and the comments that editors show on the props of eighteen components.
 
 ## 0.18.2

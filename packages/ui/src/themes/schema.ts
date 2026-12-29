@@ -67,6 +67,9 @@ const colorScaleSchema = v.object({
   "primary-deep": v.optional(colorValueSchema),
   "primary-glow": v.optional(colorValueSchema),
   "primary-foreground": colorValueSchema,
+  // Optional: tokens.css gives both the colors of the text and the page.
+  action: v.optional(colorValueSchema),
+  "action-foreground": v.optional(colorValueSchema),
   secondary: colorValueSchema,
   "secondary-foreground": colorValueSchema,
   accent: colorValueSchema,

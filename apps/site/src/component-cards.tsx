@@ -1,8 +1,6 @@
 import { cn } from "@kit/lib/cn.js";
+import { Snapshot } from "./snapshot";
 import type { CatalogItem } from "./stories";
-
-/** The build takes these pictures from the first example of each component. */
-const picture = (name: string, mode: "light" | "dark") => `/thumbnails/${name}-${mode}.webp`;
 
 /** Components as pictures. Each card opens the component's page. */
 export function ComponentCards({ items, className }: { items: CatalogItem[]; className?: string }) {
@@ -15,22 +13,7 @@ export function ComponentCards({ items, className }: { items: CatalogItem[]; cla
             className="group focus-visible:ring-ring focus-visible:ring-offset-background block rounded-xl focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
           >
             <span className="border-border group-hover:border-muted-foreground block aspect-[8/5] overflow-hidden rounded-xl border transition-colors">
-              <img
-                src={picture(item.name, "light")}
-                alt=""
-                loading="lazy"
-                width={480}
-                height={300}
-                className="h-full w-full object-cover dark:hidden"
-              />
-              <img
-                src={picture(item.name, "dark")}
-                alt=""
-                loading="lazy"
-                width={480}
-                height={300}
-                className="hidden h-full w-full object-cover dark:block"
-              />
+              <Snapshot name={item.name} />
             </span>
             <span className="text-body-md mt-3 block truncate font-semibold">{item.title}</span>
           </a>

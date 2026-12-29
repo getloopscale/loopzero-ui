@@ -8,7 +8,7 @@ import { cn } from "../../../lib/cn.js";
  * Button — primitive action element.
  *
  * Variants:
- *   - primary    neutral fill (ink on paper, bone on ink): the default action
+ *   - primary    the default action, in the theme's `action` color (ink on paper or bone on ink in LoopScale)
  *   - secondary  surface with hairline border
  *   - accent     lime fill: the one highlighted action on a screen
  *   - ghost      transparent, hover lifts surface
@@ -43,9 +43,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: [
-          "bg-foreground text-background",
-          "hover:bg-foreground/90",
-          "active:bg-foreground/80 active:scale-[0.98]",
+          "bg-action text-action-foreground",
+          "hover:bg-action/90",
+          "active:bg-action/80 active:scale-[0.98]",
         ],
         secondary: [
           "border-border bg-secondary text-secondary-foreground border",

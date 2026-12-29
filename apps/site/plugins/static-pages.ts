@@ -3,7 +3,7 @@ import { join } from "node:path";
 import react from "@vitejs/plugin-react";
 import { createServer, type Plugin, type UserConfig } from "vite";
 import { partsScript, readProps } from "./component-props.ts";
-import { takeThumbnails } from "./thumbnails.ts";
+import { takeSnapshots } from "./snapshots.ts";
 
 /** After the build, writes one HTML file per page, the sitemap and the pictures of the gallery. */
 export function staticPages(shared: UserConfig, kit: string): Plugin {
@@ -47,7 +47,7 @@ export function staticPages(shared: UserConfig, kit: string): Plugin {
           join(out, "sitemap.xml"),
           `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.join("\n")}\n</urlset>\n`,
         );
-        await takeThumbnails(out, catalog);
+        await takeSnapshots(out, catalog);
       } finally {
         await server.close();
       }

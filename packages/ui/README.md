@@ -284,6 +284,10 @@ import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
 
 With all eighteen, pass `themes={[...builtinThemes, ...extraThemes]}`.
 
+### The color of the main button
+
+The main button and the selected item use the `action` token. LoopScale and Vercel Mono leave it in the color of the text; every other theme gives it the primary color. In a theme of your own, set `action: "var(--primary)"` and `"action-foreground": "var(--primary-foreground)"` to do the same.
+
 ### Your own theme
 
 ```ts

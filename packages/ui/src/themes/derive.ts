@@ -235,6 +235,8 @@ export function deriveColorScale(options: DeriveOptions): ColorScale | null {
     "popover-foreground": cardForeground,
     primary: primary.surface,
     "primary-foreground": primary.text,
+    action: "var(--primary)",
+    "action-foreground": "var(--primary-foreground)",
     secondary: secondary.surface,
     "secondary-foreground": secondary.text,
     accent: accent.surface,

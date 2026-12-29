@@ -64,7 +64,7 @@ describe("Button", () => {
     );
     const link = screen.getByRole("link", { name: "Deploy" });
     expect(link).toHaveAttribute("href", "/deploy");
-    expect(link.className).toContain("bg-foreground");
+    expect(link.className).toContain("bg-action");
   });
 
   it("has no axe accessibility violations", async () => {

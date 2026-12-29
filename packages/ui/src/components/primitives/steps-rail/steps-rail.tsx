@@ -68,7 +68,7 @@ const StepsRail = forwardRef<HTMLElement, StepsRailProps>(
                       "text-code-sm grid min-h-7 min-w-7 place-items-center rounded-full border-2 text-center font-mono font-semibold",
                       state === "complete" && "border-primary bg-primary text-primary-foreground",
                       state === "current" &&
-                        "border-foreground bg-foreground text-background ring-foreground ring-offset-background ring-1 ring-offset-2",
+                        "border-action bg-action text-action-foreground ring-action ring-offset-background ring-1 ring-offset-2",
                       state === "pending" && "border-border bg-card text-muted-foreground",
                     )}
                     aria-current={state === "current" ? "step" : undefined}

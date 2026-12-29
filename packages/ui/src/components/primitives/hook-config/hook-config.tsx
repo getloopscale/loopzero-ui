@@ -200,7 +200,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               type="submit"
               disabled={!command.trim()}
               aria-disabled={pending || undefined}
-              className="bg-foreground text-label text-background hover:bg-foreground/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 aria-disabled:opacity-60"
+              className="bg-action text-label text-action-foreground hover:bg-action/90 focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-[var(--loopscale-control-h,2.25rem)] items-center gap-1 rounded-md px-[var(--loopscale-control-px,0.75rem)] font-sans focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 aria-disabled:opacity-60"
             >
               <Plus className="size-3.5 shrink-0" aria-hidden="true" /> {t("hookConfig.add")}
             </button>

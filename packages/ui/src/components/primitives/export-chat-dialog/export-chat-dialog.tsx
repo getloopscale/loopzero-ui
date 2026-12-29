@@ -159,7 +159,7 @@ export const ExportChatDialog = forwardRef<HTMLDivElement, ExportChatDialogProps
                   onClick={handleExport}
                   disabled={exporting || availableFormats.length === 0}
                   aria-busy={exporting || undefined}
-                  className={cn(BUTTON, "bg-foreground text-background hover:bg-foreground/90")}
+                  className={cn(BUTTON, "bg-action text-action-foreground hover:bg-action/90")}
                   data-testid="export-chat-submit"
                 >
                   {exporting ? (
