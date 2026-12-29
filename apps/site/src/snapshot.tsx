@@ -15,6 +15,32 @@ export function Snapshot({ name }: { name: string }) {
   const box = useRef<HTMLSpanElement>(null);
   const [scale, setScale] = useState(1);
   const [painted, setPainted] = useState(false);
+  const [near, setNear] = useState(false);
+  const [html, setHtml] = useState<string>();
+
+  useEffect(() => {
+    if (!box.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setNear(true);
+      },
+      { rootMargin: "800px" },
+    );
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near) return;
+    const request = new AbortController();
+    fetch(`/snapshots/${name}.txt`, { signal: request.signal })
+      .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
+      .then(setHtml)
+      .catch((cause) => {
+        if (!request.signal.aborted) reportError(new Error(`No picture of ${name}`, { cause }));
+      });
+    return () => request.abort();
+  }, [near, name]);
 
   const paint = useCallback(() => {
     const page = frame.current?.contentDocument;
@@ -44,11 +70,10 @@ export function Snapshot({ name }: { name: string }) {
     <span ref={box} className="block h-full w-full overflow-hidden">
       <iframe
         ref={frame}
-        src={`/snapshots/${name}.html`}
+        srcDoc={html}
         title={`Picture of ${name}`}
         aria-hidden="true"
         inert
-        loading="lazy"
         sandbox="allow-same-origin"
         width={WIDTH}
         height={HEIGHT}

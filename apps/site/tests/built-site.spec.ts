@@ -24,18 +24,19 @@ test("the pictures of the gallery take the theme of the page", async ({ page }) 
   expect(await picture.evaluate(colorOf)).toBe(await page.locator("html").evaluate(colorOf));
 });
 
-test("every card of the gallery has its picture", async ({ page, request }) => {
+test("every card of the gallery draws its picture", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
   await page.goto("/components/");
-  const pictures = await page
-    .locator("main iframe")
-    .evaluateAll((frames) => frames.map((frame) => frame.getAttribute("src") ?? ""));
-  const missing: string[] = [];
-  for (const picture of pictures) {
-    const text = await (await request.get(picture)).text();
-    if (!text.includes("data-snapshot")) missing.push(picture);
+  const pictures = page.locator("main iframe");
+  const count = await pictures.count();
+  expect(count).toBeGreaterThan(100);
+  for (let index = 0; index < count; index++) {
+    const picture = pictures.nth(index);
+    await picture.scrollIntoViewIfNeeded();
+    await expect(picture).toHaveCSS("opacity", "1");
   }
-  expect(pictures.length).toBeGreaterThan(100);
-  expect(missing).toEqual([]);
+  expect(problems).toEqual([]);
 });
 
 test("an old link to a component leads to its page", async ({ page }) => {

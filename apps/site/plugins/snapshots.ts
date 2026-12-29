@@ -35,7 +35,8 @@ const STYLE = `
 
 /**
  * Saves the HTML that one example of each component draws, from the built site. The gallery shows
- * these pages in frames. They run no script, and their colors come from the theme set on `<html>`.
+ * them in frames. They run no script, and their colors come from the theme set on `<html>`. They are
+ * text files because the host adds scripts of its own to every HTML page it serves.
  */
 export async function takeSnapshots(site: string, items: CatalogItem[]) {
   await mkdir(join(site, "snapshots"), { recursive: true });
@@ -57,7 +58,7 @@ export async function takeSnapshots(site: string, items: CatalogItem[]) {
           try {
             await show(page, item);
             await writeFile(
-              join(site, "snapshots", `${item.name}.html`),
+              join(site, "snapshots", `${item.name}.txt`),
               await page.evaluate(serialize, STYLE),
             );
           } catch (cause) {
