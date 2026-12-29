@@ -72,18 +72,15 @@ export interface SlideDeckProps {
   /** Accessible label for the deck region. Defaults to "Slide deck". */
   "aria-label"?: string;
   /**
-   * Rich-content plugins relayed to every inner `<Slide>` (D15 / RFC 0004).
-   * Pass MEMOIZED arrays to avoid re-parses on every render.
+   * Rich-content plugins passed to every `<Slide>`. Pass a memoized array, or every render parses
+   * the slides again.
    */
   plugins?: SlidePlugin[];
   /**
-   * Markdown component overrides relayed to every inner `<Slide>` (B-286).
-   *
-   * The primitive treats this map as a REPLACEMENT and never as a merge, so a consumer supplying
-   * `{ a: MyLink }` also gives up this package's own `img` renderer and the `loading="lazy"`,
-   * `decoding="async"` and `alt` normalisation it applies. Supplying nothing keeps all of them.
-   *
-   * Pass MEMOIZED maps to avoid re-parses on every render.
+   * Markdown component overrides passed to every `<Slide>`. The map replaces the default one and
+   * is never merged with it: with `{ a: MyLink }`, images also lose the package's own `img`
+   * renderer and its `loading="lazy"`, `decoding="async"` and `alt` handling. Pass a memoized map,
+   * or every render parses the slides again.
    */
   components?: SlideProps["components"];
 }

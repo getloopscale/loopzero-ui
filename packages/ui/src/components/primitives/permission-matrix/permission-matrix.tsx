@@ -26,9 +26,8 @@ interface PermissionMatrixProps extends Omit<HTMLAttributes<HTMLDivElement>, "ti
   /** Heading of the grid. `null` hides it. @default "Permissions" */
   title?: ReactNode;
   /**
-   * Available tools shown in the add form. Pass `undefined` (or omit) — or an
-   * empty array — to hide the add form entirely. The form only renders when
-   * `onAdd` is provided AND `toolOptions` has at least one entry.
+   * Tools offered in the add form. The form renders only when `onAdd` is given and `toolOptions`
+   * has at least one entry.
    */
   toolOptions?: string[];
   /** The path clears when it resolves. A rejection keeps it and shows its message. */

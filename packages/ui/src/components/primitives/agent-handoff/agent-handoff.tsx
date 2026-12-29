@@ -22,7 +22,7 @@ export interface HandoffParty {
 interface AgentHandoffProps extends HTMLAttributes<HTMLElement> {
   from: HandoffParty;
   to: HandoffParty;
-  /** What is being handed off — short reason / payload preview. */
+  /** What is being handed off, in a few words. */
   reason: ReactNode;
   /** Optional metadata footer (e.g. timestamp, token budget). */
   footer?: ReactNode;

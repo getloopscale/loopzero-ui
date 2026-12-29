@@ -9,7 +9,7 @@ interface ContextCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   description?: ReactNode;
   /** Optional illustration slot (rendered above title). */
   illustration?: ReactNode;
-  /** Icon for the title row — used when illustration is omitted. */
+  /** Icon for the title row, used when `illustration` is omitted. */
   icon?: IconComponent;
 }
 

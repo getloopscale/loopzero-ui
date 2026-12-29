@@ -51,11 +51,9 @@ interface BuildLogStreamProps extends HTMLAttributes<HTMLDivElement> {
    */
   filterable?: boolean;
   /**
-   * Controlled filter — which levels are visible. Empty Set = show all.
-   *
-   * Pick one mode: either always pass `visibleLevels` + `onVisibleLevelsChange`
-   * (controlled), or never (uncontrolled). Mixing the two between renders is
-   * not supported and may produce surprising state.
+   * The levels to show, for a filter your app controls. An empty Set shows all. Either always pass
+   * `visibleLevels` with `onVisibleLevelsChange`, or never: switching between renders is not
+   * supported.
    */
   visibleLevels?: Set<LogLevel>;
   onVisibleLevelsChange?: (levels: Set<LogLevel>) => void;
@@ -64,9 +62,8 @@ interface BuildLogStreamProps extends HTMLAttributes<HTMLDivElement> {
    */
   height?: string | number;
   /**
-   * Maximum number of lines rendered. When exceeded, only the tail is shown
-   * and a banner indicates truncation. Defaults to 2000 — set higher with
-   * caution; React reconciliation cost scales linearly.
+   * Maximum number of lines rendered. Past it, only the last lines show, under a banner that says
+   * so. Default 2000. The cost of a render grows with this number.
    */
   maxLines?: number;
   /**

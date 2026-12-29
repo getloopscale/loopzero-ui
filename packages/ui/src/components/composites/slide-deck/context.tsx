@@ -17,11 +17,16 @@ export interface DeckContextValue {
   loading?: boolean;
   transition: SlideDeckTransition;
   deckId: string;
-  /** Rich-content plugins relayed to every inner `<Slide>` (D15). */
+  /**
+   * Rich-content plugins passed to every `<Slide>`. Pass a memoized array, or every render parses
+   * the slides again.
+   */
   plugins?: SlidePlugin[];
   /**
-   * Markdown component overrides relayed to every inner `<Slide>` (B-286).
-   * REPLACES the package defaults wholesale rather than merging with them.
+   * Markdown component overrides passed to every `<Slide>`. The map replaces the default one and
+   * is never merged with it: with `{ a: MyLink }`, images also lose the package's own `img`
+   * renderer and its `loading="lazy"`, `decoding="async"` and `alt` handling. Pass a memoized map,
+   * or every render parses the slides again.
    */
   components?: SlideProps["components"];
   /** Toggle browser fullscreen on the deck root. Safe to call when unsupported. */

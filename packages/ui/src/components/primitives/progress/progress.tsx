@@ -36,7 +36,7 @@ export interface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, "rol
   value?: number;
   /** Maximum value. Defaults to 100. */
   max?: number;
-  /** Visual intent — controls fill color. */
+  /** Color of the fill. */
   intent?: "default" | "success" | "warning" | "destructive";
   /** Bar height in tailwind units. Defaults to `"h-1"` (4px). */
   height?: "h-1" | "h-1.5" | "h-2" | "h-3";

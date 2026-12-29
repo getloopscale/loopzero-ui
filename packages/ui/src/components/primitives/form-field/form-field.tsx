@@ -82,9 +82,8 @@ interface FormFieldProps extends HTMLAttributes<HTMLDivElement> {
   /** Marks the field as invalid; switches Hint → Error and toggles aria. */
   invalid?: boolean;
   /**
-   * Size scale propagated to Label / Hint / Error subparts via Context.
-   * Default `md` preserves prior behavior. Subparts do NOT accept a `size`
-   * prop of their own — use `className` for granular tweaks (EC-8).
+   * Size of the label, hint and error. Default `md`. These parts take no `size` of their own; use
+   * `className` to change one of them.
    */
   size?: FormFieldSize;
 }

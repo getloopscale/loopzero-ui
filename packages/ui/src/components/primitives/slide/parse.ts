@@ -26,7 +26,10 @@ import { validateSlide } from "./validate.js";
 export interface ParseSlideOptions {
   /** Override individual element renderers (passed to hast-util-to-jsx-runtime). */
   components?: Record<string, unknown>;
-  /** Rich-content plugins (Tier 2). Order matters — D13 / RFC 0004. */
+  /**
+   * Rich-content plugins. Each one transforms the mdast/hast tree or adds React component
+   * overrides. Pass a memoized array, or every render parses the slide again.
+   */
   plugins?: SlidePlugin[];
 }
 

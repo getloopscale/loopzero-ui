@@ -71,10 +71,8 @@ export function kindFromEnvelopeCode(code: string): AgentErrorKind {
 interface AgentErrorCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   kind?: AgentErrorKind;
   /**
-   * G5 T2.3 — canonical LoopZeroErrorCode (e.g. `"UNAUTHORIZED"`, `"RATE_LIMITED"`)
-   * used to derive `kind` automatically. The explicit `kind` prop takes
-   * precedence when both are passed. Pass `envelope.code` from a
-   * `LoopZeroErrorEnvelope` directly — no coupling to loopzero/server types.
+   * A LoopZeroErrorCode, such as `"UNAUTHORIZED"` or `"RATE_LIMITED"`, that sets the `kind`. An
+   * explicit `kind` takes precedence. Pass the `code` of a `LoopZeroErrorEnvelope` as it comes.
    */
   envelopeCode?: string;
   title: ReactNode;

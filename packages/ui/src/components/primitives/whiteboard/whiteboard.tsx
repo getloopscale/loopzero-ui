@@ -24,13 +24,13 @@ export interface WhiteboardProps {
   /** The scene to render. Validated with Zod on every change. */
   data: WhiteboardData | unknown;
   className?: string;
-  /** Starting zoom level (clamped 0.1–8). Default 1. */
+  /** Starting zoom level, from 0.1 to 8. Default 1. */
   initialZoom?: number;
   /** World coordinate centered in the viewport on first render. */
   initialCenter?: [number, number];
   /** When true, computes a bounding box of all elements and zooms to fit. */
   fitOnLoad?: boolean;
-  /** Called once per validation failure with the list of errors (EC-6: in useEffect, not render). */
+  /** Called once per validation failure, after render, with the list of errors. */
   onValidationError?: (errors: ValidationError[]) => void;
   /**
    * Whether the drawing can be moved and zoomed: drag, wheel, and with the focus on it the arrow

@@ -38,22 +38,10 @@ const useCardSize = (): CardSize => useContext(CardContext).size;
 interface CardRootProps extends HTMLAttributes<HTMLDivElement> {
   size?: CardSize;
   /**
-   * Renders the child element with the Card styles applied instead of the default `<div>`
-   * (Radix Slot pattern) — the same hatch `Card.Title` already offers for its `<h3>` (issue #32).
-   *
-   * The case it exists for is the whole-card control: a choice grid, a plan picker, an agent
-   * selector. Without it the two ways to build one are both bad. A `<button>` wrapped AROUND a
-   * `<Card>` is invalid — `<button>` takes phrasing content and the card renders a `<div>`, so the
-   * browser reparents the markup. Copying the card's classes onto a `<button>` is valid but forks
-   * the design system at a place that then stops tracking it.
-   *
-   *     <Card asChild size="sm">
-   *       <button type="button" aria-pressed={selected} onClick={onSelect}>…</button>
-   *     </Card>
-   *
-   * This does NOT lift the phrasing-content restriction: choose `<button>` and everything inside
-   * still has to be phrasing content. What it gives is the choice — and `<a>`, where the
-   * restriction does not apply, becomes the better answer for anything navigable.
+   * Renders the child element with the Card styles instead of the default `<div>`, for a card that
+   * is one control, such as an option in a plan picker: `<Card asChild><button
+   * type="button">…</button></Card>`. Everything inside a `<button>` has to be phrasing content.
+   * Use an `<a>` for a card that navigates.
    */
   asChild?: boolean;
 }

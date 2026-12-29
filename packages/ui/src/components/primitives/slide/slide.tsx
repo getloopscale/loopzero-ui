@@ -44,14 +44,11 @@ export interface SlideAspectRatio {
 
 export interface SlideProps {
   /**
-   * Slide markdown. CommonMark + GFM + optional YAML frontmatter delimited
-   * by `---`. Top-level horizontal rules (`---` on their own line outside
-   * frontmatter) imply a deck split and trigger `MULTIPLE_SLIDES`; only the
-   * first slide is rendered.
-   *
-   * Note: `<figure>`/`<figcaption>` tags are stripped by the default
-   * sanitize schema (D8), and so is a raw `<img>` tag, with no error. Write images in Markdown:
-   * `![alt](src)`.
+   * Slide markdown: CommonMark, GFM and optional YAML front matter delimited by `---`. A top-level
+   * horizontal rule (`---` on its own line outside the front matter) implies a deck split and
+   * triggers `MULTIPLE_SLIDES`; only the first slide is rendered. The default sanitize schema
+   * strips `<figure>`, `<figcaption>` and raw `<img>` tags with no error. Write images in
+   * Markdown: `![alt](src)`.
    */
   markdown: string;
   /** Theme name. Overrides the frontmatter `theme`; without either, `"default"`. */
@@ -71,13 +68,8 @@ export interface SlideProps {
   // biome-ignore lint/suspicious/noExplicitAny: third-party component override map
   components?: Record<string, FC<any>>;
   /**
-   * Rich-content plugins (Tier 2). Each plugin transforms the mdast/hast tree
-   * or adds React component overrides. Pass MEMOIZED arrays to avoid re-parses
-   * on every render (D15).
-   *
-   * @example
-   *   const plugins = useMemo(() => [emojiPlugin(), shikiPlugin()], []);
-   *   <Slide markdown={md} plugins={plugins} />
+   * Rich-content plugins. Each one transforms the mdast/hast tree or adds React component
+   * overrides. Pass a memoized array, or every render parses the slide again.
    */
   plugins?: SlidePlugin[];
   /** Accessible label for the slide. Defaults to `"Slide"`. */

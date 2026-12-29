@@ -24,7 +24,7 @@ export type MentionTrigger = "/" | "@" | "#";
 interface MentionMenuProps {
   /** Whether the panel is open. The consumer (composer) controls this. */
   open: boolean;
-  /** Trigger character that opened the menu — used for default title + icon. */
+  /** Character that opened the menu. It picks the default title and icon. */
   trigger: MentionTrigger;
   /** Items to display (already filtered by the consumer). */
   items: MentionItem[];

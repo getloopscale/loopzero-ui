@@ -76,7 +76,7 @@ interface SessionListItemProps
   title: ReactNode;
   /** Agent run state. Drives the status dot. Omit for sessions with no run-state model. */
   status?: SessionRunStatus;
-  /** Whether this session is pinned — shows a pin indicator in the leading column. */
+  /** Shows a pin in the leading column. */
   pinned?: boolean;
   /** Last mode the user was viewing this session in. Optional pill. */
   mode?: SessionMode;

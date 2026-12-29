@@ -55,7 +55,7 @@ export interface ApprovalCardViewProps
   onApprove?: () => unknown;
   /** Pressing "Deny". */
   onDeny?: () => unknown;
-  /** Pressing "Always allow" — optional tertiary action. */
+  /** Called by "Always allow", an optional third action. */
   onAlways?: () => unknown;
   /** The icon in the corner, already drawn. */
   icon?: ReactNode;

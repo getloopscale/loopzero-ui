@@ -28,8 +28,8 @@ interface CreatedFilesCardProps extends Omit<HTMLAttributes<HTMLElement>, "title
   title?: ReactNode;
   files: CreatedFile[];
   /**
-   * `created` (default) — files produced by a task (Cloud icon, "Files created").
-   * `edited` — files a coding agent changed (Pencil icon, "Edited N files", per-file +/-).
+   * `created` (default) lists files a task produced, under "Files created". `edited` lists files a
+   * coding agent changed, under "Edited N files", with the lines added and removed in each.
    */
   variant?: "created" | "edited";
   /**
@@ -38,8 +38,8 @@ interface CreatedFilesCardProps extends Omit<HTMLAttributes<HTMLElement>, "title
    */
   cta?: ReactNode;
   /**
-   * Where to render the `cta`. `footer` (default) — a bottom row; `header` — inline on the
-   * title row (right-aligned), for a compact coding-agent edited-files card.
+   * Where the `cta` goes: `footer` (default) is a row at the bottom, and `header` is the right
+   * side of the title row.
    */
   ctaPlacement?: "header" | "footer";
   /**

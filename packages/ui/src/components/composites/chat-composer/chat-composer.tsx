@@ -46,14 +46,10 @@ interface ChatComposerProps extends Omit<HTMLAttributes<HTMLFormElement>, "onSub
   value: string;
   onValueChange: (next: string) => void;
   onSubmit?: (value: string) => void;
-  /**
-   * If true, the composer is in "agent running" state — Send becomes a Stop button.
-   */
+  /** The agent is running, so Send becomes a Stop button. */
   running?: boolean;
   onStop?: () => void;
-  /**
-   * Slot above the textarea — used for the folder selector in Infra mode.
-   */
+  /** Slot above the textarea, for controls such as a folder selector. */
   contextSlot?: ReactNode;
   /**
    * Slot above the textarea for attachments / chips.

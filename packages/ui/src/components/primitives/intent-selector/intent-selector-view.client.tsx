@@ -22,9 +22,8 @@ export interface IntentSelectorViewProps
   options: IntentViewOption[];
   onChange?: (id: string) => void;
   /**
-   * `menu` (default) — a pill trigger + Radix dropdown of options.
-   * `tiles` — a responsive grid of tile buttons (icon chip + label), for a "what should we
-   * build?" intent picker. Reproduces a coding agent's build-intent tiles.
+   * `menu` (default) is a pill that opens a dropdown of options. `tiles` is a responsive grid of
+   * buttons with an icon and a label, for a "what should we build?" picker.
    */
   layout?: "menu" | "tiles";
 }

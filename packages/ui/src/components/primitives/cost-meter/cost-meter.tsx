@@ -15,7 +15,7 @@ interface CostMeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title?: ReactNode;
   /** Optional delta vs previous period. */
   delta?: { value: number; period: string };
-  /** Compact mode — single-line summary. */
+  /** Shows the summary in a single line. */
   compact?: boolean;
 }
 
