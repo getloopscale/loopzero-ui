@@ -1,12 +1,24 @@
 "use client";
 
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { type ReactElement, useEffect, useRef, useState } from "react";
+import {
+  type ReactElement,
+  type Ref,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 /** How long a message has to stay the same before it is read out. */
 const SETTLED_MS = 700;
 
+export interface VirtualMessagesHandle {
+  scrollToEnd: () => void;
+}
+
 interface VirtualMessagesProps {
+  handleRef: Ref<VirtualMessagesHandle>;
   messages: ReactElement[];
   scroller: HTMLElement | null;
   /** Whether the end is being followed. */
@@ -23,6 +35,7 @@ interface VirtualMessagesProps {
  * when it stops changing.
  */
 export function VirtualMessages({
+  handleRef,
   messages,
   scroller,
   following,
@@ -57,6 +70,10 @@ export function VirtualMessages({
       return indexes.sort((a, b) => a - b);
     },
   });
+
+  useImperativeHandle(handleRef, () => ({ scrollToEnd: () => virtualizer.scrollToEnd() }), [
+    virtualizer,
+  ]);
 
   return (
     <>

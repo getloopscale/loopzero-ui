@@ -2,12 +2,12 @@
 
 import { ArrowDown } from "lucide-react";
 import type { HTMLAttributes, ReactElement, ReactNode } from "react";
-import { Children, forwardRef, isValidElement, useCallback, useState } from "react";
+import { Children, forwardRef, isValidElement, useCallback, useRef, useState } from "react";
 import { useStickToBottom } from "../../../hooks/use-stick-to-bottom/index.js";
 import { cn } from "../../../lib/cn.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { LiveRegionProvider } from "../../../lib/live-region-context.js";
-import { VirtualMessages } from "./virtual-messages.js";
+import { VirtualMessages, type VirtualMessagesHandle } from "./virtual-messages.js";
 
 export interface ChatThreadProps extends HTMLAttributes<HTMLDivElement> {
   /**
@@ -90,6 +90,7 @@ function ScrollingThread({
   const { scrollRef, contentRef, isAtBottom, scrollToBottom } = useStickToBottom({
     follow: !virtualized,
   });
+  const virtualMessages = useRef<VirtualMessagesHandle>(null);
   const setRefs = useCallback(
     (element: HTMLDivElement | null) => {
       scrollRef(element);
@@ -126,6 +127,7 @@ function ScrollingThread({
           >
             {virtualized ? (
               <VirtualMessages
+                handleRef={virtualMessages}
                 messages={toMessages(children)}
                 scroller={scroller}
                 following={isAtBottom}
@@ -142,6 +144,9 @@ function ScrollingThread({
             type="button"
             onClick={() => {
               scrollToBottom();
+              // The virtualizer learns of a scroll from its event, which comes later. An answer
+              // that starts in between would find it away from the end and not be followed.
+              virtualMessages.current?.scrollToEnd();
               // The button goes away, and the focus would go with it.
               scroller?.focus({ preventScroll: true });
             }}

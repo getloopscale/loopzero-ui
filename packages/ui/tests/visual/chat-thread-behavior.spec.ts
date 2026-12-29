@@ -133,6 +133,24 @@ for (const virtualized of [false, true]) {
       await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
     });
 
+    test("follows an answer that starts right after the click on the button", async ({ page }) => {
+      await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+      await page.getByRole("log").hover();
+      await page.mouse.wheel(0, -300);
+      await expect(jump(page)).toBeVisible();
+      await page.waitForTimeout(400);
+
+      // One task, so the answer is there before the browser reports the scroll of the click.
+      await jump(page).evaluate((button: HTMLButtonElement) => {
+        button.click();
+        window.append("Answer: ".repeat(60));
+      });
+      await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+      await stream(page, 40);
+      await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+      await expect(jump(page)).toHaveCount(0);
+    });
+
     test("follows again when the reader comes back to the end", async ({ page }) => {
       await page.getByRole("log").focus();
       await page.keyboard.press("PageUp");
