@@ -50,6 +50,8 @@ export interface CatalogItem {
   description: string;
   path: string;
   subject: string;
+  /** Its address on this site. */
+  page: string;
   /** Its page in the docs, when it has one. */
   docs: string | undefined;
   /** Its folder on GitHub. */
@@ -82,6 +84,7 @@ export const catalog: CatalogItem[] = SUBJECTS.flatMap(
         description: item.description,
         path,
         subject,
+        page: `/components/${name}/`,
         docs: documented.includes(name) ? `${DOCS}/${name}/` : undefined,
         code: `${CODE}/${path.slice(0, path.lastIndexOf("/"))}`,
       };
@@ -93,3 +96,12 @@ export const unlisted: string[] = registry.items
   .filter((item) => /:(ui|block)$/.test(item.type) && pathByName.has(item.name))
   .map((item) => item.name)
   .filter((name) => !catalog.some((entry) => entry.name === name));
+
+/** The components whose subject, name or description has every word of the text. */
+export function search(text: string): CatalogItem[] {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  return catalog.filter((item) => {
+    const about = `${item.subject} ${item.name} ${item.title} ${item.description}`.toLowerCase();
+    return words.every((word) => about.includes(word));
+  });
+}

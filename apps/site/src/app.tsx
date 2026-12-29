@@ -1,12 +1,13 @@
 import "@kit/styles/global.css";
 import { builtinThemes } from "@kit/themes/index.js";
 import { ThemeProvider } from "@kit/themes/theme-provider.js";
-import { Home } from "./home";
+import { Layout } from "./layout";
+import { pageAt } from "./pages";
 
-export function App() {
+export function App({ path }: { path: string }) {
   return (
     <ThemeProvider themes={builtinThemes} defaultTheme="loopscale" defaultMode="dark">
-      <Home />
+      <Layout>{pageAt(path).content}</Layout>
     </ThemeProvider>
   );
 }
