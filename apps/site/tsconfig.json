@@ -1,0 +1,14 @@
+{
+  "extends": "../../packages/ui/tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "@kit/*": ["../../packages/ui/src/*"],
+      "~/*": ["../../packages/ui/src/*"],
+      "@registry/*": ["../../packages/ui/registry/*"],
+      "@ladle/react": ["../../packages/ui/.ladle/ladle-react.d.ts"]
+    }
+  },
+  "include": ["src/**/*", "vite.config.ts", "tailwind.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

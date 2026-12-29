@@ -20,7 +20,7 @@ _The LoopScale brand by default. Ten runtime-swappable themes. shadcn-compatible
 [![shadcn](https://img.shields.io/badge/shadcn-compatible-000?style=flat-square)](https://ui.shadcn.com/docs/registry)
 <!-- END:counts -->
 
-[Quickstart](#quickstart) · [Components](#component-catalog) · [Themes](#themes) · [Contributing](./CONTRIBUTING.md) · [Security](https://github.com/getloopscale/loopzero-ui/security/policy)
+[Try it](https://ui.getloopscale.com/) · [Quickstart](#quickstart) · [Components](#component-catalog) · [Themes](#themes) · [Contributing](./CONTRIBUTING.md) · [Security](https://github.com/getloopscale/loopzero-ui/security/policy)
 
 </div>
 
@@ -113,11 +113,11 @@ export default function App() {
 ### Option B — copy individual components (shadcn-style)
 
 ```bash
-npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/agent-event.json
-npx shadcn@latest add https://getloopscale.github.io/loopzero-ui/r/tool-call.json
+npx shadcn@latest add https://ui.getloopscale.com/r/agent-event.json
+npx shadcn@latest add https://ui.getloopscale.com/r/tool-call.json
 ```
 
-> Branded `https://ui.getloopscale.com/r/*` URL will follow once the DNS CNAME is configured (single record at the registrar). Both URLs serve identical content.
+> `https://getloopscale.github.io/loopzero-ui/r/` serves the same files. To try a component first, open [ui.getloopscale.com](https://ui.getloopscale.com/).
 
 Every item under [`registry/r/`](./registry/r) is a standalone copy-paste unit with its dependencies declared.
 
@@ -401,7 +401,7 @@ Honest claims only.
 <!-- BEGIN:production-stats -->
 - **Production.** 155 components, 2737 tests passing, zero a11y violations across the axe sweep over every story, bundle size enforced. Quality gates run on every PR.
 <!-- END:production-stats -->
-- **Registry distribution.** Served at [`https://getloopscale.github.io/loopzero-ui/r/`](https://getloopscale.github.io/loopzero-ui/r/) (GitHub Pages, auto-deploy on every push to `main`). The branded `https://ui.getloopscale.com/r/` URL is a single DNS CNAME away — point `ui.getloopscale.com` at `getloopscale.github.io` and add it as a custom domain in Pages settings.
+- **Registry distribution.** Served at `https://ui.getloopscale.com/r/` with the site and at `https://getloopscale.github.io/loopzero-ui/r/` on GitHub Pages. Every push to `main` updates both.
 - **ESM-only.** Modern bundlers only. Consumers on CommonJS Node need to transpile or use a bundler.
 - **Component count is the floor, not the ceiling.** New AI-agent surfaces ship through PRs; every addition runs the same quality gates.
 

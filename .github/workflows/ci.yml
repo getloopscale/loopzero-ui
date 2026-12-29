@@ -286,6 +286,21 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
 
+  site:
+    permissions:
+      contents: read
+    name: Site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
+      - run: pnpm --filter=loopzero-ui-site lint
+      - run: pnpm --filter=loopzero-ui-site typecheck
+      - run: pnpm --filter=loopzero-ui-site test
+      - run: pnpm --filter=loopzero-ui-site build
+
   # The one check branch protection should require.
   #
   # Requiring individual jobs works only while each runs on every event. The moment a job becomes
@@ -305,7 +320,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: [static, unit, package, browser, release-channel]
+    needs: [static, unit, package, browser, site, release-channel]
     steps:
       # Was an inline grep over the serialized results, duplicated in four repositories.
       # It read only `failure` and `cancelled`, so a job that SKIPPED counted as a pass —

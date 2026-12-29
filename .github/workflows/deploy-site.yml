@@ -1,0 +1,45 @@
+# Publishes apps/site to https://ui.getloopscale.com on every push to main that changes what it shows.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/site/**"
+      - "packages/ui/src/**"
+      - "packages/ui/registry/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push waits, because a cancelled upload can leave the site half published.
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy the site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Holds the Cloudflare credentials and accepts only main, so no other branch or workflow reads them.
+    environment:
+      name: site
+      url: https://ui.getloopscale.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
+      - run: pnpm --filter=loopzero-ui-site build
+      - name: Publish to Cloudflare Pages
+        # The pin is a commit SHA. Beside the word cloudflare it matches a TruffleHog detector.
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3 trufflehog:ignore
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/site/dist --project-name=loopzero-ui-site --branch=main
