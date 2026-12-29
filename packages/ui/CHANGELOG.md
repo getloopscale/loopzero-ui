@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0
+
+### Minor Changes
+
+- Every theme other than LoopScale has its own fonts, corners and shadows. The fonts are open and come in the package: import `loopzero-ui/theme-fonts.css` to use them, and a browser downloads only the ones of the theme on the page. Without that file the themes keep the fonts of LoopScale or of the system. Classic Paper no longer loads a font from Google.
+
 ## 0.19.0
 
 ### Minor Changes
