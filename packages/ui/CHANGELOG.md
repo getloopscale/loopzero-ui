@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.0
+
+### Minor Changes
+
+- 65b1783: `SkillEditor` takes `fields`, the optional fields to show: `source`, `allowedTools`, `triggers`, `modes` and `state`. Without it all of them show, as before. An app that uses none passes `[]` and asks only for a name, a description and instructions.
+
+### Patch Changes
+
+- d1d6c59: `ChatThread` with `virtualized` follows an answer that starts right after the click on "Jump to latest". Before, the thread could stop above the end and stay there (#55).
+
 ## 0.17.1
 
 ### Patch Changes
