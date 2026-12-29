@@ -4,17 +4,23 @@ import type { Theme } from "./types.js";
  * Aurora Terminal: dark-first, cyan-aurora primary, mono accents.
  *
  * Identity: deep oceanic background, cyan-aurora primary, aurora-pink accent.
- * Text uses Hanken Grotesk and code uses JetBrains Mono, the bundled fonts,
- * for a "developer console" feel. Suits CLI/devtools showcase.
+ * Text and code use JetBrains Mono, a bundled font, for a "developer console" feel. Suits CLI/devtools showcase.
  */
 export const auroraTerminal: Theme = {
   name: "aurora-terminal",
   label: "Aurora Terminal",
   description: "Dark sci-fi developer console: cyan-aurora primary, aurora-pink accent.",
+  // A console: one mono face for everything and the glow of a screen.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    body: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "2px", md: "4px", lg: "6px", xl: "6px", "2xl": "6px", DEFAULT: "6px" },
+  shadows: {
+    sm: "0 0 0 1px color-mix(in oklab, var(--primary) 10%, transparent)",
+    md: "0 0 0 1px color-mix(in oklab, var(--primary) 12%, transparent), 0 0 24px -10px color-mix(in oklab, var(--primary) 55%, transparent)",
+    lg: "0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent), 0 0 40px -12px color-mix(in oklab, var(--primary) 55%, transparent)",
   },
   light: {
     background: "oklch(0.966 0.006 264.5)",

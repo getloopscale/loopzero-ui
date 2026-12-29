@@ -11,10 +11,17 @@ export const stripeStyle: Theme = {
   label: "Stripe-style",
   description:
     "Inspired by, not affiliated with Stripe. Violet on white in light, on deep navy in dark.",
+  // Inter, the open face closest to theirs, over blue shadows.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"Inter", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Inter", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "4px", md: "6px", lg: "8px", xl: "12px", "2xl": "12px", DEFAULT: "8px" },
+  shadows: {
+    sm: "0 1px 3px rgb(0 55 112 / 0.08)",
+    md: "0 8px 24px rgb(0 55 112 / 0.08), 0 2px 6px rgb(0 55 112 / 0.04)",
+    lg: "0 16px 48px rgb(0 55 112 / 0.18), 0 4px 12px rgb(0 55 112 / 0.08)",
   },
   light: {
     background: "oklch(1 0 0)",

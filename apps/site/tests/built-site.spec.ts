@@ -24,6 +24,18 @@ test("the pictures of the gallery take the theme of the page", async ({ page }) 
   expect(await picture.evaluate(colorOf)).toBe(await page.locator("html").evaluate(colorOf));
 });
 
+test("a theme brings its own font", async ({ page }) => {
+  await page.goto("/components/");
+  await page.getByRole("button", { name: /^Theme/ }).click();
+  await page.getByRole("menuitemradio", { name: /^Catppuccin/ }).click();
+  const loaded = () =>
+    page.evaluate(() =>
+      [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family),
+    );
+  await expect.poll(loaded).toContain("Nunito");
+  expect(await loaded()).not.toContain("Figtree");
+});
+
 test("every card of the gallery draws its picture", async ({ page }) => {
   const problems: string[] = [];
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));

@@ -11,10 +11,17 @@ export const linearGlass: Theme = {
   name: "linear-glass",
   label: "Linear Glass",
   description: "Inspired by, not affiliated with Linear. Refined indigo on glassy surfaces.",
+  // Inter, and a line of light on the top edge of each surface.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"Inter", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Inter", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "4px", md: "6px", lg: "8px", xl: "10px", "2xl": "10px", DEFAULT: "8px" },
+  shadows: {
+    sm: "inset 0 1px 0 rgb(255 255 255 / 0.06)",
+    md: "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.08)",
+    lg: "inset 0 1px 0 rgb(255 255 255 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.4)",
   },
   light: {
     background: "oklch(1 0 0)",

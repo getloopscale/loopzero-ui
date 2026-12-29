@@ -10,10 +10,17 @@ export const solarized: Theme = {
   name: "solarized",
   label: "Solarized",
   description: "Cream paper in light, deep teal in dark, with the same accent colors.",
+  // A technical manual: serif headings, Plex for the rest, flat paper.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    display: '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif',
+    body: '"IBM Plex Sans", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"IBM Plex Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "3px", md: "4px", lg: "6px", xl: "6px", "2xl": "6px", DEFAULT: "6px" },
+  shadows: {
+    sm: "none",
+    md: "none",
+    lg: "0 4px 16px rgb(0 43 54 / 0.2)",
   },
   light: {
     background: "oklch(0.974 0.026 90.1)",

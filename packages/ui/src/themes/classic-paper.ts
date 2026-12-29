@@ -1,7 +1,7 @@
 import type { Theme } from "./types.js";
 
 /**
- * Classic Paper — visibly warm cream surface; Inter + JetBrains Mono.
+ * Classic Paper — visibly warm cream surface; Source Serif 4 + JetBrains Mono.
  *
  * Identity: cream paper background with sepia warmth (calibrated against the
  * Vintage Paper / Anthropic Claude UI references), deep navy foreground,
@@ -18,20 +18,19 @@ import type { Theme } from "./types.js";
 export const classicPaper: Theme = {
   name: "classic-paper",
   label: "Classic Paper",
-  description: "Inter + paper background. Maximum legibility, conservative.",
+  description: "Book serif on a paper background. Maximum legibility, conservative.",
+  // A printed page: a book serif, corners almost square, the soft shadow of a sheet.
   fonts: {
-    display: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    body: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif',
+    body: '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif',
+    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
-  // The one theme that still fetches. Inter is not among the fonts the package self-hosts
-  // (Hanken Grotesk and JetBrains Mono), so dropping this would leave the theme's text on system
-  // fonts. A consumer choosing it must widen `style-src` AND `font-src`, since
-  // loopzero's default CSP admits neither host (#125). Every other built-in theme is self-hosted
-  // and needs no such change.
-  fontUrls: [
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap",
-  ],
+  radius: { sm: "2px", md: "3px", lg: "4px", xl: "4px", "2xl": "4px", DEFAULT: "4px" },
+  shadows: {
+    sm: "0 1px 1px rgb(68 50 24 / 0.08)",
+    md: "0 1px 2px rgb(68 50 24 / 0.1)",
+    lg: "0 6px 20px -6px rgb(68 50 24 / 0.28)",
+  },
   light: {
     background: "oklch(0.95 0.025 80)",
     foreground: "oklch(0.206 0.039 265.5)",

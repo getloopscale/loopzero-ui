@@ -10,10 +10,18 @@ export const cursorStyle: Theme = {
   name: "cursor-style",
   label: "Cursor-style",
   description: "Inspired by, not affiliated with Cursor. Orange on warm grays.",
+  // No shadow at all: depth is a thin line on warm paper.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display:
+      '"Instrument Sans", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Instrument Sans", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "4px", md: "8px", lg: "12px", xl: "12px", "2xl": "12px", DEFAULT: "12px" },
+  shadows: {
+    sm: "none",
+    md: "none",
+    lg: "none",
   },
   light: {
     background: "oklch(0.975 0.004 106.5)",

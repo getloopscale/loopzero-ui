@@ -11,10 +11,18 @@ export const githubDark: Theme = {
   name: "github-dark",
   label: "GitHub Dark",
   description: "GitHub's default dark theme. Primer Primitives tokens.",
+  // The fonts of the system, 6px corners, and a shadow only on what floats.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    display:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif',
+    body: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif',
+    mono: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
+  },
+  radius: { sm: "3px", md: "6px", lg: "6px", xl: "6px", "2xl": "6px", DEFAULT: "6px" },
+  shadows: {
+    sm: "0 1px 0 rgb(31 35 40 / 0.04)",
+    md: "0 1px 0 rgb(31 35 40 / 0.06)",
+    lg: "0 8px 24px rgb(1 4 9 / 0.2)",
   },
   light: {
     background: "oklch(1 0 0)",

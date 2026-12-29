@@ -284,6 +284,17 @@ import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
 
 With all eighteen, pass `themes={[...builtinThemes, ...extraThemes]}`.
 
+### Fonts, corners and shadows
+
+Each theme also sets its corners and shadows, and all but LoopScale name fonts of their own. Those fonts are open and ship in the package, in a separate file:
+
+```css
+@import "loopzero-ui/styles.css";
+@import "loopzero-ui/theme-fonts.css";
+```
+
+A browser downloads only the fonts of the theme on the page. Without the second import, the themes use the fonts of LoopScale or of the system. The files hold the Latin subset; other scripts fall back too.
+
 ### The color of the main button
 
 The main button and the selected item use the `action` token. LoopScale and Vercel Mono leave it in the color of the text; every other theme gives it the primary color. In a theme of your own, set `action: "var(--primary)"` and `"action-foreground": "var(--primary-foreground)"` to do the same.

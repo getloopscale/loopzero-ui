@@ -15,10 +15,18 @@ export const dracula: Theme = {
   label: "Dracula",
   description:
     "Cult OSS theme (draculatheme.com, MIT). Light mode is LoopZero-adapted for WCAG AA.",
+  // A quirky display face and shadows tinted with its main color.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display:
+      '"Bricolage Grotesque", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    mono: '"Fira Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "4px", md: "8px", lg: "12px", xl: "14px", "2xl": "14px", DEFAULT: "12px" },
+  shadows: {
+    sm: "0 2px 8px -4px color-mix(in oklab, var(--primary) 40%, transparent)",
+    md: "0 8px 24px -16px color-mix(in oklab, var(--primary) 60%, transparent)",
+    lg: "0 16px 48px -16px color-mix(in oklab, var(--primary) 60%, transparent)",
   },
   light: {
     background: "oklch(0.977 0.008 106.5)",

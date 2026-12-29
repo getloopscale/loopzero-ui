@@ -234,8 +234,8 @@ function loadThemeFonts(theme: Theme): void {
   if (!theme.fontUrls) return;
   for (const url of theme.fontUrls) {
     // Re-audit NEW-001 (SSRF, LOW): defang dangerous protocols on
-    // consumer-provided font URLs. Built-in themes use
-    // fonts.googleapis.com/gstatic.com — safe. registerTheme accepts
+    // consumer-provided font URLs. Built-in themes ask
+    // for none. registerTheme accepts
     // arbitrary objects at runtime; a malicious theme could try to inject
     // javascript:/data:text/html via fontUrls. safeHref returns undefined
     // for dangerous protocols, which we skip silently.

@@ -1,5 +1,6 @@
 import type { GlobalProvider } from "@ladle/react";
 import "../src/styles/global.css";
+import "../src/styles/theme-fonts.css";
 import { builtinThemes } from "../src/themes/index.js";
 import { ThemeProvider } from "../src/themes/theme-provider.js";
 

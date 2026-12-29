@@ -10,6 +10,7 @@
     "./preset",
     "./fonts.css",
     "./fonts-cdn.css",
+    "./theme-fonts.css",
     "./slide/themes/default.css",
     "./slide/themes/loopscale.css",
     "./slide-deck/transitions.css",

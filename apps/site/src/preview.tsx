@@ -1,4 +1,5 @@
 import "@kit/styles/global.css";
+import "@kit/styles/theme-fonts.css";
 import { ThemeProvider, useTheme } from "@kit/themes/theme-provider.js";
 import { type ComponentType, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";

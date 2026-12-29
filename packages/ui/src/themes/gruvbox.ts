@@ -9,10 +9,17 @@ export const gruvbox: Theme = {
   name: "gruvbox",
   label: "Gruvbox",
   description: "Warm retro contrast: aged paper in light, charcoal in dark, orange on both.",
+  // An old machine: square corners, typewriter headings, solid shadows.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    display: '"IBM Plex Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    body: '"IBM Plex Sans", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"IBM Plex Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "0px", md: "0px", lg: "0px", xl: "0px", "2xl": "0px", DEFAULT: "0px" },
+  shadows: {
+    sm: "2px 2px 0 var(--border)",
+    md: "3px 3px 0 var(--border)",
+    lg: "5px 5px 0 var(--border)",
   },
   light: {
     background: "oklch(0.956 0.055 96.2)",

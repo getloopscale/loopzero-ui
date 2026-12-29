@@ -11,12 +11,18 @@ export const airbnbStyle: Theme = {
   label: "Airbnb-style",
   description:
     "Inspired by, not affiliated with Airbnb. Coral on plain white in light, on charcoal in dark.",
+  // A friendly round sans, large corners and one soft shadow.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"Figtree", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Figtree", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
   },
-  radius: { md: "8px", lg: "14px", xl: "20px", "2xl": "20px", DEFAULT: "14px" },
+  radius: { sm: "6px", md: "8px", lg: "14px", xl: "20px", "2xl": "20px", DEFAULT: "14px" },
+  shadows: {
+    sm: "0 1px 2px rgb(0 0 0 / 0.06)",
+    md: "0 0 0 1px rgb(0 0 0 / 0.02), 0 2px 6px rgb(0 0 0 / 0.04), 0 4px 8px rgb(0 0 0 / 0.1)",
+    lg: "0 0 0 1px rgb(0 0 0 / 0.02), 0 2px 6px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.16)",
+  },
   light: {
     background: "oklch(1 0 0)",
     foreground: "oklch(0.252 0 0)",

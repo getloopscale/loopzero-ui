@@ -28,7 +28,11 @@ export function ThemesSection() {
                 selected ? "border-primary" : "border-border hover:bg-muted",
               )}
             >
-              <span className="mb-4 flex overflow-hidden rounded-md" aria-hidden="true">
+              <span
+                className="mb-4 flex overflow-hidden rounded-md"
+                style={{ borderRadius: theme.radius?.md }}
+                aria-hidden="true"
+              >
                 {SWATCHES.map((name) => (
                   <span key={name} className="h-10 flex-1" style={{ background: colors[name] }} />
                 ))}

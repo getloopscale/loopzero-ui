@@ -10,10 +10,17 @@ export const supabaseStyle: Theme = {
   name: "supabase-style",
   label: "Supabase-style",
   description: "Inspired by, not affiliated with Supabase. Emerald on neutral grays.",
+  // A geometric sans, with the 6px corners and light shadows of the source.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    display: '"Manrope", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Manrope", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: 'ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+  },
+  radius: { sm: "4px", md: "6px", lg: "8px", xl: "12px", "2xl": "12px", DEFAULT: "8px" },
+  shadows: {
+    sm: "0 1px 2px rgb(0 0 0 / 0.04)",
+    md: "0 1px 3px rgb(0 0 0 / 0.06)",
+    lg: "0 8px 24px rgb(0 0 0 / 0.08)",
   },
   light: {
     background: "oklch(0.985 0 0)",

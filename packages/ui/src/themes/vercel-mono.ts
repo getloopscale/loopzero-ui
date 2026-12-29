@@ -11,10 +11,17 @@ export const vercelMono: Theme = {
   name: "vercel-mono",
   label: "Vercel Mono",
   description: "Inspired by, not affiliated with Vercel. Monochrome canvas + signature blue.",
+  // Geist, and thin shadows in layers.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    display: '"Geist", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Geist", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    mono: '"Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "4px", md: "6px", lg: "8px", xl: "12px", "2xl": "12px", DEFAULT: "8px" },
+  shadows: {
+    sm: "0 1px 1px rgb(0 0 0 / 0.04)",
+    md: "0 2px 2px rgb(0 0 0 / 0.04), 0 8px 8px -8px rgb(0 0 0 / 0.04)",
+    lg: "0 1px 1px rgb(0 0 0 / 0.06), 0 8px 16px -4px rgb(0 0 0 / 0.08), 0 24px 32px -8px rgb(0 0 0 / 0.1)",
   },
   light: {
     background: "oklch(1 0 0)",

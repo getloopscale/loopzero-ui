@@ -1,4 +1,5 @@
 import "@kit/styles/global.css";
+import "@kit/styles/theme-fonts.css";
 import { ThemeProvider } from "@kit/themes/theme-provider.js";
 import { ALL_THEMES } from "./all-themes";
 import { Layout } from "./layout";

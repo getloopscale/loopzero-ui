@@ -10,10 +10,17 @@ export const tokyoNight: Theme = {
   name: "tokyo-night",
   label: "Tokyo Night",
   description: "Neon blues and violets on night indigo, with the Day palette in light.",
+  // A wide geometric face and the light of a neon sign.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"Sora", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    mono: '"Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "4px", md: "8px", lg: "10px", xl: "12px", "2xl": "12px", DEFAULT: "10px" },
+  shadows: {
+    sm: "0 0 12px -6px color-mix(in oklab, var(--primary) 55%, transparent)",
+    md: "0 0 24px -12px color-mix(in oklab, var(--primary) 55%, transparent)",
+    lg: "0 0 48px -14px color-mix(in oklab, var(--primary) 55%, transparent)",
   },
   light: {
     background: "oklch(0.913 0.007 277.2)",

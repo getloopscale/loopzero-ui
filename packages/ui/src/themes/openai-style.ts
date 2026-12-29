@@ -10,10 +10,17 @@ export const openaiStyle: Theme = {
   name: "openai-style",
   label: "OpenAI-style",
   description: "Inspired by, not affiliated with OpenAI. Minimal canvas + ChatGPT green.",
+  // Inter in very round shapes.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"Inter", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Inter", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "8px", md: "12px", lg: "18px", xl: "22px", "2xl": "22px", DEFAULT: "18px" },
+  shadows: {
+    sm: "0 1px 2px rgb(0 0 0 / 0.04)",
+    md: "0 2px 6px rgb(0 0 0 / 0.05)",
+    lg: "0 12px 32px rgb(0 0 0 / 0.16)",
   },
   light: {
     background: "oklch(1 0 0)",

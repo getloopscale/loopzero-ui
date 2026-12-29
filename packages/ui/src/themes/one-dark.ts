@@ -11,10 +11,18 @@ export const oneDark: Theme = {
   name: "one-dark",
   label: "One Dark",
   description: "Atom's One Dark + One Light syntax theme (MIT). Iconic IDE look.",
+  // An editor window: system fonts, tight corners, flat panels.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+    display:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif',
+    body: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif',
+    mono: '"Fira Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "2px", md: "3px", lg: "3px", xl: "4px", "2xl": "4px", DEFAULT: "3px" },
+  shadows: {
+    sm: "none",
+    md: "none",
+    lg: "0 4px 12px rgb(0 0 0 / 0.24)",
   },
   light: {
     background: "oklch(0.985 0 0)",

@@ -392,6 +392,7 @@ export default defineConfig({
     await copyFile("src/styles/tokens.css", "dist/tokens.css");
     await copyFile("src/styles/fonts.css", "dist/fonts.css");
     await copyFile("src/styles/fonts-cdn.css", "dist/fonts-cdn.css");
+    await copyFile("src/styles/theme-fonts.css", "dist/theme-fonts.css");
     // RFC 0008 follow-up — `dist/styles.css` IS the Tailwind v4 entry now
     // (`@import "tailwindcss"` + tokens + preset + @layer base). The v3
     // variant (legacy `@tailwind base/components/utilities`) lives at

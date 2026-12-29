@@ -10,10 +10,17 @@ export const catppuccin: Theme = {
   name: "catppuccin",
   label: "Catppuccin",
   description: "Soft pastels: Latte in light, Mocha in dark.",
+  // Round letters, round corners and soft mauve shadows.
   fonts: {
-    display: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
-    body: '"Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    display: '"Nunito", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
+    body: '"Nunito", "Hanken Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  },
+  radius: { sm: "8px", md: "12px", lg: "16px", xl: "20px", "2xl": "20px", DEFAULT: "16px" },
+  shadows: {
+    sm: "0 1px 3px color-mix(in oklab, var(--primary) 14%, transparent)",
+    md: "0 4px 16px -8px color-mix(in oklab, var(--primary) 34%, transparent)",
+    lg: "0 12px 36px -12px color-mix(in oklab, var(--primary) 44%, transparent)",
   },
   light: {
     background: "oklch(0.958 0.006 264.5)",
