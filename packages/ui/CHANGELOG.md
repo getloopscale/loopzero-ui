@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.19.0
+
+### Minor Changes
+
+- 65b1e19: Add eight themes in a new `extraThemes` list: Catppuccin, Solarized, Gruvbox, Tokyo Night, and four inspired by Supabase, Stripe, Cursor and Airbnb. `builtinThemes` keeps its ten themes, so apps that pass it stay the same size.
+
+### Patch Changes
+
+- 88b2aef: Reword twelve component descriptions in the shadcn registry and the comments that editors show on the props of eighteen components.
+
 ## 0.18.2
 
 ### Patch Changes
