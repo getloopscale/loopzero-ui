@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.1
+
+### Patch Changes
+
+- ffaea3e: `BotFace` and `botFaceSvg` draw a saved look that has an unknown or missing shape, color or accessory, with the default in its place. Before, they threw, and one such bot took down the page that listed it.
+
 ## 0.18.0
 
 ### Minor Changes
