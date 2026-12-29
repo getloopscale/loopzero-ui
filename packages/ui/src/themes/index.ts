@@ -1,5 +1,7 @@
+export { airbnbStyle } from "./airbnb-style.js";
 export { anthropicStyle } from "./anthropic-style.js";
 export { auroraTerminal } from "./aurora-terminal.js";
+export { catppuccin } from "./catppuccin.js";
 export { classicPaper } from "./classic-paper.js";
 export { hex, hexToHsl, rgb, rgbToHslLegacy } from "./color.js";
 export {
@@ -13,19 +15,25 @@ export {
   relativeLuminance,
   WCAG_AA,
 } from "./contrast.js";
+export { cursorStyle } from "./cursor-style.js";
 export { type DefineThemeInput, defineTheme } from "./define.js";
 export { type Density, type DensityContextValue, useDensity } from "./density.js";
 export { type DeriveOptions, deriveColorScale, toOklch } from "./derive.js";
 export { dracula } from "./dracula.js";
 export { githubDark } from "./github-dark.js";
+export { gruvbox } from "./gruvbox.js";
 export { linearGlass } from "./linear-glass.js";
 export { loopscale } from "./loopscale.js";
 export { oneDark } from "./one-dark.js";
 export { openaiStyle } from "./openai-style.js";
+export { solarized } from "./solarized.js";
+export { stripeStyle } from "./stripe-style.js";
+export { supabaseStyle } from "./supabase-style.js";
 export { ThemeEditor, type ThemeEditorProps } from "./theme-editor.js";
 export { ThemeProvider, useTheme } from "./theme-provider.js";
 export { ThemeScript } from "./theme-script.js";
 export { ThemeSwitcher } from "./theme-switcher.js";
+export { tokyoNight } from "./tokyo-night.js";
 export type {
   ColorScale,
   MotionScale,
@@ -42,15 +50,23 @@ export { readStoredTheme, type StoredThemeApi, useStoredTheme } from "./use-stor
 // description includes "Inspired by, not affiliated with [X]".
 export { vercelMono } from "./vercel-mono.js";
 
+import { airbnbStyle } from "./airbnb-style.js";
 import { anthropicStyle } from "./anthropic-style.js";
 import { auroraTerminal } from "./aurora-terminal.js";
+import { catppuccin } from "./catppuccin.js";
 import { classicPaper } from "./classic-paper.js";
+import { cursorStyle } from "./cursor-style.js";
 import { dracula } from "./dracula.js";
 import { githubDark } from "./github-dark.js";
+import { gruvbox } from "./gruvbox.js";
 import { linearGlass } from "./linear-glass.js";
 import { loopscale } from "./loopscale.js";
 import { oneDark } from "./one-dark.js";
 import { openaiStyle } from "./openai-style.js";
+import { solarized } from "./solarized.js";
+import { stripeStyle } from "./stripe-style.js";
+import { supabaseStyle } from "./supabase-style.js";
+import { tokyoNight } from "./tokyo-night.js";
 import { vercelMono } from "./vercel-mono.js";
 
 /**
@@ -75,4 +91,19 @@ export const builtinThemes = [
   anthropicStyle,
   openaiStyle,
   linearGlass,
+];
+
+/**
+ * More themes, in a list of their own so that an app which passes `builtinThemes` keeps its size
+ * and its menu. Add them with `themes={[...builtinThemes, ...extraThemes]}`, or import one by name.
+ */
+export const extraThemes = [
+  catppuccin,
+  solarized,
+  gruvbox,
+  tokyoNight,
+  supabaseStyle,
+  stripeStyle,
+  cursorStyle,
+  airbnbStyle,
 ];

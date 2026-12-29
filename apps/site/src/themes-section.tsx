@@ -13,7 +13,7 @@ export function ThemesSection() {
       title="Themes"
       description="Pick one and this whole page changes, screens included. Each theme has a light and a dark side."
     >
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {themes.map((theme) => {
           const colors = theme[mode];
           const selected = theme.name === active.name;

@@ -76,6 +76,7 @@ export * from "./lib/i18n/index.js";
 export { LoopZeroUIProvider, type LoopZeroUIProviderProps } from "./loopzero-ui-provider.js";
 // Theme system
 export {
+  airbnbStyle,
   anthropicStyle,
   auditColorScale,
   auroraTerminal,
@@ -85,10 +86,12 @@ export {
   type ColorScale,
   type ContrastFinding,
   type ContrastLevel,
+  catppuccin,
   classicPaper,
   contrastLevel,
   contrastRatio,
   cssColorToHex,
+  cursorStyle,
   type DefineThemeInput,
   type Density,
   type DensityContextValue,
@@ -96,7 +99,9 @@ export {
   defineTheme,
   deriveColorScale,
   dracula,
+  extraThemes,
   githubDark,
+  gruvbox,
   hex,
   linearGlass,
   loopscale,
@@ -110,6 +115,9 @@ export {
   type ShadowScale,
   type SpaceScale,
   type StoredThemeApi,
+  solarized,
+  stripeStyle,
+  supabaseStyle,
   type Theme,
   ThemeEditor,
   type ThemeEditorProps,
@@ -118,11 +126,11 @@ export {
   ThemeProvider,
   ThemeScript,
   ThemeSwitcher,
+  tokyoNight,
   toOklch,
   useDensity,
   useStoredTheme,
   useTheme,
-  // 7 new themes (RFC 0007)
   vercelMono,
   WCAG_AA,
 } from "./themes/index.js";

@@ -112,6 +112,9 @@ There are **105 subpath exports** in `package.json#exports` — one per componen
 - **Built-in themes (10):** `loopscale` (default, the LoopScale brand), then the opt-in
   `classicPaper`, `auroraTerminal`, `vercelMono`, `githubDark`, `dracula`, `oneDark`,
   `anthropicStyle`, `openaiStyle`, `linearGlass`. All ten are re-exported as the `builtinThemes` array.
+- **Extra themes (8):** `catppuccin`, `solarized`, `gruvbox`, `tokyoNight`, `supabaseStyle`,
+  `stripeStyle`, `cursorStyle`, `airbnbStyle`, re-exported as the `extraThemes` array and left out of
+  `builtinThemes`. For all of them pass `themes={[...builtinThemes, ...extraThemes]}`.
 - **Custom themes:** `defineTheme({ name, label?, description?, light?, dark?, fonts?, fontUrls? })`.
   `light` and `dark` are `Partial<ColorScale>` — anything omitted falls back to `loopscale`, so a
   theme can be four lines. The returned `Theme` goes into the `themes` array:

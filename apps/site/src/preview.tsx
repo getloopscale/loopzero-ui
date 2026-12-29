@@ -1,8 +1,8 @@
 import "@kit/styles/global.css";
-import { builtinThemes } from "@kit/themes/index.js";
 import { ThemeProvider, useTheme } from "@kit/themes/theme-provider.js";
 import { type ComponentType, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { ALL_THEMES } from "./all-themes";
 import { type PreviewSize, readThemeMessage } from "./preview-messages";
 import { demoNames, loadDemos } from "./stories";
 
@@ -85,7 +85,7 @@ if (!root) throw new Error("preview.html has no #root element");
 
 createRoot(root).render(
   <ThemeProvider
-    themes={builtinThemes}
+    themes={ALL_THEMES}
     defaultTheme={query.get("theme") ?? "loopscale"}
     defaultMode={query.get("mode") === "light" ? "light" : "dark"}
     respectSystemMode={false}
