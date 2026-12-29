@@ -3,7 +3,7 @@
   "name": "chat-message",
   "type": "registry:ui",
   "title": "ChatMessage",
-  "description": "Composable chat-turn surface with Vercel AI SDK UIMessage parts API — markdown, code blocks, math, tool calls, reasoning, file attachments, source citations, branching navigation.",
+  "description": "Composable chat-turn surface with Vercel AI SDK UIMessage parts API: markdown, code blocks, math, tool calls, reasoning, file attachments, source citations, branching navigation.",
   "dependencies": [
     "lucide-react"
   ],

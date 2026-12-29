@@ -3,7 +3,7 @@
   "name": "agent-tool-renderer",
   "type": "registry:ui",
   "title": "AgentToolRenderer",
-  "description": "Overridable tool-renderer registry for agent chat surfaces — dispatches a UIMessage tool part to a rich renderer (diff, terminal, code, created-files, data-table) by classification kind, falling back to the generic ToolCallPart for anything unmapped.",
+  "description": "Overridable tool-renderer registry for agent chat surfaces. It sends a UIMessage tool part to a rich renderer (diff, terminal, code, created-files, data-table) by classification kind, and to the generic ToolCallPart for anything unmapped.",
   "dependencies": [
     "lucide-react"
   ],

@@ -3,7 +3,7 @@
   "name": "rule-types",
   "type": "registry:lib",
   "title": "LoopZero UI rule types",
-  "description": "Shared TypeScript types for Rules — user-authored behavior instructions injected into the system prompt.",
+  "description": "Shared TypeScript types for Rules: user-authored behavior instructions injected into the system prompt.",
   "registryDependencies": [
     "https://getloopscale.github.io/loopzero-ui/r/mode-types.json"
   ],

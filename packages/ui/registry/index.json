@@ -76,7 +76,7 @@
       "name": "agent-tool-renderer",
       "type": "registry:ui",
       "title": "AgentToolRenderer",
-      "description": "Overridable tool-renderer registry for agent chat surfaces — dispatches a UIMessage tool part to a rich renderer (diff, terminal, code, created-files, data-table) by classification kind, falling back to the generic ToolCallPart for anything unmapped."
+      "description": "Overridable tool-renderer registry for agent chat surfaces. It sends a UIMessage tool part to a rich renderer (diff, terminal, code, created-files, data-table) by classification kind, and to the generic ToolCallPart for anything unmapped."
     },
     {
       "name": "agent-types",
@@ -268,7 +268,7 @@
       "name": "chat-message",
       "type": "registry:ui",
       "title": "ChatMessage",
-      "description": "Composable chat-turn surface with Vercel AI SDK UIMessage parts API — markdown, code blocks, math, tool calls, reasoning, file attachments, source citations, branching navigation."
+      "description": "Composable chat-turn surface with Vercel AI SDK UIMessage parts API: markdown, code blocks, math, tool calls, reasoning, file attachments, source citations, branching navigation."
     },
     {
       "name": "chat-thread",
@@ -286,7 +286,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Built on Radix Checkbox — accessible binary control with focus ring and indeterminate state support."
+      "description": "Built on Radix Checkbox: accessible binary control with focus ring and indeterminate state support."
     },
     {
       "name": "choice-prompt",
@@ -352,7 +352,7 @@
       "name": "cron-job-card",
       "type": "registry:ui",
       "title": "CronJobCard",
-      "description": "One scheduled agent job — shows schedule, next run, last status, and toggle / edit actions."
+      "description": "One scheduled agent job. Shows schedule, next run, last status, and toggle / edit actions."
     },
     {
       "name": "cron-jobs-list",
@@ -484,7 +484,7 @@
       "name": "loopzero-ui-provider",
       "type": "registry:lib",
       "title": "LoopZeroUIProvider",
-      "description": "Primary entry-point provider — composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps."
+      "description": "Primary entry-point provider. Composes ThemeProvider + Toaster with sensible defaults. Use as the single root wrapper in consumer apps."
     },
     {
       "name": "markdown",
@@ -532,7 +532,7 @@
       "name": "mode-types",
       "type": "registry:lib",
       "title": "LoopZero UI mode types",
-      "description": "Shared Mode type — \"chat\" | \"code\" | \"infra\" — controlling app shell density and surfaces."
+      "description": "Shared Mode type, \"chat\" | \"code\" | \"infra\", controlling app shell density and surfaces."
     },
     {
       "name": "model-card",
@@ -634,7 +634,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "RadioGroup",
-      "description": "Built on Radix RadioGroup — accessible radio group with roving focus and orientation control."
+      "description": "Built on Radix RadioGroup: accessible radio group with roving focus and orientation control."
     },
     {
       "name": "recent-folders-list",
@@ -664,7 +664,7 @@
       "name": "rule-types",
       "type": "registry:lib",
       "title": "LoopZero UI rule types",
-      "description": "Shared TypeScript types for Rules — user-authored behavior instructions injected into the system prompt."
+      "description": "Shared TypeScript types for Rules: user-authored behavior instructions injected into the system prompt."
     },
     {
       "name": "run-stats",
@@ -814,7 +814,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Built on Radix Switch — accessible binary toggle with on / off states and disabled support."
+      "description": "Built on Radix Switch: accessible binary toggle with on / off states and disabled support."
     },
     {
       "name": "system-prompt-editor",
@@ -838,7 +838,7 @@
       "name": "task-header",
       "type": "registry:ui",
       "title": "TaskHeader",
-      "description": "Title bar for a task pane — composite combining heading, status badge, and chevron menu."
+      "description": "Title bar for a task pane, a composite combining heading, status badge, and chevron menu."
     },
     {
       "name": "task-plan",
@@ -910,7 +910,7 @@
       "name": "tokens",
       "type": "registry:lib",
       "title": "LoopScale tokens",
-      "description": "Design system CSS variables (light + dark) for the LoopScale brand, the default LoopZero UI theme. Mirrors src/styles/tokens.css verbatim — the embedded files content is the single source of truth."
+      "description": "Design system CSS variables (light + dark) for the LoopScale brand, the default LoopZero UI theme. Mirrors src/styles/tokens.css verbatim. The embedded files content is the single source of truth."
     },
     {
       "name": "tool-call",
@@ -940,7 +940,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Built on Radix Tooltip — accessible hover / focus tooltip with delay and side / align controls."
+      "description": "Built on Radix Tooltip: accessible hover / focus tooltip with delay and side / align controls."
     },
     {
       "name": "topnav",
