@@ -300,6 +300,7 @@ jobs:
       - run: pnpm --filter=loopzero-ui-site typecheck
       - run: pnpm --filter=loopzero-ui-site test
       - run: pnpm --filter=loopzero-ui-site build
+      - run: pnpm --filter=loopzero-ui-site test:browser
 
   # The one check branch protection should require.
   #

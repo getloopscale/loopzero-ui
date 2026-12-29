@@ -5,6 +5,8 @@ import { createServer, type Plugin, type UserConfig } from "vite";
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 const HOME = path("index.html");
+// The site's own files stay out: its two entries in one file would both run on both pages.
+const KIT_AND_LIBRARIES = /\/(node_modules|packages\/ui)\//;
 
 const shared: UserConfig = {
   resolve: {
@@ -72,5 +74,16 @@ export default {
   ...shared,
   plugins: [react(), prerender(), registry()],
   server: { fs: { allow: [path("../..")] } },
-  build: { rollupOptions: { input: [HOME, path("preview.html")] } },
+  build: {
+    rollupOptions: {
+      input: [HOME, path("preview.html")],
+      // Without a group, each module that a demo shares with the home page becomes a file of its own,
+      // and on a slow connection a hundred small downloads hold back the stylesheet.
+      output: {
+        codeSplitting: {
+          groups: [{ name: "shared", tags: ["$initial"], test: KIT_AND_LIBRARIES }],
+        },
+      },
+    },
+  },
 } satisfies UserConfig;

@@ -20,6 +20,8 @@ import {
 const REGISTRY = "https://ui.getloopscale.com/r";
 const PARAMETER = "component";
 const FIRST = "approval-card";
+const LINK =
+  "focus-visible:ring-ring rounded-sm underline decoration-border underline-offset-4 hover:decoration-current focus-visible:ring-2 focus-visible:outline-none";
 const VIEWS = [
   { value: "preview", label: "Preview" },
   { value: "code", label: "Code" },
@@ -64,15 +66,21 @@ interface ComponentListProps {
 
 function ComponentList({ chosen, onChoose }: ComponentListProps) {
   const [search, setSearch] = useState("");
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
 
   const found = useMemo(() => {
     const words = search.toLowerCase().split(/\s+/).filter(Boolean);
     return catalog.filter((entry) => {
-      const text = `${entry.name} ${entry.title} ${entry.description}`.toLowerCase();
+      const text =
+        `${entry.subject} ${entry.name} ${entry.title} ${entry.description}`.toLowerCase();
       return words.every((word) => text.includes(word));
     });
   }, [search]);
+
+  const groups = [...new Set(found.map((entry) => entry.subject))].map((subject) => ({
+    subject,
+    entries: found.filter((entry) => entry.subject === subject),
+  }));
 
   // Brings the chosen component into the list's view. The page itself stays put.
   useEffect(() => {
@@ -80,7 +88,7 @@ function ComponentList({ chosen, onChoose }: ComponentListProps) {
     const row = box?.querySelector<HTMLElement>(`[data-name="${chosen}"]`);
     if (!box || !row) return;
     const top = row.offsetTop - box.scrollTop;
-    if (top < 0 || top + row.offsetHeight > box.clientHeight) {
+    if (top < row.offsetHeight || top + row.offsetHeight > box.clientHeight) {
       box.scrollTop = row.offsetTop - row.offsetHeight * 2;
     }
   }, [chosen]);
@@ -94,25 +102,34 @@ function ComponentList({ chosen, onChoose }: ComponentListProps) {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
-      <ul ref={list} className="relative flex max-h-56 flex-col overflow-y-auto lg:max-h-[40rem]">
-        {found.map((entry) => (
-          <li key={entry.name} data-name={entry.name}>
-            <button
-              type="button"
-              aria-current={entry.name === chosen ? "true" : undefined}
-              onClick={() => onChoose(entry.name)}
-              className={cn(
-                "text-body-md focus-visible:ring-ring w-full truncate rounded-md px-3 py-1.5 text-left focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
-                entry.name === chosen
-                  ? "bg-muted text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {entry.title}
-            </button>
-          </li>
+      <div ref={list} className="relative max-h-64 overflow-y-auto lg:max-h-[40rem]">
+        {groups.map(({ subject, entries }) => (
+          <section key={subject} aria-label={subject} className="pb-4">
+            <h3 className="bg-background text-body-sm text-foreground sticky top-0 px-3 py-1.5 font-medium">
+              {subject}
+            </h3>
+            <ul>
+              {entries.map((entry) => (
+                <li key={entry.name} data-name={entry.name}>
+                  <button
+                    type="button"
+                    aria-current={entry.name === chosen ? "true" : undefined}
+                    onClick={() => onChoose(entry.name)}
+                    className={cn(
+                      "text-body-md focus-visible:ring-ring w-full truncate rounded-md px-3 py-1.5 text-left focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
+                      entry.name === chosen
+                        ? "bg-muted text-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {entry.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
       <p role="status" className="text-body-sm text-muted-foreground">
         {found.length === 0 ? "No component matches. Try a shorter word." : null}
       </p>
@@ -146,6 +163,16 @@ function ComponentDetail({ item }: { item: CatalogItem }) {
       <div>
         <h3 className="text-title-lg font-semibold">{item.title}</h3>
         <p className="text-body-md text-muted-foreground mt-1">{item.description}</p>
+        <p className="text-body-md mt-2 flex gap-4">
+          {item.docs ? (
+            <a href={item.docs} className={LINK}>
+              Documentation<span className="sr-only"> of {item.title}</span>
+            </a>
+          ) : null}
+          <a href={item.code} className={LINK}>
+            Source on GitHub<span className="sr-only">, {item.title}</span>
+          </a>
+        </p>
       </div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <fieldset className="flex min-h-8 min-w-0 flex-1 flex-wrap gap-2">

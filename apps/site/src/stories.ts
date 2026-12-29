@@ -1,5 +1,6 @@
 import registry from "@registry/index.json";
 import type { ComponentType } from "react";
+import { SUBJECTS } from "./subjects";
 
 type Demos = Record<string, ComponentType>;
 
@@ -48,7 +49,15 @@ export interface CatalogItem {
   title: string;
   description: string;
   path: string;
+  subject: string;
+  /** Its page in the docs, when it has one. */
+  docs: string | undefined;
+  /** Its folder on GitHub. */
+  code: string;
 }
+
+const DOCS = "https://docs.getloopscale.com/loopzero/ui";
+const CODE = "https://github.com/getloopscale/loopzero-ui/tree/main/packages/ui/src";
 
 const pathByName = new Map(
   Object.keys(files).map((file) => {
@@ -57,9 +66,30 @@ const pathByName = new Map(
   }),
 );
 
-/** Every component of the registry that has a demo to show. */
-export const catalog: CatalogItem[] = registry.items.flatMap((item) => {
-  const path = pathByName.get(item.name);
-  if (!path || !/:(ui|block)$/.test(item.type)) return [];
-  return [{ name: item.name, title: item.title, description: item.description, path }];
-});
+const itemByName = new Map(registry.items.map((item) => [item.name, item]));
+
+/** Every component of the registry that has a demo to show, in the order of the list. */
+export const catalog: CatalogItem[] = SUBJECTS.flatMap(
+  ({ title: subject, documented, undocumented }) =>
+    [...documented, ...undocumented].sort().map((name) => {
+      const item = itemByName.get(name);
+      const path = pathByName.get(name);
+      if (!item || !path)
+        throw new Error(`${name} is under ${subject} and is not a component with a demo`);
+      return {
+        name,
+        title: item.title,
+        description: item.description,
+        path,
+        subject,
+        docs: documented.includes(name) ? `${DOCS}/${name}/` : undefined,
+        code: `${CODE}/${path.slice(0, path.lastIndexOf("/"))}`,
+      };
+    }),
+);
+
+/** Components with a demo that are under no subject, so the list would leave them out. */
+export const unlisted: string[] = registry.items
+  .filter((item) => /:(ui|block)$/.test(item.type) && pathByName.has(item.name))
+  .map((item) => item.name)
+  .filter((name) => !catalog.some((entry) => entry.name === name));

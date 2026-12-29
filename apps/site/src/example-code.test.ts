@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { exampleCode } from "./example-code";
-import { catalog, demoNames, loadDemos, loadSource } from "./stories";
+import { catalog, demoNames, loadDemos, loadSource, unlisted } from "./stories";
 
 const FILE = `import type { Story } from "@ladle/react";
 import { Trash2, X } from "lucide-react";
@@ -88,6 +88,14 @@ export const Large: Story = () => <Box {...BASE} />;
 });
 
 describe("the catalog", () => {
+  it("lists every component with a demo", () => {
+    expect(unlisted).toEqual([]);
+  });
+
+  it("lists each component once", () => {
+    expect(new Set(catalog.map((item) => item.name)).size).toBe(catalog.length);
+  });
+
   it("turns every example into code that stands outside this repository", async () => {
     const wrong: string[] = [];
     for (const item of catalog) {
