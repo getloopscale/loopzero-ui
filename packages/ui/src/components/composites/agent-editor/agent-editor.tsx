@@ -291,7 +291,7 @@ export function AgentEditor({
                       "disabled:cursor-not-allowed disabled:opacity-50",
                       on
                         ? "border-primary bg-card text-primary"
-                        : "border-muted-foreground/75 bg-card text-muted-foreground hover:text-foreground",
+                        : "border-muted-foreground/35 bg-card text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {on ? <Check className="size-3.5 shrink-0" aria-hidden="true" /> : null}
@@ -328,7 +328,7 @@ export function AgentEditor({
                     "disabled:cursor-not-allowed disabled:opacity-50",
                     on
                       ? "border-primary bg-card text-primary"
-                      : "border-muted-foreground/75 bg-card text-muted-foreground hover:text-foreground",
+                      : "border-muted-foreground/35 bg-card text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {on ? <Check className="size-3.5 shrink-0" aria-hidden="true" /> : null}

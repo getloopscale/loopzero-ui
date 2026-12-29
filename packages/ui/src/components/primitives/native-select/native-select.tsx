@@ -6,7 +6,7 @@ import { cn } from "../../../lib/cn.js";
 
 const nativeSelectVariants = cva(
   [
-    "border-muted-foreground/75 bg-card w-full min-w-0 cursor-pointer appearance-none truncate rounded-md border",
+    "border-muted-foreground/35 bg-card w-full min-w-0 cursor-pointer appearance-none truncate rounded-md border",
     "text-foreground",
     "duration-base ease-out-soft transition-[box-shadow,border-color]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",

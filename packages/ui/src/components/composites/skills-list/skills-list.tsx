@@ -67,7 +67,7 @@ const SkillsList = forwardRef<HTMLDivElement, SkillsListProps>(
                   onChange={(e) => setQ(e.target.value)}
                   placeholder={t("skillsList.filterPlaceholder")}
                   aria-label={t("skillsList.filter")}
-                  className="border-muted-foreground/75 bg-card text-code-sm text-foreground focus-visible:ring-ring h-8 w-full rounded-md border pr-2 pl-7 font-mono focus-visible:ring-2 focus-visible:outline-none"
+                  className="border-muted-foreground/35 bg-card text-code-sm text-foreground focus-visible:ring-ring h-8 w-full rounded-md border pr-2 pl-7 font-mono focus-visible:ring-2 focus-visible:outline-none"
                 />
               </div>
             ) : null}

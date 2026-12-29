@@ -169,7 +169,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               value={event}
               onChange={(e) => setEvent(e.target.value as HookEvent)}
               aria-label={t("hookConfig.event")}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow basis-36 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/35 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow basis-36 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               {HOOK_EVENTS.map((evt) => (
                 <option key={evt} value={evt}>
@@ -184,7 +184,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               placeholder={t("hookConfig.matcherPlaceholder")}
               aria-label={t("hookConfig.matcher")}
               readOnly={pending}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow basis-36 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/35 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow basis-36 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             />
             <input
               ref={commandRef}
@@ -194,7 +194,7 @@ const HookConfig = forwardRef<HTMLDivElement, HookConfigProps>(
               placeholder={t("hookConfig.commandPlaceholder")}
               aria-label={t("hookConfig.command")}
               readOnly={pending}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow-[6] basis-52 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/35 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow-[6] basis-52 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             />
             <button
               type="submit"

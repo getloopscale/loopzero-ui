@@ -77,7 +77,7 @@ export const ThinkingLevelSelector = forwardRef<HTMLSelectElement, ThinkingLevel
         }
         {...props}
         className={cn(
-          "border-muted-foreground/75 bg-background h-8 max-w-full rounded-md border px-2 py-1 text-sm",
+          "border-muted-foreground/35 bg-background h-8 max-w-full rounded-md border px-2 py-1 text-sm",
           "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
           disabled && "cursor-not-allowed opacity-50",
           className,

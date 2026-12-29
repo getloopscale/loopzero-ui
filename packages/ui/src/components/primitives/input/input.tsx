@@ -5,7 +5,7 @@ import { cn } from "../../../lib/cn.js";
 
 const inputVariants = cva(
   [
-    "border-muted-foreground/75 bg-card flex w-full min-w-0 rounded-md border",
+    "border-muted-foreground/35 bg-card flex w-full min-w-0 rounded-md border",
     "text-foreground placeholder:text-muted-foreground",
     "duration-base ease-out-soft transition-[box-shadow,border-color]",
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
@@ -32,7 +32,7 @@ const inputVariants = cva(
  *
  * Specifics:
  *   - height 32px at the default density, matching Button md.
- *   - the border is a mix of --muted-foreground that keeps 3:1 against every surface.
+ *   - the border is a quiet mix of --muted-foreground, close to 2:1 on a dark card; the focus ring is the strong edge.
  *   - `aria-invalid` turns the border to --destructive.
  *   - rounded-md (7px) — matches buttons (compact Builder identity, 2026-07-16).
  *   - focus uses the brand-colored ring (--ring).

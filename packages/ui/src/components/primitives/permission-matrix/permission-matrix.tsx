@@ -192,7 +192,7 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
               value={newTool}
               onChange={(e) => setNewTool(e.target.value)}
               aria-label={t("permissionMatrix.tool")}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow basis-32 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/35 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow basis-32 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               <option value="*">{t("permissionMatrix.anyTool")}</option>
               {toolOptions.map((tool) => (
@@ -209,13 +209,13 @@ const PermissionMatrix = forwardRef<HTMLDivElement, PermissionMatrixProps>(
               placeholder={t("permissionMatrix.pathPlaceholder")}
               aria-label={t("permissionMatrix.path")}
               readOnly={pending}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow-[2] basis-52 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/35 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 grow-[2] basis-52 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             />
             <select
               value={newDecision}
               onChange={(e) => setNewDecision(e.target.value as PermissionDecisionKind)}
               aria-label={t("permissionMatrix.decision")}
-              className="border-muted-foreground/75 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
+              className="border-muted-foreground/35 bg-card text-code-sm focus-visible:ring-ring h-[var(--loopscale-control-h,2.25rem)] min-w-0 rounded-md border px-[var(--loopscale-control-px,0.5rem)] font-mono focus-visible:ring-2 focus-visible:outline-none"
             >
               {(["allow", "ask", "deny"] as const).map((decision) => (
                 <option key={decision} value={decision}>
