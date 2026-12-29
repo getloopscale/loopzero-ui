@@ -2,10 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import type { Plugin, UserConfig } from "vite";
+import { propsInDevelopment } from "./plugins/component-props.ts";
 import { staticPages } from "./plugins/static-pages.ts";
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 const HOME = path("index.html");
+const KIT = path("../../packages/ui");
 // The site's own files stay out: the two entries in one file would both run on both pages.
 const KIT_AND_LIBRARIES = /\/(node_modules|packages\/ui)\//;
 
@@ -41,7 +43,7 @@ function registry(): Plugin {
 
 export default {
   ...shared,
-  plugins: [react(), registry(), staticPages(shared)],
+  plugins: [react(), registry(), propsInDevelopment(KIT), staticPages(shared, KIT)],
   server: { fs: { allow: [path("../..")] } },
   build: {
     rollupOptions: {

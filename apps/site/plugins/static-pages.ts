@@ -2,10 +2,11 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import react from "@vitejs/plugin-react";
 import { createServer, type Plugin, type UserConfig } from "vite";
+import { partsScript, readProps } from "./component-props.ts";
 import { takeThumbnails } from "./thumbnails.ts";
 
 /** After the build, writes one HTML file per page, the sitemap and the pictures of the gallery. */
-export function staticPages(shared: UserConfig): Plugin {
+export function staticPages(shared: UserConfig, kit: string): Plugin {
   let root = "";
   let out = "";
   return {
@@ -31,10 +32,15 @@ export function staticPages(shared: UserConfig): Plugin {
           "/src/prerender.tsx",
         )) as typeof import("../src/prerender");
         const template = await readFile(join(out, "index.html"), "utf8");
-        const pages = renderPages();
+        const parts = await readProps(kit, catalog);
+        const partsByPage = new Map(catalog.map(({ name, page }) => [page, parts.get(name) ?? []]));
+        const pages = renderPages((path) => partsByPage.get(path) ?? []);
         for (const { path, head, body } of pages) {
           await mkdir(join(out, path), { recursive: true });
-          await writeFile(join(out, path, "index.html"), fill(template, head, body));
+          await writeFile(
+            join(out, path, "index.html"),
+            fill(template, head, body, partsScript(partsByPage.get(path) ?? [])),
+          );
         }
         const addresses = pages.map(({ path }) => `  <url><loc>${SITE}${path}</loc></url>`);
         await writeFile(
@@ -49,12 +55,13 @@ export function staticPages(shared: UserConfig): Plugin {
   };
 }
 
-function fill(template: string, head: string, body: string): string {
+function fill(template: string, head: string, body: string, props: string): string {
   const page = template
     .replace("<!--page-head-->", () => head)
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
-  if (!page.includes(head) || !page.includes(body)) {
-    throw new Error("index.html lost the place of the page's head or body");
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    .replace("<!--page-props-->", () => props);
+  if (!page.includes(head) || !page.includes(body) || !page.includes(props)) {
+    throw new Error("index.html lost the place of the page's head, body or props");
   }
   return page;
 }

@@ -2,7 +2,8 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./app";
 import { catalog } from "./stories";
 
-const app = <App path={window.location.pathname} />;
+const parts = JSON.parse(document.getElementById("component-props")?.textContent ?? "[]");
+const app = <App path={window.location.pathname} parts={parts} />;
 const root = document.getElementById("root");
 if (!root) throw new Error("index.html has no #root element");
 

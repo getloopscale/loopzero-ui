@@ -58,6 +58,19 @@ export interface CatalogItem {
   code: string;
 }
 
+export interface ComponentProp {
+  name: string;
+  type: string;
+  required: boolean;
+  description: string;
+}
+
+/** A component such as `Dialog`, or a part of one such as `Dialog.Content`. */
+export interface ComponentPart {
+  name: string;
+  props: ComponentProp[];
+}
+
 const DOCS = "https://docs.getloopscale.com/loopzero/ui";
 const CODE = "https://github.com/getloopscale/loopzero-ui/tree/main/packages/ui/src";
 

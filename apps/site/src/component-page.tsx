@@ -6,6 +6,7 @@ import { CommandLine } from "./command-line";
 import { ComponentCards } from "./component-cards";
 import { exampleCode } from "./example-code";
 import { PreviewFrame } from "./preview-frame";
+import { PropsSection } from "./props-section";
 import {
   type CatalogItem,
   catalog,
@@ -115,6 +116,7 @@ export function ComponentPage({ item }: { item: CatalogItem }) {
         name="Command to copy the source"
         command={`npx shadcn@latest add ${REGISTRY}/${item.name}.json`}
       />
+      <PropsSection />
       {related.length > 0 ? (
         <section aria-labelledby="related" className="border-border mt-14 border-t pt-14">
           <h2 id="related" className={SECTION_TITLE}>
