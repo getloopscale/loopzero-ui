@@ -1,7 +1,11 @@
 import { cn } from "@kit/lib/cn.js";
+import { CodeBlock } from "@kit/lib/markdown/code-block.js";
 import { useTheme } from "@kit/themes/theme-provider.js";
 import { Check } from "lucide-react";
+import { THEMING_DOCS } from "./layout";
 import { Section } from "./section";
+import { LINK } from "./styles";
+import { themeCode } from "./theme-code";
 
 const SWATCHES = ["background", "card", "foreground", "primary"] as const;
 
@@ -48,6 +52,15 @@ export function ThemesSection() {
           );
         })}
       </div>
+      <h3 className="font-display text-title-md mt-10 mb-3">Use {active.label} in your app</h3>
+      <CodeBlock language="tsx" code={themeCode(active)} className="my-0" />
+      <p className="text-body-md text-muted-foreground mt-4">
+        To let people switch between themes or to write your own, see{" "}
+        <a href={THEMING_DOCS} className={LINK}>
+          Theming
+        </a>
+        .
+      </p>
     </Section>
   );
 }

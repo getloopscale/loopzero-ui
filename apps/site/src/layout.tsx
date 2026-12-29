@@ -4,6 +4,7 @@ import { PhoneMenu } from "./phone-menu";
 import { QUIET_LINK } from "./styles";
 
 export const DOCS = "https://docs.getloopscale.com/loopzero/ui/getting-started/";
+export const THEMING_DOCS = "https://docs.getloopscale.com/loopzero/ui/theming/";
 const GITHUB = "https://github.com/getloopscale/loopzero-ui";
 const PAGE = "mx-auto w-full max-w-[1280px] px-4 sm:px-6";
 

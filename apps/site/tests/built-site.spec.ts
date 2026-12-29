@@ -36,6 +36,13 @@ test("a theme brings its own font", async ({ page }) => {
   expect(await loaded()).not.toContain("Figtree");
 });
 
+test("the themes section shows the code of the theme on the page", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "Themes" });
+  await section.getByRole("button", { name: "Gruvbox" }).click();
+  await expect(section.getByText("themes={[gruvbox]}")).toBeVisible();
+});
+
 test("every card of the gallery draws its picture", async ({ page }) => {
   const problems: string[] = [];
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
