@@ -3,7 +3,7 @@
  * chat app shows is the face the screen draws. Paths sit on a 64 by 64 box.
  */
 
-import { type BotFaceHeadwear, coversHair, headwearPaths } from "./headwear.js";
+import { BOT_FACE_HEADWEAR, type BotFaceHeadwear, coversHair, headwearPaths } from "./headwear.js";
 
 /**
  * `eyeY` is the height of the eyes and `light` the corner a shaded face is lit from. `clearEyeY` is
@@ -654,12 +654,33 @@ function boxFor(look: BotFaceLook, short: boolean): FaceDrawing["box"] {
   return sticker ? { x: x - 5, y: y - 5, side: side + 10 } : { x, y, side };
 }
 
+/**
+ * A saved look, with what this version cannot draw left to its default. One bot whose color was
+ * renamed would otherwise take down the page that lists it.
+ */
+function drawable(look: BotFaceLook): BotFaceLook {
+  const known = <T extends string>(all: readonly T[], value: T | undefined) =>
+    value !== undefined && all.includes(value) ? value : undefined;
+  return {
+    ...look,
+    shape: known(BOT_FACE_SHAPES, look.shape) ?? "round",
+    color: known(BOT_FACE_COLORS, look.color) ?? "blue",
+    eyes: known(BOT_FACE_EYES, look.eyes),
+    hair: known(BOT_FACE_HAIRS, look.hair),
+    hairColor: known(BOT_FACE_COLORS, look.hairColor),
+    headwear: known(BOT_FACE_HEADWEAR, look.headwear),
+    item: known(BOT_FACE_ITEMS, look.item),
+    finish: known(BOT_FACE_FINISHES, look.finish),
+  };
+}
+
 export function drawFace(
   chosen: BotFaceLook,
   mood: BotFaceMood = "idle",
   size = SMALLEST_WITH_LONG_HAIR,
 ): FaceDrawing {
-  const look = coversHair(chosen.headwear) ? { ...chosen, hair: undefined } : chosen;
+  const safe = drawable(chosen);
+  const look = coversHair(safe.headwear) ? { ...safe, hair: undefined } : safe;
   const shape = SHAPES[look.shape];
   const { fill, line } = mood === "asleep" ? ASLEEP : COLORS[look.color];
   const eyes = look.eyes ?? "oval";

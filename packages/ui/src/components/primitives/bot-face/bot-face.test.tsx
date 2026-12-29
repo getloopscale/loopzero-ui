@@ -11,6 +11,7 @@ import {
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
   BotFace,
+  type BotFaceLook,
   botFaceFor,
   botFaceForDepartment,
   botFaceSvg,
@@ -31,6 +32,25 @@ describe("BotFace", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     rerender(<BotFace look={LOOK} mood="thinking" label="Scout is thinking" />);
     expect(screen.getByRole("img", { name: "Scout is thinking" })).toBeInTheDocument();
+  });
+
+  it("draws what it knows of a saved look and the default for the rest", () => {
+    const saved = (look: object) => look as BotFaceLook;
+    expect(botFaceSvg(saved({}))).toBe(botFaceSvg(LOOK));
+    expect(
+      botFaceSvg(
+        saved({
+          ...{ shape: "toString", color: "coral", eyes: "laser", hair: "bob", hairColor: "coral" },
+          ...{ headwear: "crown", item: "sword", finish: "chrome" },
+        }),
+      ),
+    ).toBe(botFaceSvg(LOOK));
+    expect(botFaceSvg(saved({ shape: "drop", color: "coral", hair: "wave" }))).toBe(
+      botFaceSvg({ shape: "drop", color: "blue", hair: "wave" }),
+    );
+    expect(render(<BotFace look={saved({ color: "coral" })} />).container.innerHTML).toContain(
+      "path",
+    );
   });
 
   it("draws a different face for every mood that is not told by motion alone", () => {
