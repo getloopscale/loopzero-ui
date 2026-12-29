@@ -18,7 +18,7 @@ export const UserPlainText: Story = () => {
   const msg: UIMessage = {
     id: "1",
     role: "user",
-    parts: [{ type: "text", text: "Quais arquivos do projeto?" }],
+    parts: [{ type: "text", text: "Which files are in this project?" }],
   };
   return <ChatMessage message={msg} />;
 };
@@ -30,23 +30,23 @@ export const AssistantMarkdownGFM: Story = () => {
     parts: [
       {
         type: "text",
-        text: `## Resposta
+        text: `## Files
 
-O projeto tem **3 arquivos principais**:
+The project has **3 main files**:
 
 - \`src/index.ts\`
 - \`src/server.ts\`
 - \`README.md\`
 
-| Arquivo | LOC | Tipo |
+| File | Lines | Type |
 |---|---|---|
 | index.ts | 142 | source |
 | server.ts | 89 | source |
 | README.md | 38 | docs |
 
-> ~~Antigo~~ versionamento via SemVer.
+> ~~Dates~~ Versions follow SemVer.
 
-[Documentação completa](https://example.com)`,
+[Full documentation](https://example.com)`,
       },
     ],
   };
@@ -60,7 +60,7 @@ export const AssistantWithCodeBlock: Story = () => {
     parts: [
       {
         type: "text",
-        text: `Aqui está o snippet em TypeScript:
+        text: `Here it is in TypeScript:
 
 \`\`\`typescript
 export function greet(name: string): string {
@@ -71,7 +71,7 @@ const result = greet("world");
 console.log(result);
 \`\`\`
 
-E em Python equivalente:
+And the same in Python:
 
 \`\`\`python
 def greet(name: str) -> str:
@@ -92,11 +92,11 @@ export const AssistantWithReasoning: Story = () => {
     parts: [
       {
         type: "reasoning",
-        text: "Vou listar os arquivos primeiro, depois resumir.\n\n1. Chamar `ls -la`\n2. Filtrar arquivos `.ts`\n3. Contar linhas",
+        text: "I will list the files first, then sum up.\n\n1. Run `ls -la`\n2. Keep the `.ts` files\n3. Count the lines",
       },
       {
         type: "text",
-        text: "Encontrei **12 arquivos TypeScript** no projeto.",
+        text: "I found **12 TypeScript files** in the project.",
       },
     ],
   };
@@ -108,7 +108,7 @@ export const AssistantWithToolCall: Story = () => {
     id: "5",
     role: "assistant",
     parts: [
-      { type: "text", text: "Vou rodar o comando agora:" },
+      { type: "text", text: "Running the command now:" },
       {
         type: "tool-bash",
         toolCallId: "tc1",
@@ -118,7 +118,7 @@ export const AssistantWithToolCall: Story = () => {
         output:
           "total 48\n-rw-r--r-- 1 user user  142 Mar 12 10:00 index.ts\n-rw-r--r-- 1 user user   89 Mar 12 10:00 server.ts",
       },
-      { type: "text", text: "Tem **2 arquivos** na pasta `src/`." },
+      { type: "text", text: "There are **2 files** in `src/`." },
     ],
   };
   return <ChatMessage message={msg} />;
@@ -129,7 +129,7 @@ export const AssistantWithImageAttachment: Story = () => {
     id: "6",
     role: "assistant",
     parts: [
-      { type: "text", text: "Encontrei esta imagem nos resultados:" },
+      { type: "text", text: "I found this image in the results:" },
       {
         type: "file",
         mediaType: "image/svg+xml",
@@ -148,7 +148,7 @@ export const AssistantWithSources: Story = () => {
     parts: [
       {
         type: "text",
-        text: "Segundo a documentação, o pattern correto é compose-pattern. Veja:",
+        text: "The documentation recommends composition here. See:",
       },
       {
         type: "source-url",
@@ -171,7 +171,7 @@ export const AssistantWithActions: Story = () => {
   const msg: UIMessage = {
     id: "8",
     role: "assistant",
-    parts: [{ type: "text", text: "Esta é uma resposta com ações no rodapé." }],
+    parts: [{ type: "text", text: "This answer has actions below it." }],
   };
   return (
     <ChatMessage
@@ -201,9 +201,9 @@ export const AssistantWithActions: Story = () => {
 export const ComposableWithBranching: Story = () => (
   <ChatMessageBranch>
     <ChatMessageBranchContent>
-      <ChatMessageResponse text="Versão **1** da resposta: vou usar React state." />
-      <ChatMessageResponse text="Versão **2** da resposta: vou usar Zustand para state global." />
-      <ChatMessageResponse text="Versão **3** da resposta: server components + React Query." />
+      <ChatMessageResponse text="Version **1** of the answer: keep it in React state." />
+      <ChatMessageResponse text="Version **2** of the answer: use Zustand for global state." />
+      <ChatMessageResponse text="Version **3** of the answer: server components and React Query." />
     </ChatMessageBranchContent>
     <ChatMessageBranchSelector>
       <ChatMessageBranchPrevious />
@@ -217,7 +217,7 @@ export const SystemMessage: Story = () => {
   const msg: UIMessage = {
     id: "9",
     role: "system",
-    parts: [{ type: "text", text: "Você é um assistente especializado em TypeScript." }],
+    parts: [{ type: "text", text: "You are an assistant that specializes in TypeScript." }],
   };
   return <ChatMessage message={msg} />;
 };
@@ -231,7 +231,7 @@ export const StreamingText: Story = () => {
         type: "text",
         state: "streaming",
         // Intentionally unclosed `**bold` and `` `code `` to show streaming-safe preprocess
-        text: "Estou pensando aqui... Vou explicar **com detalhe e exemplos em `tsx",
+        text: "Let me think. I will explain it **in detail, with examples in `tsx",
       },
     ],
   };

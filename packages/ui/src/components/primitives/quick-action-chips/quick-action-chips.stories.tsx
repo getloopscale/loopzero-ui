@@ -7,12 +7,12 @@ export default { title: "Primitives / Chat / QuickActionChips" };
 export const Default: Story = () => (
   <QuickActionChips
     actions={[
-      { id: "write", label: "Escrever", icon: BookOpen },
-      { id: "learn", label: "Aprender", icon: BookOpen },
-      { id: "code", label: "Código", icon: Code2 },
+      { id: "write", label: "Write", icon: BookOpen },
+      { id: "learn", label: "Learn", icon: BookOpen },
+      { id: "code", label: "Code", icon: Code2 },
       { id: "design", label: "Design", icon: Palette },
-      { id: "personal", label: "Assuntos pessoais", icon: User },
-      { id: "auto", label: "Escolha do LoopZero", icon: Shuffle, primary: true },
+      { id: "personal", label: "Personal", icon: User },
+      { id: "auto", label: "Surprise me", icon: Shuffle, primary: true },
     ]}
   />
 );
