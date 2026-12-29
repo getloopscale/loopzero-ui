@@ -129,4 +129,34 @@ describe("SkillEditor in use", () => {
     expect(screen.getByRole("textbox", { name: "Namn" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Skapa färdighet" })).toBeInTheDocument();
   });
+
+  it("asks only for what the app uses", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn();
+    render(<SkillEditor fields={["triggers"]} onSave={onSave} />);
+    expect(screen.getByLabelText(/Triggers/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Allowed tools/i)).toBeNull();
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(screen.queryByRole("switch")).toBeNull();
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "explainer");
+    await user.click(screen.getByRole("button", { name: /create skill/i }));
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ name: "explainer" }));
+  });
+
+  it("keeps what a hidden field held", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn();
+    const initial = {
+      id: "s1",
+      name: "explainer",
+      allowedTools: ["Read"],
+      state: "disabled",
+    } as const;
+    render(
+      <SkillEditor fields={[]} initial={{ ...initial, allowedTools: ["Read"] }} onSave={onSave} />,
+    );
+    await user.click(screen.getByRole("button", { name: /save changes/i }));
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining(initial));
+  });
 });
