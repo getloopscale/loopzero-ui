@@ -49,6 +49,20 @@ describe("CostMeter", () => {
     expect(screen.getByText("$42.20")).toBeInTheDocument();
   });
 
+  it("never writes a cost under a cent as zero", () => {
+    const { rerender } = render(<CostMeter cost={0.00317} />);
+    expect(screen.getByText("$0.0032")).toBeInTheDocument();
+    rerender(<CostMeter cost={0.00317} compact />);
+    expect(screen.getByText("$0.0032")).toBeInTheDocument();
+  });
+
+  it("writes no cost as zero, and one cent in cents", () => {
+    const { rerender } = render(<CostMeter cost={0} />);
+    expect(screen.getByText("$0.00")).toBeInTheDocument();
+    rerender(<CostMeter cost={0.01} />);
+    expect(screen.getByText("$0.01")).toBeInTheDocument();
+  });
+
   it("writes the sign of a falling cost", () => {
     render(<CostMeter cost={5} delta={{ value: -12.5, period: "vs last month" }} />);
     expect(screen.getByText(/-\$12\.50/)).toBeInTheDocument();

@@ -26,11 +26,14 @@ const formatUsd = (
 ) => {
   const size = Math.abs(n);
   const digits = size >= 100 ? 0 : 2;
+  // Two decimals would write a cost under a cent as $0.00, which reads as free.
+  const underACent = size > 0 && size < 0.01;
   return formatNumber(n, {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
+    ...(underACent
+      ? { maximumSignificantDigits: 2 }
+      : { minimumFractionDigits: digits, maximumFractionDigits: digits }),
     useGrouping: false,
     signDisplay,
   });

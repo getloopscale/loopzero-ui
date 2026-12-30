@@ -136,6 +136,8 @@ const SessionTimeline = forwardRef<HTMLDivElement, SessionTimelineProps>(
                             style: "currency",
                             currency: "USD",
                             useGrouping: false,
+                            // Two decimals would write a cost under a cent as $0.00.
+                            ...(s.cost > 0 && s.cost < 0.01 ? { maximumSignificantDigits: 2 } : {}),
                           })}
                         </span>
                       ) : null}

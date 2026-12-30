@@ -67,4 +67,11 @@ describe("SessionTimeline", () => {
       "2 sessioner",
     );
   });
+
+  it("never writes a cost under a cent as zero", () => {
+    render(
+      <SessionTimeline sessions={sessions.slice(0, 1).map((s) => ({ ...s, cost: 0.00317 }))} />,
+    );
+    expect(screen.getByText("$0.0032")).toBeInTheDocument();
+  });
 });
