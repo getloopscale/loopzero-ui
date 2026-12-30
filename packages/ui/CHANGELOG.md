@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.22.0
+
+### Minor Changes
+
+- 52a6c63: `extraThemes` gains `grokStyle`: black and white with a sunset orange, buttons and fields that end in half circles, and a shadow only under what floats. It is inspired by grok.com and not affiliated with xAI. Its fonts, Geist and Geist Mono, come with `loopzero-ui/theme-fonts.css`.
+
+### Patch Changes
+
+- 52a6c63: The `theme-provider` item of the shadcn registry brings the themes of `extraThemes`, which only the npm package had.
+
 ## 0.21.0
 
 ### Minor Changes
