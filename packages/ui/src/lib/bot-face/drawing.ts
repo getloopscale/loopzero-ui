@@ -273,6 +273,14 @@ export type BotFaceItem = keyof typeof ITEMS;
  */
 export type BotFaceFinish = "flat" | "shaded" | "outline" | "sticker";
 
+/**
+ * `character` has a mouth and a crest and raises its hand. `minimal` is a shape with two eyes, which
+ * becomes three dots while it thinks and an exclamation mark when it failed.
+ */
+export type BotFaceStyle = "character" | "minimal";
+
+/** The styles, in the order a picker shows them. */
+export const BOT_FACE_STYLES: readonly BotFaceStyle[] = ["character", "minimal"];
 /** The eye styles, in the order a picker shows them. */
 export const BOT_FACE_EYES = Object.keys(EYES) as readonly BotFaceEyes[];
 /** The hair styles, in the order a picker shows them. */
@@ -286,6 +294,8 @@ export const BOT_FACE_FINISHES: readonly BotFaceFinish[] = ["flat", "shaded", "o
 export interface BotFaceLook {
   shape: BotFaceShape;
   color: BotFaceColor;
+  /** Default `character`. A `minimal` face draws no accessory, and `bar` eyes unless it names others. */
+  style?: BotFaceStyle;
   /** Draws the antenna, needle or crest of the shape. Default true. */
   accessory?: boolean;
   /** Default `oval`. */
@@ -433,12 +443,16 @@ const tidy = (value: number) => Math.round(value * 100) / 100;
 const disc = (x: number, y: number, rx: number, ry = rx) =>
   `M${tidy(x - rx)} ${tidy(y)}a${rx} ${ry} 0 1 0 ${tidy(2 * rx)} 0a${rx} ${ry} 0 1 0 ${tidy(-2 * rx)} 0Z`;
 
-function openEyes(style: BotFaceEyes, y: number): FacePath[] {
+function openEyes(style: BotFaceEyes, y: number, tall: boolean): FacePath[] {
   const { xs } = EYES[style];
   const each = (draw: (x: number) => string) => xs.map(draw).join(" ");
   switch (style) {
     case "bar":
-      return [{ d: each((x) => `M${x} ${y - 3}v6`), stroke: INK, strokeWidth: 4 }];
+      return [
+        tall
+          ? { d: each((x) => `M${x} ${y - 5}v8`), stroke: INK, strokeWidth: 5.4 }
+          : { d: each((x) => `M${x} ${y - 3}v6`), stroke: INK, strokeWidth: 4 },
+      ];
     case "wide":
       return [
         { d: each((x) => disc(x, y, 6.4)), fill: WHITE },
@@ -462,7 +476,7 @@ function openEyes(style: BotFaceEyes, y: number): FacePath[] {
   }
 }
 
-function eyesFor(mood: BotFaceMood, style: BotFaceEyes, y: number): FacePath[] {
+function eyesFor(mood: BotFaceMood, style: BotFaceEyes, y: number, tall: boolean): FacePath[] {
   const { xs } = EYES[style];
   const lines = (draw: (x: number) => string): FacePath[] => [
     { d: xs.map(draw).join(" "), stroke: style === "visor" ? WHITE : INK, strokeWidth: 3 },
@@ -474,8 +488,19 @@ function eyesFor(mood: BotFaceMood, style: BotFaceEyes, y: number): FacePath[] {
       return lines((x) => `M${x - 3.5} ${y + 1}q3.5 -5 7 0`);
     case "error":
       return lines((x) => `M${x - 3} ${y - 3}l6 6 M${x + 3} ${y - 3}l-6 6`);
+    case "waiting": {
+      if (!tall) return openEyes(style, y, tall);
+      // With no hand to raise, a minimal face asks with a sideways look, inside the lens if it has one.
+      const aside = eyewearFor(style, y).length > 0 ? 2 : 6;
+      return lines((x) => `M${x + aside - 1.6} ${y}h3.2`).map((eye) => ({
+        ...eye,
+        strokeWidth: 4.6,
+      }));
+    }
+    case "thinking":
+      return openEyes(style, tall && style === "bar" ? y - 5 : y, tall);
     default:
-      return openEyes(style, y);
+      return openEyes(style, y, tall);
   }
 }
 
@@ -583,7 +608,8 @@ function headFor(
   // Ears, lobes and corners would stick out around a hat, so it sits on a lower crown.
   const body = coversHair(look.headwear) && "underHat" in shape ? shape.underHat : shape.body;
   const finish = look.finish ?? "flat";
-  const accessory = look.accessory !== false && !look.hair && !look.headwear;
+  const accessory =
+    look.accessory !== false && look.style !== "minimal" && !look.hair && !look.headwear;
   const sides =
     look.hair && ears ? `${disc(32 - ears, eyeY + 1, 5)} ${disc(32 + ears, eyeY + 1, 5)}` : "";
   const paper = finish === "outline" ? WHITE : fill;
@@ -665,6 +691,7 @@ function drawable(look: BotFaceLook): BotFaceLook {
     ...look,
     shape: known(BOT_FACE_SHAPES, look.shape) ?? "round",
     color: known(BOT_FACE_COLORS, look.color) ?? "blue",
+    style: known(BOT_FACE_STYLES, look.style),
     eyes: known(BOT_FACE_EYES, look.eyes),
     hair: known(BOT_FACE_HAIRS, look.hair),
     hairColor: known(BOT_FACE_COLORS, look.hairColor),
@@ -683,7 +710,8 @@ export function drawFace(
   const look = coversHair(safe.headwear) ? { ...safe, hair: undefined } : safe;
   const shape = SHAPES[look.shape];
   const { fill, line } = mood === "asleep" ? ASLEEP : COLORS[look.color];
-  const eyes = look.eyes ?? "oval";
+  const minimal = look.style === "minimal";
+  const eyes = look.eyes ?? (minimal ? "bar" : "oval");
   const eyeY =
     "clearEyeY" in shape && (look.item || look.hair || look.headwear || eyes !== "oval")
       ? shape.clearEyeY
@@ -697,13 +725,15 @@ export function drawFace(
     hair: hairFor(look, mood === "asleep", hairAt),
     headwear,
     eyewear: eyewearFor(eyes, eyeY),
-    eyes: eyesFor(mood, eyes, eyeY),
-    mouth: look.hair
-      ? [
-          ...featuresFor(eyes, eyeY, line),
-          ...mouthFor(mood, eyeY + Math.max(3, EYES[eyes].mouthDrop)),
-        ]
-      : mouthFor(mood, eyeY + EYES[eyes].mouthDrop),
+    eyes: eyesFor(mood, eyes, eyeY, minimal),
+    mouth: minimal
+      ? []
+      : look.hair
+        ? [
+            ...featuresFor(eyes, eyeY, line),
+            ...mouthFor(mood, eyeY + Math.max(3, EYES[eyes].mouthDrop)),
+          ]
+        : mouthFor(mood, eyeY + EYES[eyes].mouthDrop),
     item: size < SMALLEST_WITH_ITEM ? [] : itemFor(look.item),
     clearance: look.hair ? { hand: "translate(7 6)", aside: "translate(21 16)" } : null,
     fill,

@@ -1,6 +1,7 @@
 import type { Story } from "@ladle/react";
 import {
   BOT_DEPARTMENTS,
+  BOT_FACE_ACTIVITIES,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
@@ -59,6 +60,79 @@ export const Sizes: Story = () => (
     {[18, 24, 32, 48, 72, 112].map((size) => (
       <BotFace key={size} look={{ shape: "hexagon", color: "violet" }} size={size} followPointer />
     ))}
+  </div>
+);
+
+/** The minimal style: every mood, then every shape, then busy with something. */
+export const Minimal: Story = () => (
+  <div className="grid gap-12">
+    <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      {MOODS.map((mood, index) => (
+        <figure key={mood} className="grid min-w-0 justify-items-center gap-3">
+          <BotFace
+            look={{ shape: "round", color: COLOR_OF(index), style: "minimal" }}
+            mood={mood}
+            seed={mood}
+            size={112}
+            followPointer="hover"
+          />
+          <figcaption className="text-body-sm text-foreground">{mood}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div className="flex flex-wrap gap-5">
+      {BOT_FACE_SHAPES.map((shape, index) => (
+        <BotFace
+          key={shape}
+          look={{ shape, color: COLOR_OF(index), style: "minimal" }}
+          size={56}
+          seed={shape}
+          followPointer="hover"
+        />
+      ))}
+    </div>
+    <div className="flex flex-wrap gap-5">
+      {BOT_FACE_ACTIVITIES.map((activity, index) => (
+        <BotFace
+          key={activity}
+          look={{
+            shape: BOT_FACE_SHAPES[index] ?? "round",
+            color: COLOR_OF(index),
+            style: "minimal",
+          }}
+          activity={activity}
+          size={72}
+        />
+      ))}
+    </div>
+  </div>
+);
+
+/** Move the pointer around the first row, and over a face of the second. */
+export const FollowPointer: Story = () => (
+  <div className="grid gap-16 p-10">
+    <div className="flex flex-wrap items-end gap-10">
+      <BotFace look={{ shape: "flower", color: "orange" }} size={160} followPointer />
+      <BotFace look={{ shape: "round", color: "blue", hair: "wave" }} size={160} followPointer />
+      <BotFace look={{ shape: "cat", color: "pink", eyes: "wide" }} size={160} followPointer />
+      <BotFace
+        look={{ shape: "square", color: "teal" }}
+        activity="document"
+        size={160}
+        followPointer
+      />
+    </div>
+    <div className="flex flex-wrap items-end gap-6">
+      {BOT_FACE_SHAPES.map((shape, index) => (
+        <BotFace
+          key={shape}
+          look={{ shape, color: COLOR_OF(index) }}
+          size={56}
+          still
+          followPointer="hover"
+        />
+      ))}
+    </div>
   </div>
 );
 
@@ -251,6 +325,65 @@ export const HeadwearOnEveryShape: Story = () => (
               color: COLOR_OF(row),
               eyes: BOT_FACE_EYES[column % BOT_FACE_EYES.length] ?? "oval",
               finish: BOT_FACE_FINISHES[row % BOT_FACE_FINISHES.length] ?? "flat",
+            }}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+/** What a bot works on, acted out in front of it, then at the size of a list. */
+export const Activities: Story = () => (
+  <div className="grid gap-10">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+      {BOT_FACE_ACTIVITIES.map((activity, index) => (
+        <figure key={activity} className="grid min-w-0 justify-items-center gap-3">
+          <BotFace
+            look={{ shape: BOT_FACE_SHAPES[index] ?? "round", color: COLOR_OF(index) }}
+            activity={activity}
+            seed={activity}
+            size={128}
+          />
+          <figcaption className="text-body-sm text-foreground">{activity}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div className="flex flex-wrap gap-5">
+      {BOT_FACE_ACTIVITIES.map((activity, index) => (
+        <BotFace
+          key={activity}
+          look={{ shape: BOT_FACE_SHAPES[index] ?? "round", color: COLOR_OF(index) }}
+          activity={activity}
+          size={40}
+        />
+      ))}
+    </div>
+  </div>
+);
+
+/** Without motion each scene is still a whole picture, on every kind of head. */
+export const ActivitiesAtRest: Story = () => (
+  <div className="grid gap-6">
+    {(
+      [
+        {},
+        { hair: "sweep" },
+        { headwear: "cap", eyes: "glasses" },
+        { finish: "sticker", eyes: "wide" },
+      ] satisfies Partial<BotFaceLook>[]
+    ).map((look, row) => (
+      <div key={JSON.stringify(look)} className="flex flex-wrap gap-4">
+        {BOT_FACE_ACTIVITIES.map((activity, index) => (
+          <BotFace
+            key={activity}
+            still
+            size={88}
+            activity={activity}
+            look={{
+              shape: BOT_FACE_SHAPES[(index + row * 4) % BOT_FACE_SHAPES.length] ?? "round",
+              color: COLOR_OF(index + row),
+              ...look,
             }}
           />
         ))}

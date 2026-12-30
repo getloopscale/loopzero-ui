@@ -735,6 +735,7 @@ export {
 // Bot team: the face, the roster, the conversation and the settings of a team of bots.
 export {
   BOT_DEPARTMENTS,
+  BOT_FACE_ACTIVITIES,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
@@ -742,8 +743,10 @@ export {
   BOT_FACE_HEADWEAR,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
+  BOT_FACE_STYLES,
   type BotDepartment,
   BotFace,
+  type BotFaceActivity,
   type BotFaceColor,
   type BotFaceEyes,
   type BotFaceFinish,
@@ -754,6 +757,7 @@ export {
   type BotFaceMood,
   type BotFaceProps,
   type BotFaceShape,
+  type BotFaceStyle,
   type BotFaceSvgOptions,
   botFaceFor,
   botFaceForDepartment,

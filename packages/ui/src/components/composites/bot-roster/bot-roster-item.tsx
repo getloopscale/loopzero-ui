@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
+import type { BotFaceActivity } from "../../../lib/bot-face/activity.js";
 import type { BotFaceLook, BotFaceMood } from "../../../lib/bot-face/drawing.js";
 import { BotRosterItemView } from "./bot-roster-item-view.client.js";
 
@@ -13,6 +14,8 @@ export interface BotSummary {
   face?: BotFaceLook;
   /** What the bot is doing now. */
   mood?: BotFaceMood;
+  /** What the bot is busy with, acted out by its face. */
+  activity?: BotFaceActivity;
   /** A bot that is turned off sleeps. Default true. */
   enabled?: boolean;
   lastMessage?: string;

@@ -13,6 +13,16 @@ export const Moods: Story = () => (
   </div>
 );
 
+export const Activities: Story = () => (
+  <div className="grid gap-4">
+    <BotStatus name="Scout" activity="search" detail="12 sources so far" />
+    <BotStatus name="Quill" activity="document" />
+    <BotStatus name="Relay" activity="approval" detail="Approve the post to go on" />
+    <BotStatus variant="card" name="Atlas" activity="email" detail="To the launch list" />
+    <BotStatus variant="badge" name="Gauge" activity="calendar" />
+  </div>
+);
+
 export const Variants: Story = () => (
   <div className="grid max-w-md justify-items-start gap-6">
     <BotStatus variant="badge" name="Scout" mood="thinking" detail="Reading 12 sources" />

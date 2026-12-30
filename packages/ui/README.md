@@ -169,19 +169,25 @@ bot remembers, a profile form, routines, team rules and the frame of the bot's l
 import { BotFace, BotRoster, BotStatus, botFaceFor } from "loopzero-ui";
 
 <BotRoster bots={bots} activeHandle="scout" onSelect={openConversation} />
-<BotStatus name="Scout" mood="thinking" detail="Reading 12 sources" />
+<BotStatus name="Scout" activity="search" detail="12 sources so far" />
 <BotFace look={botFaceFor("scout")} mood="waiting" label="Scout is waiting for you" />
 ```
 
 A look is plain data: one of 15 shapes and 10 colors, and optionally `hair`, `eyes`, a `finish` and
 an `item` that tells the job, as in `{ shape: "egg", color: "blue", hair: "flame", item: "mail" }`.
-`BotFacePicker` edits all of it.
+`style: "minimal"` leaves only the shape and two eyes: the face folds into three dots while it thinks
+and into an exclamation mark when it fails. `BotFacePicker` edits all of it.
+
+`mood` says how the bot is, and `activity` what it is busy with: one of 15, such as `search`,
+`document`, `email`, `code` or `approval`, acted out in front of the face from 36 pixels up. With
+`followPointer` the head turns to the pointer, and `followPointer="hover"` does it only while the
+pointer is over the face, as `BotStatus`, `BotRoster` and `BotGallery` do.
 
 `botFaceForDepartment("engineering", "scout")` puts the bot in the uniform of its department, with
 headphones and code in hand, and keeps the shape and color `botFaceFor` gives that handle.
 
 `botFaceSvg(look)` returns the same drawing as SVG text, for the picture a chat app shows beside each
-message. The motion ships in `styles.css`; an app that imports only part of the CSS adds
+message. The motion stops for people who ask the system for less of it. It ships in `styles.css`; an app that imports only part of the CSS adds
 `loopzero-ui/bot-face/animations.css`. **Screens / Bot Team** in Ladle shows them all working together.
 
 ---

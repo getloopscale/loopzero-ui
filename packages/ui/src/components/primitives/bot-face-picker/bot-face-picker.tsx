@@ -9,6 +9,7 @@ import {
   BOT_FACE_HAIRS,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
+  BOT_FACE_STYLES,
   type BotFaceColor,
   type BotFaceEyes,
   type BotFaceFinish,
@@ -16,6 +17,7 @@ import {
   type BotFaceItem,
   type BotFaceLook,
   type BotFaceShape,
+  type BotFaceStyle,
   botFaceFill,
   botFaceHairColor,
 } from "../../../lib/bot-face/drawing.js";
@@ -30,6 +32,7 @@ import type { MessageKey } from "../../../lib/i18n/i18n.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
 
 export interface BotFacePickerLabels {
+  style: string;
   shape: string;
   color: string;
   hair: string;
@@ -44,6 +47,7 @@ export interface BotFacePickerLabels {
   finish: string;
   noItem: string;
   /** Names of the options. One left out keeps the name of the `I18nProvider`, English without one. */
+  styles: Partial<Record<BotFaceStyle, string>>;
   shapes: Partial<Record<BotFaceShape, string>>;
   colors: Partial<Record<BotFaceColor, string>>;
   hairs: Partial<Record<BotFaceHair, string>>;
@@ -72,6 +76,7 @@ const namesOf = <T extends string>(
 ) => Object.fromEntries(ids.map((id) => [id, own?.[id] ?? nameOf(id)])) as Record<T, string>;
 
 const defaultLabels = (t: Translate) => ({
+  style: t("botFacePicker.style"),
   shape: t("botFacePicker.shape"),
   color: t("botFacePicker.color"),
   hair: t("botFacePicker.hair"),
@@ -209,7 +214,7 @@ function ColorOptions({
 }
 
 /**
- * BotFacePicker: chooses the face of a bot. Shape, color and hair are in view; the eyes, what the bot holds
+ * BotFacePicker: chooses the face of a bot. Style, shape, color and hair are in view; the eyes, what the bot holds
  * and the finish open under "More options".
  */
 const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
@@ -217,6 +222,7 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
     const name = useId();
     const t = useLabels();
     const text = { ...defaultLabels(t), ...labels };
+    const styles = namesOf(BOT_FACE_STYLES, (id) => t(`botFacePicker.style.${id}`), labels?.styles);
     const shapes = namesOf(BOT_FACE_SHAPES, (id) => t(`botFacePicker.shape.${id}`), labels?.shapes);
     const colors = namesOf(BOT_FACE_COLORS, (id) => t(`botFacePicker.color.${id}`), labels?.colors);
     const hairs = namesOf(BOT_FACE_HAIRS, (id) => t(`botFacePicker.hair.${id}`), labels?.hairs);
@@ -246,6 +252,18 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
         {...props}
       >
         <fieldset disabled={disabled} className="grid min-w-0 grid-cols-1 gap-4">
+          <FaceOptions
+            legend={text.style}
+            name={`${name}-style`}
+            selected={value.style ?? "character"}
+            onChange={onChange}
+            options={BOT_FACE_STYLES.map((style) => ({
+              id: style,
+              label: styles[style],
+              look: { ...value, style },
+              preview: { ...plain, style },
+            }))}
+          />
           <FaceOptions
             legend={text.shape}
             name={`${name}-shape`}
@@ -312,7 +330,7 @@ const BotFacePicker = forwardRef<HTMLDivElement, BotFacePickerProps>(
               <FaceOptions
                 legend={text.eyes}
                 name={`${name}-eyes`}
-                selected={value.eyes ?? "oval"}
+                selected={value.eyes ?? (value.style === "minimal" ? "bar" : "oval")}
                 onChange={onChange}
                 options={BOT_FACE_EYES.map((eyes) => ({
                   id: eyes,

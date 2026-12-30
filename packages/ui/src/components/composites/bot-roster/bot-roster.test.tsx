@@ -56,6 +56,27 @@ describe("BotRoster", () => {
     await expectNoA11yViolations(<BotRoster bots={BOTS} activeHandle="scout" />);
   });
 
+  it("moves a bot with an activity and says when it needs the person", () => {
+    const bots = (["code", "approval", "done"] as const).map((activity) => ({
+      handle: activity,
+      name: activity,
+      activity,
+    }));
+    render(
+      <BotRoster
+        bots={[...bots, { handle: "off", name: "off", activity: "code", enabled: false }]}
+      />,
+    );
+    const stateOf = (name: RegExp) => {
+      const row = screen.getByRole("button", { name });
+      return [row.querySelector("svg")?.hasAttribute("data-still"), row.textContent];
+    };
+    expect(stateOf(/^code/)).toEqual([false, "code, Working"]);
+    expect(stateOf(/^approval/)).toEqual([false, "approval, Waiting for you"]);
+    expect(stateOf(/^done/)).toEqual([true, "done"]);
+    expect(stateOf(/^off/)).toEqual([true, "offOff"]);
+  });
+
   it("moves only the bots that are doing something", () => {
     const bots = (["idle", "thinking", "waiting"] as const).map((mood) => ({
       handle: mood,

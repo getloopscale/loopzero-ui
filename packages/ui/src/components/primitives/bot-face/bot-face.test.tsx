@@ -1,8 +1,9 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   BOT_DEPARTMENTS,
+  BOT_FACE_ACTIVITIES,
   BOT_FACE_COLORS,
   BOT_FACE_EYES,
   BOT_FACE_FINISHES,
@@ -18,9 +19,9 @@ import {
 } from "./index.js";
 
 const LOOK = { shape: "round", color: "blue" } as const;
-const movePointer = () =>
+const movePointer = (clientX = 900, clientY = 0) =>
   act(async () => {
-    window.dispatchEvent(new MouseEvent("pointermove", { clientX: 900, clientY: 0 }));
+    window.dispatchEvent(new MouseEvent("pointermove", { clientX, clientY }));
     await new Promise((resolve) => setTimeout(resolve, 40));
   });
 const pathsOf = (root: ParentNode) =>
@@ -58,6 +59,72 @@ describe("BotFace", () => {
       (mood) => pathsOf(render(<BotFace look={LOOK} mood={mood} />).container).join(),
     );
     expect(new Set(faces).size).toBe(faces.length);
+  });
+
+  it("acts out each activity with its own drawing, in place of what the bot holds", () => {
+    const held = { ...LOOK, item: "phone" } as const;
+    const scenes = BOT_FACE_ACTIVITIES.map((activity) => {
+      const { container } = render(<BotFace look={held} activity={activity} />);
+      return pathsOf(container.querySelector('[data-part="scene"]') as Element).join();
+    });
+    expect(new Set(scenes).size).toBe(BOT_FACE_ACTIVITIES.length);
+    const paths = (activity?: "code") =>
+      pathsOf(render(<BotFace look={held} activity={activity} />).container);
+    const phone = paths().filter(
+      (d) => !pathsOf(render(<BotFace look={LOOK} />).container).includes(d),
+    );
+    expect(phone).not.toHaveLength(0);
+    for (const d of phone) expect(paths("code")).not.toContain(d);
+  });
+
+  it("shows no activity on a bot that failed or sleeps, nor on a small face", () => {
+    const sceneOf = (props: object) =>
+      render(<BotFace look={LOOK} activity="code" {...props} />).container.querySelector(
+        '[data-part="scene"]',
+      );
+    expect(sceneOf({})).not.toBeNull();
+    expect(sceneOf({ mood: "error" })).toBeNull();
+    expect(sceneOf({ mood: "asleep" })).toBeNull();
+    expect(sceneOf({ size: 24 })).toBeNull();
+  });
+
+  it("asks and celebrates with the face too", () => {
+    const moodOf = (activity: "approval" | "done") =>
+      render(<BotFace look={LOOK} activity={activity} size={24} />).container.querySelector("svg")
+        ?.dataset.mood;
+    expect([moodOf("approval"), moodOf("done")]).toEqual(["waiting", "happy"]);
+  });
+
+  it("draws a minimal face without mouth, crest or raised hand, on every shape", () => {
+    const partsOf = (look: BotFaceLook) =>
+      render(<BotFace look={look} mood="waiting" />).container.querySelectorAll(
+        '[data-part="hand"], [data-part="look"] > path',
+      ).length;
+    for (const shape of BOT_FACE_SHAPES) {
+      expect(partsOf({ ...LOOK, shape })).toBeGreaterThan(0);
+      expect(partsOf({ ...LOOK, shape, style: "minimal" })).toBe(0);
+    }
+    expect(botFaceSvg({ ...LOOK, style: "minimal" })).toBe(
+      botFaceSvg({ ...LOOK, style: "minimal", accessory: false }),
+    );
+  });
+
+  it("tells a waiting minimal face from an idle one without motion, in every eye style", () => {
+    for (const eyes of BOT_FACE_EYES) {
+      const look = { ...LOOK, eyes, style: "minimal" } as const;
+      expect(botFaceSvg(look, { mood: "waiting" })).not.toBe(botFaceSvg(look));
+    }
+  });
+
+  it("runs a loop around a minimal face only while it works", () => {
+    const loops = (props: object) =>
+      render(
+        <BotFace look={{ ...LOOK, style: "minimal" }} mood="writing" {...props} />,
+      ).container.querySelectorAll('[data-part="loop"]').length;
+    expect(loops({})).toBe(2);
+    expect(loops({ mood: "idle" })).toBe(0);
+    expect(loops({ still: true })).toBe(0);
+    expect(loops({ activity: "code" })).toBe(0);
   });
 
   it("leaves the accessory out when the look says so", () => {
@@ -124,22 +191,36 @@ describe("BotFace", () => {
     expect(pathsOf(render(<BotFace look={look} size={20} />).container)).toHaveLength(plain);
   });
 
-  it("turns the eyes toward the pointer only when asked", async () => {
+  const turnOf = (container: HTMLElement) =>
+    Number(container.querySelector("svg")?.style.getPropertyValue("--loopzero-bot-face-x"));
+
+  it("turns toward the pointer only when asked", async () => {
     const { container, rerender } = render(<BotFace look={LOOK} />);
-    const gaze = () => container.querySelector<SVGGElement>('[data-part="gaze"]')?.style.transform;
     await movePointer();
-    expect(gaze()).toBeFalsy();
+    expect(turnOf(container)).toBe(0);
     rerender(<BotFace look={LOOK} followPointer />);
     await movePointer();
-    expect(gaze()).toMatch(/^translate\((?!0\.00px)/);
+    expect(turnOf(container)).toBeGreaterThan(0);
   });
 
-  it("keeps following the pointer after it springs into a new look", async () => {
-    const { container, rerender } = render(<BotFace look={LOOK} followPointer morph />);
-    rerender(<BotFace look={{ ...LOOK, shape: "heart" }} followPointer morph />);
+  it("with hover, turns while the pointer is over it and rests after it leaves", async () => {
+    const { container } = render(<BotFace look={LOOK} still followPointer="hover" />);
+    const face = container.querySelector("svg") as SVGSVGElement;
+    face.getBoundingClientRect = () => new DOMRect(0, 0, 40, 40);
+    await movePointer(38, 20);
+    expect(turnOf(container)).toBe(0);
+    fireEvent.pointerEnter(face);
+    await movePointer(38, 20);
+    expect(turnOf(container)).toBeGreaterThan(0);
+    await movePointer(900, 20);
+    await waitFor(() => expect(face).not.toHaveAttribute("data-follows"));
+    expect(turnOf(container)).toBe(0);
+  });
+
+  it("does not turn while it sleeps", async () => {
+    const { container } = render(<BotFace look={LOOK} mood="asleep" followPointer />);
     await movePointer();
-    const gaze = container.querySelector<SVGGElement>('[data-part="gaze"]');
-    expect(gaze?.style.transform).toMatch(/^translate\((?!0\.00px)/);
+    expect(turnOf(container)).toBe(0);
   });
 
   it("stops following the pointer when reduced motion is turned on later", async () => {
@@ -149,7 +230,7 @@ describe("BotFace", () => {
     preference.matches = true;
     await movePointer();
     vi.unstubAllGlobals();
-    expect(container.querySelector<SVGGElement>('[data-part="gaze"]')?.style.transform).toBeFalsy();
+    expect(turnOf(container)).toBe(0);
   });
 
   it("has no a11y violations", async () => {

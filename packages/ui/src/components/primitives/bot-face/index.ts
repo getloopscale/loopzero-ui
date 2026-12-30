@@ -1,3 +1,4 @@
+export { BOT_FACE_ACTIVITIES, type BotFaceActivity } from "../../../lib/bot-face/activity.js";
 export {
   BOT_DEPARTMENTS,
   BOT_FACE_COLORS,
@@ -6,6 +7,7 @@ export {
   BOT_FACE_HAIRS,
   BOT_FACE_ITEMS,
   BOT_FACE_SHAPES,
+  BOT_FACE_STYLES,
   type BotDepartment,
   type BotFaceColor,
   type BotFaceEyes,
@@ -15,6 +17,7 @@ export {
   type BotFaceLook,
   type BotFaceMood,
   type BotFaceShape,
+  type BotFaceStyle,
   type BotFaceSvgOptions,
   botFaceFor,
   botFaceForDepartment,

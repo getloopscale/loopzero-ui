@@ -2,6 +2,7 @@
 
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
+import type { BotFaceActivity } from "../../../lib/bot-face/activity.js";
 import { type BotFaceMood, botFaceFor } from "../../../lib/bot-face/drawing.js";
 import { cn } from "../../../lib/cn.js";
 import type { MessageKey } from "../../../lib/i18n/i18n.js";
@@ -12,6 +13,12 @@ import type { BotRosterItemLabels, BotRosterLayout, BotSummary } from "./bot-ros
 
 /** In a list, motion points at the bots that are working or waiting. Every other one keeps still. */
 const MOVES: ReadonlySet<BotFaceMood> = new Set(["listening", "thinking", "writing", "waiting"]);
+
+/** A list says three things about a bot at work: it is working, it needs the person, or it ended. */
+function moodOf(activity: BotFaceActivity): BotFaceMood {
+  if (activity === "approval") return "waiting";
+  return activity === "done" ? "happy" : "writing";
+}
 
 const MOOD_KEY: Partial<Record<BotFaceMood, MessageKey>> = {
   listening: "botRoster.working",
@@ -58,7 +65,8 @@ export const BotRosterItemView = forwardRef<HTMLButtonElement, BotRosterItemView
   ({ className, bot, active = false, layout = "list", labels, unreadLabel, ...props }, ref) => {
     const t = useLabels();
     const enabled = bot.enabled !== false;
-    const mood = enabled ? (bot.mood ?? "idle") : "asleep";
+    const activity = bot.mood === "error" ? undefined : bot.activity;
+    const mood = enabled ? ((activity && moodOf(activity)) ?? bot.mood ?? "idle") : "asleep";
     const unread = bot.unread ?? 0;
     const unreadText = unreadLabel ?? t("botRoster.unread", { count: unread });
     const off = enabled ? undefined : (labels?.off ?? t("botRoster.off"));
@@ -70,7 +78,9 @@ export const BotRosterItemView = forwardRef<HTMLButtonElement, BotRosterItemView
       <BotFace
         look={bot.face ?? botFaceFor(bot.handle)}
         mood={mood}
+        activity={activity}
         still={!MOVES.has(mood)}
+        followPointer="hover"
         seed={bot.handle}
         size={layout === "grid" ? 72 : 40}
       />

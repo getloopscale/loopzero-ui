@@ -19,6 +19,17 @@ describe("BotFacePicker", () => {
     expect(onChange).toHaveBeenLastCalledWith({ shape: "round", color: "violet" });
   });
 
+  it("changes the style, and shows the eyes that style draws", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<BotFacePicker value={LOOK} onChange={onChange} />);
+    expect(screen.getByRole("radio", { name: "Character" })).toBeChecked();
+    await userEvent.click(screen.getByRole("radio", { name: "Minimal" }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...LOOK, style: "minimal" });
+    rerender(<BotFacePicker value={{ ...LOOK, style: "minimal" }} onChange={onChange} />);
+    await userEvent.click(screen.getByText("More options"));
+    expect(screen.getByRole("radio", { name: "Bar" })).toBeChecked();
+  });
+
   it("sets the eyes, what the bot holds and the finish", async () => {
     const onChange = vi.fn();
     render(<BotFacePicker value={{ ...LOOK, item: "mail" }} onChange={onChange} />);

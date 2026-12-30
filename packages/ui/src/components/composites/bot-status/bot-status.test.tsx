@@ -11,6 +11,13 @@ describe("BotStatus", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Approve the post");
   });
 
+  it("says the activity, unless the bot failed", () => {
+    const { rerender } = render(<BotStatus name="Scout" activity="email" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Scout is sending an email");
+    rerender(<BotStatus name="Scout" activity="email" mood="error" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Scout ran into a problem");
+  });
+
   it("takes the sentence from the app", () => {
     render(<BotStatus name="Scout" mood="thinking" labels={{ thinking: (n) => `${n} tänker` }} />);
     expect(screen.getByRole("status")).toHaveTextContent("Scout tänker");

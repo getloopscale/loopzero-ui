@@ -1,31 +1,53 @@
 "use client";
 
 import type { CSSProperties, SVGProps } from "react";
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useImperativeHandle, useRef } from "react";
+import {
+  type BotFaceActivity,
+  SMALLEST_WITH_ACTIVITY,
+  stageOf,
+} from "../../../lib/bot-face/activity.js";
 import {
   type BotFaceLook,
   type BotFaceMood,
+  botFaceFill,
+  botFaceHairColor,
   drawFace,
   hashText,
   viewBoxOf,
 } from "../../../lib/bot-face/drawing.js";
 import { FacePaths } from "../../../lib/bot-face/still-face.js";
 import { cn } from "../../../lib/cn.js";
+import { ActivityScene, CallHeadset } from "./activity-scene.js";
+import { MinimalSignals, WorkLoop } from "./minimal-signals.js";
+import { type FollowPointer, usePointerFollow } from "./use-pointer-follow.js";
 
-/** How far the eyes move toward the pointer, in units of the 64 by 64 box. */
-const GAZE_REACH = 2.6;
+/** An activity that asks for something or ends shows it on the face too. */
+const MOOD_OF: Partial<Record<BotFaceActivity, BotFaceMood>> = {
+  approval: "waiting",
+  done: "happy",
+};
 
 export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "children"> {
   /** Shape, color, hair, headwear, eyes, finish and what it holds. `botFaceFor(handle)` gives a stable one to a bot without a picked face. */
   look: BotFaceLook;
   /** What the bot is doing. Default `idle`. */
   mood?: BotFaceMood;
+  /**
+   * What the bot is busy with, acted out in front of it in place of what it holds. A bot in `error`
+   * or `asleep` shows no activity, and neither does a face under 36 pixels.
+   */
+  activity?: BotFaceActivity;
   /** Width and height in pixels. Default 40. */
   size?: number;
   /** Draws the face without motion, for the small faces that repeat down a list. */
   still?: boolean;
-  /** Turns the eyes toward the pointer. */
-  followPointer?: boolean;
+  /**
+   * Turns the head and the eyes toward the pointer: `true` wherever it is on the page, `"hover"` only
+   * while it is over the face, which suits faces that repeat down a list. A `still` face follows too,
+   * because the person started the motion.
+   */
+  followPointer?: FollowPointer;
   /** Springs into a new look, for a preview beside a picker. */
   morph?: boolean;
   /** Sets the rhythm of blinks. Pass the bot's handle so faces side by side do not blink together. */
@@ -36,14 +58,15 @@ export interface BotFaceProps extends Omit<SVGProps<SVGSVGElement>, "ref" | "chi
 
 /**
  * BotFace: the face of a bot, moved by what the bot is doing. It blinks and glances around while
- * idle, looks up while it thinks and raises its hand while it waits for an answer. Motion stops when
- * the system asks for reduced motion.
+ * idle, looks up while it thinks and raises its hand while it waits for an answer. An activity puts
+ * what it works on in front of it. Motion stops when the system asks for reduced motion.
  */
 const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
   (
     {
       look,
-      mood = "idle",
+      mood: givenMood,
+      activity: givenActivity,
       size = 40,
       still = false,
       followPointer = false,
@@ -52,49 +75,29 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       label,
       className,
       style,
+      onPointerEnter: onEnter,
       ...props
     },
     ref,
   ) => {
     const svg = useRef<SVGSVGElement>(null);
-    const gaze = useRef<SVGGElement>(null);
     useImperativeHandle(ref, () => svg.current as SVGSVGElement, []);
-    const tracking = followPointer && !still && mood !== "asleep";
-
-    useEffect(() => {
-      if (!tracking) return;
-      // Read on every move: the person can ask for less motion while the page is open.
-      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-      let frame = 0;
-      const onMove = (event: PointerEvent) => {
-        cancelAnimationFrame(frame);
-        if (reduced?.matches) {
-          if (gaze.current) gaze.current.style.transform = "";
-          return;
-        }
-        frame = requestAnimationFrame(() => {
-          // `morph` mounts new eyes with each look, so they are found when they are needed.
-          const eyes = gaze.current;
-          const box = svg.current?.getBoundingClientRect();
-          if (!box || !eyes) return;
-          const dx = event.clientX - (box.left + box.width / 2);
-          const dy = event.clientY - (box.top + box.height / 2);
-          const distance = Math.hypot(dx, dy) || 1;
-          const reach = GAZE_REACH * Math.min(1, distance / 240);
-          eyes.style.transform = `translate(${((dx / distance) * reach).toFixed(2)}px, ${((dy / distance) * reach).toFixed(2)}px)`;
-        });
-      };
-      window.addEventListener("pointermove", onMove);
-      return () => {
-        cancelAnimationFrame(frame);
-        window.removeEventListener("pointermove", onMove);
-        if (gaze.current) gaze.current.style.transform = "";
-      };
-    }, [tracking]);
+    const halted = givenMood === "error" || givenMood === "asleep";
+    const activity = halted ? undefined : givenActivity;
+    const mood = (activity && MOOD_OF[activity]) ?? givenMood ?? "idle";
+    const scene = size < SMALLEST_WITH_ACTIVITY ? undefined : activity;
+    const { tracking, onPointerEnter } = usePointerFollow(
+      svg,
+      mood === "asleep" ? false : followPointer,
+    );
 
     const { box, head, hair, headwear, eyewear, eyes, mouth, item, clearance, fill, line } =
       drawFace(look, mood, size);
+    const minimal = look.style === "minimal";
+    const looping = minimal && !still && !scene && (mood === "writing" || mood === "listening");
+    const loopColors: [string, string] = [botFaceFill(botFaceHairColor(look)), line];
     const drawn = [
+      look.style,
       look.shape,
       fill,
       look.eyes,
@@ -110,7 +113,11 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
       <svg
         data-slot="bot-face"
         data-mood={mood}
+        data-style={minimal ? "minimal" : undefined}
+        data-activity={scene}
+        data-stage={scene && stageOf(scene)}
         data-still={still || undefined}
+        data-follows={tracking || undefined}
         ref={svg}
         viewBox={viewBoxOf(box)}
         width={size}
@@ -124,37 +131,50 @@ const BotFace = forwardRef<SVGSVGElement, BotFaceProps>(
             ...style,
           } as CSSProperties
         }
+        onPointerEnter={(event) => {
+          onEnter?.(event);
+          onPointerEnter?.();
+        }}
         {...props}
       >
-        <g key={morph ? drawn : "head"} data-part={morph ? "morph" : undefined}>
-          <g data-part="body">
-            <FacePaths paths={head} />
-            {hair.length > 0 ? (
-              <g data-part="hair">
-                <FacePaths paths={hair} />
-              </g>
-            ) : null}
-            <FacePaths paths={headwear} />
-            <g ref={gaze} data-part="gaze">
-              <g data-part="look">
-                <FacePaths paths={eyewear} />
-                <g data-part="eyes">
-                  <FacePaths paths={eyes} />
+        <g data-part="lean">
+          {looping ? <WorkLoop half="far" colors={loopColors} /> : null}
+          <g key={morph ? drawn : "head"} data-part={morph ? "morph" : undefined}>
+            <g data-part="stage">
+              <g data-part="body">
+                <FacePaths paths={head} />
+                {hair.length > 0 ? (
+                  <g data-part="hair">
+                    <FacePaths paths={hair} />
+                  </g>
+                ) : null}
+                <FacePaths paths={headwear} />
+                <g data-part="gaze">
+                  <g data-part="look">
+                    <FacePaths paths={eyewear} />
+                    <g data-part="eyes">
+                      <FacePaths paths={eyes} />
+                    </g>
+                    <FacePaths paths={mouth} />
+                  </g>
                 </g>
-                <FacePaths paths={mouth} />
+                {scene ? null : <FacePaths paths={item} />}
+                {scene === "call" ? <CallHeadset fill={fill} band={!look.headwear} /> : null}
               </g>
             </g>
-            <FacePaths paths={item} />
           </g>
+          {looping ? <WorkLoop half="near" colors={loopColors} /> : null}
         </g>
-        {mood === "thinking" && !still ? (
+        {minimal && !scene ? <MinimalSignals fill={fill} /> : null}
+        {scene ? <ActivityScene key={scene} activity={scene} fill={fill} /> : null}
+        {mood === "thinking" && !still && !scene && !minimal ? (
           <g data-part="dots" fill={fill} transform={clearance?.aside}>
             <circle cx={46} cy={-2} r={2.6} />
             <circle cx={54} cy={-4} r={2.6} />
             <circle cx={62} cy={-6} r={2.6} />
           </g>
         ) : null}
-        {mood === "waiting" ? (
+        {mood === "waiting" && !scene && !minimal ? (
           <g transform={clearance?.hand}>
             <g data-part="hand">
               <path d="M61 36V18" stroke={fill} strokeWidth={7} strokeLinecap="round" />
