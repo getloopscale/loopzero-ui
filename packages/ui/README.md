@@ -264,7 +264,7 @@ Ten themes ship out of the box, all driven by the same token set. `loopscale`, t
 | `openai-style`          | Clean greys, green accent                           |
 | `linear-glass`          | Translucent surfaces, cool blues                    |
 
-Eight more come in a separate list, `extraThemes`, so an app that passes `builtinThemes` does not carry them. Add the list, or import one theme by name.
+Nine more come in a separate list, `extraThemes`, so an app that passes `builtinThemes` does not carry them. Add the list, or import one theme by name.
 
 | Theme            | Vibe                                    |
 | ---------------- | --------------------------------------- |
@@ -276,8 +276,9 @@ Eight more come in a separate list, `extraThemes`, so an app that passes `builti
 | `stripe-style`   | Violet on white, deep navy in dark      |
 | `cursor-style`   | Orange on warm grays                    |
 | `airbnb-style`   | Coral on white, charcoal in dark        |
+| `grok-style`     | Black and white, round, sunset orange   |
 
-The palettes start from [Catppuccin](https://github.com/catppuccin/catppuccin), [Solarized](https://github.com/altercation/solarized), [Gruvbox](https://github.com/morhetz/gruvbox), [Tokyo Night](https://github.com/folke/tokyonight.nvim) and [awesome-design-md](https://github.com/voltagent/awesome-design-md). Some colors were made lighter or darker so that text reaches a contrast of 4.5:1. The four `-style` themes are inspired by those companies and not affiliated with them.
+The palettes start from [Catppuccin](https://github.com/catppuccin/catppuccin), [Solarized](https://github.com/altercation/solarized), [Gruvbox](https://github.com/morhetz/gruvbox), [Tokyo Night](https://github.com/folke/tokyonight.nvim) and [awesome-design-md](https://github.com/voltagent/awesome-design-md). Some colors were made lighter or darker so that text reaches a contrast of 4.5:1. The colors of `grok-style` start from the public pages of grok.com. The five `-style` themes of this list are inspired by those companies and not affiliated with them.
 
 ```tsx
 import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
@@ -288,7 +289,7 @@ import { ThemeProvider, ThemeSwitcher, builtinThemes } from "loopzero-ui";
 </ThemeProvider>;
 ```
 
-With all eighteen, pass `themes={[...builtinThemes, ...extraThemes]}`.
+With all nineteen, pass `themes={[...builtinThemes, ...extraThemes]}`.
 
 ### Fonts, corners and shadows
 

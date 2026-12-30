@@ -101,6 +101,7 @@ export {
   dracula,
   extraThemes,
   githubDark,
+  grokStyle,
   gruvbox,
   hex,
   linearGlass,

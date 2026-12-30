@@ -21,6 +21,7 @@ export { type Density, type DensityContextValue, useDensity } from "./density.js
 export { type DeriveOptions, deriveColorScale, toOklch } from "./derive.js";
 export { dracula } from "./dracula.js";
 export { githubDark } from "./github-dark.js";
+export { grokStyle } from "./grok-style.js";
 export { gruvbox } from "./gruvbox.js";
 export { linearGlass } from "./linear-glass.js";
 export { loopscale } from "./loopscale.js";
@@ -58,6 +59,7 @@ import { classicPaper } from "./classic-paper.js";
 import { cursorStyle } from "./cursor-style.js";
 import { dracula } from "./dracula.js";
 import { githubDark } from "./github-dark.js";
+import { grokStyle } from "./grok-style.js";
 import { gruvbox } from "./gruvbox.js";
 import { linearGlass } from "./linear-glass.js";
 import { loopscale } from "./loopscale.js";
@@ -106,4 +108,5 @@ export const extraThemes = [
   stripeStyle,
   cursorStyle,
   airbnbStyle,
+  grokStyle,
 ];

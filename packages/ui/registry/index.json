@@ -880,7 +880,7 @@
       "name": "theme-provider",
       "type": "registry:lib",
       "title": "ThemeProvider",
-      "description": "Theme + dark mode provider with the LoopScale brand theme as the default and nine opt-in alternatives."
+      "description": "Theme + dark mode provider with the LoopScale brand theme as the default and eighteen opt-in alternatives."
     },
     {
       "name": "theme-script",

@@ -112,8 +112,8 @@ There are **105 subpath exports** in `package.json#exports` — one per componen
 - **Built-in themes (10):** `loopscale` (default, the LoopScale brand), then the opt-in
   `classicPaper`, `auroraTerminal`, `vercelMono`, `githubDark`, `dracula`, `oneDark`,
   `anthropicStyle`, `openaiStyle`, `linearGlass`. All ten are re-exported as the `builtinThemes` array.
-- **Extra themes (8):** `catppuccin`, `solarized`, `gruvbox`, `tokyoNight`, `supabaseStyle`,
-  `stripeStyle`, `cursorStyle`, `airbnbStyle`, re-exported as the `extraThemes` array and left out of
+- **Extra themes (9):** `catppuccin`, `solarized`, `gruvbox`, `tokyoNight`, `supabaseStyle`,
+  `stripeStyle`, `cursorStyle`, `airbnbStyle`, `grokStyle`, re-exported as the `extraThemes` array and left out of
   `builtinThemes`. For all of them pass `themes={[...builtinThemes, ...extraThemes]}`.
 - **Theme fonts:** every theme other than `loopscale` has its own fonts, radii and shadows. Import
   `loopzero-ui/theme-fonts.css` after `loopzero-ui/styles.css` to load those fonts; without it the
