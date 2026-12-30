@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.1
+
+### Patch Changes
+
+- 72dad67: `CostMeter` and `SessionTimeline` show a cost under a cent with two significant digits, such as `$0.0032`, instead of `$0.00`.
+
 ## 0.20.0
 
 ### Minor Changes
