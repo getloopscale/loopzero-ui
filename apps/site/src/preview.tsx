@@ -4,7 +4,7 @@ import { ThemeProvider, useTheme } from "@kit/themes/theme-provider.js";
 import { type ComponentType, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ALL_THEMES } from "./all-themes";
-import { type PreviewSize, readThemeMessage } from "./preview-messages";
+import { type PreviewReady, type PreviewSize, readThemeMessage } from "./preview-messages";
 import { demoNames, loadDemos } from "./stories";
 
 /** One component or screen by itself, in a frame, so its layout answers to the frame's width. */
@@ -26,6 +26,8 @@ function FollowPageTheme() {
       setMode(message.mode);
     };
     window.addEventListener("message", onMessage);
+    const ready: PreviewReady = { kind: "preview-ready" };
+    window.parent.postMessage(ready, window.location.origin);
     return () => window.removeEventListener("message", onMessage);
   }, [setTheme, setMode]);
   return null;

@@ -1,6 +1,6 @@
 import { useTheme } from "@kit/themes/theme-provider.js";
 import { useEffect, useRef, useState } from "react";
-import { type PreviewTheme, readSizeMessage } from "./preview-messages";
+import { type PreviewTheme, readReadyMessage, readSizeMessage } from "./preview-messages";
 
 export const previewUrl = (story: string, theme: string, mode: string, demo?: string) =>
   `/preview.html?${new URLSearchParams({ story, theme, mode, ...(demo ? { demo } : {}) })}`;
@@ -23,11 +23,19 @@ export function PreviewFrame({ title, story, demo, designWidth, height }: Previe
   // Later theme changes go by message: a new address would reload the frame and lose its state.
   const [first] = useState({ theme: theme.name, mode });
 
-  const sendTheme = () => {
-    const message: PreviewTheme = { kind: "preview-theme", theme: theme.name, mode };
-    frame.current?.contentWindow?.postMessage(message, window.location.origin);
-  };
-  useEffect(sendTheme, [theme.name, mode]);
+  useEffect(() => {
+    const sendTheme = () => {
+      const message: PreviewTheme = { kind: "preview-theme", theme: theme.name, mode };
+      frame.current?.contentWindow?.postMessage(message, window.location.origin);
+    };
+    sendTheme();
+    // The frame can start listening after this message, so it also asks for the theme by itself.
+    const onMessage = (event: MessageEvent) => {
+      if (readReadyMessage(event) && event.source === frame.current?.contentWindow) sendTheme();
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [theme.name, mode]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -54,7 +62,6 @@ export function PreviewFrame({ title, story, demo, designWidth, height }: Previe
         ref={frame}
         title={title}
         src={previewUrl(story, first.theme, first.mode, demo)}
-        onLoad={sendTheme}
         loading="lazy"
         className="block origin-top-left border-0"
         style={{ width: `${100 / scale}%`, height: visible / scale, transform: `scale(${scale})` }}

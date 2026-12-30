@@ -6,6 +6,25 @@ test("the sample run goes on after an approval", async ({ page }) => {
   await expect(page.getByText("now loads in 180 ms")).toBeVisible();
 });
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`the live screen opens in the ${colorScheme} mode of the visitor`, async ({ browser }) => {
+    const page = await browser.newPage({ colorScheme });
+    // The frame starts late, as on a slow connection: the page has already told it the mode by then.
+    await page.route(/\/assets\/preview-.*\.js/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await route.continue();
+    });
+    await page.goto("/");
+    const frame = page.locator('iframe[title="Bot team screen"]');
+    await frame.scrollIntoViewIfNeeded();
+    const screen = frame.contentFrame();
+    await expect(screen.getByText("Quill").first()).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", colorScheme);
+    await expect(screen.locator("html")).toHaveAttribute("data-mode", colorScheme);
+    await page.close();
+  });
+}
+
 test("a search in the gallery leads to the component's page", async ({ page }) => {
   await page.goto("/components/");
   await page.getByLabel("Search components").fill("bots roster");
