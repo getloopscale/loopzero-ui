@@ -207,7 +207,7 @@ function Branches({
               key={branch}
               role="group"
               aria-label={label}
-              className="relative flex min-w-66 flex-col items-center px-3"
+              className="relative flex min-w-[16.5rem] flex-col items-center px-3"
             >
               <span aria-hidden="true" className={cn(across, "top-0")} />
               <Line />
