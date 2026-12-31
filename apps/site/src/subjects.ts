@@ -33,6 +33,7 @@ export const SUBJECTS: Subject[] = [
       "export-chat-dialog",
       "intent-selector",
       "mention-menu",
+      "flow-canvas",
       "message-marks",
       "quick-action-chips",
       "run-status-pill",

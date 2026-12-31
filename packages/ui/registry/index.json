@@ -553,6 +553,12 @@
       "description": "Chip dropdown for picking the active LLM."
     },
     {
+      "name": "flow-canvas",
+      "type": "registry:block",
+      "title": "FlowCanvas",
+      "description": "A flow as steps joined by lines, with its branches side by side and a place to add a step on every line."
+    },
+    {
       "name": "message-marks",
       "type": "registry:block",
       "title": "MessageMarks",

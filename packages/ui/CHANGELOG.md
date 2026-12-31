@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0
+
+### Minor Changes
+
+- `FlowCanvas` shows a flow as steps joined by lines, with the ways it can take side by side. A step opens on a click, says how it went in a run, and a button on each line puts a new step there. The app owns the flow and hears what to change.
+
 ## 0.23.0
 
 ### Minor Changes

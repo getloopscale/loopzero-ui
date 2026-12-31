@@ -1,6 +1,6 @@
 {
   "name": "loopzero-ui",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "LoopZero UI — React component library in the LoopScale brand, built for AI-agent surfaces (coding agents and chat), with the generic primitives they are made of.",
   "license": "Apache-2.0",
   "repository": {
@@ -299,6 +299,10 @@
     "./model-selector": {
       "types": "./dist/components/primitives/model-selector/index.d.ts",
       "import": "./dist/primitives/model-selector/index.js"
+    },
+    "./flow-canvas": {
+      "types": "./dist/components/composites/flow-canvas/index.d.ts",
+      "import": "./dist/composites/flow-canvas/index.js"
     },
     "./message-marks": {
       "types": "./dist/components/composites/message-marks/index.d.ts",

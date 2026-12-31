@@ -600,6 +600,15 @@ export {
   type ConfirmPromptProps,
 } from "./components/composites/confirm-prompt/index.js";
 export { CronJobsList } from "./components/composites/cron-jobs-list/index.js";
+export {
+  type FlowBranch,
+  FlowCanvas,
+  type FlowCanvasProps,
+  type FlowNode,
+  type FlowNodeState,
+  type FlowPlace,
+  type FlowStepKind,
+} from "./components/composites/flow-canvas/index.js";
 // Markdown composite
 export {
   Markdown,

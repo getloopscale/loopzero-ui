@@ -229,12 +229,12 @@ message. The motion stops for people who ask the system for less of it. It ships
 <details>
 <summary>
 <!-- BEGIN:composites-count -->
-**Composites** (60) — assembled flows
+**Composites** (61) — assembled flows
 <!-- END:composites-count -->
 </summary>
 
 <!-- BEGIN:composites -->
-`AgentComposer` · `AgentEditor` · `AgentStream` · `AgentTimeline` · `AgentToolRenderer` · `ApprovalCard` · `AutopilotSwitch` · `BotComputerPanel` · `BotGallery` · `BotMemoryList` · `BotMessage` · `BotProfileForm` · `BotRoster` · `BotRosterItem` · `BotRoutineForm` · `BotRoutineList` · `BotStatus` · `BotWorkReceipt` · `ChatComposer` · `ChatMessage` · `ChatMessageAction` · `ChatMessageActions` · `ChatMessageBranch` · `ChatMessageBranchContent` · `ChatMessageBranchNext` · `ChatMessageBranchPage` · `ChatMessageBranchPrevious` · `ChatMessageBranchSelector` · `ChatMessageContent` · `ChatMessageResponse` · `ChatMessageRoot` · `ChatMessageToolbar` · `ChoicePrompt` · `CodeBlock` · `ConfirmPrompt` · `CronJobsList` · `DataPart` · `DataTable` · `DeleteBotButton` · `FilePart` · `MCPServerList` · `Markdown` · `MessageMarks` · `MultiSelectPrompt` · `NewBotDialog` · `PermissionModal` · `PreviewPanel` · `ReasoningPart` · `RuleEditor` · `SkillEditor` · `SkillsList` · `SourceDocumentPart` · `SourceUrlPart` · `StabilityBundleViewer` · `TaskHeader` · `TeamRulesDialog` · `TextPart` · `TextPrompt` · `ToolCallPart` · `UsageMeter`
+`AgentComposer` · `AgentEditor` · `AgentStream` · `AgentTimeline` · `AgentToolRenderer` · `ApprovalCard` · `AutopilotSwitch` · `BotComputerPanel` · `BotGallery` · `BotMemoryList` · `BotMessage` · `BotProfileForm` · `BotRoster` · `BotRosterItem` · `BotRoutineForm` · `BotRoutineList` · `BotStatus` · `BotWorkReceipt` · `ChatComposer` · `ChatMessage` · `ChatMessageAction` · `ChatMessageActions` · `ChatMessageBranch` · `ChatMessageBranchContent` · `ChatMessageBranchNext` · `ChatMessageBranchPage` · `ChatMessageBranchPrevious` · `ChatMessageBranchSelector` · `ChatMessageContent` · `ChatMessageResponse` · `ChatMessageRoot` · `ChatMessageToolbar` · `ChoicePrompt` · `CodeBlock` · `ConfirmPrompt` · `CronJobsList` · `DataPart` · `DataTable` · `DeleteBotButton` · `FilePart` · `MCPServerList` · `FlowCanvas` · `Markdown` · `MessageMarks` · `MultiSelectPrompt` · `NewBotDialog` · `PermissionModal` · `PreviewPanel` · `ReasoningPart` · `RuleEditor` · `SkillEditor` · `SkillsList` · `SourceDocumentPart` · `SourceUrlPart` · `StabilityBundleViewer` · `TaskHeader` · `TeamRulesDialog` · `TextPart` · `TextPrompt` · `ToolCallPart` · `UsageMeter`
 <!-- END:composites -->
 
 </details>
