@@ -201,7 +201,7 @@ message. The motion stops for people who ask the system for less of it. It ships
 <details>
 <summary>
 <!-- BEGIN:primitives-count -->
-**Primitives** (94) — building blocks
+**Primitives** (95) — building blocks
 <!-- END:primitives-count -->
 </summary>
 
@@ -214,7 +214,7 @@ message. The motion stops for people who ask the system for less of it. It ships
 `CronJobCard` · `Dialog` · `DiffViewer` · `DropdownMenu` · `EmptyState` · `ExportChatDialog`
 `FolderContextCard` · `FolderSelector` · `FormField` · `GatewayStatusIndicator` · `HookConfig` · `HookEventLog`
 `Input` · `IntentSelector` · `Label` · `LaneBoard` · `MCPServerCard` · `MemoryEditor`
-`MentionMenu` · `MetaLine` · `ModelCard` · `ModelEffortPicker` · `ModelSelector` · `NativeSelect` · `Pagination` · `PermissionMatrix`
+`MentionMenu` · `MetaLine` · `ModelCard` · `ModelEffortPicker` · `ModelSelector` · `NativeSelect` · `NavRail` · `Pagination` · `PermissionMatrix`
 `Progress` · `ProgressChecklist` · `ProjectSwitcher` · `QuickActionChips` · `RadioGroup` · `RecentFoldersList`
 `ResizableHandle` · `ResizablePanel` · `ResizablePanelGroup` · `RuleCard` · `RunStats` · `RunStatusPill`
 `RunningTasksPanel` · `Select` · `SessionListItem` · `SessionTimeline` · `Sheet` · `Sidebar`

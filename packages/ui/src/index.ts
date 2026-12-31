@@ -37,6 +37,12 @@ export { FormField } from "./components/primitives/form-field/index.js";
 export { Input, type InputProps } from "./components/primitives/input/index.js";
 export { Label } from "./components/primitives/label/index.js";
 export {
+  NavRail,
+  type NavRailItemProps,
+  type NavRailOrientation,
+  type NavRailProps,
+} from "./components/primitives/nav-rail/index.js";
+export {
   computePageRange,
   Pagination,
   type PaginationProps,

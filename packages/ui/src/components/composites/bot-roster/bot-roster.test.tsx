@@ -27,6 +27,13 @@ describe("BotRoster", () => {
     expect(scout).not.toHaveTextContent("Watches the market");
   });
 
+  it("shows the job of a bot beside its name", () => {
+    render(
+      <BotRoster bots={[{ ...BOTS[0], handle: "scout", name: "Scout", jobTitle: "Research" }]} />,
+    );
+    expect(screen.getByRole("button", { name: /Scout/ })).toHaveTextContent(/^ScoutResearch/);
+  });
+
   it("shows a bot that is off asleep", () => {
     render(<BotRoster bots={BOTS} />);
     const gauge = screen.getByRole("button", { name: /Gauge/ });

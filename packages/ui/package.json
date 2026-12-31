@@ -388,6 +388,10 @@
       "types": "./dist/components/primitives/sheet/index.d.ts",
       "import": "./dist/primitives/sheet/index.js"
     },
+    "./nav-rail": {
+      "types": "./dist/components/primitives/nav-rail/index.d.ts",
+      "import": "./dist/primitives/nav-rail/index.js"
+    },
     "./sidebar": {
       "types": "./dist/components/primitives/sidebar/index.d.ts",
       "import": "./dist/primitives/sidebar/index.js"

@@ -173,6 +173,14 @@ export const BotRosterItemView = forwardRef<HTMLButtonElement, BotRosterItemView
             >
               {bot.name}
             </span>
+            {bot.jobTitle ? (
+              <span
+                title={bot.jobTitle}
+                className="border-border text-muted-foreground max-w-[45%] shrink-0 truncate rounded-sm border px-1.5 text-xs"
+              >
+                {bot.jobTitle}
+              </span>
+            ) : null}
             {spokenMood}
             {bot.lastMessageAt || !enabled ? (
               <span className="text-muted-foreground ml-auto shrink-0 text-xs">

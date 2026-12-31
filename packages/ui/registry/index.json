@@ -571,6 +571,12 @@
       "description": "`computePageRange`, the page numbers and gaps `Pagination` shows."
     },
     {
+      "name": "nav-rail",
+      "type": "registry:ui",
+      "title": "NavRail",
+      "description": "The places of an app as a narrow column, each icon with its name under it. A bar along the bottom on a phone."
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",

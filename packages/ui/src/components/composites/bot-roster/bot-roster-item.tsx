@@ -10,6 +10,8 @@ export interface BotSummary {
   name: string;
   /** One line saying what the bot is for, shown until there is a last message. */
   role?: string;
+  /** What the bot is in the team, in a word or two, such as "Research". Shown beside its name in a list. */
+  jobTitle?: string;
   /** Without it, the bot gets a stable face from its handle. */
   face?: BotFaceLook;
   /** What the bot is doing now. */
