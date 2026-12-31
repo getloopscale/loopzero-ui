@@ -19,6 +19,18 @@ const nodes: FlowNode[] = [
 const kinds = [{ value: "ask", label: "Ask a bot" }];
 
 describe("FlowCanvas", () => {
+  it("opens in the middle of a flow wider than its place, and stays there when it grows", () => {
+    let wide = 600;
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(() => wide);
+    const { rerender } = render(<FlowCanvas data-testid="canvas" start={start} nodes={nodes} />);
+    expect(screen.getByTestId("canvas").scrollLeft).toBe(100);
+    wide = 900;
+    rerender(<FlowCanvas data-testid="canvas" start={start} nodes={[...nodes]} />);
+    expect(screen.getByTestId("canvas").scrollLeft).toBe(250);
+    vi.restoreAllMocks();
+  });
+
   it("opens a step, and the start as one", async () => {
     const onSelect = vi.fn();
     render(<FlowCanvas start={start} nodes={nodes} selected="read" onSelect={onSelect} />);

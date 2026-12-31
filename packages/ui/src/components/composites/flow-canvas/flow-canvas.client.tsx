@@ -2,7 +2,7 @@
 
 import { Check, CircleAlert, Clock, Loader2, Plus } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { forwardRef } from "react";
+import { forwardRef, useLayoutEffect, useRef } from "react";
 import { cn } from "../../../lib/cn.js";
 import { useLabels } from "../../../lib/i18n/use-labels.js";
 import { Button } from "../../primitives/button/index.js";
@@ -230,6 +230,16 @@ function Branches({
 export const FlowCanvas = forwardRef<HTMLDivElement, FlowCanvasProps>(
   ({ start, nodes, selected, onSelect, kinds, onInsert, className, ...props }, ref) => {
     const shared = { selected, onSelect, kinds, onInsert };
+    const content = useRef<HTMLDivElement>(null);
+    const width = useRef<number>(undefined);
+    // The steps are centered, so a flow wider than its place grows to both sides. Half of what it
+    // grew keeps the line where it was, and puts it in the middle when the flow opens.
+    useLayoutEffect(() => {
+      const canvas = content.current?.parentElement;
+      if (!canvas) return;
+      canvas.scrollLeft += (canvas.scrollWidth - (width.current ?? canvas.clientWidth)) / 2;
+      width.current = canvas.scrollWidth;
+    });
     return (
       <div
         ref={ref}
@@ -242,7 +252,7 @@ export const FlowCanvas = forwardRef<HTMLDivElement, FlowCanvasProps>(
         )}
         {...props}
       >
-        <div className="mx-auto flex w-max min-w-full flex-col items-center p-6">
+        <div ref={content} className="mx-auto flex w-max min-w-full flex-col items-center p-6">
           <StepCard node={start} {...shared} />
           <Steps nodes={nodes} before={start.title} end={false} {...shared} />
         </div>

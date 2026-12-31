@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.1
+
+### Patch Changes
+
+- `FlowCanvas` opens in the middle of a flow that is wider than its place, and keeps the line in place when a step with ways is added. On a phone it opened at the left edge, with the steps cut.
+
 ## 0.24.0
 
 ### Minor Changes
