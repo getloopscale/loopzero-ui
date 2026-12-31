@@ -608,6 +608,11 @@ export {
 } from "./components/composites/markdown/index.js";
 export { MCPServerList } from "./components/composites/mcp-server-list/index.js";
 export {
+  MESSAGE_REACTIONS,
+  MessageMarks,
+  type MessageMarksProps,
+} from "./components/composites/message-marks/index.js";
+export {
   MultiSelectPrompt,
   type MultiSelectPromptProps,
   type MultiSelectPromptResult,

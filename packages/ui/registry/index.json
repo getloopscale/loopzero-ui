@@ -553,6 +553,12 @@
       "description": "Chip dropdown for picking the active LLM."
     },
     {
+      "name": "message-marks",
+      "type": "registry:block",
+      "title": "MessageMarks",
+      "description": "A reaction and a pin on a message, and the buttons to set and take them back."
+    },
+    {
       "name": "multi-select-prompt",
       "type": "registry:block",
       "title": "MultiSelectPrompt",

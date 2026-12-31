@@ -5,6 +5,7 @@
 ### Minor Changes
 
 - ca7622e: `NavRail` shows the places of an app as a narrow column, with the name of each one under its icon and a count of what waits there. With `orientation="responsive"` it is a bar along the bottom on a phone. A bot in `BotRoster` takes a `jobTitle`, shown beside its name in a list.
+- `MessageMarks` puts a reaction and a pin on a message, in the `actions` of a `ChatMessage` or `BotMessage`. A mark that is set always shows. The buttons appear when the pointer or the keyboard is on the message, and always on a touch screen.
 
 ## 0.22.0
 

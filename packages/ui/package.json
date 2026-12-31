@@ -300,6 +300,10 @@
       "types": "./dist/components/primitives/model-selector/index.d.ts",
       "import": "./dist/primitives/model-selector/index.js"
     },
+    "./message-marks": {
+      "types": "./dist/components/composites/message-marks/index.d.ts",
+      "import": "./dist/composites/message-marks/index.js"
+    },
     "./multi-select-prompt": {
       "types": "./dist/components/composites/multi-select-prompt/index.d.ts",
       "import": "./dist/composites/multi-select-prompt/index.js"

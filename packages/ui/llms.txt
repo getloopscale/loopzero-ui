@@ -1,6 +1,6 @@
 # loopzero-ui — LoopZero UI
 
-> React component library for AI-agent surfaces. 154 components (95 primitives + 59 composites): the agent components and the generic chrome they are built from (Button, Badge, Select, Table, Sidebar, …). *Primitive* and *composite* are structural terms here, not "generic vs specific"; see **What is in this package** below. Framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn; the wedge is the agent/PaaS-specific components built on top.
+> React component library for AI-agent surfaces. 155 components (95 primitives + 60 composites): the agent components and the generic chrome they are built from (Button, Badge, Select, Table, Sidebar, …). *Primitive* and *composite* are structural terms here, not "generic vs specific"; see **What is in this package** below. Framework-agnostic (React peer-dep only), ESM-only, Apache-2.0. Built on Radix UI + CVA + lucide-react + Tailwind v4. Same Radix foundation as shadcn; the wedge is the agent/PaaS-specific components built on top.
 
 This file follows the [llms.txt convention](https://llmstxt.org/) and gives an LLM the **factual ground truth** of the project: package name, import paths, component inventory, locked conventions, anti-patterns, and links to the canonical documentation. Treat the bullets below as non-negotiable contracts unless the source files contradict them — in which case the source files win and this file is stale.
 
@@ -158,7 +158,7 @@ lands. Read it from:
 - `/src/index.ts` — the barrel; every public component appears here
 - `/registry/index.json` — the 161 registry-published items
 
-Current census: **154 components (95 primitives + 59 composites)**, 161 registry
+Current census: **155 components (95 primitives + 60 composites)**, 166 registry
 items, 6 screens.
 
 ## Recent deliveries (PaaS shape)
