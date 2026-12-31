@@ -62,19 +62,27 @@ test("the themes section shows the code of the theme on the page", async ({ page
   await expect(section.getByText("themes={[gruvbox]}")).toBeVisible();
 });
 
-test("every card of the gallery draws its picture", async ({ page }) => {
-  const problems: string[] = [];
-  page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
-  await page.goto("/components/");
-  const pictures = page.locator("main iframe");
-  const count = await pictures.count();
-  expect(count).toBeGreaterThan(100);
-  for (let index = 0; index < count; index++) {
-    const picture = pictures.nth(index);
-    await picture.scrollIntoViewIfNeeded();
-    await expect(picture).toHaveCSS("opacity", "1");
+// In parts that run side by side: each picture is a page of its own, and there are over 150.
+const PARTS = 3;
+test.describe("the gallery", () => {
+  test.describe.configure({ mode: "parallel", timeout: 60_000 });
+  for (let part = 0; part < PARTS; part++) {
+    test(`every card draws its picture, part ${part + 1} of ${PARTS}`, async ({ page }) => {
+      const problems: string[] = [];
+      page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
+      await page.goto("/components/");
+      const pictures = page.locator("main iframe");
+      const count = await pictures.count();
+      expect(count).toBeGreaterThan(100);
+      const last = Math.floor((count * (part + 1)) / PARTS);
+      for (let index = Math.floor((count * part) / PARTS); index < last; index++) {
+        const picture = pictures.nth(index);
+        await picture.scrollIntoViewIfNeeded();
+        await expect(picture).toHaveCSS("opacity", "1");
+      }
+      expect(problems).toEqual([]);
+    });
   }
-  expect(problems).toEqual([]);
 });
 
 test("an old link to a component leads to its page", async ({ page }) => {
