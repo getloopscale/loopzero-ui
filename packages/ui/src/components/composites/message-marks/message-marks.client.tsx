@@ -1,6 +1,6 @@
 "use client";
 
-import { Pin, PinOff, SmilePlus } from "lucide-react";
+import { Pin, SmilePlus } from "lucide-react";
 import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../../lib/cn.js";
@@ -98,7 +98,7 @@ export const MessageMarks = forwardRef<HTMLDivElement, MessageMarksProps>(
             aria-label={t(pinned ? "messageMarks.unpin" : "messageMarks.pin")}
             onClick={() => onPin(!pinned)}
           >
-            {pinned ? <PinOff /> : <Pin />}
+            <Pin className={pinned ? "fill-current" : undefined} />
           </Button>
         )}
       </div>
